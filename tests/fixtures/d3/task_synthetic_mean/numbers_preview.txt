@@ -1,0 +1,6 @@
+[START Preview of datasets/numbers.csv]
+value
+2
+4
+6
+[END Preview of datasets/numbers.csv]

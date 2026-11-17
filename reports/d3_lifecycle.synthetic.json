@@ -1,0 +1,31 @@
+{
+  "implementation_status": "IMPLEMENTED",
+  "validation_status": "TESTED_SYNTHETIC",
+  "evidence_type": "SYNTHETIC",
+  "real_d3_experiment_status": "NOT_RUN",
+  "external_model_calls": 0,
+  "solver_process_pid": 111,
+  "evaluator_process_pid": 112,
+  "public_input_hashes_sha256": {
+    "datasets/numbers.csv": "33f0b66bafc2460c0a3a835d0eb6742e355046beaeca02b512d478dbda1196bb",
+    "numbers_preview.txt": "0aea03d5c6c26c0159d60f32a1e462d95bc8f18cebc402bdf4a07dffe41ce743",
+    "task_instruction.txt": "f601c275471289cd5a8a9d80e1c37f25a069736948085d9b8b1c61b2b2a67265"
+  },
+  "submission": {
+    "schema_version": 1,
+    "solution_sha256": "d096316f4331cc954d1846ad0481f2d1fa6b14594d94ae83b4b894213e7d5155",
+    "prediction_hashes_sha256": {
+      "summary.json": "bbe2d3f36283215e57b8f90f06c501f69803a0b05115b98263bbcdfd1364443a"
+    },
+    "solution_authoring_status": "NOT_RUN"
+  },
+  "evaluation_pass": true,
+  "cleanup_status": "REMOVED",
+  "private_run_directory": ".local/d3-lifecycle/ff3819b75ea945678d2fc56e81acfd1d",
+  "limitations": [
+    "Docker boundary simulated, not tested",
+    "No OS read isolation in simulation",
+    "Authored solution, not an agent experiment",
+    "No real D3 task evaluated"
+  ]
+}

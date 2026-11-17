@@ -1,0 +1,13 @@
+{
+  "evidence_type": "SYNTHETIC",
+  "definition_id": "authored-miniature-funnel",
+  "definition_version": 1,
+  "schema": "authored-fixture-v1-NOT-ZENODO",
+  "stages": [
+    {"name":"all", "definition":"All six authored notebook IDs", "sql":"SELECT notebook_key AS notebook_id FROM fixture_notebooks"},
+    {"name":"dependencies", "definition":"At least one fixture attempt with deps_ok=1", "sql":"SELECT notebook_key AS notebook_id FROM fixture_attempts WHERE deps_ok=1"},
+    {"name":"clean", "definition":"At least one same attempt with deps_ok=1 and clean=1", "sql":"SELECT notebook_key AS notebook_id FROM fixture_attempts WHERE deps_ok=1 AND clean=1"},
+    {"name":"identical", "definition":"At least one same attempt with deps_ok=1, clean=1, identical=1", "sql":"SELECT notebook_key AS notebook_id FROM fixture_attempts WHERE deps_ok=1 AND clean=1 AND identical=1"},
+    {"name":"permissive_code", "definition":"Identical fixture attempt and MIT or BSD-3-Clause repository code; dataset rights UNKNOWN", "sql":"SELECT n.notebook_key AS notebook_id FROM fixture_notebooks n JOIN fixture_attempts a ON n.notebook_key=a.notebook_key WHERE a.deps_ok=1 AND a.clean=1 AND a.identical=1 AND n.code_license IN ('MIT','BSD-3-Clause')"}
+  ]
+}

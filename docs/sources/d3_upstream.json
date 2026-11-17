@@ -1,0 +1,85 @@
+{
+  "inspected_on": "2026-11-16",
+  "repo": "https://github.com/OSU-NLP-Group/D3-Gym",
+  "commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "method": "GitHub connector fetch_file at pinned commit; selected text files only, no code execution or full clone",
+  "files": [
+    {
+      "path": "README.md",
+      "blob_sha": "84603f5d538bec911f09a4303d64307d1d521ed5",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/README.md",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "LICENSE",
+      "blob_sha": "931040d334b233f7fc666662c82ed60fc4edad1c",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/LICENSE",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/run_d3_creation_workflow.py",
+      "blob_sha": "a6468b840c506985cf8f58011f59e60c8e8155d5",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/run_d3_creation_workflow.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/filter_tasks.py",
+      "blob_sha": "cab9c8d23d94ba4ae197712ff6b49c8299ee92ec",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/filter_tasks.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/execute_programs.py",
+      "blob_sha": "3b1593cbd9a5ceef51a38e98c381fb665f0312ba",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/execute_programs.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/judge_results.py",
+      "blob_sha": "d2c6d326b4b3dbac63d22ed3d280dd044ee61c7a",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/judge_results.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/generate_eval_scripts.py",
+      "blob_sha": "ec6d0bc3174496d5862e93063162e594e5a91c7c",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/generate_eval_scripts.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/engine/base_engine.py",
+      "blob_sha": "ba8e5268f4357fc5a6d0d6b1a49a6ae0370a107b",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/engine/base_engine.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/engine/bedrock_engine.py",
+      "blob_sha": "a660b98dc343910c40f3c33d0c78fd1a78d88e2b",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/engine/bedrock_engine.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/utils/cost_tracking.py",
+      "blob_sha": "af5059d9867aa6bfbcdf9480f650d9742c3428c2",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/utils/cost_tracking.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/utils/__init__.py",
+      "blob_sha": "efe7378a24c53b1d355150237dc4bf3ce00d590a",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/utils/__init__.py",
+      "status": "INSPECTED"
+    },
+    {
+      "path": "workflow/utils/file_utils.py",
+      "blob_sha": "e42e489dad015f0d2524e2ba22965443b838f7fc",
+      "url": "https://github.com/OSU-NLP-Group/D3-Gym/blob/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow/utils/file_utils.py",
+      "status": "INSPECTED"
+    }
+  ],
+  "limitations": [
+    "No real task datasets downloaded",
+    "workflow/utils.py was NOT_FOUND; utils is a package",
+    "Selected snapshot is not a full runnable clone"
+  ]
+}

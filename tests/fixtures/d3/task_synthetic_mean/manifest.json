@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "task_id": "task_synthetic_mean",
+  "source_repo": "synthetic://scientific-notebook-agents/authored-fixture",
+  "evidence_type": "SYNTHETIC",
+  "instruction": "task_instruction.txt",
+  "previews": ["numbers_preview.txt"],
+  "datasets": ["datasets/numbers.csv"],
+  "environment": {"kind":"offline", "image":null},
+  "restricted": {"reference_code":["gold_program.py"], "gold":["private/expected.json"], "eval":[]},
+  "licenses": {"repository_code":"SYNTHETIC", "datasets":"SYNTHETIC"},
+  "run_status": "NOT_RUN",
+  "error_category": null
+}

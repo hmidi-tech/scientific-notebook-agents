@@ -1,0 +1,3 @@
+SYNTHETIC engineering fixture, not a scientific benchmark.
+Read datasets/numbers.csv. Return JSON with the arithmetic mean of the value
+column as "mean" and the number of observations as the integer "n".

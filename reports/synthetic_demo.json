@@ -1,0 +1,302 @@
+{
+  "evidence_type": "SYNTHETIC",
+  "experiment_kind": "OFFLINE_ENGINEERING_SMOKE",
+  "scientific_experiment_status": "NOT_RUN",
+  "external_model_calls": 0,
+  "backend": "mock-csv-mean",
+  "model": "handwritten-no-llm",
+  "cost_usd": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "public_input_hashes": {
+    "datasets/numbers.csv": "33f0b66bafc2460c0a3a835d0eb6742e355046beaeca02b512d478dbda1196bb",
+    "numbers_preview.txt": "0aea03d5c6c26c0159d60f32a1e462d95bc8f18cebc402bdf4a07dffe41ce743",
+    "task_instruction.txt": "f601c275471289cd5a8a9d80e1c37f25a069736948085d9b8b1c61b2b2a67265"
+  },
+  "prediction": {
+    "mean": 5.0,
+    "n": 4
+  },
+  "comparisons": {
+    "mean": {
+      "passed": true,
+      "reason": "within declared policy",
+      "checked": 1
+    },
+    "n": {
+      "passed": true,
+      "reason": "within declared policy",
+      "checked": 1
+    }
+  },
+  "smoke_passed": true,
+  "fixture_funnel": {
+    "evidence_type": "SYNTHETIC",
+    "stages": [
+      {
+        "name": "all",
+        "definition": "All six authored notebook IDs",
+        "sql": "SELECT notebook_key AS notebook_id FROM fixture_notebooks",
+        "raw_rows": 6,
+        "distinct_notebooks": 6,
+        "duplicate_rows": 0,
+        "denominator_previous": 6,
+        "fraction_previous": 1.0,
+        "denominator_total": 6
+      },
+      {
+        "name": "dependencies",
+        "definition": "At least one fixture attempt with deps_ok=1",
+        "sql": "SELECT notebook_key AS notebook_id FROM fixture_attempts WHERE deps_ok=1",
+        "raw_rows": 6,
+        "distinct_notebooks": 5,
+        "duplicate_rows": 1,
+        "denominator_previous": 6,
+        "fraction_previous": 0.8333333333333334,
+        "denominator_total": 6
+      },
+      {
+        "name": "clean",
+        "definition": "At least one same attempt with deps_ok=1 and clean=1",
+        "sql": "SELECT notebook_key AS notebook_id FROM fixture_attempts WHERE deps_ok=1 AND clean=1",
+        "raw_rows": 5,
+        "distinct_notebooks": 4,
+        "duplicate_rows": 1,
+        "denominator_previous": 5,
+        "fraction_previous": 0.8,
+        "denominator_total": 6
+      },
+      {
+        "name": "identical",
+        "definition": "At least one same attempt with deps_ok=1, clean=1, identical=1",
+        "sql": "SELECT notebook_key AS notebook_id FROM fixture_attempts WHERE deps_ok=1 AND clean=1 AND identical=1",
+        "raw_rows": 4,
+        "distinct_notebooks": 3,
+        "duplicate_rows": 1,
+        "denominator_previous": 4,
+        "fraction_previous": 0.75,
+        "denominator_total": 6
+      },
+      {
+        "name": "permissive_code",
+        "definition": "Identical fixture attempt and MIT or BSD-3-Clause repository code; dataset rights UNKNOWN",
+        "sql": "SELECT n.notebook_key AS notebook_id FROM fixture_notebooks n JOIN fixture_attempts a ON n.notebook_key=a.notebook_key WHERE a.deps_ok=1 AND a.clean=1 AND a.identical=1 AND n.code_license IN ('MIT','BSD-3-Clause')",
+        "raw_rows": 3,
+        "distinct_notebooks": 2,
+        "duplicate_rows": 1,
+        "denominator_previous": 3,
+        "fraction_previous": 0.6666666666666666,
+        "denominator_total": 6
+      }
+    ],
+    "schema_sha256": "40f002b60bed7133ba61efcf5737d2b2c5c7a83774bc0dc39d01afddbd338af3",
+    "definition_id": "authored-miniature-funnel",
+    "definition_version": 1,
+    "definition_sha256": "086baa0e3580f908e5f9751023c5bffa72a19ba8023276441fd367b8ba43839f",
+    "database_sha256": null,
+    "database_provenance_url": null
+  },
+  "fixture_sqlite_tables": [
+    "fixture_attempts",
+    "fixture_notebooks"
+  ],
+  "static_notebook_audit": {
+    "notebook_sha256": "931b3e9d7dd42493b5c6a147c532fc53a2c7fce1d15bc45a81fddac4d994805b",
+    "metadata": {
+      "evidence_type": "SYNTHETIC",
+      "kernelspec": {
+        "name": "python3",
+        "display_name": "Python 3",
+        "language": "python"
+      }
+    },
+    "execution_status": "NOT_RUN",
+    "cells": [
+      {
+        "index": 0,
+        "cell_id": "explain",
+        "cell_type": "markdown",
+        "source_sha256": "ecff84c604b12b7e30af0a6b5b27adc264022b0feb87a96d673a518e213af3ae",
+        "execution_status": "NOT_RUN",
+        "independence": "UNPROVEN"
+      },
+      {
+        "index": 1,
+        "cell_id": "define",
+        "cell_type": "code",
+        "source_sha256": "4205c4809ab1b080fd32b6bf9640e5feaa6d1b69bf9fa684954ab710157ec141",
+        "execution_status": "NOT_RUN",
+        "independence": "UNPROVEN",
+        "stored_execution_count": null,
+        "stored_output_count": 0,
+        "parse_status": "PARSED",
+        "defines": [
+          "x"
+        ],
+        "uses": [],
+        "depends_on_cells": [],
+        "unresolved_names": [],
+        "imports": [],
+        "flags": [],
+        "literal_open_paths": []
+      },
+      {
+        "index": 2,
+        "cell_id": "dependent",
+        "cell_type": "code",
+        "source_sha256": "afa191d385c2bcf7da984d92171dbaf4d23ed76c912d50e03f4164f2362bba35",
+        "execution_status": "NOT_RUN",
+        "independence": "UNPROVEN",
+        "stored_execution_count": null,
+        "stored_output_count": 0,
+        "parse_status": "PARSED",
+        "defines": [
+          "y"
+        ],
+        "uses": [
+          "x"
+        ],
+        "depends_on_cells": [
+          1
+        ],
+        "unresolved_names": [],
+        "imports": [],
+        "flags": [],
+        "literal_open_paths": []
+      },
+      {
+        "index": 3,
+        "cell_id": "rng",
+        "cell_type": "code",
+        "source_sha256": "6ba665945c98f6b16de152fa5f9021633285e8d645ba336aaebb7897278829bd",
+        "execution_status": "NOT_RUN",
+        "independence": "UNPROVEN",
+        "stored_execution_count": null,
+        "stored_output_count": 0,
+        "parse_status": "PARSED",
+        "defines": [
+          "random",
+          "z"
+        ],
+        "uses": [
+          "random"
+        ],
+        "depends_on_cells": [],
+        "unresolved_names": [],
+        "imports": [
+          "random"
+        ],
+        "flags": [
+          "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE",
+          "RANDOMNESS_REQUIRES_RUN_TO_RUN_CHECK",
+          "SEED_CALL_PRESENT_NOT_A_DETERMINISM_PROOF"
+        ],
+        "literal_open_paths": []
+      },
+      {
+        "index": 4,
+        "cell_id": "missing-file",
+        "cell_type": "code",
+        "source_sha256": "33e69ca858c319a0932dfd09c15268d3751847f301ac65518383d967631bf306",
+        "execution_status": "NOT_RUN",
+        "independence": "UNPROVEN",
+        "stored_execution_count": null,
+        "stored_output_count": 0,
+        "parse_status": "PARSED",
+        "defines": [
+          "text"
+        ],
+        "uses": [
+          "open"
+        ],
+        "depends_on_cells": [],
+        "unresolved_names": [],
+        "imports": [],
+        "flags": [
+          "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+        ],
+        "literal_open_paths": [
+          "missing.csv"
+        ]
+      },
+      {
+        "index": 5,
+        "cell_id": "intentional-error",
+        "cell_type": "code",
+        "source_sha256": "8b6b232606068acc2bad4723ed3a37f75fe952e9d9d5bd42755677dec77c1641",
+        "execution_status": "NOT_RUN",
+        "independence": "UNPROVEN",
+        "stored_execution_count": null,
+        "stored_output_count": 0,
+        "parse_status": "PARSED",
+        "defines": [],
+        "uses": [
+          "RuntimeError"
+        ],
+        "depends_on_cells": [],
+        "unresolved_names": [],
+        "imports": [],
+        "flags": [
+          "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE",
+          "RAISE_PRESENT"
+        ],
+        "literal_open_paths": []
+      }
+    ],
+    "limitations": [
+      "AST scope/order heuristic",
+      "Side effects and dynamic dependencies unknown",
+      "Stored outputs are not evidence of a new execution"
+    ]
+  },
+  "verifier_fixture_matrix": [
+    {
+      "case": "good",
+      "expected_acceptable": true,
+      "accepted": true,
+      "annotation_source": "AUTHORED_SYNTHETIC_EXPECTATION"
+    },
+    {
+      "case": "near_good",
+      "expected_acceptable": true,
+      "accepted": true,
+      "annotation_source": "AUTHORED_SYNTHETIC_EXPECTATION"
+    },
+    {
+      "case": "wrong",
+      "expected_acceptable": false,
+      "accepted": false,
+      "annotation_source": "AUTHORED_SYNTHETIC_EXPECTATION"
+    },
+    {
+      "case": "missing",
+      "expected_acceptable": false,
+      "accepted": false,
+      "annotation_source": "AUTHORED_SYNTHETIC_EXPECTATION"
+    }
+  ],
+  "synthetic_verifier_metrics": {
+    "n_annotated": 4,
+    "true_pass": 2,
+    "true_fail": 2,
+    "false_pass": 0,
+    "false_fail": 0,
+    "agreement": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0
+  },
+  "fixture_config_sha256": "086baa0e3580f908e5f9751023c5bffa72a19ba8023276441fd367b8ba43839f",
+  "limitations": [
+    "Handwritten mock, no model evaluated",
+    "Authored miniature schema",
+    "No real notebook executed",
+    "OS read isolation not exercised"
+  ],
+  "numeric_policy": {
+    "atol": 1e-08,
+    "rtol": 1e-05,
+    "equal_nan": false,
+    "allow_infinity": false,
+    "require_same_type": true
+  }
+}

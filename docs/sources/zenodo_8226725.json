@@ -1,0 +1,53 @@
+{
+  "inspected_on": "2026-11-16",
+  "source_url": "https://zenodo.org/records/8226725",
+  "metadata_url": "https://zenodo.org/api/records/8226725",
+  "doi": "10.5281/zenodo.8226725",
+  "record_id": 8226725,
+  "record_license": {
+    "id": "cc-zero"
+  },
+  "files": [
+    {
+      "id": "476760dc-d257-4ccf-8c9e-aef849896df7",
+      "key": "computational-reproducibility-pmc.zip",
+      "size": 415649384,
+      "checksum": "md5:a8c528be034878b166aa591f5eaa5378",
+      "links": {
+        "self": "https://zenodo.org/api/records/8226725/files/computational-reproducibility-pmc.zip/content"
+      }
+    },
+    {
+      "id": "6c381189-91e7-454d-a696-9c51690b72c6",
+      "key": "MethodsWorkflow.pdf",
+      "size": 46010,
+      "checksum": "md5:3ffde48ce4b2c3b9c8adf05e0c978899",
+      "links": {
+        "self": "https://zenodo.org/api/records/8226725/files/MethodsWorkflow.pdf/content"
+      }
+    }
+  ],
+  "database_members": [
+    {
+      "name": "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/db.sqlite",
+      "size": 1492819968,
+      "compressed_size": 294831288
+    }
+  ],
+  "archive_member_count": 634,
+  "inspection_transferred_bytes": 136186,
+  "inspection_range_requests": 9,
+  "small_document_hashes_sha256": {
+    "computational-reproducibility-pmc/README.md": "040f2da0272c755b56e8808ba31a4880f6e53fe92555a40b08e071ca95c8dabb",
+    "computational-reproducibility-pmc/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "archive_license_header_observed": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+  "whole_archive_download_status": "NOT_RUN",
+  "database_extraction_status": "NOT_RUN",
+  "real_schema_status": "UNKNOWN",
+  "publisher_checksum_verification_status": "NOT_RUN (archive not downloaded)",
+  "raw_receipts_sha256": {
+    "data/raw/zenodo-8226725.metadata.json": "fac95043ccc0649a34b5f5bb6b1f3a60693a0b1b5ead52ce92645437d5cafce3",
+    "data/raw/zenodo-8226725.zip-manifest-docs.json": "d089317a973c42302dc621d043ec4dfdfff2f68b04bb86426dbfce75ab31a590"
+  }
+}
