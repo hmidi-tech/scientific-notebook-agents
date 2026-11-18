@@ -1,0 +1,22 @@
+control,expected,native,coordinate_only_rmsd_0.1A,geometry_aware_rmsd_0.001A,record_preserving_rmsd_0.001A,basis,evidence
+correct_3dp,ACCEPT,True,True,True,True,Decimal reference; 0.001 A coordinate quantum,REAL_INPUT_AUTHORED_CONTROL
+correct_crlf,ACCEPT,True,True,True,True,Same PDB fields and coordinates; CRLF line endings,REAL_INPUT_AUTHORED_CONTROL
+missing_output,REJECT,False,False,False,False,Required output absent,REAL_INPUT_AUTHORED_CONTROL
+wrong_filename,REJECT,False,False,False,False,Required output path absent,REAL_INPUT_AUTHORED_CONTROL
+unchanged,REJECT,False,False,False,False,Nontrivial prescribed transform omitted,REAL_INPUT_AUTHORED_CONTROL
+wrong_rotation,REJECT,False,False,False,False,Rotation replaced with identity,REAL_INPUT_AUTHORED_CONTROL
+omitted_translation,REJECT,False,False,False,False,Translation omitted,REAL_INPUT_AUTHORED_CONTROL
+transposed_rotation,REJECT,False,False,False,False,Wrong row/column rotation convention,REAL_INPUT_AUTHORED_CONTROL
+wrong_translation,REJECT,False,False,False,False,All x coordinates displaced 1 A,REAL_INPUT_AUTHORED_CONTROL
+missing_atom,REJECT,False,False,False,False,Atom removed,REAL_INPUT_AUTHORED_CONTROL
+extra_atom,REJECT,False,False,False,False,Atom duplicated,REAL_INPUT_AUTHORED_CONTROL
+changed_atom_identity,REJECT,True,True,True,False,Original atom name changed; not a coordinate-only transformation,REAL_INPUT_AUTHORED_CONTROL
+changed_connectivity,REJECT,True,True,True,False,Bond record now references absent atom serials,REAL_INPUT_AUTHORED_CONTROL
+changed_remark,REVIEW_REQUIRED,True,True,True,False,Instruction's metadata-preservation scope needs human review,REAL_INPUT_AUTHORED_CONTROL
+nan_coordinate,REJECT,False,False,False,False,Coordinate not finite,REAL_INPUT_AUTHORED_CONTROL
+inf_coordinate,REJECT,False,False,False,False,Coordinate not finite,REAL_INPUT_AUTHORED_CONTROL
+malformed_columns,REJECT,True,False,False,False,Fixed PDB coordinate fields malformed; correct numbers appended elsewhere,REAL_INPUT_AUTHORED_CONTROL
+single_atom_0.5A,REVIEW_REQUIRED,True,True,False,False,Localized error exceeds quantization but acceptable scientific tolerance unapproved,REAL_INPUT_AUTHORED_CONTROL
+reversed_atom_order,REJECT,False,False,False,False,Atom ordering and coordinate alignment reversed,REAL_INPUT_AUTHORED_CONTROL
+reflection,REJECT,False,False,False,False,Additional reflection of transformed x,REAL_INPUT_AUTHORED_CONTROL
+scale_1.1,REJECT,False,False,False,False,Additional non-rigid scale,REAL_INPUT_AUTHORED_CONTROL

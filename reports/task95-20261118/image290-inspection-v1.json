@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "created_utc": "2026-11-18T10:27:01.109517+00:00",
+  "image": "hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+  "task_id": "task_290",
+  "script_sha256": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+  "execution_status": "NOT_RUN",
+  "files": {
+    "de_borders.txt": {
+      "source_path": "/task/benchmark/datasets/GSTools/examples/08_geo_coordinates/de_borders.txt",
+      "local_path": ".local/task95-session/image290-v1/de_borders.txt",
+      "bytes": 24600,
+      "sha256": "c18b24a165bfcfebf5104f0bbf593714950acfcbf5a0f8370d28fd9b500f17ed",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "temp_obs.txt": {
+      "source_path": "/task/benchmark/datasets/GSTools/examples/08_geo_coordinates/temp_obs.txt",
+      "local_path": ".local/task95-session/image290-v1/temp_obs.txt",
+      "bytes": 49321,
+      "sha256": "7f5d21e4b9cd1dd192f9d44119a10dafdd52e7a11c1f6fa7c521ecb76746c179",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "task_instruction.txt": {
+      "source_path": "/task/task_instruction.txt",
+      "local_path": ".local/task95-session/image290-v1/task_instruction.txt",
+      "bytes": 1208,
+      "sha256": "cb1868f04aee32a92629741c1ae337b9a8d332efb8792fc9a871c2c1f2dc3b89",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "entrypoint.sh": {
+      "source_path": "/task/entrypoint.sh",
+      "local_path": ".local/task95-session/image290-v1/entrypoint.sh",
+      "bytes": 2283,
+      "sha256": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "eval_script.py": {
+      "source_path": "/task/eval_script.py",
+      "local_path": ".local/task95-session/image290-v1/eval_script.py",
+      "bytes": 8390,
+      "sha256": "436e73c37d77784bf2042a6476e7c1220d49d821093ad798c9dcf83523e00ad2",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "requirements.txt": {
+      "source_path": "/task/requirements.txt",
+      "local_path": ".local/task95-session/image290-v1/requirements.txt",
+      "bytes": 32,
+      "sha256": "5311428110eaa7df269a5f101e35ea5a8d877127591d49012e64b8fbbb572e6e",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"RepoTags\":{{json .RepoTags}},\"Size\":{{.Size}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}},\"WorkingDir\":{{json .Config.WorkingDir}},\"Entrypoint\":{{json .Config.Entrypoint}},\"Cmd\":{{json (index .Config \"Cmd\")}},\"User\":{{json (index .Config \"User\")}}}",
+        "hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2"
+      ],
+      "start_utc": "2026-11-18T10:27:01.109572+00:00",
+      "returncode": 0,
+      "stdout": "{\"Id\":\"sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2\",\"RepoDigests\":[\"hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2\"],\"RepoTags\":[\"hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2\"],\"Size\":1019849243,\"Os\":\"linux\",\"Architecture\":\"amd64\",\"WorkingDir\":\"/task\",\"Entrypoint\":[\"/task/entrypoint.sh\"],\"Cmd\":null,\"User\":null}\n",
+      "stderr": "",
+      "seconds": 0.04145134399732342
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61",
+        "--label",
+        "sna.run_id=bdcb5c2778f245cb9ee7ce2d9efa6a61",
+        "--pull=never",
+        "--network=none",
+        "--entrypoint=/bin/true",
+        "hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2"
+      ],
+      "start_utc": "2026-11-18T10:27:01.151047+00:00",
+      "returncode": 0,
+      "stdout": "7b9cc0a8ece6fee5aefaf1f014ab04bb8d9d3981e753843df81a0832015fbd44\n",
+      "stderr": "",
+      "seconds": 0.07896474100198247
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61:/task/benchmark/datasets/GSTools/examples/08_geo_coordinates/de_borders.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image290-v1/de_borders.txt"
+      ],
+      "start_utc": "2026-11-18T10:27:01.230060+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.02476373900208273
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61:/task/benchmark/datasets/GSTools/examples/08_geo_coordinates/temp_obs.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image290-v1/temp_obs.txt"
+      ],
+      "start_utc": "2026-11-18T10:27:01.254993+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.023437380001269048
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61:/task/task_instruction.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image290-v1/task_instruction.txt"
+      ],
+      "start_utc": "2026-11-18T10:27:01.278614+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.03188037300060387
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61:/task/entrypoint.sh",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image290-v1/entrypoint.sh"
+      ],
+      "start_utc": "2026-11-18T10:27:01.310670+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.02465423699686653
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61:/task/eval_script.py",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image290-v1/eval_script.py"
+      ],
+      "start_utc": "2026-11-18T10:27:01.335483+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.024013474001549184
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61:/task/requirements.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image290-v1/requirements.txt"
+      ],
+      "start_utc": "2026-11-18T10:27:01.359659+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.023031991000607377
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61"
+      ],
+      "start_utc": "2026-11-18T10:27:01.384035+00:00",
+      "returncode": 0,
+      "stdout": "{\"Status\":\"created\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"0001-01-01T00:00:00Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}\n",
+      "stderr": "",
+      "seconds": 0.02254525900207227
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{index .Config.Labels \"sna.run_id\"}}",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61"
+      ],
+      "start_utc": "2026-11-18T10:27:01.406598+00:00",
+      "returncode": 0,
+      "stdout": "bdcb5c2778f245cb9ee7ce2d9efa6a61\n",
+      "stderr": "",
+      "seconds": 0.02240965800228878
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61"
+      ],
+      "start_utc": "2026-11-18T10:27:01.429013+00:00",
+      "returncode": 0,
+      "stdout": "sna-inspect-bdcb5c2778f245cb9ee7ce2d9efa6a61\n",
+      "stderr": "",
+      "seconds": 0.043670792998455
+    }
+  ],
+  "cleanup": "REMOVED",
+  "image_inspection": {
+    "Id": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+    "RepoDigests": [
+      "hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2"
+    ],
+    "RepoTags": [
+      "hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2"
+    ],
+    "Size": 1019849243,
+    "Os": "linux",
+    "Architecture": "amd64",
+    "WorkingDir": "/task",
+    "Entrypoint": [
+      "/task/entrypoint.sh"
+    ],
+    "Cmd": null,
+    "User": null
+  },
+  "container_state": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "status": "PASS"
+}

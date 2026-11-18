@@ -1,0 +1,19 @@
+{
+  "sources": {
+    "reports/task95-20261118/native-controls-v2.json": "e6483847563d5d3bc47cb486c091e36efacf2a733b63786d5f4db189b3853617",
+    "reports/zenodo-20261118/cohort-audit-v6.local.json": "201ccb87da8d6964614dddf32f925e78ac3e20188ffa9036eeadea0291f549bb",
+    "scripts/pilot_figures.py": "cbd11ceca36a85cd21c991a0913e3e59b0d499298244e53fa033852d4d0c9e54"
+  },
+  "artifacts": {
+    "reports/figures/pilot-20261118-v1/funnel.csv": "5e450f41ac46d1d39001e2b81d2b2e063f77bceb3351182a2f60aad9856cb84c",
+    "reports/figures/pilot-20261118-v1/native-controls.csv": "0a13191c91be8634cfb63a2ab9e1f6255f79b76fd2f25b3a0a2fb69ea8f1af42",
+    "reports/figures/pilot-20261118-v1/task95-decisions.pdf": "0ae50a71ee30b0001ecf19792665faf79cb52d44b1ade1c86a26d3b6a0f857ce",
+    "reports/figures/pilot-20261118-v1/task95-decisions.png": "b4b9d170f0d2ce563cc8643292b5cffc0759c451ef0eb0f26c7426bf41738f06",
+    "reports/figures/pilot-20261118-v1/task95-decisions.svg": "760acb4020c3234ba14c78c06c5388979bb87c0e6eb00709064005dfc458e83b",
+    "reports/figures/pilot-20261118-v1/zenodo-counts.pdf": "95ef539a8a49019128e1914973446594fc5c23caaf4e03348b56ee0d04679cc4",
+    "reports/figures/pilot-20261118-v1/zenodo-counts.png": "3b9fd3856463321dbf4efaa878f8e8e7b392ffe89f8664bfac59537aedb616cb",
+    "reports/figures/pilot-20261118-v1/zenodo-counts.svg": "19abf8d0ef271d148c3d0b2e5e54ec3a88db4a6e5d09c89527903684a214da7d"
+  },
+  "matplotlib": "3.11.1",
+  "limitations": "No population estimate, model comparison or fresh notebook execution"
+}

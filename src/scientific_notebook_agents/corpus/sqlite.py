@@ -74,6 +74,60 @@ def _database_hash(path: Path) -> str:
     return digest.hexdigest()
 
 
+def inspect_database(path: Path, *, seconds: float = 60) -> dict:
+    """Fingerprint a stable export, check integrity and count observed tables.
+
+    All SQL shares one bounded read transaction. Counts describe stored rows, not
+    scientific success. A timeout or integrity failure leaves counts unmeasured.
+    """
+    if not 0 < seconds <= 120:
+        raise ValueError("Inspection SQL budget must be positive and <=120 seconds")
+    if path.is_symlink():
+        raise ValueError("Database symlink requires explicit provenance review")
+    before = path.stat()
+    started = time.monotonic()
+    digest = _database_hash(path)
+    result = {
+        "database_sha256": digest,
+        "database_size_bytes": before.st_size,
+        "sql_budget_seconds": seconds,
+        "integrity": {"status": "NOT_RUN", "sql": "PRAGMA integrity_check"},
+        "tables": [],
+    }
+    with readonly_database(path, seconds=seconds) as connection:
+        result["schema"] = _connection_schema(connection)
+        tables = [o for o in result["schema"]["objects"] if o["type"] == "table"]
+        for table in tables:
+            result["tables"].append({"name": table["name"], "status": "NOT_RUN", "row_count": None})
+        try:
+            messages = [row[0] for row in connection.execute("PRAGMA integrity_check")]
+            result["integrity"].update(
+                status="PASS" if messages == ["ok"] else "FAIL", messages=messages
+            )
+        except sqlite3.Error as exc:
+            result["integrity"].update(status="ERROR", error=str(exc))
+        if result["integrity"]["status"] == "PASS":
+            for table in result["tables"]:
+                sql = f"SELECT COUNT(*) FROM {quote_identifier(table['name'])}"
+                table["sql"] = sql
+                try:
+                    table["row_count"] = connection.execute(sql).fetchone()[0]
+                    table["status"] = "MEASURED"
+                except sqlite3.Error as exc:
+                    table.update(status="ERROR", error=str(exc))
+                    break
+    after = path.stat()
+    if any(Path(str(path) + suffix).exists() for suffix in ("-wal", "-journal")) or (
+        before.st_size,
+        before.st_mtime_ns,
+        before.st_ino,
+    ) != (after.st_size, after.st_mtime_ns, after.st_ino):
+        raise ValueError("DATABASE_CHANGED: corpus changed during inspection")
+    result["file_unchanged"] = True
+    result["elapsed_seconds"] = round(time.monotonic() - started, 6)
+    return result
+
+
 def execute_funnel(path: Path, definition_path: Path) -> dict:
     """Execute documented ID-set queries; report join duplication and denominators.
 

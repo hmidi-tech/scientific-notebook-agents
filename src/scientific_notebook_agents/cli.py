@@ -8,6 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .corpus.fixtures import create_miniature_database
+from .corpus.selection import NotebookCandidate, rank_candidates
 from .corpus.sqlite import execute_funnel, inspect_schema
 from .d3.manifest import TaskManifest
 from .demo import run_demo
@@ -28,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
         command = sub.add_parser(name)
         command.add_argument("path", type=Path)
         command.add_argument("--output", type=Path)
+    rank = sub.add_parser("rank-notebooks")
+    rank.add_argument("path", type=Path)
+    rank.add_argument("--output", type=Path)
     funnel = sub.add_parser("funnel")
     funnel.add_argument("path", type=Path)
     funnel.add_argument("--definition", required=True, type=Path)
@@ -45,6 +49,11 @@ def main(argv: list[str] | None = None) -> int:
             result = {"evidence_type": "SYNTHETIC", "status": "CREATED"}
         elif args.command == "funnel":
             result = execute_funnel(args.path, args.definition)
+        elif args.command == "rank-notebooks":
+            raw = json.loads(args.path.read_text(encoding="utf-8"))
+            if not isinstance(raw, list):
+                raise ValueError("Notebook candidate JSON must be a list")
+            result = rank_candidates([NotebookCandidate(**row) for row in raw])
         elif args.command == "audit-notebook":
             result = audit_notebook(args.path)
         else:

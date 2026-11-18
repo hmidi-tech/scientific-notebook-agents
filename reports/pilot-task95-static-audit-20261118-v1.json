@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "receipt_id": "pilot-task95-static-audit-20261118-v1",
+  "created_at": "2026-11-18T03:03:42Z",
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "scope": "CURATOR_ONLY",
+  "task_id": "task_95",
+  "scientific_execution": "NOT_RUN",
+  "source_metadata": {
+    "dataset_revision": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+    "row_index": 94,
+    "row_sha256": "382481bba1d5ac1975bfd53aa3ad8a0c1db80cb260e0749523f05577b1a5976a",
+    "instruction_sha256": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+    "preview_metadata_sha256": "59abc46e522b14b458946c4972f6eb947226aaa50a3f25719c1d2e0cc55e8e30",
+    "d3_packaged_source_commit": {
+      "value": null,
+      "status": "UNKNOWN"
+    },
+    "inspected_current_source_commit": "f78fafda4407c9da63c06e9f536d31931c39425e"
+  },
+  "current_source_examples_not_verified_image_inputs": [
+    {
+      "path": "examples/VALSARTAN.pdb",
+      "size_bytes": 5125,
+      "sha256": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+      "static_observations": {
+        "atom_records": 60,
+        "other_lines": 64,
+        "finite_fixed_column_coordinates": true
+      },
+      "image_equivalence": "UNKNOWN",
+      "data_and_redistribution_rights": "UNKNOWN"
+    },
+    {
+      "path": "examples/tran.txt",
+      "size_bytes": 412,
+      "sha256": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+      "static_observations": {
+        "matrix_shape": [
+          4,
+          4
+        ],
+        "homogeneous_bottom_row": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "rotation_orthogonality_defect": 1.33226763e-15,
+        "rotation_determinant": 1
+      },
+      "image_equivalence": "UNKNOWN",
+      "data_and_redistribution_rights": "UNKNOWN"
+    }
+  ],
+  "image_inputs": {
+    "instruction_paths": [
+      "benchmark/datasets/sensaas/examples/VALSARTAN.pdb",
+      "benchmark/datasets/sensaas/examples/tran.txt"
+    ],
+    "expected_export_paths": [
+      "datasets/sensaas/examples/VALSARTAN.pdb",
+      "datasets/sensaas/examples/tran.txt"
+    ],
+    "present_as_task_files_in_workspace": false,
+    "retrieved_from_image": false,
+    "image_hashes": null,
+    "path_mapping": "UNVERIFIED",
+    "preview_filenames": "UNKNOWN",
+    "rights": "UNKNOWN"
+  },
+  "evaluator": {
+    "source_sha256": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+    "inspection_method": "Python AST parsing only; evaluator was not imported or executed",
+    "static_predicates": {
+      "coordinate_transform_convention": "4x4 matrix multiplied by a column homogeneous coordinate vector",
+      "acceptance": [
+        "best_rmsd <= 0.1 Angstrom",
+        "rmsd_standard <= 0.1 Angstrom"
+      ],
+      "unchanged_coordinates_rejected_when": "rmsd_unchanged < 0.1 Angstrom",
+      "singular_matrix_rejected_when": "abs(det) < 1e-10",
+      "checks_atom_records_exist": true,
+      "checks_atom_count_equality": true,
+      "fully_checks_atom_identity": false,
+      "fully_checks_noncoordinate_record_preservation": false,
+      "flexible_coordinate_column_search": true,
+      "explicit_finite_coordinate_guard_observed": false
+    },
+    "scientific_tolerance_approval": "NOT_APPROVED",
+    "image_evaluator_identity": "UNKNOWN",
+    "image_stdout_contract": "UNKNOWN",
+    "positive_negative_controls": "NOT_RUN"
+  },
+  "environment_diagnostics": {
+    "observed_at": "2026-11-18T02:57:42Z",
+    "image_tag": "hananemoussa/d3-gym:task_95",
+    "registry_digest": "sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+    "registry_size_bytes": 171377184,
+    "registry_platform": "linux/amd64",
+    "local_image_digest": null,
+    "docker": {
+      "command_v_exit_code": 1,
+      "version_exit_code": 127,
+      "info_exit_code": 127
+    },
+    "host_available_bytes": 826377277440,
+    "docker_storage_available": "UNKNOWN",
+    "image_expanded_size": "UNKNOWN"
+  },
+  "offline_registry_validation": {
+    "command": "conda run -n ml26 python scripts/pilot_registry.py",
+    "result": "PASS",
+    "selected_candidates": 3,
+    "stage_pass_counts": {
+      "METADATA_INSPECTED": 3,
+      "PUBLIC_BUNDLE_AUDITED": 0,
+      "ENVIRONMENT_AVAILABLE": 0,
+      "REFERENCE_CHECKED": 0,
+      "EVALUATOR_VALIDATED": 0,
+      "AGENT_RUN_VALIDATED": 0,
+      "REPEATED_MEASUREMENT": 0
+    },
+    "execution_enabled": false
+  },
+  "gates": {
+    "G0_METADATA_INSPECTED": "PASS",
+    "G1_PUBLIC_BUNDLE_AUDITED": "BLOCKED",
+    "G2_ENVIRONMENT_AVAILABLE": "BLOCKED",
+    "G3_REFERENCE_CHECKED": "NOT_RUN",
+    "G4_EVALUATOR_VALIDATED": "NOT_RUN",
+    "G5_AGENT_RUN_VALIDATED": "NOT_RUN",
+    "G6_REPEATED_MEASUREMENT": "NOT_RUN"
+  },
+  "proposed_controls_all_not_run": [
+    "Independently computed correct transform and standard coordinate rounding",
+    "No-op and wrong, transposed or incomplete transformations",
+    "Missing or extra atom records and malformed coordinates",
+    "Swapped atom identity or altered non-coordinate records",
+    "Non-finite coordinates",
+    "Missing output or wrong output path"
+  ],
+  "limitations": [
+    "Current-source example bytes are not proven identical to D3 image inputs.",
+    "The source-repository license does not establish rights for molecular data or redistribution.",
+    "Instruction paths, image dataset aliases and proposed export paths have not been verified.",
+    "The metadata evaluator's tolerance and checks have not been independently scientifically validated.",
+    "No independent chemistry review, image inspection, reference execution, evaluator control, agent run or repetition has occurred."
+  ],
+  "non_actions": [
+    "No new data was downloaded.",
+    "No image was downloaded, pulled, inspected or started.",
+    "No evaluator, notebook, task, reference, solver or model was executed.",
+    "No external service or network was accessed."
+  ],
+  "related_documents": [
+    "benchmarks/pilot/cards/task_95.md",
+    "docs/PILOT_FILE_INVENTORY.md",
+    "docs/PILOT_EVALUATOR_AUDIT.md",
+    "docs/D3_IMAGE_CHECKLIST.md"
+  ]
+}

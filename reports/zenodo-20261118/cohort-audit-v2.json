@@ -1,0 +1,434 @@
+{
+  "evidence_type": "REAL_CORPUS_METADATA_ANALYSIS",
+  "created_utc": "2026-11-17T23:30:08.184506+00:00",
+  "notebook_execution_status": "NOT_RUN",
+  "script_sha256": "19fb483780e4389452a1ef68304122a186461c75736da150206ef5338b698c11",
+  "funnels": [
+    {
+      "evidence_type": "REAL",
+      "stages": [
+        {
+          "name": "stored_notebooks",
+          "definition": "All notebook records in this pinned archive; notebook ID is notebooks.id.",
+          "sql": "SELECT id AS notebook_id FROM notebooks",
+          "raw_rows": 27271,
+          "distinct_notebooks": 27271,
+          "duplicate_rows": 0,
+          "denominator_previous": 27271,
+          "fraction_previous": 1.0,
+          "denominator_total": 27271
+        },
+        {
+          "name": "finished_all_records",
+          "definition": "Any execution with E_EXECUTED and neither E_TIMEOUT nor E_EXCEPTION, regardless of skip.",
+          "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE (e.processed & 44) = 32",
+          "raw_rows": 1203,
+          "distinct_notebooks": 1203,
+          "duplicate_rows": 0,
+          "denominator_previous": 27271,
+          "fraction_previous": 0.04411279381027465,
+          "denominator_total": 27271
+        },
+        {
+          "name": "same_outputs_all_records",
+          "definition": "Same qualifying execution also has E_SAME_RESULTS.",
+          "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE (e.processed & 44) = 32 AND (e.processed & 16) = 16",
+          "raw_rows": 879,
+          "distinct_notebooks": 879,
+          "duplicate_rows": 0,
+          "denominator_previous": 1203,
+          "fraction_previous": 0.7306733167082294,
+          "denominator_total": 27271
+        }
+      ],
+      "schema_sha256": "2ab602e670e8e639fb1971c1c417dc6a51522f33c0891e25a4914d9e77fe31ea",
+      "definition_id": "zenodo_8226725_all_flags",
+      "definition_version": 1,
+      "definition_sha256": "ee7e2bdf466390b539fe723c9518aa443983f21746d36c9a0565ca22a435823a",
+      "database_sha256": "069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e",
+      "database_provenance_url": "https://zenodo.org/records/8226725"
+    },
+    {
+      "evidence_type": "REAL",
+      "stages": [
+        {
+          "name": "stored_notebooks",
+          "definition": "All notebook records in this pinned archive; notebook ID is notebooks.id.",
+          "sql": "SELECT id AS notebook_id FROM notebooks",
+          "raw_rows": 27271,
+          "distinct_notebooks": 27271,
+          "duplicate_rows": 0,
+          "denominator_previous": 27271,
+          "fraction_previous": 1.0,
+          "denominator_total": 27271
+        },
+        {
+          "name": "readable_nonempty",
+          "definition": "Archived get_total_notebooks predicate; excludes invalid-format and zero-cell records. SQL NULL comparisons retain SQL three-valued semantics.",
+          "sql": "SELECT n.id AS notebook_id FROM notebooks n WHERE NOT (n.kernel = 'no-kernel' AND n.nbformat = '0') AND n.total_cells != 0",
+          "raw_rows": 27200,
+          "distinct_notebooks": 27200,
+          "duplicate_rows": 0,
+          "denominator_previous": 27271,
+          "fraction_previous": 0.997396501778446,
+          "denominator_total": 27271
+        },
+        {
+          "name": "active_attempts",
+          "definition": "Active execution records excluding explicit skipping reason; NULL reason retained. No latest-attempt selection.",
+          "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE NOT (n.kernel = 'no-kernel' AND n.nbformat = '0') AND n.total_cells != 0 AND e.skip = 0 AND (e.reason IS NULL OR e.reason != '<Skipping notebook>')",
+          "raw_rows": 15818,
+          "distinct_notebooks": 15818,
+          "duplicate_rows": 0,
+          "denominator_previous": 27200,
+          "fraction_previous": 0.5815441176470588,
+          "denominator_total": 27271
+        },
+        {
+          "name": "finished_active",
+          "definition": "Active attempt is flagged executed without timeout or exception.",
+          "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE NOT (n.kernel = 'no-kernel' AND n.nbformat = '0') AND n.total_cells != 0 AND e.skip = 0 AND (e.reason IS NULL OR e.reason != '<Skipping notebook>') AND (e.processed & 44) = 32",
+          "raw_rows": 1203,
+          "distinct_notebooks": 1203,
+          "duplicate_rows": 0,
+          "denominator_previous": 15818,
+          "fraction_previous": 0.07605259830572765,
+          "denominator_total": 27271
+        },
+        {
+          "name": "same_outputs_active",
+          "definition": "The same finished active execution also has E_SAME_RESULTS.",
+          "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE NOT (n.kernel = 'no-kernel' AND n.nbformat = '0') AND n.total_cells != 0 AND e.skip = 0 AND (e.reason IS NULL OR e.reason != '<Skipping notebook>') AND (e.processed & 44) = 32 AND (e.processed & 16) = 16",
+          "raw_rows": 879,
+          "distinct_notebooks": 879,
+          "duplicate_rows": 0,
+          "denominator_previous": 1203,
+          "fraction_previous": 0.7306733167082294,
+          "denominator_total": 27271
+        }
+      ],
+      "schema_sha256": "2ab602e670e8e639fb1971c1c417dc6a51522f33c0891e25a4914d9e77fe31ea",
+      "definition_id": "zenodo_8226725_active",
+      "definition_version": 1,
+      "definition_sha256": "ead55295586d480366b8fba374ef5b4ca3e3a8ea910b0b3ff2732f567c045dbd",
+      "database_sha256": "069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e",
+      "database_provenance_url": "https://zenodo.org/records/8226725"
+    }
+  ],
+  "audit_queries": {
+    "notebook_keys": {
+      "sql": "SELECT COUNT(*) AS rows, COUNT(DISTINCT id) AS distinct_ids,\n        SUM(id IS NULL) AS null_ids, SUM(repository_id IS NULL) AS null_repository_ids,\n        SUM(total_cells = 0) AS zero_cell_records,\n        SUM(kernel = 'no-kernel' AND nbformat = '0') AS invalid_format_records\n        FROM notebooks",
+      "rows": [
+        {
+          "rows": 27271,
+          "distinct_ids": 27271,
+          "null_ids": 0,
+          "null_repository_ids": 0,
+          "zero_cell_records": 71,
+          "invalid_format_records": 38
+        }
+      ]
+    },
+    "execution_keys": {
+      "sql": "SELECT COUNT(*) AS rows, COUNT(DISTINCT id) AS distinct_ids,\n        COUNT(DISTINCT notebook_id) AS distinct_notebooks,\n        SUM(notebook_id IS NULL) AS null_notebook_ids,\n        SUM(reason IS NULL) AS null_reasons, SUM(skip IS NULL) AS null_skip,\n        SUM(processed IS NULL) AS null_processed FROM executions",
+      "rows": [
+        {
+          "rows": 17965,
+          "distinct_ids": 17965,
+          "distinct_notebooks": 17965,
+          "null_notebook_ids": 0,
+          "null_reasons": 1287,
+          "null_skip": 0,
+          "null_processed": 0
+        }
+      ]
+    },
+    "execution_modes_and_skip": {
+      "sql": "SELECT mode, skip, COUNT(*) AS rows,\n        COUNT(DISTINCT notebook_id) AS distinct_notebooks FROM executions\n        GROUP BY mode, skip ORDER BY mode, skip",
+      "rows": [
+        {
+          "mode": 3,
+          "skip": 0,
+          "rows": 7618,
+          "distinct_notebooks": 7618
+        },
+        {
+          "mode": 5,
+          "skip": 0,
+          "rows": 10347,
+          "distinct_notebooks": 10347
+        }
+      ]
+    },
+    "attempt_multiplicity": {
+      "sql": "SELECT attempts, COUNT(*) AS notebook_count FROM\n        (SELECT notebook_id, COUNT(*) AS attempts FROM executions\n         GROUP BY notebook_id) GROUP BY attempts ORDER BY attempts",
+      "rows": [
+        {
+          "attempts": 1,
+          "notebook_count": 17965
+        }
+      ]
+    },
+    "join_integrity": {
+      "sql": "SELECT\n        (SELECT COUNT(*) FROM executions e LEFT JOIN notebooks n ON n.id=e.notebook_id\n         WHERE n.id IS NULL) AS orphan_executions,\n        (SELECT COUNT(*) FROM notebooks n LEFT JOIN repositories r ON r.id=n.repository_id\n         WHERE r.id IS NULL) AS orphan_notebooks,\n        (SELECT COUNT(*) FROM executions e JOIN notebooks n ON n.id=e.notebook_id\n         WHERE e.repository_id IS NOT n.repository_id) AS execution_repository_mismatches,\n        (SELECT COUNT(*) FROM repository_data d LEFT JOIN repositories r\n         ON r.id=d.repository_id WHERE r.id IS NULL) AS orphan_repository_metadata",
+      "rows": [
+        {
+          "orphan_executions": 0,
+          "orphan_notebooks": 0,
+          "execution_repository_mismatches": 0,
+          "orphan_repository_metadata": 0
+        }
+      ]
+    },
+    "repository_metadata_multiplicity": {
+      "sql": "SELECT metadata_rows, COUNT(*) AS repositories\n        FROM (SELECT r.id, COUNT(d.id) AS metadata_rows FROM repositories r\n        LEFT JOIN repository_data d ON d.repository_id=r.id GROUP BY r.id)\n        GROUP BY metadata_rows ORDER BY metadata_rows",
+      "rows": [
+        {
+          "metadata_rows": 0,
+          "repositories": 3
+        },
+        {
+          "metadata_rows": 1,
+          "repositories": 5237
+        }
+      ]
+    },
+    "historical_flags_by_skip": {
+      "sql": "SELECT skip, COUNT(*) AS execution_rows,\n        COUNT(DISTINCT CASE WHEN (processed & 44)=32 THEN notebook_id END)\n            AS finished_notebooks,\n        COUNT(DISTINCT CASE WHEN (processed & 44)=32 AND (processed & 16)=16\n            THEN notebook_id END) AS same_output_notebooks\n        FROM executions GROUP BY skip ORDER BY skip",
+      "rows": [
+        {
+          "skip": 0,
+          "execution_rows": 17965,
+          "finished_notebooks": 1203,
+          "same_output_notebooks": 879
+        }
+      ]
+    },
+    "null_reason_flag_patterns": {
+      "sql": "SELECT processed, COUNT(*) AS raw_rows,\n        COUNT(DISTINCT notebook_id) AS distinct_notebooks,\n        SUM(diff_count=0) AS zero_diff_count_rows,\n        SUM(diff_count IS NULL) AS null_diff_count_rows\n        FROM executions WHERE reason IS NULL GROUP BY processed ORDER BY processed",
+      "rows": [
+        {
+          "processed": 35,
+          "raw_rows": 324,
+          "distinct_notebooks": 324,
+          "zero_diff_count_rows": 0,
+          "null_diff_count_rows": 0
+        },
+        {
+          "processed": 43,
+          "raw_rows": 16,
+          "distinct_notebooks": 16,
+          "zero_diff_count_rows": 0,
+          "null_diff_count_rows": 0
+        },
+        {
+          "processed": 51,
+          "raw_rows": 879,
+          "distinct_notebooks": 879,
+          "zero_diff_count_rows": 879,
+          "null_diff_count_rows": 0
+        },
+        {
+          "processed": 59,
+          "raw_rows": 68,
+          "distinct_notebooks": 68,
+          "zero_diff_count_rows": 68,
+          "null_diff_count_rows": 0
+        }
+      ]
+    },
+    "identity_predicates": {
+      "sql": "SELECT\n        SUM((processed & 16)=16) AS same_flag_rows,\n        SUM((processed & 16)=16 AND (processed & 44)!=32) AS same_flag_not_finished_rows,\n        SUM(reason IS NULL AND diff_count=0) AS no_reason_zero_diff_rows,\n        SUM(reason IS NULL AND (processed & 44)!=32) AS no_reason_not_finished_rows\n        FROM executions",
+      "rows": [
+        {
+          "same_flag_rows": 7094,
+          "same_flag_not_finished_rows": 6215,
+          "no_reason_zero_diff_rows": 947,
+          "no_reason_not_finished_rows": 84
+        }
+      ]
+    },
+    "dependency_read_errors": {
+      "sql": "SELECT mode,\n        SUM(reason='<Read notebook error>') AS read_error_rows,\n        SUM(reason IS NULL) AS null_reason_rows, COUNT(*) AS raw_rows\n        FROM executions WHERE skip=0 AND processed>0\n        AND (reason IS NULL OR reason!='<Skipping notebook>')\n        GROUP BY mode ORDER BY mode",
+      "rows": [
+        {
+          "mode": 3,
+          "read_error_rows": 0,
+          "null_reason_rows": 471,
+          "raw_rows": 1940
+        },
+        {
+          "mode": 5,
+          "read_error_rows": 1,
+          "null_reason_rows": 816,
+          "raw_rows": 8449
+        }
+      ]
+    },
+    "dependency_modes": {
+      "sql": "SELECT mode, COUNT(*) AS raw_rows,\n        COUNT(DISTINCT notebook_id) AS distinct_notebooks FROM executions\n        WHERE skip=0 AND (reason IS NULL OR reason!='<Skipping notebook>')\n        AND processed>0 GROUP BY mode ORDER BY mode",
+      "rows": [
+        {
+          "mode": 3,
+          "raw_rows": 1940,
+          "distinct_notebooks": 1940
+        },
+        {
+          "mode": 5,
+          "raw_rows": 8449,
+          "distinct_notebooks": 8449
+        }
+      ]
+    },
+    "licenses_of_all_finished_identical": {
+      "sql": "SELECT d.license_key,\n        COUNT(*) AS joined_rows, COUNT(DISTINCT n.id) AS distinct_notebooks\n        FROM notebooks n JOIN executions e ON e.notebook_id=n.id\n        LEFT JOIN repository_data d ON d.repository_id=n.repository_id\n        WHERE (e.processed & 44)=32 AND (e.processed & 16)=16\n        GROUP BY d.license_key ORDER BY d.license_key",
+      "rows": [
+        {
+          "license_key": null,
+          "joined_rows": 229,
+          "distinct_notebooks": 229
+        },
+        {
+          "license_key": "agpl-3.0",
+          "joined_rows": 3,
+          "distinct_notebooks": 3
+        },
+        {
+          "license_key": "apache-2.0",
+          "joined_rows": 60,
+          "distinct_notebooks": 60
+        },
+        {
+          "license_key": "bsd-2-clause",
+          "joined_rows": 14,
+          "distinct_notebooks": 14
+        },
+        {
+          "license_key": "bsd-3-clause",
+          "joined_rows": 98,
+          "distinct_notebooks": 98
+        },
+        {
+          "license_key": "bsd-4-clause",
+          "joined_rows": 1,
+          "distinct_notebooks": 1
+        },
+        {
+          "license_key": "cc-by-4.0",
+          "joined_rows": 43,
+          "distinct_notebooks": 43
+        },
+        {
+          "license_key": "cc0-1.0",
+          "joined_rows": 3,
+          "distinct_notebooks": 3
+        },
+        {
+          "license_key": "gpl-2.0",
+          "joined_rows": 4,
+          "distinct_notebooks": 4
+        },
+        {
+          "license_key": "gpl-3.0",
+          "joined_rows": 67,
+          "distinct_notebooks": 67
+        },
+        {
+          "license_key": "lgpl-2.1",
+          "joined_rows": 1,
+          "distinct_notebooks": 1
+        },
+        {
+          "license_key": "lgpl-3.0",
+          "joined_rows": 5,
+          "distinct_notebooks": 5
+        },
+        {
+          "license_key": "mit",
+          "joined_rows": 182,
+          "distinct_notebooks": 182
+        },
+        {
+          "license_key": "other",
+          "joined_rows": 169,
+          "distinct_notebooks": 169
+        }
+      ]
+    },
+    "licenses_of_active_finished_identical": {
+      "sql": "SELECT d.license_key,\n        COUNT(*) AS joined_rows, COUNT(DISTINCT n.id) AS distinct_notebooks\n        FROM notebooks n JOIN executions e ON e.notebook_id=n.id\n        LEFT JOIN repository_data d ON d.repository_id=n.repository_id\n        WHERE e.skip=0 AND (e.reason IS NULL OR e.reason!='<Skipping notebook>')\n        AND (e.processed & 44)=32 AND (e.processed & 16)=16\n        GROUP BY d.license_key ORDER BY d.license_key",
+      "rows": [
+        {
+          "license_key": null,
+          "joined_rows": 229,
+          "distinct_notebooks": 229
+        },
+        {
+          "license_key": "agpl-3.0",
+          "joined_rows": 3,
+          "distinct_notebooks": 3
+        },
+        {
+          "license_key": "apache-2.0",
+          "joined_rows": 60,
+          "distinct_notebooks": 60
+        },
+        {
+          "license_key": "bsd-2-clause",
+          "joined_rows": 14,
+          "distinct_notebooks": 14
+        },
+        {
+          "license_key": "bsd-3-clause",
+          "joined_rows": 98,
+          "distinct_notebooks": 98
+        },
+        {
+          "license_key": "bsd-4-clause",
+          "joined_rows": 1,
+          "distinct_notebooks": 1
+        },
+        {
+          "license_key": "cc-by-4.0",
+          "joined_rows": 43,
+          "distinct_notebooks": 43
+        },
+        {
+          "license_key": "cc0-1.0",
+          "joined_rows": 3,
+          "distinct_notebooks": 3
+        },
+        {
+          "license_key": "gpl-2.0",
+          "joined_rows": 4,
+          "distinct_notebooks": 4
+        },
+        {
+          "license_key": "gpl-3.0",
+          "joined_rows": 67,
+          "distinct_notebooks": 67
+        },
+        {
+          "license_key": "lgpl-2.1",
+          "joined_rows": 1,
+          "distinct_notebooks": 1
+        },
+        {
+          "license_key": "lgpl-3.0",
+          "joined_rows": 5,
+          "distinct_notebooks": 5
+        },
+        {
+          "license_key": "mit",
+          "joined_rows": 182,
+          "distinct_notebooks": 182
+        },
+        {
+          "license_key": "other",
+          "joined_rows": 169,
+          "distinct_notebooks": 169
+        }
+      ]
+    }
+  }
+}

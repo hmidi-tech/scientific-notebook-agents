@@ -1,27 +1,31 @@
-# Concrete blockers and minimum next actions
+# Concrete remaining blockers — 18 November 2026
 
-| Blocker | Evidence | Minimum action / required approval |
+Docker installation/access, local task_95 inputs, native verdict parsing and
+trusted native/separated compatibility are resolved. The user also approved
+inspection-only pulls of tasks 88 and 290; both are now local and statically
+inspected. Previous docker exit-127 observations are historical.
+
+| Blocker | Actual evidence | Next action |
 |---|---|---|
-| Docker unavailable in the observed WSL session | `docker --version` and `docker info`: command not found | Make Docker Desktop/WSL integration available; no automatic installation |
-| D3 images not available or inspected | Docker absent; no pull performed | Check size and approve one named image; no unbounded pull |
-| Agent experiment not authorized | Only `codex --version` and `codex exec --help` executed | Agree task, model, runtime, calls and spending; authentication/access UNKNOWN |
-| Isolated solver launcher incomplete | Public-input OCI plan tested; no agent/model session launched | Supply an audited gold-free image and model transport outside the tool sandbox; validate the OS read boundary |
-| Real evaluator compatibility untested | create/start/wait/logs/rm lifecycle tested through simulation only | Verify Docker, local digest/task tag, nonroot permissions and verdict contract; separate eval differs from run_and_eval |
-| Claude absent / substitution unresolved | `command -v claude` returned nothing | Ask Antonio about lab access or explicit Codex substitution; no subscription purchase |
-| Real matched_tasks absent | Driver requires prepared directories; only a local fixture exists | Obtain 1–2 examples with provenance/licenses; do not pass raw repository URLs to the driver |
-| Full ZIP and database not retrieved | Metadata: 415,649,384 bytes; extracted db.sqlite: 1,492,819,968 bytes | Approve the >200 MB download and review rights; see DATA_ACCESS |
-| Real schema and SQL unavailable | BLOCKED/MISSING_DATABASE receipt; REAL engine requires database/schema/version binding | Supply the approved database, inspect it, then write SQL; ask Antonio for definitions without fitting target counts |
-| First commit not created | Author identity is now detected; the index remains empty | Author verifies the chosen identity and approves the explicit file list before committing |
-| Official template needs confirmation | EPFL-linked Project 2 PDF returned 404 | Obtain the current template and verify page/reference limits |
+| Task 95 native verifier inadequacy | Native accepts changed atom identity, invalid connectivity and malformed fixed columns | Independent chemistry review; decide whether to exclude or use a separately versioned stricter evaluator |
+| Data redistribution rights | Code licenses are distinct from molecular, protein and meteorological data rights | Obtain per-input rights; no real solver bundle release |
+| Human scientific labels/tolerances | 21 curator-authored controls; no independent human assessment | Review preservation requirements and quantization/physical acceptance separately |
+| Tasks 88/290 native validation | Exact local digests, inputs and source reviewed; images never started | Review task-specific controls and isolation before execution; inspection approval is not unrestricted runtime approval |
+| Task 88 sampling adequacy | Identified FASTA has 204 unique headers, no isoform markers or Ensembl gene tags | Review grouping semantics, input completeness and whether this input tests longest-isoform selection |
+| Task 290 scientific contract | 493 observations and 492 border points; units/date/datum and endpoint conventions unresolved | Verify geostatistical reference, array axes and visual meaning |
+| Solver isolation and model transport | Original images contain private material; no audited independent solver environment or real launcher | Separate gold-free environment and model transport; explicit model/token/time/spend/egress approval |
+| Real D3 creation workflow | Prepared matched_tasks and approved compatible model engine missing | Ask Antonio for one licensed example and Claude/Codex fidelity decision |
+| Zenodo definitions | 1,287/947 include 84/68 timeout records; 426 filter remains exploratory | Confirm original SQL, timeout policy and intended license scope |
+| Notebook execution/recovery | Three pinned notebooks inspected; syntax, missing data/state and compiled/runtime dependencies identified | Rights-cleared data, reviewed historical environments and scientific criteria; no host execution |
+| Final scientific delivery | Independent review and LaTeX compilation pending | Peer review, compile/check main-page count and appendices; publication remains separately authorized |
 
-Resolved engineering incidents: protected `.git` initialized through an authorized
-execution; missing pytest temporary-directory parent fixed; Ruff formatting fixed.
-The sandbox shell initially failed DNS resolution (`BLOCKED_NETWORK_SANDBOX`);
-small authorized Zenodo API/Range requests subsequently succeeded. This does not
-establish a general network outage. PMC presented a browser challenge, so the
-article was read on the publisher's site.
+Approval history: automatic review initially rejected an overly broad theoretical
+baseline duration; the four-minute bound resolved it. It later rejected the
+trusted native-reference comparison twice. The user explicitly clarified approval,
+then that comparison ran successfully after a Python 3.9 compatibility fix. No
+approval rejection remains unresolved for a completed operation; no workaround
+bypassed the review. Paid/model execution and new dependencies remain unapproved.
 
-Independent work continued. No package installation, payment, publication or
-system-wide environment modification was performed. Publishing is a separate
-manual procedure in `PUBLISHING_CHECKLIST.md`; account/permission requirements
-must be confirmed before claiming that server-side branch protection is active.
+Detailed evidence and exact reproduction commands: [task 95 results](TASK95_REAL_RESULTS.md),
+[handoff](SESSION_HANDOFF_20261118.md), [notebook protocol](NOTEBOOK_PROTOCOL.md).
+No teammate responsibility has been assigned without agreement.

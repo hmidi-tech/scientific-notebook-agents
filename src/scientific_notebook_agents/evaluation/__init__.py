@@ -1,1 +1,1 @@
-"""Deterministic comparators and verifier validation."""
+"""Deterministic comparators and scientific verifier validation."""

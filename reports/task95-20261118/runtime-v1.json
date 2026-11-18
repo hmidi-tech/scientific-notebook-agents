@@ -1,0 +1,110 @@
+{
+  "created_utc": "2026-11-18T04:38:20.809324+00:00",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "evidence_type": "TESTED_REAL",
+  "purpose": "Runtime metadata only; no reference, solver, evaluator or model execution",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "sna-runtime-cca47a9c37e04e5fb93786864b543790",
+        "--label",
+        "sna.run_id=cca47a9c37e04e5fb93786864b543790",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--user=65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--cpus=1",
+        "--memory=2g",
+        "--memory-swap=2g",
+        "--pids-limit=128",
+        "--no-healthcheck",
+        "--tmpfs=/tmp:rw,noexec,nosuid,size=64m",
+        "--log-driver=local",
+        "--log-opt=max-size=1m",
+        "--log-opt=max-file=1",
+        "--log-opt=compress=false",
+        "--entrypoint=python",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+        "-c",
+        "import sys,json,importlib.metadata as m; from pathlib import Path; print(json.dumps(dict(python=sys.version,numpy=m.version(\"numpy\"),host_home_visible=Path(\"/home/amine\").exists(),docker_socket_visible=Path(\"/var/run/docker.sock\").exists(),image_gold_directory_present=Path(\"/task/gold_results\").is_dir())))"
+      ],
+      "returncode": 0,
+      "stdout": "11e3934e9a0941f5429bb237196dc841a9ac795e8a5584c258d459d583075784\n",
+      "stderr": "",
+      "seconds": 0.07875743900149246
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "sna-runtime-cca47a9c37e04e5fb93786864b543790"
+      ],
+      "returncode": 0,
+      "stdout": "sna-runtime-cca47a9c37e04e5fb93786864b543790\n",
+      "stderr": "",
+      "seconds": 0.1377293080004165
+    },
+    {
+      "argv": [
+        "docker",
+        "wait",
+        "sna-runtime-cca47a9c37e04e5fb93786864b543790"
+      ],
+      "returncode": 0,
+      "stdout": "0\n",
+      "stderr": "",
+      "seconds": 0.09174392400018405
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "sna-runtime-cca47a9c37e04e5fb93786864b543790"
+      ],
+      "returncode": 0,
+      "stdout": "{\"python\": \"3.9.25 (main, Oct 31 2025, 23:16:49) \\n[GCC 14.2.0]\", \"numpy\": \"2.0.2\", \"host_home_visible\": false, \"docker_socket_visible\": false, \"image_gold_directory_present\": true}\n",
+      "stderr": "",
+      "seconds": 0.02129280799999833
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{index .Config.Labels \"sna.run_id\"}}",
+        "sna-runtime-cca47a9c37e04e5fb93786864b543790"
+      ],
+      "returncode": 0,
+      "stdout": "cca47a9c37e04e5fb93786864b543790\n",
+      "stderr": "",
+      "seconds": 0.018556634000560734
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "sna-runtime-cca47a9c37e04e5fb93786864b543790"
+      ],
+      "returncode": 0,
+      "stdout": "sna-runtime-cca47a9c37e04e5fb93786864b543790\n",
+      "stderr": "",
+      "seconds": 0.0392998159986746
+    }
+  ],
+  "script_sha256": "ba2ad2bafd110ab72604a54ea8e180d10f562d41851673f8131d81e03084a53e",
+  "runtime": {
+    "python": "3.9.25 (main, Oct 31 2025, 23:16:49) \n[GCC 14.2.0]",
+    "numpy": "2.0.2",
+    "host_home_visible": false,
+    "docker_socket_visible": false,
+    "image_gold_directory_present": true
+  },
+  "status": "PASS",
+  "cleanup": "REMOVED"
+}

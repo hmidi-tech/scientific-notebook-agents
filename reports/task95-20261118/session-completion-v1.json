@@ -1,0 +1,45 @@
+{
+  "created_utc": "2026-11-18T10:44:47.708097+00:00",
+  "evidence_type": "SESSION_COMPLETION_RECORD",
+  "scope": "Completed trusted controls and static audits; overall project remains partially complete",
+  "final_validation": "reports/task95-20261118/final-validation-v1.json",
+  "artifact_audit": "reports/task95-20261118/final-artifact-audit-v2.json",
+  "artifact_audit_sha256": "399f37cd6d88472b4687fc47c7c6e999a55cbad7510f573e97a6b69e62aa7981",
+  "native_controls": {
+    "unique_controls": 21,
+    "positives_accepted": 2,
+    "contract_negatives_rejected": 14,
+    "contract_negatives_accepted": 3,
+    "review_required_accepted": 2
+  },
+  "native_separated_reference_comparison": "PASS",
+  "model_experiments": "NOT_RUN",
+  "notebook_executions": "NOT_RUN",
+  "latex_compilation": "NOT_RUN",
+  "approved_image_pulls": [
+    {
+      "task": "task_88",
+      "digest": "sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+      "compressed_bytes_declared": 163479662,
+      "observed_returncode": 0
+    },
+    {
+      "task": "task_290",
+      "digest": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+      "compressed_bytes_declared": 249079288,
+      "observed_returncode": 0
+    }
+  ],
+  "pull_provenance_limit": "Success observed in tool responses and verified by subsequent local image inspections. Full pull durations and transferred-byte totals were not recorded; declared compressed registry sizes are not measured transfer totals.",
+  "additional_audit_failures": "Initial artifact audit flagged its own not-yet-created receipt links and an existing SYNTHETIC notebook fixture. A subsequent invocation hit the no-overwrite guard before writing because its output name still referenced v1. A fresh v2 receipt corrected these audit issues; scientific artifacts were unchanged.",
+  "git": {
+    "branch": "feature/scientific-task-benchmark-pilot",
+    "head": "97ec586bae7a65e07296746f0f9856dc802eee9f",
+    "tracked_modified": 29,
+    "untracked_files": 122,
+    "staged_files": 0
+  },
+  "docker_container_state": "No containers at final-validation-v1 Docker ps -a check; no Docker operations since",
+  "provenance_limit": "Exact script source bytes for failed image-inspection-v1 are unavailable; all final successful scientific script sources verify",
+  "communications_and_git_mutations": "No staging, commit, push, publication or message to others"
+}

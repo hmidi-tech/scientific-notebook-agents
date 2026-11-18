@@ -1,0 +1,123 @@
+{
+  "evidence_type": "LOCAL_ENGINEERING_VALIDATION",
+  "created_utc": "2026-11-17T23:36:46.719755+00:00",
+  "notebook_execution_status": "NOT_RUN",
+  "real_corpus_analysis": "Recorded separately in cohort-audit-v4.json",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "scripts/preflight.py",
+        "--output",
+        ".local/zenodo-preflight.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.241,
+      "stdout_log": ".local/zenodo-validation-20261118/00.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/00.stderr.txt"
+    },
+    {
+      "command": [
+        "env",
+        "SNA_CHECK_REAL_DB=1",
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.46,
+      "stdout_log": ".local/zenodo-validation-20261118/01.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/01.stderr.txt",
+      "stdout": "........................................................................ [ 41%]\n.................s...................................................... [ 82%]\n..............................                                           [100%]\n173 passed, 1 skipped in 4.13s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "experiments/synthetic_solution"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.014,
+      "stdout_log": ".local/zenodo-validation-20261118/02.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/02.stderr.txt",
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "experiments/synthetic_solution"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.009,
+      "stdout_log": ".local/zenodo-validation-20261118/03.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/03.stderr.txt",
+      "stdout": "58 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/reproduce_local.sh"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.804,
+      "stdout_log": ".local/zenodo-validation-20261118/04.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/04.stderr.txt",
+      "stdout": "........................................................................ [ 41%]\n.................ss..................................................... [ 82%]\n..............................                                           [100%]\n172 passed, 2 skipped in 4.12s\nAll checks passed!\n58 files already formatted\n{\n  \"registry_validation\": \"PASS\",\n  \"evidence_type\": \"REAL_METADATA\",\n  \"selected_candidates\": 3,\n  \"stage_pass_counts\": {\n    \"METADATA_INSPECTED\": 3,\n    \"PUBLIC_BUNDLE_AUDITED\": 0,\n    \"ENVIRONMENT_AVAILABLE\": 0,\n    \"REFERENCE_CHECKED\": 0,\n    \"EVALUATOR_VALIDATED\": 0,\n    \"AGENT_RUN_VALIDATED\": 0,\n    \"REPEATED_MEASUREMENT\": 0\n  },\n  \"agent_success_rate\": null,\n  \"agent_success_rate_reason\": \"Registry stages are not a run-level outcome ledger\",\n  \"execution_enabled\": false\n}\n{\n  \"implementation_status\": \"IMPLEMENTED\",\n  \"validation_status\": \"TESTED_SYNTHETIC\",\n  \"evidence_type\": \"SYNTHETIC\",\n  \"real_d3_experiment_status\": \"NOT_RUN\",\n  \"external_model_calls\": 0,\n  \"solver_process_pid\": 309,\n  \"evaluator_process_pid\": 310,\n  \"public_input_hashes_sha256\": {\n    \"datasets/numbers.csv\": \"33f0b66bafc2460c0a3a835d0eb6742e355046beaeca02b512d478dbda1196bb\",\n    \"numbers_preview.txt\": \"0aea03d5c6c26c0159d60f32a1e462d95bc8f18cebc402bdf4a07dffe41ce743\",\n    \"task_instruction.txt\": \"f601c275471289cd5a8a9d80e1c37f25a069736948085d9b8b1c61b2b2a67265\"\n  },\n  \"submission\": {\n    \"schema_version\": 1,\n    \"solution_sha256\": \"d096316f4331cc954d1846ad0481f2d1fa6b14594d94ae83b4b894213e7d5155\",\n    \"prediction_hashes_sha256\": {\n      \"summary.json\": \"bbe2d3f36283215e57b8f90f06c501f69803a0b05115b98263bbcdfd1364443a\"\n    },\n    \"solution_authoring_status\": \"NOT_RUN\"\n  },\n  \"evaluation_pass\": true,\n  \"cleanup_status\": \"REMOVED\",\n  \"private_run_directory\": \".local/d3-lifecycle/4082116aaf7d45a4b8584b9c68862c36\",\n  \"limitations\": [\n    \"Docker boundary simulated, not tested\",\n    \"No OS read isolation in simulation\",\n    \"Authored solution, not an agent experiment\",\n    \"No real D3 task evaluated\"\n  ]\n}\nReproducibility receipt: 113 hashed files\nSYNTHETIC offline smoke: PASS; external model calls: 0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.004,
+      "stdout_log": ".local/zenodo-validation-20261118/05.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/05.stderr.txt",
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "data/raw/db.sqlite",
+        "data/raw/computational-reproducibility-pmc.zip"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.001,
+      "stdout_log": ".local/zenodo-validation-20261118/06.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/06.stderr.txt",
+      "stdout": "data/raw/db.sqlite\ndata/raw/computational-reproducibility-pmc.zip\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--stat"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.001,
+      "stdout_log": ".local/zenodo-validation-20261118/07.stdout.txt",
+      "stderr_log": ".local/zenodo-validation-20261118/07.stderr.txt",
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "all_commands_passed": true
+}

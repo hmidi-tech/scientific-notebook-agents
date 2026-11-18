@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T10:26:47.938881+00:00",
+  "evidence_type": "TESTED_REAL",
+  "execution_role": "TRUSTED_REFERENCE",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "agent_run": "NOT_RUN",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+      ],
+      "start_utc": "2026-11-18T10:26:47.939058+00:00",
+      "returncode": 0,
+      "stdout": "[\"hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d\"]\n",
+      "stderr": "",
+      "seconds": 0.03275619199848734
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33",
+        "--label",
+        "sna.run_id=4dbd3ac18fbe46a5a49ed4571b258a33",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--user=65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--cpus=1",
+        "--memory=2g",
+        "--memory-swap=2g",
+        "--pids-limit=128",
+        "--no-healthcheck",
+        "--tmpfs=/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs=/task/pred_results:rw,noexec,nosuid,size=1m,mode=1777",
+        "--log-driver=local",
+        "--log-opt=max-size=1m",
+        "--log-opt=max-file=1",
+        "--log-opt=compress=false",
+        "--mount",
+        "type=bind,src=/home/amine/Projects_WSL/project2ML/scripts/task95_reference.py,dst=/reviewed/reference.py,readonly",
+        "--mount",
+        "type=bind,src=/home/amine/Projects_WSL/project2ML/.local/task95-session/compatibility-v2/solution.py,dst=/task/solution.py,readonly",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+        "run_and_eval"
+      ],
+      "start_utc": "2026-11-18T10:26:47.971837+00:00",
+      "returncode": 0,
+      "stdout": "a7f58dc5d36aa9ad560352bda1843274d6553b1a86057083dd2305022e49c0f9\n",
+      "stderr": "",
+      "seconds": 0.07321286400110694
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33"
+      ],
+      "start_utc": "2026-11-18T10:26:48.045068+00:00",
+      "returncode": 0,
+      "stdout": "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33\n",
+      "stderr": "",
+      "seconds": 0.12343661300110398
+    },
+    {
+      "argv": [
+        "docker",
+        "wait",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33"
+      ],
+      "start_utc": "2026-11-18T10:26:48.168527+00:00",
+      "returncode": 0,
+      "stdout": "0\n",
+      "stderr": "",
+      "seconds": 0.6995193190014106
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33"
+      ],
+      "start_utc": "2026-11-18T10:26:48.868105+00:00",
+      "returncode": 0,
+      "stdout": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"2026-11-18T10:26:48.082446833Z\",\"FinishedAt\":\"2026-11-18T10:26:48.812508597Z\"}\n",
+      "stderr": "",
+      "seconds": 0.025846587999694748
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33"
+      ],
+      "start_utc": "2026-11-18T10:26:48.894003+00:00",
+      "returncode": 0,
+      "stdout": "=== Running solution ===\nTRUSTED_REFERENCE: {\"python\": \"3.9.25\", \"numpy\": \"2.0.2\", \"sha256\": \"caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6\"}\n\n=== Running evaluation ===\nSuccess: True\nReason: Transformation validation passed. Best RMSD: 0.000510 \u00c5 (method: orig=fixed_cols, pred=split[5:8])\n",
+      "stderr": "",
+      "seconds": 0.03164674599975115
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{index .Config.Labels \"sna.run_id\"}}",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33"
+      ],
+      "start_utc": "2026-11-18T10:26:48.925868+00:00",
+      "returncode": 0,
+      "stdout": "4dbd3ac18fbe46a5a49ed4571b258a33\n",
+      "stderr": "",
+      "seconds": 0.027101790001324844
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33"
+      ],
+      "start_utc": "2026-11-18T10:26:48.952992+00:00",
+      "returncode": 0,
+      "stdout": "sna-compat-4dbd3ac18fbe46a5a49ed4571b258a33\n",
+      "stderr": "",
+      "seconds": 0.04301537900028052
+    }
+  ],
+  "separated_receipt": "reports/task95-20261118/native-controls-v3.json",
+  "separated_sha256": "1774ba8dd3a33dd4cca6a48d2a7064138c467e356fb547f62c7f41f4d5bff921",
+  "reference_sha256": "3ee2742122697349d9a95914f74695a3fa521c9a04f19fd42cf9f9f8e669374a",
+  "wrapper_sha256": "73130649e08c899cdff4cde6a843b2d0224dc2cf247b893511d20f87c6f7806d",
+  "script_sha256": "3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa",
+  "status": "PASS",
+  "cleanup": "REMOVED",
+  "container_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-11-18T10:26:48.082446833Z",
+    "FinishedAt": "2026-11-18T10:26:48.812508597Z"
+  },
+  "logs": "=== Running solution ===\nTRUSTED_REFERENCE: {\"python\": \"3.9.25\", \"numpy\": \"2.0.2\", \"sha256\": \"caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6\"}\n\n=== Running evaluation ===\nSuccess: True\nReason: Transformation validation passed. Best RMSD: 0.000510 \u00c5 (method: orig=fixed_cols, pred=split[5:8])\n",
+  "runtime": {
+    "python": "3.9.25",
+    "numpy": "2.0.2",
+    "sha256": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+  },
+  "native_verdict": {
+    "passed": true,
+    "reason": "Transformation validation passed. Best RMSD: 0.000510 \u00c5 (method: orig=fixed_cols, pred=split[5:8])"
+  },
+  "output_hash_matches_frozen": true,
+  "verdict_matches_separated": true
+}

@@ -1,3 +1,17 @@
+# Current execution update — 18 November 2026
+
+Trusted task_95 controls have now executed under the private evaluator boundary. The original image remains gold-bearing and prohibited for untrusted solvers. A diagnostic confirmed ordinary host-home/socket paths absent, but this is not a blinded solver boundary. No real solver/model was launched.
+
+See [verified real results](TASK95_REAL_RESULTS.md) and [current status](STATUS.md).
+
+---
+
+## Historical observations and earlier protocol (retained)
+
+The text below records the state before the current execution update. Statements
+about missing Docker/images or unrun task_95 controls are historical. Current
+authorization comes from the user, not this manual runbook.
+
 # Real-experiment isolation protocol — proposed, not executed
 
 The research preparation session has inspected evaluator code and synthetic

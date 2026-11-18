@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "evidence_type": "TESTED_REAL",
+  "experiment": "NATIVE_EVALUATOR_CONTROLS",
+  "created_utc": "2026-11-18T04:31:45.384228+00:00",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "prepared_receipt": "reports/task95-20261118/prepared-controls-v1.json",
+  "prepared_sha256": "a9a6f1a191c894d14c841f8d9670644ba0bd2588cf53779ae5cc0415a2a2f3a9",
+  "agent_run": "NOT_RUN",
+  "human_scientific_review": "NOT_RUN",
+  "controls": [
+    {
+      "control_id": "correct_3dp",
+      "expected_verdict": "ACCEPT",
+      "label_basis": "Decimal reference; 0.001 A coordinate quantum",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/correct_3dp/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "native": {
+        "schema_version": 1,
+        "run_id": "28ba69fc8f314817a2805a42e24fd0cc",
+        "task_id": "task_95",
+        "date_utc": "2026-11-18T04:31:45.384868+00:00",
+        "implementation_status": "IMPLEMENTED",
+        "validation_status": "BLOCKED",
+        "evidence_type": "REAL",
+        "evaluation_pass": null,
+        "verdict_status": "NOT_RUN",
+        "error_category": "NONZERO_EXIT",
+        "cleanup_status": "REMOVED",
+        "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+        "image_inspection": {
+          "Id": "sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+          "RepoDigests": [
+            "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+          ],
+          "RepoTags": [
+            "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+          ],
+          "Size": 689251899
+        },
+        "container_state": null,
+        "provenance_url": "https://huggingface.co/datasets/osunlp/D3-Gym",
+        "submission": {
+          "schema_version": 1,
+          "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+          "prediction_hashes_sha256": {
+            "SavePDBtran_pred.pdb": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+          },
+          "solution_authoring_status": "NOT_RUN"
+        },
+        "public_input_hashes_sha256": null,
+        "solver_session_terminated": false,
+        "model": null,
+        "model_calls": 0,
+        "solution_authoring_status": "NOT_RUN",
+        "execution_role": "TRUSTED_CONTROL",
+        "agent_run_status": "NOT_RUN",
+        "commands": [
+          {
+            "argv": [
+              "/usr/bin/docker",
+              "image",
+              "inspect",
+              "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+            ],
+            "timeout_seconds": 10,
+            "start_utc": "2026-11-18T04:31:45.384944+00:00",
+            "returncode": 0,
+            "seconds": 0.0358249410019198
+          },
+          {
+            "argv": [
+              "/usr/bin/docker",
+              "create",
+              "--name",
+              "sna-eval-28ba69fc8f314817a2805a42e24fd0cc",
+              "--label",
+              "sna.run_id=28ba69fc8f314817a2805a42e24fd0cc",
+              "--pull=never",
+              "--network=none",
+              "--cpus=1",
+              "--memory=2g",
+              "--memory-swap=2g",
+              "--pids-limit=128",
+              "--user=65534:65534",
+              "--cap-drop=ALL",
+              "--security-opt=no-new-privileges",
+              "--read-only",
+              "--no-healthcheck",
+              "--tmpfs=/tmp:rw,noexec,nosuid,size=64m",
+              "--log-driver=local",
+              "--log-opt=max-size=1m",
+              "--log-opt=max-file=1",
+              "--mount",
+              "type=bind,src=/home/amine/Projects_WSL/project2ML/.local/task95-session/controls-v1/correct_3dp/sealed/pred_results,dst=/task/pred_results,readonly",
+              "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+              "eval"
+            ],
+            "timeout_seconds": 10,
+            "start_utc": "2026-11-18T04:31:45.420803+00:00",
+            "returncode": 0,
+            "seconds": 0.07291842699851259
+          },
+          {
+            "argv": [
+              "/usr/bin/docker",
+              "start",
+              "sna-eval-28ba69fc8f314817a2805a42e24fd0cc"
+            ],
+            "timeout_seconds": 10,
+            "start_utc": "2026-11-18T04:31:45.493741+00:00",
+            "error": "NONZERO_EXIT: rc=1; Error response from daemon: failed to create task for container: failed to initialize logging driver: compression cannot be enabled when max file count is 1\nfailed to start containers: sna-eval-28ba69fc8f314817a2805a42e24fd0cc\n ",
+            "seconds": 0.08176181300223107
+          },
+          {
+            "argv": [
+              "/usr/bin/docker",
+              "logs",
+              "sna-eval-28ba69fc8f314817a2805a42e24fd0cc"
+            ],
+            "timeout_seconds": 10,
+            "start_utc": "2026-11-18T04:31:45.575588+00:00",
+            "error": "NONZERO_EXIT: rc=1; Error response from daemon: compression cannot be enabled when max file count is 1\n ",
+            "seconds": 0.02574037500016857
+          },
+          {
+            "argv": [
+              "/usr/bin/docker",
+              "inspect",
+              "--format",
+              "{{index .Config.Labels \"sna.run_id\"}}",
+              "sna-eval-28ba69fc8f314817a2805a42e24fd0cc"
+            ],
+            "timeout_seconds": 10,
+            "start_utc": "2026-11-18T04:31:45.601352+00:00",
+            "returncode": 0,
+            "seconds": 0.01932620300067356
+          },
+          {
+            "argv": [
+              "/usr/bin/docker",
+              "rm",
+              "--force",
+              "sna-eval-28ba69fc8f314817a2805a42e24fd0cc"
+            ],
+            "timeout_seconds": 10,
+            "start_utc": "2026-11-18T04:31:45.620697+00:00",
+            "returncode": 0,
+            "seconds": 0.03319693999947049
+          }
+        ],
+        "timeout_seconds": 20,
+        "verdict_contract": "task95_text_v1",
+        "verdict_contract_review_sha256": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+        "error_detail": "NONZERO_EXIT: rc=1; Error response from daemon: failed to create task for container: failed to initialize logging driver: compression cannot be enabled when max file count is 1\nfailed to start containers: sna-eval-28ba69fc8f314817a2805a42e24fd0cc\n ",
+        "artifact_capture_status": "BLOCKED",
+        "runtime_seconds": 0.26903553400188684
+      }
+    }
+  ],
+  "source_hashes": {
+    "scripts/task95_controls.py": "2d8fd32fa4d1a43be4bd27b3ecfa4ab2f6b741a748c2d93ab10abc1b248edeb0",
+    "scripts/task95_reference.py": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+    "src/scientific_notebook_agents/evaluation/pdb_rigid.py": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+    "src/scientific_notebook_agents/d3/evaluator.py": "83b5ebfab72f273f5df831fb9182c8f7fa5812ddcaa2f6ca964ed84d9edb1d7c"
+  },
+  "stop_reason": "RUNTIME_OR_CLEANUP_FAILURE",
+  "attempted_controls": 1,
+  "planned_controls": 21
+}

@@ -1,0 +1,31 @@
+{
+  "evidence_type": "REAL",
+  "definition_version": 1,
+  "database_sha256": "069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e",
+  "schema_sha256": "2ab602e670e8e639fb1971c1c417dc6a51522f33c0891e25a4914d9e77fe31ea",
+  "database_provenance_url": "https://zenodo.org/records/8226725",
+  "unit": "distinct notebooks.id; execution rows retained to expose multiplicity",
+  "selection_rule": "Any stored execution meeting the predicate; no latest-attempt timestamp is available in executions.",
+  "status_semantics_source": "archaeology/consts.py: E_EXCEPTION=4, E_TIMEOUT=8, E_SAME_RESULTS=16, E_EXECUTED=32; archived member hashes in reports/zenodo-20261118/source-inspection.json",
+  "interpretation": "Historical database flags only. No notebook was executed in this study. Identity is the upstream flag, not a new numeric verification.",
+  "license_stage": "NOT_DEFINED: repository metadata categories do not establish dataset redistribution rights.",
+  "definition_id": "zenodo_8226725_all_flags",
+  "cohort_rationale": "Diagnostic all-record cohort, including skip-marked executions. The success and same-result bit predicates follow archived analysis_helpers_executions.py:get_repro_finished/get_repro_same. This does not claim Antonio used these queries.",
+  "stages": [
+    {
+      "name": "stored_notebooks",
+      "definition": "All notebook records in this pinned archive; notebook ID is notebooks.id.",
+      "sql": "SELECT id AS notebook_id FROM notebooks"
+    },
+    {
+      "name": "finished_all_records",
+      "definition": "Any execution with E_EXECUTED and neither E_TIMEOUT nor E_EXCEPTION, regardless of skip.",
+      "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE (e.processed & 44) = 32"
+    },
+    {
+      "name": "same_outputs_all_records",
+      "definition": "Same qualifying execution also has E_SAME_RESULTS.",
+      "sql": "SELECT n.id AS notebook_id FROM notebooks n JOIN executions e ON e.notebook_id = n.id WHERE (e.processed & 44) = 32 AND (e.processed & 16) = 16"
+    }
+  ]
+}

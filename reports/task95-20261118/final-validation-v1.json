@@ -1,0 +1,132 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/reproduce_local.sh"
+      ],
+      "start_utc": "2026-11-18T10:38:51.607887+00:00",
+      "seconds": 6.779004945001361,
+      "returncode": 0,
+      "stdout": "........................................................................ [ 34%]\n.................ss..................................................... [ 69%]\n................................................................         [100%]\n206 passed, 2 skipped in 5.01s\nAll checks passed!\n70 files already formatted\n{\n  \"registry_validation\": \"PASS\",\n  \"evidence_type\": \"REAL_METADATA\",\n  \"selected_candidates\": 3,\n  \"stage_pass_counts\": {\n    \"METADATA_INSPECTED\": 3,\n    \"PUBLIC_BUNDLE_AUDITED\": 0,\n    \"ENVIRONMENT_AVAILABLE\": 1,\n    \"REFERENCE_CHECKED\": 0,\n    \"EVALUATOR_VALIDATED\": 0,\n    \"AGENT_RUN_VALIDATED\": 0,\n    \"REPEATED_MEASUREMENT\": 0\n  },\n  \"agent_success_rate\": null,\n  \"agent_success_rate_reason\": \"Registry stages are not a run-level outcome ledger\",\n  \"execution_enabled\": false\n}\n{\n  \"implementation_status\": \"IMPLEMENTED\",\n  \"validation_status\": \"TESTED_SYNTHETIC\",\n  \"evidence_type\": \"SYNTHETIC\",\n  \"real_d3_experiment_status\": \"NOT_RUN\",\n  \"external_model_calls\": 0,\n  \"solver_process_pid\": 196178,\n  \"evaluator_process_pid\": 196179,\n  \"public_input_hashes_sha256\": {\n    \"datasets/numbers.csv\": \"33f0b66bafc2460c0a3a835d0eb6742e355046beaeca02b512d478dbda1196bb\",\n    \"numbers_preview.txt\": \"0aea03d5c6c26c0159d60f32a1e462d95bc8f18cebc402bdf4a07dffe41ce743\",\n    \"task_instruction.txt\": \"f601c275471289cd5a8a9d80e1c37f25a069736948085d9b8b1c61b2b2a67265\"\n  },\n  \"submission\": {\n    \"schema_version\": 1,\n    \"solution_sha256\": \"d096316f4331cc954d1846ad0481f2d1fa6b14594d94ae83b4b894213e7d5155\",\n    \"prediction_hashes_sha256\": {\n      \"summary.json\": \"bbe2d3f36283215e57b8f90f06c501f69803a0b05115b98263bbcdfd1364443a\"\n    },\n    \"solution_authoring_status\": \"NOT_RUN\"\n  },\n  \"evaluation_pass\": true,\n  \"cleanup_status\": \"REMOVED\",\n  \"private_run_directory\": \".local/d3-lifecycle/cf2e3d66fafc4b21bb011cd8877151ab\",\n  \"limitations\": [\n    \"Docker boundary simulated, not tested\",\n    \"No OS read isolation in simulation\",\n    \"Authored solution, not an agent experiment\",\n    \"No real D3 task evaluated\"\n  ]\n}\nReproducibility receipt: 129 hashed files\nSYNTHETIC offline smoke: PASS; external model calls: 0\n",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "start_utc": "2026-11-18T10:38:58.386989+00:00",
+      "seconds": 5.402746543000831,
+      "returncode": 0,
+      "stdout": "........................................................................ [ 34%]\n........................................................................ [ 69%]\n................................................................         [100%]\n208 passed in 5.09s\n",
+      "stderr": "",
+      "explicit_environment": {
+        "SNA_CHECK_REAL_DB": "1",
+        "SNA_CHECK_DOCKER": "1"
+      }
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "start_utc": "2026-11-18T10:39:03.789832+00:00",
+      "seconds": 0.006317313000181457,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "start_utc": "2026-11-18T10:39:03.796258+00:00",
+      "seconds": 0.0013875379991077352,
+      "returncode": 0,
+      "stdout": "feature/scientific-task-benchmark-pilot\n",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "start_utc": "2026-11-18T10:39:03.797736+00:00",
+      "seconds": 0.0011692530024447478,
+      "returncode": 0,
+      "stdout": "97ec586bae7a65e07296746f0f9856dc802eee9f\n",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "start_utc": "2026-11-18T10:39:03.798977+00:00",
+      "seconds": 0.0013964879981358536,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "start_utc": "2026-11-18T10:39:03.800448+00:00",
+      "seconds": 0.0020747369999298826,
+      "returncode": 0,
+      "stdout": " M .gitignore\n M README.md\n M docs/BLOCKERS.md\n M docs/D3_WORKFLOW_AUDIT.md\n M docs/DATA_ACCESS.md\n M docs/DATA_PROVENANCE.md\n M docs/DECISIONS.md\n M docs/ENVIRONMENT.md\n M docs/EXPERIMENT_LOG.md\n M docs/FUNNEL_ANALYSIS.md\n M docs/INTEGRATION_AUDIT.md\n M docs/ISOLATION_PROTOCOL.md\n M docs/LITERATURE_NOTES.md\n M docs/MEETING_UPDATE.md\n M docs/NOTEBOOK_PROTOCOL.md\n M docs/PLAN.md\n M docs/QUESTIONS_FOR_ANTONIO.md\n M docs/RESEARCH_QUESTIONS.md\n M docs/STATUS.md\n M reports/report_outline.md\n M scripts/corpus_readiness.py\n M scripts/reproduce_local.sh\n M scripts/snapshot_evidence.py\n M slides/update.md\n M src/scientific_notebook_agents/corpus/sqlite.py\n M src/scientific_notebook_agents/d3/evaluator.py\n M tests/test_corpus.py\n M tests/test_d3_evaluation.py\n M tests/test_integration_resources.py\n?? benchmarks/\n?? docs/ADDITIONAL_TASKS_INSPECTION.md\n?? docs/APERTUS_EVALUATION_PROTOCOL.md\n?? docs/BENCHMARK_METHODS.md\n?? docs/D3_IMAGE_CHECKLIST.md\n?? docs/PILOT_EVALUATOR_AUDIT.md\n?? docs/PILOT_FILE_INVENTORY.md\n?? docs/SESSION_HANDOFF_20261118.md\n?? docs/TASK95_EXECUTION_REVIEW.md\n?? docs/TASK95_REAL_RESULTS.md\n?? docs/sources/pilot_20261117.json\n?? docs/sources/zenodo_20261117_refresh.json\n?? experiments/configs/zenodo_8226725_active_v1.json\n?? experiments/configs/zenodo_8226725_all_flags_v1.json\n?? experiments/configs/zenodo_8226725_null_reason_v1.json\n?? reports/figures/\n?? reports/local-runs/\n?? reports/pilot-task95-oracle-synthetic-20261118-v1.json\n?? reports/pilot-task95-oracle-synthetic-20261118-v2.json\n?? reports/pilot-task95-oracle-synthetic-20261118-v3.json\n?? reports/pilot-task95-static-audit-20261118-v1.json\n?? reports/pilot_sources_20261118.json\n?? reports/pilot_validation_20261118.json\n?? reports/scientific_report.md\n?? reports/scientific_report.tex\n?? reports/task95-20261118/\n?? reports/zenodo-20261118/\n?? scripts/notebook_recovery_audit.py\n?? scripts/pdb_rigid_experiment.py\n?? scripts/pdb_rigid_fixtures.py\n?? scripts/pilot_additional_audit.py\n?? scripts/pilot_figures.py\n?? scripts/pilot_registry.py\n?? scripts/task95_compatibility.py\n?? scripts/task95_controls.py\n?? scripts/task95_inspect.py\n?? scripts/task95_reference.py\n?? scripts/zenodo_audit.py\n?? src/scientific_notebook_agents/d3/registry.py\n?? src/scientific_notebook_agents/evaluation/pdb_rigid.py\n?? tests/test_evidence_snapshot.py\n?? tests/test_pdb_rigid.py\n?? tests/test_pilot_registry.py\n?? tests/test_task95_controls.py\n?? tests/test_zenodo_definitions.py\n",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--format",
+        "{{.ID}} {{.Names}} {{.Status}}"
+      ],
+      "start_utc": "2026-11-18T10:39:03.802589+00:00",
+      "seconds": 0.03113112800201634,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "explicit_environment": {}
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "ls",
+        "--digests",
+        "--format",
+        "{{.Repository}} {{.Tag}} {{.Digest}} {{.ID}} {{.Size}}"
+      ],
+      "start_utc": "2026-11-18T10:39:03.833825+00:00",
+      "seconds": 0.071191989001818,
+      "returncode": 0,
+      "stdout": "hananemoussa/d3-gym <none> sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d 5198bf29dc81 689MB\nhananemoussa/d3-gym <none> sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2 dcf820f89c0b 1.02GB\nhananemoussa/d3-gym <none> sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9 704abce16f89 641MB\n",
+      "stderr": "",
+      "explicit_environment": {}
+    }
+  ],
+  "evidence_type": "ENGINEERING_VALIDATION",
+  "scope": "Offline reproduction and read-only Docker/database integration; no scientific execution in this validation script"
+}

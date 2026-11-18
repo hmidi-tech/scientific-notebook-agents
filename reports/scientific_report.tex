@@ -1,0 +1,263 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\raggedbottom
+\title{Auditing Scientific Benchmark Evaluators with Real-Input Controls}
+\author{Mohamed Amine Hmidi \and Mohamed Yebari \and Omar Marouane Bensaid}
+\date{EPFL CS-433 ML4Science, Autumn 2026\\Supervisor: Antonio Lopardo, University of Basel}
+\begin{document}
+\maketitle
+\begin{abstract}
+Scientific coding benchmarks often use numerical agreement to score artifacts that
+also encode structured scientific information. We audit a molecular transformation
+in a pinned D3-Gym image using an independently computed reference and 21 frozen
+real-input controls. The native evaluator accepts both positive controls and 3 of
+17 authored negatives. The failures involve atom identity, connectivity and
+coordinate field layout. A task-specific verifier preserves both positives and
+rejects all 17 negatives; two additional cases require domain review. In a separate
+geostatistics experiment, universal kriging yields pooled held-out RMSE 2.13 versus
+2.97 for latitude regression on 493 stations under four geographic holdouts.
+A read-only notebook corpus audit identifies 68 timeout-marked records among 947
+historical zero-difference records selected by an alternative missing-reason
+filter. These results quantify three distinct checks: artifact fidelity, spatial
+prediction quality and archived execution status.
+\end{abstract}
+
+\section{Introduction}
+An evaluator can accept an artifact with accurate numbers even if those numbers
+are attached to the wrong scientific entities. Likewise, matching stored
+notebook outputs can coexist with a timeout. We ask two questions. Can selected
+scientific coding tasks be reproduced and checked against independently
+computed references in auditable environments? Which artifact requirements does
+the native evaluator enforce beyond numerical agreement?
+
+D3-Gym packages scientific tasks with executable verifiers \cite{d3}. EvalPlus
+shows that expanding test suites exposes errors missed by baseline code
+evaluation \cite{evalplus}. We fix artifact-level controls and compare decisions
+on exactly the same inputs. Kohler et al. isolate scientific reimplementation
+from original code and results \cite{kohler}. In our pilot, only trusted
+curator-authored artifacts enter the gold-bearing evaluator. The notebook
+corpus analysis uses historical metadata from Samuel and Mietchen
+\cite{samuel}. We selected three candidates purposively.
+
+\section{Methods}
+\paragraph{Molecular output fidelity.}
+The pinned Task 95 image supplies a 60-atom PDB file and a homogeneous matrix.
+Both input hashes match SENSAAS source snapshots. A 50-digit Decimal
+implementation applies $q_i=Rp_i+t$ to column coordinates and serializes each
+component to three decimals using round-half-even. A separate binary64
+computation checks transformed positions, atom correspondence and record
+preservation. We measure per-atom vector RMSD, maximum atom error and maximum
+pairwise-distance change. Three-decimal rounding bounds the vector error by
+$\sqrt{3}\,0.0005$~\AA\ and the change for a pair by twice that amount
+for a proper rigid transform.
+
+Two positives, 17 authored negatives and two review-required cases were frozen
+before native scoring. We mounted predictions read-only in nonroot containers
+without network access (one CPU, 2 GiB RAM, 20-second wait). Receipts store the
+verdict, output hash and exit status. We rehashed each sealed artifact and
+matched it to its receipt before running the independent comparison. The project-owned
+Task 95 strict v1 policy requires the named artifact, finite fixed-width
+three-decimal coordinates, atom order and identity, unchanged non-coordinate
+records and valid connectivity references \cite{wwpdbcoord,wwpdbconect}. It
+allows LF and CRLF. It uses experimental geometric limits of 0.001~\AA\ for
+both RMSD and maximum atom error, 0.002~\AA\ for pairwise-distance change and
+$10^{-8}$ for proper-rotation checks. Those bounds accommodate quantization.
+
+\paragraph{Universal kriging.}
+For Task 290, we fit a Spherical variogram to latitude-detrended station
+residuals in 25~km great-circle lag bins up to 600~km, using bins with at least
+30 pairs and least squares weighted by pair count. We use a 6,371~km sphere,
+chord distances for the covariance, and an intercept and linear latitude
+drift in the universal kriging equations \cite{gstools}. We refit the variogram
+and drift within each training set and predict one held-out geographic
+quadrant at a time, split at $51.3^{\circ}$~N and $10.3^{\circ}$~E. Baselines
+are the training-set mean and a latitude-only ordinary least squares model.
+Pooled errors give equal weight to each held-out station. This exercise uses a
+project-owned implementation and a single observation file.
+
+\paragraph{Notebook metadata.}
+We check the archived SQLite hash and schema and count distinct notebook IDs.
+Archived clean finish requires \texttt{(processed \& 44) = 32}; identical output
+additionally requires \texttt{(processed \& 16) = 16}. We compare a missing-reason
+predicate and its zero-difference subset. We statically inspect three pinned notebook sources from distinct historical
+failure classes.
+
+\section{Results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/final-20261118-v2/task95-acceptances.pdf}
+\caption{Accepted Task 95 controls out of each labelled group. The two
+review-required cases have unresolved scientific labels.}
+\label{fig:decisions}
+\end{figure}
+
+\paragraph{Molecular controls.}
+The measured reference RMSD is 0.00051026~\AA, maximum atom error is
+0.00068840~\AA, and maximum pairwise-distance change is 0.00122918~\AA.
+The determinant is $1+1.55\times10^{-15}$ and the maximum defect in
+$R^\top R$ is $1.33\times10^{-15}$. Native \texttt{run\_and\_eval} and
+separated native evaluation agree on the trusted reference's hash and verdict.
+
+Both native and strict policies accept the two positives. Native evaluation
+rejects 14 of 17 authored negatives; strict v1 rejects all 17
+(Fig.~\ref{fig:decisions}). The first disagreement changes atom 1's name
+from O to XX while preserving its coordinates and the other fields. The
+instruction calls for transforming atomic positions and maintaining the PDB
+format. Identity preservation follows from treating it as a coordinate-only
+operation. The second replaces an existing connectivity record with two
+serial references absent from the coordinate records. The third fills all
+60 fixed coordinate triples with nonnumeric fields and appends the correct
+triples elsewhere. The native receipt records recovery of those values by an
+alternative parser. The declared coordinate columns are therefore unenforced.
+
+A nominal 0.5~\AA\ displacement on one atom yields RMSD 0.06461143~\AA,
+close to $0.5/\sqrt{60}$, while its maximum error is 0.50046283~\AA. Native
+evaluation also accepts a modified REMARK. Strict v1 rejects both under its
+numerical and record rules. The acceptable local error and scope of prose
+metadata preservation require domain review.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+Predictor & RMSE & MAE\\
+\midrule
+Training mean & 3.32 & 2.70\\
+Latitude regression & 2.97 & 2.34\\
+Universal kriging & 2.13 & 1.60\\
+\bottomrule
+\end{tabular}
+\caption{Pooled errors in input units on 493 held-out station predictions per
+method. Each station was held out exactly once across four geographic folds.}
+\label{tab:kriging}
+\end{table}
+
+\paragraph{Additional tasks.}
+Kriging lowers pooled RMSE by about 28\% relative to latitude regression
+(Table~\ref{tab:kriging}). In the southeast fold, its RMSE is higher (2.51
+versus 2.41). The full model produces a finite $92\times112$ grid with
+ascending latitude rows and longitude columns. A separate augmented
+kriging-weight calculation agrees with the regression-form predictor to
+$2.2\times10^{-14}$ input units at five grid points. The native Task 290
+evaluator, the image's GSTools configuration and the semantic correctness
+of required plots remain untested. Task 88 has 204 protein FASTA headers
+without explicit gene tags or isoform markers. Stripping accessions yields
+173 descriptions, including one shared by 27 records. Description collisions
+give no reliable basis for grouping those records into genes.
+
+\paragraph{Historical notebook executions.}
+The read-only analysis recovers 27,271 notebooks, 1,203 clean-finish flags
+and 879 identical-output flags among the clean finishes. The alternative
+selects 1,287 missing reasons and 947 of those with zero stored differences,
+including 84 and 68 timeout-marked records, respectively (Fig.~\ref{fig:zenodo}).
+An exploratory six-license selection totals 426 and includes 26 timeout
+records. Source inspection confirms syntax and dependency obstacles for
+notebook 18, missing inputs and hidden state for 1727, and compiled
+dependencies and expensive searches for 242. Notebook execution and recovery
+remain unmeasured.
+
+\clearpage
+\onecolumn
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.96\textwidth]{figures/pilot-20261118-v2/zenodo-counts.pdf}
+\caption{Historical notebook counts. The left panel uses a logarithmic count
+axis. Timeout-marked records account for the observed differences between
+the corresponding strict-flag and alternative missing-reason cohorts.}
+\label{fig:zenodo}
+\end{figure}
+
+\section{Discussion and conclusion}
+In this pilot, artifact-level checks catch defects that survive numerical
+scoring on the same frozen inputs. The Task 95 findings depend on a
+purposefully designed sample, a coordinate-only interpretation of the task
+and a versioned experimental policy. Independent domain review is pending.
+The input itself uses two decimals inside fixed-width coordinate fields.
+Three-decimal output formatting is a specific serialization choice and
+its generality deserves review. Task 290 shows the value of held-out
+observations and simple baselines, with uneven performance across geographic
+regions. Date, datum and units for the exact task files and redistribution
+permissions remain unresolved. The notebook analysis shows why archived output identity needs a completion
+criterion. Notebook source, runtime and scientific verification are distinct
+evidence requirements.
+
+A wider verifier study would freeze controls across multiple domains and obtain
+independent labels before evaluation. For the PDB task, reviewers should decide
+which non-coordinate fields may change and evaluate precision, per-atom limits,
+and meaningful alternative serializations. A blinded study additionally requires
+a rights-cleared input package, a fresh solver environment and a fixed
+model and harness. No blinded attempts inform the present findings.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{d3} H. N. Moussa et al. D3-Gym: Constructing Real-World Verifiable
+Environments for Data-Driven Discovery. EMNLP, 2026.
+\url{https://aclanthology.org/2026.emnlp-main.1501/}
+\bibitem{evalplus} J. Liu et al. Is Your Code Generated by ChatGPT Really Correct?
+Rigorous Evaluation of Large Language Models for Code Generation. 2023.
+\url{https://arxiv.org/abs/2305.01210}
+\bibitem{kohler} B. Kohler et al. Read the Paper, Write the Code: Agentic
+Reproduction of Social-Science Results. 2026. \url{https://arxiv.org/abs/2604.21965}
+\bibitem{samuel} S. Samuel and D. Mietchen. Computational reproducibility of
+Jupyter notebooks from biomedical publications. GigaScience, 2024.
+\url{https://doi.org/10.1093/gigascience/giad113}
+\bibitem{wwpdbcoord} Worldwide Protein Data Bank. Atomic Coordinate Entry
+Format v3.3, Coordinate Section.
+\url{https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html}
+\bibitem{wwpdbconect} Worldwide Protein Data Bank. Atomic Coordinate Entry
+Format v3.3, Connectivity Section.
+\url{https://www.wwpdb.org/documentation/file-format-content/format33/sect10.html}
+\bibitem{gstools} S. M\"uller et al. GSTools v1.3: A toolbox for geostatistical
+modelling in Python. Geoscientific Model Development, 2022.
+\url{https://doi.org/10.5194/gmd-15-3161-2022}
+\end{thebibliography}
+
+\section*{Ethical risks}
+A successful benchmark verdict can give researchers, students and downstream
+software users misplaced confidence in scientific artifacts. In a molecular
+workflow, changing an atom name or its connectivity can alter how later software
+interprets otherwise accurate coordinates. We assessed this risk with frozen
+controls on a real input. The native evaluator accepted three of 17 authored
+negatives, including an artifact with two unresolved connectivity references.
+These purposive probes establish that the failure can occur. They do not measure
+its prevalence or any downstream harm. Consequences depend on whether later
+steps check structure and whether the artifact informs further analysis. We
+record both numerical and structural checks, retain failed controls, state the
+denominators, and leave ambiguous metadata and tolerance decisions open to
+domain review. The stricter policy provides a concrete mitigation for this task.
+
+Benchmark creators and data contributors may also be affected if restricted
+scientific inputs are redistributed without permission or reference material
+reaches a solver. We checked provenance and file hashes, kept raw files outside
+the delivery package, and tracked code licenses and data rights independently.
+Frozen predictions were mounted read-only into bounded evaluator containers.
+The benchmark's original image contains private references, so our trusted
+curator controls run separately from any solver. Dataset permissions and a
+fresh, independently reviewed solver environment remain prerequisites for a
+blinded agent study. No benchmark result is presented as evidence of agent
+performance or as authorization to release the inputs.
+
+\appendix
+\section{AI-tool disclosure}
+Codex assisted with repository and source inspection, code and tests, trusted
+experiment orchestration, evidence analysis, figure generation and drafting.
+The curator session accessed evaluation metadata. It did not serve as a
+blinded solver or an independent human assessor. The experimental harness
+made no external model calls. The authors remain responsible for the
+manuscript, software, citations, findings and contribution statements.
+
+\section{Reproducibility}
+The delivery guide at \path{deliverables/final_2026/REPRODUCE.md} lists commands,
+software versions, pinned inputs and evidence receipts. The Task 95 review
+receipt and matrix are under \path{reports/task95-20261118/}. The historical
+native scoring and independent strict v1 comparison are linked by frozen hashes.
+Task 290 uses NumPy and SciPy for the separate numeric experiment. Core
+project code uses the Python standard library. The real SQLite file and
+meteorological prediction fields remain in private local storage. Failed
+historical attempts and the source-byte gap for the first inspection script
+are recorded in the evidence manifest.
+\end{document}

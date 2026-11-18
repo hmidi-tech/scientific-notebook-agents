@@ -1,0 +1,198 @@
+{
+  "created_utc": "2026-11-18T10:29:07.917672+00:00",
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "script_sha256": "2260a298a30a06cb97d7f1d9928c8745fa4b0ddb115bc0b0b984169c8881cc2f",
+  "authorization": "User approved both immutable downloads for stopped inspection only",
+  "tasks": [
+    {
+      "task_id": "task_88",
+      "evidence_type": "STATIC_SOURCE_INSPECTION",
+      "image": "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+      "local_image_bytes": 641180818,
+      "files": {
+        "Mycoplasma_hyopneumoniae_small.faa": {
+          "source_path": "/task/benchmark/datasets/OrthoFinder/tests/ArgumentCombinations/FileStore/Mycoplasma/Mycoplasma_hyopneumoniae_small.faa",
+          "local_path": ".local/task95-session/image88-v1/Mycoplasma_hyopneumoniae_small.faa",
+          "bytes": 87623,
+          "sha256": "9c423fd5c065dc5b70f1e272642ab1e891e1ecfb106894943c711f401a72b578",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "task_instruction.txt": {
+          "source_path": "/task/task_instruction.txt",
+          "local_path": ".local/task95-session/image88-v1/task_instruction.txt",
+          "bytes": 761,
+          "sha256": "61312a21fd5e1ef99e21a41cfe19f1190b55addbc30e548e9e0027537437c225",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "entrypoint.sh": {
+          "source_path": "/task/entrypoint.sh",
+          "local_path": ".local/task95-session/image88-v1/entrypoint.sh",
+          "bytes": 2283,
+          "sha256": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "eval_script.py": {
+          "source_path": "/task/eval_script.py",
+          "local_path": ".local/task95-session/image88-v1/eval_script.py",
+          "bytes": 7801,
+          "sha256": "f8a486be3f4ba0193d85ee7171b0e70d0a152192ae45d734133d9ebf83de3be7",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "requirements.txt": {
+          "source_path": "/task/requirements.txt",
+          "local_path": ".local/task95-session/image88-v1/requirements.txt",
+          "bytes": 1,
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        }
+      },
+      "evaluator_byte_match": true,
+      "evaluator_ast_match": true,
+      "instruction_byte_match": true,
+      "native_execution": "NOT_RUN",
+      "human_review": "NOT_RUN",
+      "data_rights": "UNKNOWN",
+      "image_container_started": false,
+      "input_validation": {
+        "records": 204,
+        "unique_full_headers": 204,
+        "empty_sequences": 0,
+        "sequence_length_min": 37,
+        "sequence_length_max": 1566,
+        "ensembl_gene_tag_records": 0,
+        "isoform_marker_records": 0,
+        "nonstandard_amino_acid_characters": []
+      },
+      "limitation": "One identified input; gene grouping, inventory completeness and biological adequacy need review. No native control executed."
+    },
+    {
+      "task_id": "task_290",
+      "evidence_type": "STATIC_SOURCE_INSPECTION",
+      "image": "hananemoussa/d3-gym@sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+      "local_image_bytes": 1019849243,
+      "files": {
+        "de_borders.txt": {
+          "source_path": "/task/benchmark/datasets/GSTools/examples/08_geo_coordinates/de_borders.txt",
+          "local_path": ".local/task95-session/image290-v1/de_borders.txt",
+          "bytes": 24600,
+          "sha256": "c18b24a165bfcfebf5104f0bbf593714950acfcbf5a0f8370d28fd9b500f17ed",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "temp_obs.txt": {
+          "source_path": "/task/benchmark/datasets/GSTools/examples/08_geo_coordinates/temp_obs.txt",
+          "local_path": ".local/task95-session/image290-v1/temp_obs.txt",
+          "bytes": 49321,
+          "sha256": "7f5d21e4b9cd1dd192f9d44119a10dafdd52e7a11c1f6fa7c521ecb76746c179",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "task_instruction.txt": {
+          "source_path": "/task/task_instruction.txt",
+          "local_path": ".local/task95-session/image290-v1/task_instruction.txt",
+          "bytes": 1208,
+          "sha256": "cb1868f04aee32a92629741c1ae337b9a8d332efb8792fc9a871c2c1f2dc3b89",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "entrypoint.sh": {
+          "source_path": "/task/entrypoint.sh",
+          "local_path": ".local/task95-session/image290-v1/entrypoint.sh",
+          "bytes": 2283,
+          "sha256": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "eval_script.py": {
+          "source_path": "/task/eval_script.py",
+          "local_path": ".local/task95-session/image290-v1/eval_script.py",
+          "bytes": 8390,
+          "sha256": "436e73c37d77784bf2042a6476e7c1220d49d821093ad798c9dcf83523e00ad2",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        },
+        "requirements.txt": {
+          "source_path": "/task/requirements.txt",
+          "local_path": ".local/task95-session/image290-v1/requirements.txt",
+          "bytes": 32,
+          "sha256": "5311428110eaa7df269a5f101e35ea5a8d877127591d49012e64b8fbbb572e6e",
+          "source_snapshot_comparison": null,
+          "data_rights_independently_verified": false,
+          "redistribution": "BLOCKED_FOR_RIGHTS",
+          "method": "docker cp; container never started"
+        }
+      },
+      "evaluator_byte_match": true,
+      "evaluator_ast_match": true,
+      "instruction_byte_match": true,
+      "native_execution": "NOT_RUN",
+      "human_review": "NOT_RUN",
+      "data_rights": "UNKNOWN",
+      "image_container_started": false,
+      "input_validation": {
+        "de_borders.txt": {
+          "shape": [
+            492,
+            2
+          ],
+          "all_rows_expected_width": true,
+          "finite": true,
+          "column_minima": [
+            5.857519531250006,
+            47.27880859375
+          ],
+          "column_maxima": [
+            15.0166015625,
+            54.90341796875
+          ]
+        },
+        "temp_obs.txt": {
+          "shape": [
+            493,
+            4
+          ],
+          "all_rows_expected_width": true,
+          "finite": true,
+          "column_minima": [
+            44.0,
+            47.3984,
+            6.0244,
+            2.8
+          ],
+          "column_maxima": [
+            15555.0,
+            55.011,
+            14.9506,
+            22.5
+          ]
+        }
+      },
+      "limitation": "Observation header labels id, lat, lon, temp; border order inferred lon/lat from ranges. Date, temperature units, datum, rights and native grid behavior remain unvalidated."
+    }
+  ]
+}

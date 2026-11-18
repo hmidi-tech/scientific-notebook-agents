@@ -1,0 +1,21 @@
+{
+  "evidence_label": "REAL_DATA_ACQUISITION",
+  "started_utc": "2026-11-17T23:26:23.921523+00:00",
+  "elapsed_seconds": 3.612,
+  "archive_member_count": 634,
+  "command": [
+    "/home/amine/miniforge3/envs/ml26/bin/python",
+    "scripts/zenodo.py",
+    "extract",
+    "data/raw/computational-reproducibility-pmc.zip",
+    "--member",
+    "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/db.sqlite",
+    "--output",
+    "data/raw/db.sqlite",
+    "--max-bytes",
+    "1600000000"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"member\": \"computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/db.sqlite\",\n  \"size\": 1492819968,\n  \"sha256\": \"069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e\"\n}\n",
+  "stderr": ""
+}
