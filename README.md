@@ -10,7 +10,14 @@ weakening scientific correctness.
 **Supervisor:** Antonio Lopardo, University of Basel. The precise hosting lab is
 awaiting confirmation. Submission target: **17 December 2026**.
 
-## Research tracks
+## Original research objective
+
+The project follows Antonio Lopardo's Project 2 brief: turn openly licensed,
+already-executed scientific notebooks into reproducible coding tasks, keep
+reference implementations and results private, and evaluate open-weight language
+models through bounded, independently verified runs.
+
+The implemented research tracks are:
 
 - **Track A — D3-Gym:** reproduce a small number of tasks and investigate the task
   creation workflow. Solvers receive instructions, datasets and previews only;
@@ -19,22 +26,35 @@ awaiting confirmation. Submission target: **17 December 2026**.
   funnel definitions, and evaluate historical environments, code-cell recovery
   and justified numerical tolerances on an approved sample.
 
-**Current evidence:** 145 tests passing and 2 optional integrations skipped at the
-last validation; both demonstrations are **SYNTHETIC engineering checks**. No real
-D3 task, Codex-agent experiment, Zenodo database analysis or notebook recovery has
-been completed. See [status](docs/STATUS.md) and the [experiment log](docs/EXPERIMENT_LOG.md).
+**Current evidence:** task_95 has a verified local image, matching input hashes,
+an independently checked 60-atom reference and 21 real native evaluator controls.
+The native evaluator accepted three authored contract violations (atom identity,
+connectivity and malformed PDB columns). Trusted run_and_eval and sealed eval agree
+on the output hash/verdict. Tasks 88 and 290 were approved, downloaded and inspected
+without starting their images. No agent/model attempt was run.
 
-## Safe local setup
+The Zenodo database recheck confirms 27,271 → 1,203 → 879 by historical flags.
+An alternative 1,287 → 947 includes timeout records; the six-license 426 selection
+remains exploratory. Three notebook sources were inspected at archived commits;
+notebook execution/recovery remains NOT_RUN.
 
-Use Python **3.12 or later**, Git, Bash, pytest and Ruff. The observed environment is Conda
-`ml26` with Python 3.12.14; versions are recorded in [environment notes](docs/ENVIRONMENT.md).
-Runtime modules use the Python standard library. Existing scripts and pytest
-resolve `src/` directly; no package installation is required.
+Start with [status](docs/STATUS.md), [blockers](docs/BLOCKERS.md),
+[experiment log](docs/EXPERIMENT_LOG.md), [data provenance](docs/DATA_PROVENANCE.md),
+and [contribution standards](CONTRIBUTING.md).
+Additional scientific reports and team guides are included in later review
+commits; they are not prerequisites for the offline quickstart.
+The benchmark still needs scientific review, data rights and a gold-free solver
+boundary. Earlier SYNTHETIC demonstrations and receipts remain unchanged.
 
-From an existing checkout:
+## Installation and offline quickstart
+
+Use Python **3.12 or later**. A fresh environment should install the package and
+development tools through the project metadata:
 
 ```bash
-conda activate ml26
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev,figures,notebooks]"
 python scripts/preflight.py
 python -m pytest -q
 ruff check src tests scripts experiments/synthetic_solution
@@ -42,9 +62,16 @@ ruff format --check src tests scripts experiments/synthetic_solution
 bash scripts/reproduce_local.sh
 ```
 
-Do not create or upgrade `ml26` to follow these commands. If prerequisites are
-missing, agree on an isolated project environment before installing anything.
-The offline reproducer does not download data, pull images or call models.
+The existing shared `ml26` environment remains usable; it does not need to be
+upgraded. The offline reproducer does not download data, pull images or call
+models. It writes fresh timestamped receipts under `reports/local-runs/`.
+
+After editable installation, verify the package CLI:
+
+```bash
+sna --help
+sna demo
+```
 
 ## Demonstrations and readiness checks
 
@@ -64,8 +91,10 @@ evaluator in separate processes, freezes outputs and simulates Docker cleanup.
 It does **not** establish an OS read boundary or validate a real Docker image.
 
 The dry-run solution is not a solution to D3 `task_1`; the smoke script never
-starts a container. With the real database absent, `corpus_readiness.py` returns
-**exit 2, `BLOCKED/MISSING_DATABASE`**, which is an expected diagnostic.
+starts a container. The approved local database is now available; add `--profile`
+to `corpus_readiness.py` for integrity and table counts. On a checkout without the
+ignored database, it returns **exit 2, `BLOCKED/MISSING_DATABASE`**.
+See [data access and reproducible SQL](docs/DATA_ACCESS.md).
 
 ## Repository structure
 
@@ -94,14 +123,14 @@ planner requires the audited files under `external/D3-Gym/`.
 Real runs require approved data and licenses, pinned images/environments, a
 fresh isolated solver session, and explicit task/model/time/call/spending limits.
 Freeze and hash the solution and predictions before independent evaluation.
-The private evaluator is implemented and tested through simulation; the real
-agent runner and its model transport remain incomplete. Docker and Claude CLI
-are absent in the observed environment; Codex CLI presence is not proof of an
+The private evaluator now has real task_95 evidence; the real agent runner and
+its model transport remain incomplete. Docker is available and the task_95 evaluator is tested with trusted controls.
+Claude CLI was previously absent; Codex CLI presence is not proof of an
 authorized or authenticated model run.
 
-The implemented separate evaluation path uses D3's documented `eval` mode on
-precomputed predictions. This differs from Antonio's requested `run_and_eval`
-procedure and requires agreement. A zero process exit code is never a benchmark
+The separate evaluation path uses `eval` on frozen predictions. A trusted
+reference also passed native `run_and_eval` with an identical output hash.
+This does not authorize executing an untrusted solver in the gold-bearing image. A zero process exit code is never a benchmark
 pass; an unverified verdict format remains unscored. Real corpus SQL is not
 invented: it must follow actual schema inspection and match the database/schema
 hashes and a versioned definition. Antonio's funnel and published counts remain
@@ -124,10 +153,13 @@ are excluded from Git. Never execute unknown notebooks in `ml26`, expose gold to
 a solver, or publish without approval. See [data provenance](docs/DATA_PROVENANCE.md).
 All project artifacts are written in English. Use `feature/<topic>` branches,
 small commits and peer-reviewed pull requests into `main`; see
-[contribution standards](CONTRIBUTING.md). The repository is currently local,
-with no commit or remote. The [publishing checklist](docs/PUBLISHING_CHECKLIST.md)
-and [explicit initial-commit list](docs/INITIAL_COMMIT_FILES.txt) are for manual
-review; no publishing step has been executed.
+[contribution standards](CONTRIBUTING.md). The checkout was clean at commit
+97ec586 on main tracking origin/main at the start
+of this session. Pilot work is uncommitted on feature/scientific-task-benchmark-pilot;
+no remote changes or synchronization were performed here. The
+[publishing checklist](docs/PUBLISHING_CHECKLIST.md)
+and [explicit initial-commit list](docs/INITIAL_COMMIT_FILES.txt) are historical/manual
+review material, not authorization for a new publishing action.
 
 ## Scientific references
 

@@ -22,7 +22,7 @@ def test_local_docker_readiness():
 
 @pytest.mark.skipif(
     os.environ.get("SNA_CHECK_REAL_DB") != "1",
-    reason="Opt-in: approved real db.sqlite absent; SNA_CHECK_REAL_DB=1",
+    reason="Opt-in: verified real db.sqlite and SNA_CHECK_REAL_DB=1 required",
 )
 def test_real_database_introspection():
     result = inspect_schema(PROJECT_ROOT / "data/raw/db.sqlite")

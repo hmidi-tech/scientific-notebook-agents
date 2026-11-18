@@ -28,6 +28,16 @@ htmlcov/
 .local/
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
+.eggs/
+.mypy_cache/
+.DS_Store
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
 # Restricted/large artifacts and unreviewed model logs
 data/raw/**
 data/processed/**
@@ -58,9 +68,12 @@ model_outputs/
 evaluation_logs/
 # Regenerable host-specific diagnostics and command plans
 reports/*.local.json
+**/*.local.json
 reports/d3_dry_run.json
 reports/workflow_plan.synthetic.json
 reports/corpus_readiness.json
+reports/local-runs/**/preflight.local.json
+reports/local-runs/**
 *:Zone.Identifier
 *:Zone.Identifier:*
 *.Zone.Identifier

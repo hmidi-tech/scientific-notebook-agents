@@ -7,6 +7,14 @@ confirms the hosting lab. The conversational language of the owner may be French
 
 ## Lightweight workflow
 
+For a fresh development environment, install the package locally without
+automatically resolving network dependencies:
+
+```bash
+python -m pip install -e ".[dev]"
+```
+When the full figure stack is needed, also install `.[figures]`.
+
 1. Treat `main` as the protected integration branch. Work on `feature/<topic>`;
    keep one reviewable purpose per branch and small, descriptive commits.
 2. Read `AGENTS.md` and current status; inspect existing changes before editing.
@@ -29,11 +37,11 @@ confirms the hosting lab. The conversational language of the owner may be French
    changes bypassing review; the first repository bootstrap is a manual exception.
 
 Server-side branch protection is **not configured** in the local repository.
-After the initial approved push, an administrator must configure it where the
-hosting account supports private-repository protection. Until verified, describe
-this as a team policy, not an enforced GitHub rule. Do not change visibility or
-buy a plan automatically. See the [manual checklist](docs/PUBLISHING_CHECKLIST.md).
-No cloud CI workflow or required check name is claimed to exist.
+An offline CI workflow now exists at `.github/workflows/ci.yml`, but no GitHub
+run has been observed here. After the initial approved push, an administrator
+must configure branch protection and required checks where the hosting account
+supports it. Do not change visibility or buy a plan automatically. See the
+[manual checklist](docs/PUBLISHING_CHECKLIST.md).
 
 ## Experiments and evidence
 
