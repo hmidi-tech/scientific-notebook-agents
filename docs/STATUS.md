@@ -1,8 +1,9 @@
-# Verified project status — 17 November 2026
+# Verified project status — 19 November 2026
 
-**Latest validated baseline: 145 tests passed, 2 optional integrations skipped;
-Ruff passed. The frozen-submission / independent-evaluation lifecycle is
-TESTED_SYNTHETIC. No real scientific experiment has been completed.**
+**Latest full offline baseline (17 November): 145 tests passed, 2 optional
+integrations skipped; Ruff passed. Task 389 completed the real D3-Gym
+task-creation workflow on 19 November. No solver benchmark score has been
+measured.**
 
 | Milestone | Status | Evidence / next action |
 |---|---|---|
@@ -10,7 +11,7 @@ TESTED_SYNTHETIC. No real scientific experiment has been completed.**
 | D3 manifest/public export | IMPLEMENTED, TESTED_SYNTHETIC | References excluded; separate solver-image plan; actual OS boundary NOT_RUN |
 | Private D3 evaluation | IMPLEMENTED, TESTED_SYNTHETIC | Frozen hashes, separate process, logs, labelled cleanup on timeout; real Docker BLOCKED |
 | Real agent launcher | BLOCKED, NOT_RUN | OCI/Codex plans only; isolated model transport/session not implemented |
-| Real task-creation workflow | BLOCKED, NOT_RUN | matched_tasks, engine and environment absent; no production engine substitution |
+| Real task-creation workflow | TESTED_REAL task_389; other candidates NOT_RUN | Stages 1–4 completed with Codex CLI; Stage 2 gold SHA-256 `60f8affa…69cc31ea`; generated evaluator accepted gold and rejected one SYNTHETIC wrong CSV in Docker. See TRACK_A2_REAL_TASK_PLAN.md; task_207/task_525 NOT_RUN |
 | SQLite introspection/funnel engine | IMPLEMENTED, TESTED_SYNTHETIC | Observed schema fingerprint, versioned database/definitions, explicit duplicates/denominators |
 | Real Zenodo schema and SQL | BLOCKED, NOT_RUN | Database absent; no actual schema/SQL invented; corpus_readiness.json records the blocker |
 | Real notebook recovery | BLOCKED, NOT_RUN | Static/numeric tools tested; historical environments and human-reviewed sample missing |
@@ -21,11 +22,10 @@ Observed environment: Python 3.12.14, Conda 26.9.4, unchanged ml26; see
 `ENVIRONMENT.md`. The real Codex backend refuses to launch until read isolation
 and experiment approval are established.
 
-Git: initialized on main, no commit or remote. Author identity is now detected
-by preflight; it was absent at the initial diagnostic and was not changed by
-the coding agent during this preparation. Files remain untracked/uncommitted. An empty git diff
-reflects the absence of tracked files, not a clean worktree. Nothing has been
-staged, synchronized to GitHub or shared by invitation.
+Git: the parent repository is on `main` at commit `97ec586` and has an `origin`
+remote. The D3-Gym Codex changes are carried in
+`patches/d3_gym/codex_cli_workflow.patch`; the external checkout is ignored.
+No files were staged, committed or pushed in this patch-preparation turn.
 
 Evidence: `reports/synthetic_demo.json`, `reports/d3_lifecycle.synthetic.json`,
 `reports/reproducibility.json` and metadata receipts under `docs/sources/`.
