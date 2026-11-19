@@ -1,0 +1,342 @@
+diff --git a/workflow/engine/base_engine.py b/workflow/engine/base_engine.py
+index ba8e526..ac80bba 100644
+--- a/workflow/engine/base_engine.py
++++ b/workflow/engine/base_engine.py
+@@ -5,6 +5,7 @@ Supported backends:
+   - Azure OpenAI   : model names starting with "azure_"
+   - OpenAI         : model names starting with "gpt" or "o1"
+   - vLLM           : model names starting with "vllm_"
++  - Codex CLI      : model names starting with "codex_cli"
+   - AWS Bedrock    : everything else (default)
+ """
+ 
+@@ -15,8 +16,13 @@ class LLMEngine:
+         self.llm_engine_name = llm_engine_name
+         self.engine = None
+         self.port = port
++        self._is_bedrock = False
+ 
+-        if llm_engine_name.startswith("azure_"):
++        if llm_engine_name.startswith("codex_cli"):
++            from engine.codex_cli_engine import CodexCliEngine
++            self.engine = CodexCliEngine()
++
++        elif llm_engine_name.startswith("azure_"):
+             from engine.azure_engine import AzureEngine
+             self.engine = AzureEngine(
+                 llm_engine_name.split("azure_", 1)[-1],
+@@ -33,11 +39,11 @@ class LLMEngine:
+         else:
+             from engine.bedrock_engine import BedrockEngine
+             self.engine = BedrockEngine(llm_engine_name)
++            self._is_bedrock = True
+ 
+     def respond(self, user_input, temperature, top_p=None, max_tokens=None):
+         if max_tokens is None:
+-            from engine.bedrock_engine import BedrockEngine
+-            max_tokens = 8000 if isinstance(self.engine, BedrockEngine) else 4000
++            max_tokens = 8000 if self._is_bedrock else 4000
+         return self.engine.respond(user_input, temperature, top_p, max_tokens)
+ 
+     def respond_with_thinking(self, user_input, max_tokens=16000,
+diff --git a/workflow/filter_tasks.py b/workflow/filter_tasks.py
+index cab9c8d..ba21284 100644
+--- a/workflow/filter_tasks.py
++++ b/workflow/filter_tasks.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Validate tasks for real data and generate dataset previews via Claude Code headless."""
++"""Validate tasks for real data and generate dataset previews via a CLI agent."""
+ 
+ import argparse
+ import json
+@@ -95,6 +95,22 @@ def call_claude_headless(prompt: str, cwd: str, timeout: int = 300) -> str:
+     return proc.stdout.decode("utf-8", errors="ignore")
+ 
+ 
++def call_codex_headless(prompt: str, cwd: str, timeout: int = 300) -> str:
++    from engine.codex_cli_engine import CodexCliEngine
++
++    try:
++        response, _, _, _ = CodexCliEngine().respond(
++            prompt, cwd=cwd, sandbox="workspace-write", timeout=timeout,
++        )
++        return response
++    except subprocess.TimeoutExpired:
++        return f"[codex-exception] Timeout after {timeout}s"
++    except subprocess.CalledProcessError as e:
++        return f"[codex-error] rc={e.returncode}"
++    except OSError as e:
++        return f"[codex-exception] {e}"
++
++
+ def parse_filter_response(response: str) -> dict:
+     result = {"dummy_data": None, "has_mock": None, "valid": None, "response": ""}
+     for line in response.split("\n"):
+@@ -115,14 +131,19 @@ def parse_filter_response(response: str) -> dict:
+     return result
+ 
+ 
+-def process_task(task_path: Path, output_path: Path) -> dict:
++def process_task(task_path: Path, output_path: Path, backend: str = "claude_cli") -> dict:
+     task_name = task_path.name
+     info = {"task": task_name, "valid": False, "error": None}
+ 
+     logging.info(f"[{task_name}] Filtering...")
+-    raw = call_claude_headless(FILTER_PROMPT_TEMPLATE, cwd=str(task_path))
+-
+-    if raw.startswith("[claude-error]") or raw.startswith("[claude-exception]"):
++    if backend == "claude_cli":
++        raw = call_claude_headless(FILTER_PROMPT_TEMPLATE, cwd=str(task_path))
++    elif backend == "codex_cli":
++        raw = call_codex_headless(FILTER_PROMPT_TEMPLATE, cwd=str(task_path))
++    else:
++        raise ValueError(f"Unsupported filter backend: {backend}")
++
++    if raw.startswith(("[claude-error]", "[claude-exception]", "[codex-error]", "[codex-exception]")):
+         info["error"] = f"Filter agent error: {raw[:300]}"
+         logging.error(f"[{task_name}] {info['error']}")
+         return info
+@@ -157,6 +178,8 @@ def main():
+                         help="Output directory for valid tasks with previews")
+     parser.add_argument("--max-workers", type=int, default=16,
+                         help="Parallel workers (default: 16)")
++    parser.add_argument("--backend", choices=("claude_cli", "codex_cli"),
++                        default="claude_cli", help="CLI filter backend (default: claude_cli)")
+     args = parser.parse_args()
+ 
+     input_path = Path(args.input_dir).resolve()
+@@ -185,7 +208,7 @@ def main():
+ 
+     with ThreadPoolExecutor(max_workers=args.max_workers) as pool:
+         futures = {
+-            pool.submit(process_task, tf, output_path): tf
++            pool.submit(process_task, tf, output_path, args.backend): tf
+             for tf in task_folders
+         }
+         done = 0
+diff --git a/workflow/judge_results.py b/workflow/judge_results.py
+index d2c6d32..3e4eccd 100644
+--- a/workflow/judge_results.py
++++ b/workflow/judge_results.py
+@@ -20,10 +20,12 @@ _cost_tracker: CostTracker = None
+ 
+ def collect_dataset_previews(task_dir: Path):
+     previews = []
+-    for fp in sorted(task_dir.glob("*.txt")):
++    preview_files = list(task_dir.glob("*.txt"))
++    preview_files.extend((task_dir / "dataset_previews").glob("*.preview.txt"))
++    for fp in sorted(preview_files):
+         if fp.name == "task_instruction.txt":
+             continue
+-        previews.append({"name": fp.name, "data": load_text(fp)})
++        previews.append({"name": str(fp.relative_to(task_dir)), "data": load_text(fp)})
+     return previews
+ 
+ 
+@@ -152,7 +154,8 @@ def parse_judge_response(raw: str):
+ def evaluate_task(task_dir: Path, engine: LLMEngine) -> dict:
+     task_name = task_dir.name
+     pred_dir = task_dir / "pred_results"
+-    result = {"task": task_name, "valid": False, "reason": "", "confidence": 0.0}
++    result = {"task": task_name, "valid": False, "reason": "", "confidence": 0.0,
++              "raw_response": None}
+ 
+     if not pred_dir.exists():
+         result["reason"] = "pred_results/ missing"
+@@ -168,6 +171,7 @@ def evaluate_task(task_dir: Path, engine: LLMEngine) -> dict:
+ 
+         messages = build_messages(task_name, instruction, previews, gold_infos)
+         raw, ptok, ctok, _ = engine.respond(messages, temperature=0.1, top_p=0.9)
++        result["raw_response"] = raw
+         _cost_tracker.track(ptok, ctok, task_name)
+ 
+         valid, reason, conf = parse_judge_response(raw or "EMPTY_RESPONSE")
+@@ -193,6 +197,8 @@ def main():
+     input_root = Path(args.input_dir).resolve()
+     output_root = Path(args.output_dir).resolve()
+     output_root.mkdir(parents=True, exist_ok=True)
++    logs_dir = output_root / "logs"
++    logs_dir.mkdir(exist_ok=True)
+ 
+     global _cost_tracker
+     _cost_tracker = CostTracker(
+@@ -216,6 +222,9 @@ def main():
+             done += 1
+             try:
+                 res = fut.result()
++                (logs_dir / f"{res['task']}_judge.json").write_text(
++                    json.dumps(res, indent=2) + "\n", encoding="utf-8"
++                )
+                 status = "PASS" if res["valid"] else "FAIL"
+                 print(f"[{done}/{len(task_dirs)}] {res['task']}: {status} "
+                       f"(conf={res['confidence']:.2f}) - {res['reason'][:120]}")
+diff --git a/workflow/run_d3_creation_workflow.py b/workflow/run_d3_creation_workflow.py
+index a6468b8..e3a1b3c 100644
+--- a/workflow/run_d3_creation_workflow.py
++++ b/workflow/run_d3_creation_workflow.py
+@@ -51,6 +51,8 @@ def main():
+ 
+     p.add_argument("--filter-workers", type=int, default=16,
+                    help="Parallel workers for Step 1 (default: 16)")
++    p.add_argument("--filter-backend", choices=["claude_cli", "codex_cli"],
++                   default="claude_cli", help="CLI backend for Step 1")
+ 
+     p.add_argument("--exec-workers", type=int, default=8,
+                    help="Parallel workers for Step 2 (default: 8)")
+@@ -93,6 +95,7 @@ def main():
+             "--input-dir", str(Path(args.input_dir).resolve()),
+             "--output-dir", str(step1_out),
+             "--max-workers", str(args.filter_workers),
++            "--backend", args.filter_backend,
+         ]
+         steps.append(("Step 1: Filter & Preview", cmd))
+ 
+diff --git a/workflow/utils/cost_tracking.py b/workflow/utils/cost_tracking.py
+index af5059d..4ebb535 100644
+--- a/workflow/utils/cost_tracking.py
++++ b/workflow/utils/cost_tracking.py
+@@ -25,8 +25,18 @@ class CostTracker:
+             self._cost_info = None
+             logger.warning(f"Model '{model_name}' not in litellm model_cost.")
+ 
+-    def track(self, prompt_tokens: int, completion_tokens: int,
+-              task_name: str = None) -> float:
++    def track(self, prompt_tokens: int | None, completion_tokens: int | None,
++              task_name: str = None) -> float | None:
++        if prompt_tokens is None or completion_tokens is None:
++            with self._lock:
++                self._details.append({
++                    "task": task_name,
++                    "prompt_tokens": prompt_tokens,
++                    "completion_tokens": completion_tokens,
++                    "cost": None,
++                    "timestamp": datetime.now().isoformat(),
++                })
++            return None
+         if self._cost_info is None:
+             return 0.0
+         cost = (
+@@ -48,20 +58,21 @@ class CostTracker:
+         logs_dir = output_path / "logs"
+         logs_dir.mkdir(parents=True, exist_ok=True)
+         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
++        usage_unknown = any(
++            d["prompt_tokens"] is None or d["completion_tokens"] is None
++            for d in self._details
++        )
+         report = {
+             "step": self.step_name,
+             "litellm_model_name": self.litellm_model_name,
+-            "total_cost_usd": self._total_cost,
++            "total_cost_usd": None if usage_unknown else self._total_cost,
+             "total_calls": len(self._details),
+-            "total_prompt_tokens": sum(d["prompt_tokens"] for d in self._details),
+-            "total_completion_tokens": sum(d["completion_tokens"] for d in self._details),
++            "total_prompt_tokens": None if usage_unknown else sum(d["prompt_tokens"] for d in self._details),
++            "total_completion_tokens": None if usage_unknown else sum(d["completion_tokens"] for d in self._details),
+             "timestamp": datetime.now().isoformat(),
+             "details": self._details,
+         }
+         cost_file = logs_dir / f"cost_{ts}.json"
+         with open(cost_file, "w") as f:
+             json.dump(report, f, indent=2)
+-        logger.info(
+-            f"Cost report: {cost_file}  "
+-            f"(${self._total_cost:.6f} for {len(self._details)} calls)"
+-        )
++        logger.info("Cost report: %s (%s calls)", cost_file, len(self._details))
+diff --git a/workflow/utils/file_utils.py b/workflow/utils/file_utils.py
+index e42e489..a132246 100644
+--- a/workflow/utils/file_utils.py
++++ b/workflow/utils/file_utils.py
+@@ -35,12 +35,15 @@ def load_text(path: Path, max_chars: int = MAX_TEXT_CHARS) -> str:
+ 
+ def get_preview_files_content(task_folder: Path) -> str:
+     parts = []
+-    for fp in sorted(task_folder.iterdir()):
+-        if fp.name.endswith("_preview.txt"):
+-            try:
+-                parts.append(f"\n--- {fp.name} ---\n{fp.read_text(encoding='utf-8')}\n")
+-            except Exception as e:
+-                parts.append(f"\n--- {fp.name} (Error: {e}) ---\n")
++    preview_files = [fp for fp in task_folder.iterdir()
++                     if fp.is_file() and fp.name.endswith("_preview.txt")]
++    preview_files.extend((task_folder / "dataset_previews").glob("*.preview.txt"))
++    for fp in sorted(preview_files):
++        name = fp.relative_to(task_folder)
++        try:
++            parts.append(f"\n--- {name} ---\n{fp.read_text(encoding='utf-8')}\n")
++        except Exception as e:
++            parts.append(f"\n--- {name} (Error: {e}) ---\n")
+     return "".join(parts)
+ 
+ 
+diff --git a/workflow/engine/codex_cli_engine.py b/workflow/engine/codex_cli_engine.py
+new file mode 100644
+index 0000000..407876f
+--- /dev/null
++++ b/workflow/engine/codex_cli_engine.py
+@@ -0,0 +1,62 @@
++"""Codex CLI backend for D3-Gym."""
++
++import subprocess
++
++
++class CodexCliEngine:
++    def __init__(self, model=None):
++        self.model = model
++
++    def respond(
++        self,
++        user_input,
++        temperature=0.7,
++        top_p=None,
++        max_tokens=4096,
++        *,
++        cwd=None,
++        sandbox="read-only",
++        timeout=300,
++    ):
++        if sandbox not in ("read-only", "workspace-write"):
++            raise ValueError(f"Unsupported Codex sandbox: {sandbox}")
++        # The API backends receive a list of chat messages.
++        if isinstance(user_input, list):
++            parts = []
++            for msg in user_input:
++                content = msg["content"]
++                if isinstance(content, list):
++                    if any(block.get("type") != "text" for block in content):
++                        raise ValueError("Codex CLI adapter supports text message blocks only")
++                    content = "\n".join(block["text"] for block in content)
++                parts.append(f"{msg['role']}:\n{content}")
++            prompt = "\n\n".join(parts)
++        else:
++            prompt = str(user_input)
++
++        command = ["codex", "exec", "--skip-git-repo-check", "--sandbox", sandbox, "--ephemeral"]
++
++        if self.model:
++            command.extend(["--model", self.model])
++
++        command.append(prompt)
++
++        result = subprocess.run(
++            command,
++            capture_output=True,
++            text=True,
++            timeout=timeout,
++            cwd=cwd,
++        )
++        if result.returncode != 0:
++            detail = (result.stderr or result.stdout).strip()
++            raise RuntimeError(
++                f"codex exec exited {result.returncode}: {detail[-2000:]}"
++            )
++
++        return (
++            result.stdout.strip(),
++            None,  # Token usage unavailable in this adapter
++            None,
++            None,  # CLI finish reason unavailable
++        )

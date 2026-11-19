@@ -19,6 +19,10 @@ def test_sensitive_and_generated_paths_remain_ignored():
         ".local/d3-lifecycle/receipt.json",
         "external/D3-Gym/README.md",
         "experiments/runs/evaluation.json",
+        "experiments/task_95/solver/benchmark/datasets/input.pdb",
+        "experiments/task_95/solver/task_instruction.txt",
+        "experiments/task_290/solver/input_preview.txt",
+        "experiments/task_290/solver/pred_results/prediction.csv",
         "db.sqlite-wal",
     ]
     git = shutil.which("git")

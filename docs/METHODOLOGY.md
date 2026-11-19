@@ -1,30 +1,45 @@
 # Scientific methodology
 
-## Evidence classes
+| Evidence | What the record supports |
+|---|---|
+| `SYNTHETIC` | A known fixture or perturbation tests specified behavior. A synthetic control can use real input bytes and still measure only that control. |
+| `STATIC_SOURCE_INSPECTION` / `STATIC_ARTIFACT_INSPECTION` | Reviewed source or artifact bytes, their structure and hashes, and comparisons warranted by those observations. |
+| `REAL_METADATA_ANALYSIS` | Measured archived records under a versioned definition. |
+| `TESTED_REAL` | An executable check with real inputs, bounded to the recorded method and environment. |
+| `CONTRIBUTOR_REPORTED` | A historical run described by a contributor, with access to raw receipts recorded explicitly. |
+| `NOT_RUN` | No run of the specified experiment is recorded. Unknown metrics are `null`. |
 
-- `SYNTHETIC`: authored offline fixture or deterministic control.
-- `STATIC_SOURCE_INSPECTION`: source text, metadata or archive inspection.
-- `REAL_METADATA_ANALYSIS`: measured metadata or read-only database records.
-- `TESTED_REAL`: executable real-input analysis without a model or solver.
-- `NOT_RUN`: no experiment was attempted.
+## D3-Gym tasks
 
-These classes must not be promoted by implication.
+Record generated code, produced files, execution receipts, native evaluator
+verdicts and independent scientific checks separately. A solver execution
+receipt links code, inputs, environment, outputs and status. A native verdict
+describes the scoring image's decision. Report agent performance only from
+predeclared blinded trials, with explicit attempted, executed and scored
+denominators and frozen inputs, outputs and configuration. See the
+[isolation protocol](ISOLATION_PROTOCOL.md).
 
-## Notebook funnel
+For Task 95, compare PDB identity, fixed-width structure and connectivity as
+well as coordinates and displacement. The native control matrix measures false
+acceptances under the authored contract. For Task 290, keep the geostatistical
+reference and held-out spatial validation independent of the solver output. Fit
+all parameters within each training fold, preserve grid axes, and report errors
+in stored input units. Compare field agreement and plot meaning separately.
+Results and receipts are indexed in [status](STATUS.md).
 
-Notebook counts are reported only for explicit versions of SQL and database/schema
-hashes. Distinct notebooks, raw rows and duplicate joins are separate measures.
-Archived output identity does not establish that a notebook executed successfully.
+For Task 389, report the Stage 1 and Stage 3 judgments as model decisions.
+Stage 2 also independently checks the six descriptive statistics, including
+sample variance and sample standard deviation, across all four columns.
+Stage 4's two controls show how the generated evaluator treats the reference
+and one altered statistic. Broader verifier coverage remains open.
+[Task creation provenance](TRACK_A2_REAL_TASK_PLAN.md)
 
-## Task construction
+## Notebook corpus
 
-A notebook-derived task requires a public instruction/data package, an independent
-reference or reproduced artifact, a private evaluator and positive/negative
-controls. A trusted reference is not a model pass. Rights and scientific review
-are prerequisites for benchmark acceptance.
-
-## Agent trials
-
-A real agent run requires one predeclared task/model/harness, a gold-free solver
-environment, bounded calls/time/spend and frozen solutions/predictions. Per-attempt,
-per-task and pass-all-runs rates are reported separately.
+Bind every count to versioned SQL, database and schema hashes, the distinct
+notebook unit and its denominator. Report raw rows and duplicate joins
+separately. Treat clean execution flags, identical archived outputs and
+repository-license selections as separate predicates. Recovery experiments
+must specify the notebook or code-cell unit, historical environment, input
+rights and comparison policy. See the [funnel definitions](FUNNEL_ANALYSIS.md)
+and [notebook protocol](NOTEBOOK_PROTOCOL.md).

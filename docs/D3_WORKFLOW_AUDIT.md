@@ -79,3 +79,10 @@ The new [pilot audit](PILOT_EVALUATOR_AUDIT.md) documents differing stdout forma
 scientific limitations, rejected candidates and why native/separated equivalence
 remains unverified. No upstream code was changed or executed. Existing json_v1
 remains synthetic; no production parser was guessed from these text snippets.
+
+## Workflow integration update — 19 November 2026
+
+The audit above describes the pinned upstream source. Mohamed Yebari's
+[Codex CLI patch](../patches/d3_gym/README.md) adds an upstream engine for
+Stages 1, 3 and 4. The [Task 389 creation record](TRACK_A2_REAL_TASK_PLAN.md)
+describes the isolated Stage 2 runner and the gold-results path reconciliation.

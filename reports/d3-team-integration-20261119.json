@@ -1,0 +1,295 @@
+{
+  "date": "2026-11-19",
+  "solver_archives": {
+    "task_95": {
+      "contributor": "Mohamed Yebari",
+      "source_commit": "cfbb313031a644695947092058dad44abd884d54",
+      "evidence_type": "STATIC_ARTIFACT_INSPECTION",
+      "submission_code": "PRESENT",
+      "prediction_artifacts": "PRESENT",
+      "execution_reported_by_contributor": true,
+      "solver_execution_receipt": null,
+      "native_run_and_eval_for_this_solver": "NOT_RUN",
+      "agent_benchmark_score": null,
+      "artifacts": [
+        {
+          "path_at_source_commit": "experiments/task_95/solver/VALSARTAN.pdb_preview.txt",
+          "sha256": "42126787e84aa798860435ee5db282d8beed27f6f0c71ce28221c08bdbee258e",
+          "bytes": 897,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/IMATINIB.sdf",
+          "sha256": "b1e19b974a122dd498ad279b4265dda912e39c3fd91c021f4f33d9621cc37104",
+          "bytes": 6510,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/IMATINIB_mv.sdf",
+          "sha256": "aba4d6091374d2b35f0e6058687fedea37c63b440188544990fb63400820c732",
+          "bytes": 6604,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/IMATINIB_parts.sdf",
+          "sha256": "1f8e0e5b5f8b49f2d1eccfbc49946ec0b68511972ae6dbcd3852f023a821ab48",
+          "bytes": 7993,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/Source_tran.sdf",
+          "sha256": "d106f41a11700518b38be673c15d23418085ac575b534e6414215a83f5b2042c",
+          "bytes": 6604,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/VALSARTAN-dots.pdb",
+          "sha256": "6767c508697740f9c715060a931312a76a2c4a3225b2c7857ba8b7cd8708e813",
+          "bytes": 437845,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/VALSARTAN.pcd",
+          "sha256": "5c9b29065461640dd1923a21562ca1be21e66163fd650bd0946b3f886e187972",
+          "bytes": 104740,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/VALSARTAN.pdb",
+          "sha256": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+          "bytes": 5125,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/VALSARTAN.sdf",
+          "sha256": "9e38a5336b3a5dd6cb760a926161d6c8702eb7646554ea1f0addea5903c83a65",
+          "bytes": 5723,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/VALSARTAN.xyzrgb",
+          "sha256": "dd08ce55fcffd80776e97356d2e3977147acd957116fcb0f9c222e2f07a58109",
+          "bytes": 352890,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/slog.txt",
+          "sha256": "b65c26d566d477f7836142d72555ca262dd31b200f4d63ffee8c5304bc4e9a94",
+          "bytes": 2426,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/tetrazole.sdf",
+          "sha256": "605537dc832f186c086139891cf488b507efd684f6cad895b6402866ff72d086",
+          "bytes": 982,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/benchmark/datasets/sensaas/examples/tran.txt",
+          "sha256": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+          "bytes": 412,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/pred_results/SavePDBtran_pred.pdb",
+          "sha256": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6",
+          "bytes": 5125,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/solution.py",
+          "sha256": "482181998faa52ff481bfd1c2a1efeb2a5ab89786cca5b97c496cd6b7a3704d8",
+          "bytes": 2705,
+          "disposition": "TRACKED"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/task_instruction.txt",
+          "sha256": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+          "bytes": 408,
+          "disposition": "CANONICAL_COPY_IN_BENCHMARKS_PILOT"
+        },
+        {
+          "path_at_source_commit": "experiments/task_95/solver/tran.txt_preview.txt",
+          "sha256": "4b8c92245bb22ae340d1159fd8efd0ce89fdb13b3f08c32e1ab325b2cd6e3fb3",
+          "bytes": 502,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        }
+      ],
+      "static_comparison": {
+        "result": "BYTE_IDENTICAL_TO_TRUSTED_REFERENCE_OUTPUT",
+        "receipt": "reports/task95-20261118/native-compatibility-v2.json",
+        "sha256": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+      }
+    },
+    "task_290": {
+      "contributor": "Mohamed Yebari",
+      "source_commit": "cfbb313031a644695947092058dad44abd884d54",
+      "evidence_type": "STATIC_ARTIFACT_INSPECTION",
+      "submission_code": "PRESENT",
+      "prediction_artifacts": "PRESENT",
+      "execution_reported_by_contributor": true,
+      "solver_execution_receipt": null,
+      "native_run_and_eval_for_this_solver": "NOT_RUN",
+      "agent_benchmark_score": null,
+      "artifacts": [
+        {
+          "path_at_source_commit": "experiments/task_290/solver/benchmark/datasets/GSTools/examples/08_geo_coordinates/de_borders.txt",
+          "sha256": "c18b24a165bfcfebf5104f0bbf593714950acfcbf5a0f8370d28fd9b500f17ed",
+          "bytes": 24600,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/benchmark/datasets/GSTools/examples/08_geo_coordinates/temp_obs.txt",
+          "sha256": "7f5d21e4b9cd1dd192f9d44119a10dafdd52e7a11c1f6fa7c521ecb76746c179",
+          "bytes": 49321,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/de_borders_preview.txt",
+          "sha256": "7518c5b5b9f84a89941dc9697ad366ae0d0d66001929ab81108b9ad6c099c902",
+          "bytes": 388,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/pred_results/pred_01_dwd_krige_cross_section.png",
+          "sha256": "16aa32262f38dfd6a7b7bdc61bde917e115fc637f3abcd4fb66fdeb730832f40",
+          "bytes": 12724,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/pred_results/pred_01_dwd_krige_mean_field.csv",
+          "sha256": "cb7bf761113b109300161585d9c3d5a70c40102181d029212aa07e183d295b48",
+          "bytes": 123648,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW",
+          "shape": [
+            92,
+            112
+          ]
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/pred_results/pred_01_dwd_krige_model_info.txt",
+          "sha256": "165dd571e8f23925719a4dc41984c22631e760e22e5f168871b2d6df64f86567",
+          "bytes": 440,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/pred_results/pred_01_dwd_krige_temp_field.csv",
+          "sha256": "cb0cf783c14b5f1c59a33f6aaa90f1832fe80c76147940b513a0d8bb03a6df6f",
+          "bytes": 123648,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW",
+          "shape": [
+            92,
+            112
+          ]
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/pred_results/pred_01_dwd_krige_temperature_maps.png",
+          "sha256": "9812b335345f279ddc94625edc211a16c97980e5c91ba87213feb271b4831cfd",
+          "bytes": 71426,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/pred_results/pred_01_dwd_krige_variogram.png",
+          "sha256": "dc849416a9efdbbd69d015c010255551a30592ac550fbad10c15a0ef360caaa3",
+          "bytes": 9471,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/solution.py",
+          "sha256": "adcf5b72d0a7d1777207eb54ef7634e5b98805f328b85feb7f6bad1c2b58dc95",
+          "bytes": 10342,
+          "disposition": "TRACKED"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/solution_attempt_1.py",
+          "sha256": "2359e46c063d8bb25501ee74436849d4288d609415972013c8400fd57c3323f1",
+          "bytes": 10564,
+          "disposition": "TRACKED"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/solution_attempt_2.py",
+          "sha256": "8224020c83f3f4035d3e89c201c3c6bf0a178054bdcb58fc1ca2f1afeac0911e",
+          "bytes": 10595,
+          "disposition": "TRACKED"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/task_instruction.txt",
+          "sha256": "cb1868f04aee32a92629741c1ae337b9a8d332efb8792fc9a871c2c1f2dc3b89",
+          "bytes": 1208,
+          "disposition": "CANONICAL_COPY_IN_BENCHMARKS_PILOT"
+        },
+        {
+          "path_at_source_commit": "experiments/task_290/solver/temp_obs_preview.txt",
+          "sha256": "d153a79df2418525d0c75de5ae77bbcd8d7b7b269f7e03c9c80485a4716c0a12",
+          "bytes": 655,
+          "disposition": "LOCAL_ONLY_RIGHTS_REVIEW"
+        }
+      ]
+    }
+  },
+  "task_389_creation": {
+    "contributor": "Mohamed Yebari",
+    "source_commit": "c1e521bfc20a3679c282967b097130a032ac17b0",
+    "provenance": "docs/TRACK_A2_REAL_TASK_PLAN.md",
+    "evidence_source": "CONTRIBUTOR_REPORTED",
+    "raw_receipts_available_in_checkout": false,
+    "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+    "candidate_source_commit": "ca7497ebdc93a97a2477a54283a38690bf23b691",
+    "dataset_sha256": "4139c757d09d9d57535ba5755363ee34b7ee17a44331211f3df638860e3d8773",
+    "model_version": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null,
+    "stages": {
+      "filter_and_preview": {
+        "status": "COMPLETED",
+        "type": "MODEL_VERDICT",
+        "attempted": 1,
+        "accepted": 1,
+        "elapsed_seconds": 44.7
+      },
+      "execute_reference": {
+        "status": "SUCCESS",
+        "type": "ISOLATED_REFERENCE_EXECUTION",
+        "elapsed_seconds": 1.917,
+        "gold_csv_sha256": "60f8affa2022d3a5ef7198336646d17b084583fe95b565ac22d3b33269cc31ea",
+        "independent_numeric_check": {
+          "matched_cells": 24,
+          "checked_cells": 24
+        }
+      },
+      "judge_reference": {
+        "status": "PASS",
+        "type": "MODEL_VERDICT",
+        "model_confidence": 0.99,
+        "processing_seconds": 9.4,
+        "prior_failures": {
+          "count": 2,
+          "reason": "Codex CLI initialization blocked in the command sandbox"
+        }
+      },
+      "generate_and_check_evaluator": {
+        "status": "COMPLETED",
+        "backend_invocations": 2,
+        "controls": [
+          {
+            "type": "REAL_REFERENCE_OUTPUT",
+            "accepted": true,
+            "max_absolute_error": 0
+          },
+          {
+            "type": "SYNTHETIC_WRONG_OUTPUT",
+            "accepted": false,
+            "max_absolute_error": 4.3
+          }
+        ]
+      }
+    },
+    "native_run_and_eval": "NOT_RUN",
+    "agent_benchmark_score": null,
+    "other_candidates": {
+      "task_207": "NOT_RUN",
+      "task_525": "NOT_RUN"
+    }
+  }
+}

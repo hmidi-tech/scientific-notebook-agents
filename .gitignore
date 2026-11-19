@@ -64,6 +64,10 @@ checkpoints/
 *.docker
 *.log
 experiments/runs/
+experiments/task_*/solver/benchmark/
+experiments/task_*/solver/*_preview.txt
+experiments/task_*/solver/pred_results/
+experiments/task_*/solver/task_instruction.txt
 model_outputs/
 evaluation_logs/
 # Regenerable host-specific diagnostics and command plans

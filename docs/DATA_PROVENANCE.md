@@ -1,5 +1,28 @@
 # Data provenance and licensing
 
+## Integration disposition — 19 November 2026
+
+The [integration receipt](../reports/d3-team-integration-20261119.json) records
+the original paths, sizes and SHA-256 hashes of Mohamed Yebari's Task 95 and 290
+artifacts from `cfbb313`. Solver code stays under `experiments/task_*/solver/`.
+The two archived instructions match the canonical copies in
+[`benchmarks/pilot/instructions/`](../benchmarks/pilot/instructions/) byte for
+byte. Input datasets, excerpts and data-derived predictions remain in the
+existing restricted history and in ignored local working copies. The receipt
+lets authorized curators identify the bytes without adding them to the tip.
+The matching PDB output hash is an artifact comparison with the trusted native
+control, whose execution has its own receipt.
+
+SENSAAS identifies its code as BSD-3-Clause. GSTools uses LGPL v3 and documents
+a DWD station extract and a Cartopy border polygon for the example. Individual
+molecular files, the exact station extract and the border still require a
+dataset-specific provenance and rights decision. The transformed Iris input for
+Task 389 also has unresolved file-level provenance. Keep repository and artifact
+access within the approved team scope pending those reviews.
+[SENSAAS](https://github.com/SENSAAS/sensaas) ·
+[GSTools example](https://geostat-framework.readthedocs.io/projects/gstools/en/stable/examples/08_geo_coordinates/01_dwd_krige.html) ·
+[Task 389 input provenance](TRACK_A2_REAL_TASK_PLAN.md)
+
 ## Approved acquisition — 18 November 2026
 
 The user explicitly authorized the official archive transfer, checksum check,

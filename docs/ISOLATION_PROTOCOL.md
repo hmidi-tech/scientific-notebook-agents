@@ -4,6 +4,12 @@ Trusted task_95 controls have now executed under the private evaluator boundary.
 
 See [verified real results](TASK95_REAL_RESULTS.md) and [current status](STATUS.md).
 
+The Task 389 creation workflow subsequently used Codex in the curator context.
+It may see private reference material. The project checkout and its history
+also contain former solver files and restricted benchmark artifacts. A fresh
+benchmark solver must receive only the reviewed exported inputs in a separate
+read boundary. See the [creation record](TRACK_A2_REAL_TASK_PLAN.md).
+
 ---
 
 ## Historical observations and earlier protocol (retained)

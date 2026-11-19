@@ -1,70 +1,53 @@
 # Contributing
 
-Use professional English for all project artifacts, commits, issues and pull
-requests. Preserve scientific meaning, citations, identifiers, interfaces,
-measurements and evidence labels. Use University of Basel until the supervisor
-confirms the hosting lab. The conversational language of the owner may be French.
+Write project artifacts, commits and pull requests in professional English.
+Preserve measurements, provenance, evidence labels and original citations.
+Use University of Basel as the supervisor's affiliation.
 
-## Lightweight workflow
+## First contribution
 
-For a fresh development environment, install the package locally without
-automatically resolving network dependencies:
-
-```bash
-python -m pip install -e ".[dev]"
-```
-When the full figure stack is needed, also install `.[figures]`.
-
-1. Treat `main` as the protected integration branch. Work on `feature/<topic>`;
-   keep one reviewable purpose per branch and small, descriptive commits.
-2. Read `AGENTS.md` and current status; inspect existing changes before editing.
-   Preserve teammate work. Do not reinitialize Git or change the shared environment.
-3. Run tests, lint, formatting and the offline reproducer from the repository root:
+1. Read [AGENTS.md](AGENTS.md), [status](docs/STATUS.md) and
+   [architecture](docs/ARCHITECTURE.md). Follow the [README](README.md) to set up
+   tools. The offline checks work without the D3-Gym checkout or private data.
+2. Start from the reviewed `main`. While the team integration is in review, use
+   its branch for verification and keep independent changes reviewable on a
+   focused `feature/<topic>` branch.
+3. Run the same checks as CI from the repository root.
 
    ```bash
+   python scripts/preflight.py
    python -m pytest -q
    ruff check src tests scripts experiments/synthetic_solution
    ruff format --check src tests scripts experiments/synthetic_solution
-   bash scripts/reproduce_local.sh
+   git diff --check
    ```
 
-4. Review the exact staged diff and use clear English commit messages. After
-   remote sharing is separately authorized, submit a pull request and request
-   review from another student before merging. Do not approve your own change.
-5. A reviewer checks scientific definitions/provenance, leakage boundaries,
-   failure reporting, test evidence and data rights as well as code. Resolve
-   review comments before merging. No force pushes to main or direct shared
-   changes bypassing review; the first repository bootstrap is a manual exception.
+4. Inspect Git status and the staged diff, including data and credential
+   exposure. Keep commits small and descriptive. Open a pull request to
+   `main` and request teammate review in line with the project's sharing
+   authorization.
+5. Review scientific definitions and provenance, isolation, failure reporting,
+   tests and data rights. Resolve comments before merging. Keep published
+   history intact.
 
-Server-side branch protection is **not configured** in the local repository.
-An offline CI workflow now exists at `.github/workflows/ci.yml`, but no GitHub
-run has been observed here. After the initial approved push, an administrator
-must configure branch protection and required checks where the hosting account
-supports it. Do not change visibility or buy a plan automatically. See the
-[manual checklist](docs/PUBLISHING_CHECKLIST.md).
+The [Git review guide](docs/GIT_PREPARATION.md) describes the integration branch
+and [publishing checklist](docs/PUBLISHING_CHECKLIST.md). Check GitHub for
+current branch protections and CI runs.
 
 ## Experiments and evidence
 
-Use an immutable run identifier such as `20261117T143000Z_track-a_task-151_<suffix>`;
-the example is a naming convention, not an executed experiment. Existing UUID
-run IDs remain valid. Never change old IDs or reuse a directory for another run.
-Record source URL/commit, task ID, image/digest, model/version when applicable,
-configuration and hashes, prompt context, approved budgets, commands, date,
-runtime, errors and artifact locations. Retain failed attempts and denominators.
+Use a fresh immutable run directory and record the task, source commit,
+configuration, image digest, model/version, approvals and budgets, hashes,
+commands, denominators, elapsed time and failure reasons. Retain earlier run
+IDs and failed attempts. Mark fixtures `SYNTHETIC` and absent runs `NOT_RUN`.
+Use `null` for unknown metrics. An execution receipt, an evaluator verdict
+and scientific validation describe different observations.
 
-Separate implementation status from evidence: IMPLEMENTED, TESTED_SYNTHETIC,
-TESTED_REAL, BLOCKED and NOT_RUN. Mark synthetic configurations and results
-explicitly; never pool them with real scientific measurements. Unknown is null,
-not zero or PASS. A process exit code is not an evaluator verdict.
-
-Keep raw data, credentials, generated environments, model checkpoints, upstream
-snapshots and private execution logs outside the commit set. Share only reviewed
-small receipts with suitable rights. Obtain separate approval for real agents,
-credentials, billed services, image pulls, large downloads and publication.
-Never run unknown notebooks on the host or expose gold/evaluators to a solver.
-
-Detailed rules remain in the [isolation protocol](docs/ISOLATION_PROTOCOL.md),
-[data provenance](docs/DATA_PROVENANCE.md), [notebook protocol](docs/NOTEBOOK_PROTOCOL.md)
-and [integration audit](docs/INTEGRATION_AUDIT.md). Update those sources rather
-than duplicating protocols in each pull request. No redistribution license is
-selected automatically; agree it with the three contributors before release.
+Keep raw data, credentials, upstream clones, private model logs and generated
+environments outside Git. Keep historic solver code and receipts within the
+curator checkout. Obtain separate approval for real agents, credentials,
+billed services, image pulls, large downloads and redistribution. Run reviewed
+experiments in their designated isolated environments. See
+[methodology](docs/METHODOLOGY.md), [isolation](docs/ISOLATION_PROTOCOL.md),
+[data provenance](docs/DATA_PROVENANCE.md) and the
+[notebook protocol](docs/NOTEBOOK_PROTOCOL.md).
