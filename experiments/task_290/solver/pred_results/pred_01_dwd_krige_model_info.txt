@@ -1,0 +1,11 @@
+Universal Kriging model information
+Variogram: Spherical, fitted by weighted least squares to binned residual semivariances
+Observations: 493
+Drift: intercept + latitude (centered at 50.807780 degrees)
+Nugget: 1.58113323 °C²
+Partial sill: 6.37130162 °C²
+Sill: 7.95243485 °C²
+Range: 508.29564721 km
+Drift intercept: 15.45407640 °C
+Drift slope: 0.11408655 °C/degree latitude
+Grid: 92 latitudes x 112 longitudes, 0.1 degree resolution
