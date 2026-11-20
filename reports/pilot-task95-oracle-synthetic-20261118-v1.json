@@ -1,0 +1,1727 @@
+{
+  "receipt_version": 1,
+  "evidence_type": "SYNTHETIC_PDB_RIGID_ORACLE_EXPERIMENT",
+  "created_utc": "2026-11-18T03:44:00.426448+00:00",
+  "python_version": "3.12.14",
+  "command": "conda run -n ml26 python scripts/pdb_rigid_experiment.py --output reports/pilot-task95-oracle-synthetic-20261118-v1.json",
+  "scope": {
+    "dataset_label": "SYNTHETIC",
+    "real_d3_execution": "NOT_RUN",
+    "upstream_evaluator_execution": "NOT_RUN",
+    "notebook_execution": "NOT_RUN",
+    "agent_or_model_execution": "NOT_RUN",
+    "real_task_readiness_change": "NONE"
+  },
+  "source_hashes_sha256": {
+    "src/scientific_notebook_agents/evaluation/pdb_rigid.py": "a19744706db6620642773f23422d1c07f7be956259c0529cdcece7b9b584b340",
+    "scripts/pdb_rigid_fixtures.py": "9a1fcb432996a6f96cb5115a166a7f3eb73e326224ae440fe64c4f9559f57a01",
+    "scripts/pdb_rigid_experiment.py": "519f4c92baa41f51925cc309adfcb52040c17d9ace0b45f520125514d4ef9a0e",
+    "tests/test_pdb_rigid.py": "575c8ffe53322b0fa182d5689f6bdd3ef4e311459b75684a2cbdd3831d19541f"
+  },
+  "policy_definitions": [
+    {
+      "name": "coordinate_only_rmsd_0.1A",
+      "rmsd_tolerance": 0.1,
+      "max_atom_error": null,
+      "matrix_tolerance": 1e-08,
+      "pairwise_tolerance": null,
+      "require_proper_rotation": false,
+      "require_atom_identity": false,
+      "require_record_preservation": false
+    },
+    {
+      "name": "geometry_aware_rmsd_0.001A",
+      "rmsd_tolerance": 0.001,
+      "max_atom_error": 0.001,
+      "matrix_tolerance": 1e-08,
+      "pairwise_tolerance": 0.002,
+      "require_proper_rotation": true,
+      "require_atom_identity": false,
+      "require_record_preservation": false
+    },
+    {
+      "name": "record_preserving_rmsd_0.001A",
+      "rmsd_tolerance": 0.001,
+      "max_atom_error": 0.001,
+      "matrix_tolerance": 1e-08,
+      "pairwise_tolerance": 0.002,
+      "require_proper_rotation": true,
+      "require_atom_identity": true,
+      "require_record_preservation": true
+    }
+  ],
+  "control_matrix": {
+    "predeclared_control_count": 16,
+    "policy_control_outcome_count": 48,
+    "verdicts_match_predeclared_expectations": true,
+    "policy_summaries": {
+      "coordinate_only_rmsd_0.1A": {
+        "control_count": 16,
+        "expected_accepts": 9,
+        "expected_rejects": 7,
+        "verdict_matches": 16,
+        "false_accepts_within_authored_synthetic_controls": 0,
+        "false_rejects_within_authored_synthetic_controls": 0
+      },
+      "geometry_aware_rmsd_0.001A": {
+        "control_count": 16,
+        "expected_accepts": 5,
+        "expected_rejects": 11,
+        "verdict_matches": 16,
+        "false_accepts_within_authored_synthetic_controls": 0,
+        "false_rejects_within_authored_synthetic_controls": 0
+      },
+      "record_preserving_rmsd_0.001A": {
+        "control_count": 16,
+        "expected_accepts": 3,
+        "expected_rejects": 13,
+        "verdict_matches": 16,
+        "false_accepts_within_authored_synthetic_controls": 0,
+        "false_rejects_within_authored_synthetic_controls": 0
+      }
+    },
+    "outcomes": [
+      {
+        "control_id": "positive_exact_grid_transform",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "An exact 90-degree proper rotation and nonzero translation.",
+        "matrix_sha256": "0cec3f379e2dc16e09350de80905bcbe90a134e47e546f2cb494dd196559bf4d",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "552e57fca4bf363d7fbd6c148d393def2784f824d9f5b4ca687a98468db459ed",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 6.9447894591785395e-16,
+          "max_atom_error_angstrom": 9.38881321331955e-16,
+          "max_pairwise_distance_error_angstrom": 8.881784197001252e-16,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_exact_grid_transform",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "An exact 90-degree proper rotation and nonzero translation.",
+        "matrix_sha256": "0cec3f379e2dc16e09350de80905bcbe90a134e47e546f2cb494dd196559bf4d",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "552e57fca4bf363d7fbd6c148d393def2784f824d9f5b4ca687a98468db459ed",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 6.9447894591785395e-16,
+          "max_atom_error_angstrom": 9.38881321331955e-16,
+          "max_pairwise_distance_error_angstrom": 8.881784197001252e-16,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_exact_grid_transform",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "An exact 90-degree proper rotation and nonzero translation.",
+        "matrix_sha256": "0cec3f379e2dc16e09350de80905bcbe90a134e47e546f2cb494dd196559bf4d",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "552e57fca4bf363d7fbd6c148d393def2784f824d9f5b4ca687a98468db459ed",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 6.9447894591785395e-16,
+          "max_atom_error_angstrom": 9.38881321331955e-16,
+          "max_pairwise_distance_error_angstrom": 8.881784197001252e-16,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_rounded_rotation",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Correct nontrivial transform serialized to three decimal places.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "a5b3a85cab51057aefca07f70326c8868b7aae22e830da2f8ea564e02b7995cf",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_rounded_rotation",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Correct nontrivial transform serialized to three decimal places.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "a5b3a85cab51057aefca07f70326c8868b7aae22e830da2f8ea564e02b7995cf",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_rounded_rotation",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Correct nontrivial transform serialized to three decimal places.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "a5b3a85cab51057aefca07f70326c8868b7aae22e830da2f8ea564e02b7995cf",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_identity_transform",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "A genuine identity transform is valid; no-op is not inherently an error.",
+        "matrix_sha256": "2163c9d76567ed72097e8c4d524c30a2163c6be4ef7565c48b3eb350242b07ae",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.0,
+          "max_atom_error_angstrom": 0.0,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_identity_transform",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "A genuine identity transform is valid; no-op is not inherently an error.",
+        "matrix_sha256": "2163c9d76567ed72097e8c4d524c30a2163c6be4ef7565c48b3eb350242b07ae",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.0,
+          "max_atom_error_angstrom": 0.0,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "positive_identity_transform",
+        "category": "positive",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "A genuine identity transform is valid; no-op is not inherently an error.",
+        "matrix_sha256": "2163c9d76567ed72097e8c4d524c30a2163c6be4ef7565c48b3eb350242b07ae",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.0,
+          "max_atom_error_angstrom": 0.0,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_rotation_preserves_distances",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A wrong proper rotation preserves pairwise distances but not prescribed coordinates.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "8411ab6f01f2ad1cb0d95366ffd854793d6b8974ac36f6802b7afd8e2bc249bb",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 3.96572442 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 3.9657244181559723,
+          "max_atom_error_angstrom": 4.956317300511324,
+          "max_pairwise_distance_error_angstrom": 0.0005385625352323231,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_rotation_preserves_distances",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A wrong proper rotation preserves pairwise distances but not prescribed coordinates.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "8411ab6f01f2ad1cb0d95366ffd854793d6b8974ac36f6802b7afd8e2bc249bb",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 3.96572442 A exceeds 0.001 A.",
+            "Maximum per-atom error 4.9563173 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 3.9657244181559723,
+          "max_atom_error_angstrom": 4.956317300511324,
+          "max_pairwise_distance_error_angstrom": 0.0005385625352323231,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_rotation_preserves_distances",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A wrong proper rotation preserves pairwise distances but not prescribed coordinates.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "8411ab6f01f2ad1cb0d95366ffd854793d6b8974ac36f6802b7afd8e2bc249bb",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 3.96572442 A exceeds 0.001 A.",
+            "Maximum per-atom error 4.9563173 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 3.9657244181559723,
+          "max_atom_error_angstrom": 4.956317300511324,
+          "max_pairwise_distance_error_angstrom": 0.0005385625352323231,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_translation_preserves_distances",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A wrong translation preserves pairwise distances but not prescribed coordinates.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "a1c6bd2e6e09581cc2cae381f228864f4baf87f79bc4b4a66a2e8094d28b783b",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.249773348 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.2497733476370281,
+          "max_atom_error_angstrom": 0.2502042379230407,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_translation_preserves_distances",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A wrong translation preserves pairwise distances but not prescribed coordinates.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "a1c6bd2e6e09581cc2cae381f228864f4baf87f79bc4b4a66a2e8094d28b783b",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.249773348 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.250204238 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.2497733476370281,
+          "max_atom_error_angstrom": 0.2502042379230407,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_translation_preserves_distances",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A wrong translation preserves pairwise distances but not prescribed coordinates.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "a1c6bd2e6e09581cc2cae381f228864f4baf87f79bc4b4a66a2e8094d28b783b",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.249773348 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.250204238 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.2497733476370281,
+          "max_atom_error_angstrom": 0.2502042379230407,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "reflection_isometry",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Reflection preserves pairwise distances but has determinant -1.",
+        "matrix_sha256": "358f32312290eed3a4f4af749fb70e030b9bc0c396cac2bdb39333c53d6cd656",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "2e1a75d484fc29f3b64c9783484802a873d5bbdb13e55e0952deeb325cbc9bf2",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 6.822736016865924e-16,
+          "max_atom_error_angstrom": 9.09180472805593e-16,
+          "max_pairwise_distance_error_angstrom": 8.881784197001252e-16,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "reflection_isometry",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Reflection preserves pairwise distances but has determinant -1.",
+        "matrix_sha256": "358f32312290eed3a4f4af749fb70e030b9bc0c396cac2bdb39333c53d6cd656",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "2e1a75d484fc29f3b64c9783484802a873d5bbdb13e55e0952deeb325cbc9bf2",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "The rotational component is not a proper orthogonal rotation."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 6.822736016865924e-16,
+          "max_atom_error_angstrom": 9.09180472805593e-16,
+          "max_pairwise_distance_error_angstrom": 8.881784197001252e-16,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "reflection_isometry",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Reflection preserves pairwise distances but has determinant -1.",
+        "matrix_sha256": "358f32312290eed3a4f4af749fb70e030b9bc0c396cac2bdb39333c53d6cd656",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "2e1a75d484fc29f3b64c9783484802a873d5bbdb13e55e0952deeb325cbc9bf2",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "The rotational component is not a proper orthogonal rotation."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 6.822736016865924e-16,
+          "max_atom_error_angstrom": 9.09180472805593e-16,
+          "max_pairwise_distance_error_angstrom": 8.881784197001252e-16,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "nonrigid_scale",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only matching accepts the supplied scale; rigid policies reject it.",
+        "matrix_sha256": "9fa0bc46c9568acaa750136294a78e01e8e5844710e5142b8626fb8943ab2916",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "797062495a28ec3cd314b39b48949ab6cafe4803865e31547f7ac032d905d492",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00031804087787492934,
+          "max_atom_error_angstrom": 0.0003499999999991843,
+          "max_pairwise_distance_error_angstrom": 0.03383530983115879,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "nonrigid_scale",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only matching accepts the supplied scale; rigid policies reject it.",
+        "matrix_sha256": "9fa0bc46c9568acaa750136294a78e01e8e5844710e5142b8626fb8943ab2916",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "797062495a28ec3cd314b39b48949ab6cafe4803865e31547f7ac032d905d492",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "GEOMETRY_INVARIANT_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "The rotational component is not a proper orthogonal rotation.",
+            "Maximum pairwise-distance change 0.0338353098 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00031804087787492934,
+          "max_atom_error_angstrom": 0.0003499999999991843,
+          "max_pairwise_distance_error_angstrom": 0.03383530983115879,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "nonrigid_scale",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only matching accepts the supplied scale; rigid policies reject it.",
+        "matrix_sha256": "9fa0bc46c9568acaa750136294a78e01e8e5844710e5142b8626fb8943ab2916",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "797062495a28ec3cd314b39b48949ab6cafe4803865e31547f7ac032d905d492",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "GEOMETRY_INVARIANT_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "The rotational component is not a proper orthogonal rotation.",
+            "Maximum pairwise-distance change 0.0338353098 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00031804087787492934,
+          "max_atom_error_angstrom": 0.0003499999999991843,
+          "max_pairwise_distance_error_angstrom": 0.03383530983115879,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "singular_collapsing_transform",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate matching alone does not establish an invertible rigid transform.",
+        "matrix_sha256": "0bc7895c3422f971cbcd0ea6f031b5196e9c185d188d5aeb39c9d7ed88f836dd",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "33bbf658308189f22137ea972fc492f128d185420f32ff78ee8dd36d9e80a28b",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 2.665835984225005e-16,
+          "max_atom_error_angstrom": 4.440892098500626e-16,
+          "max_pairwise_distance_error_angstrom": 2.852531520847961,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "singular_collapsing_transform",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate matching alone does not establish an invertible rigid transform.",
+        "matrix_sha256": "0bc7895c3422f971cbcd0ea6f031b5196e9c185d188d5aeb39c9d7ed88f836dd",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "33bbf658308189f22137ea972fc492f128d185420f32ff78ee8dd36d9e80a28b",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "GEOMETRY_INVARIANT_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "The rotational component is not a proper orthogonal rotation.",
+            "Maximum pairwise-distance change 2.85253152 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 2.665835984225005e-16,
+          "max_atom_error_angstrom": 4.440892098500626e-16,
+          "max_pairwise_distance_error_angstrom": 2.852531520847961,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "singular_collapsing_transform",
+        "category": "negative_geometry",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate matching alone does not establish an invertible rigid transform.",
+        "matrix_sha256": "0bc7895c3422f971cbcd0ea6f031b5196e9c185d188d5aeb39c9d7ed88f836dd",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "33bbf658308189f22137ea972fc492f128d185420f32ff78ee8dd36d9e80a28b",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "GEOMETRY_INVARIANT_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "The rotational component is not a proper orthogonal rotation.",
+            "Maximum pairwise-distance change 2.85253152 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 2.665835984225005e-16,
+          "max_atom_error_angstrom": 4.440892098500626e-16,
+          "max_pairwise_distance_error_angstrom": 2.852531520847961,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": false
+        }
+      },
+      {
+        "control_id": "single_atom_displacement_0.12A",
+        "category": "negative_numerical",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "One 0.12-Angstrom error has per-atom RMSD 0.06 A for four atoms.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "edd814148667c6556a25eb19d27b9292f9ef895340d8d2bf784add9b373c21cd",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.05983222596196301,
+          "max_atom_error_angstrom": 0.11966192751944606,
+          "max_pairwise_distance_error_angstrom": 0.1105294034595583,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "single_atom_displacement_0.12A",
+        "category": "negative_numerical",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "One 0.12-Angstrom error has per-atom RMSD 0.06 A for four atoms.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "edd814148667c6556a25eb19d27b9292f9ef895340d8d2bf784add9b373c21cd",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.059832226 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.119661928 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 0.110529403 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.05983222596196301,
+          "max_atom_error_angstrom": 0.11966192751944606,
+          "max_pairwise_distance_error_angstrom": 0.1105294034595583,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "single_atom_displacement_0.12A",
+        "category": "negative_numerical",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "One 0.12-Angstrom error has per-atom RMSD 0.06 A for four atoms.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "edd814148667c6556a25eb19d27b9292f9ef895340d8d2bf784add9b373c21cd",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.059832226 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.119661928 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 0.110529403 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.05983222596196301,
+          "max_atom_error_angstrom": 0.11966192751944606,
+          "max_pairwise_distance_error_angstrom": 0.1105294034595583,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "atom_serial_changed_coordinates_correct",
+        "category": "negative_identity",
+        "evidence_label": "POTENTIAL_NATIVE_FALSE_ACCEPTANCE_STATIC_HYPOTHESIS",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only policies do not inspect atom serial identity.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "ce6471d9b3e92f56e889af64100570e9d3019355d9650b366cca5469be55ad1d",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "atom_serial_changed_coordinates_correct",
+        "category": "negative_identity",
+        "evidence_label": "POTENTIAL_NATIVE_FALSE_ACCEPTANCE_STATIC_HYPOTHESIS",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only policies do not inspect atom serial identity.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "ce6471d9b3e92f56e889af64100570e9d3019355d9650b366cca5469be55ad1d",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "atom_serial_changed_coordinates_correct",
+        "category": "negative_identity",
+        "evidence_label": "POTENTIAL_NATIVE_FALSE_ACCEPTANCE_STATIC_HYPOTHESIS",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only policies do not inspect atom serial identity.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "ce6471d9b3e92f56e889af64100570e9d3019355d9650b366cca5469be55ad1d",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "remark_changed_coordinates_correct",
+        "category": "negative_record",
+        "evidence_label": "POTENTIAL_NATIVE_FALSE_ACCEPTANCE_STATIC_HYPOTHESIS",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only and geometry-only policies do not preserve non-coordinate records.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "62ce1e7fe40924b055eb9c8dc0786e43083ebc3b61f5919a832392b8cc534d91",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "remark_changed_coordinates_correct",
+        "category": "negative_record",
+        "evidence_label": "POTENTIAL_NATIVE_FALSE_ACCEPTANCE_STATIC_HYPOTHESIS",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": true,
+        "observed_verdict": true,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only and geometry-only policies do not preserve non-coordinate records.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "62ce1e7fe40924b055eb9c8dc0786e43083ebc3b61f5919a832392b8cc534d91",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "remark_changed_coordinates_correct",
+        "category": "negative_record",
+        "evidence_label": "POTENTIAL_NATIVE_FALSE_ACCEPTANCE_STATIC_HYPOTHESIS",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Coordinate-only and geometry-only policies do not preserve non-coordinate records.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "62ce1e7fe40924b055eb9c8dc0786e43083ebc3b61f5919a832392b8cc534d91",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 4,
+          "rmsd_angstrom": 0.00043376170656440297,
+          "max_atom_error_angstrom": 0.000532814452796576,
+          "max_pairwise_distance_error_angstrom": 0.0007524343349301077,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "missing_atom",
+        "category": "negative_structure",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "The prediction omits one atomic record.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "4ca50ca87a6000c1007256050a626cdcfd66a3f4a9c2c5fc7f5387eb940a5ebc",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 4 atoms; prediction has 3."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 3,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "missing_atom",
+        "category": "negative_structure",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "The prediction omits one atomic record.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "4ca50ca87a6000c1007256050a626cdcfd66a3f4a9c2c5fc7f5387eb940a5ebc",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 4 atoms; prediction has 3."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 3,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "missing_atom",
+        "category": "negative_structure",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "The prediction omits one atomic record.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "4ca50ca87a6000c1007256050a626cdcfd66a3f4a9c2c5fc7f5387eb940a5ebc",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH",
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Original has 4 atoms; prediction has 3.",
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 3,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "extra_atom",
+        "category": "negative_structure",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "The prediction adds an unexpected atomic record.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "6606ed68ce983c131c1c864edbf8d9845647c4c8ba6e7b0e2bd591c34abf9988",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 4 atoms; prediction has 5."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 5,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "extra_atom",
+        "category": "negative_structure",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "The prediction adds an unexpected atomic record.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "6606ed68ce983c131c1c864edbf8d9845647c4c8ba6e7b0e2bd591c34abf9988",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 4 atoms; prediction has 5."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 5,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "extra_atom",
+        "category": "negative_structure",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "The prediction adds an unexpected atomic record.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "6606ed68ce983c131c1c864edbf8d9845647c4c8ba6e7b0e2bd591c34abf9988",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH",
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Original has 4 atoms; prediction has 5.",
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": 5,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "malformed_coordinate_field",
+        "category": "negative_format",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A fixed-width coordinate field is non-numeric.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "6a8133d316c27552a21591008dc407790332019085a975b8a9dd43f702275ddd",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 3"
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "malformed_coordinate_field",
+        "category": "negative_format",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A fixed-width coordinate field is non-numeric.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "6a8133d316c27552a21591008dc407790332019085a975b8a9dd43f702275ddd",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 3"
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "malformed_coordinate_field",
+        "category": "negative_format",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "A fixed-width coordinate field is non-numeric.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "6a8133d316c27552a21591008dc407790332019085a975b8a9dd43f702275ddd",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 3"
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "nonfinite_coordinate",
+        "category": "negative_numerical",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "NaN is not a valid coordinate.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "4721b5cbc203f7d3b83ea64afdec1b3af154ca09e2ab7e0d5c065e0a0e459533",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 3"
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "nonfinite_coordinate",
+        "category": "negative_numerical",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "NaN is not a valid coordinate.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "4721b5cbc203f7d3b83ea64afdec1b3af154ca09e2ab7e0d5c065e0a0e459533",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 3"
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "nonfinite_coordinate",
+        "category": "negative_numerical",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "NaN is not a valid coordinate.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": "4721b5cbc203f7d3b83ea64afdec1b3af154ca09e2ab7e0d5c065e0a0e459533",
+        "artifact_paths": [
+          "pred_results/SavePDBtran_pred.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 3"
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_output_path",
+        "category": "negative_output",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "coordinate_only_rmsd_0.1A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Only a wrong-named artifact exists; the required output is absent.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": null,
+        "artifact_paths": [
+          "pred_results/wrong-name.pdb"
+        ],
+        "metrics": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_output_path",
+        "category": "negative_output",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "geometry_aware_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Only a wrong-named artifact exists; the required output is absent.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": null,
+        "artifact_paths": [
+          "pred_results/wrong-name.pdb"
+        ],
+        "metrics": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      {
+        "control_id": "wrong_output_path",
+        "category": "negative_output",
+        "evidence_label": "SYNTHETIC_PREDECLARED_CONTROL",
+        "policy": "record_preserving_rmsd_0.001A",
+        "expected_verdict": false,
+        "observed_verdict": false,
+        "expected_matches_observed": true,
+        "rationale": "Only a wrong-named artifact exists; the required output is absent.",
+        "matrix_sha256": "da0895eed02016f01429b6875c3d96d768f1299dfaad2d42fb85a59f366bf40a",
+        "source_fixture_sha256": "862691cd3635d7aecd39bb3c92b5c2477bcbc3ff53f2f91acfbc42d27b7bac27",
+        "prediction_fixture_sha256": null,
+        "artifact_paths": [
+          "pred_results/wrong-name.pdb"
+        ],
+        "metrics": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 4,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      }
+    ]
+  },
+  "three_decimal_rounding": {
+    "rounding_precision_decimal_places": 3,
+    "coordinate_quantization_bound_angstrom": 0.0008660254037844386,
+    "observed_rmsd_angstrom": 0.00043376170656440297,
+    "observed_max_atom_error_angstrom": 0.000532814452796576,
+    "bound_holds_for_this_synthetic_fixture": true
+  },
+  "rmsd_tolerance_sensitivity": {
+    "basis": "Same correct synthetic output rounded to three decimal places.",
+    "measurements": [
+      {
+        "rmsd_tolerance_angstrom": 0.0001,
+        "verdict": false,
+        "rmsd_angstrom": 0.00043376170656440297,
+        "max_atom_error_angstrom": 0.000532814452796576
+      },
+      {
+        "rmsd_tolerance_angstrom": 0.001,
+        "verdict": true,
+        "rmsd_angstrom": 0.00043376170656440297,
+        "max_atom_error_angstrom": 0.000532814452796576
+      },
+      {
+        "rmsd_tolerance_angstrom": 0.01,
+        "verdict": true,
+        "rmsd_angstrom": 0.00043376170656440297,
+        "max_atom_error_angstrom": 0.000532814452796576
+      },
+      {
+        "rmsd_tolerance_angstrom": 0.1,
+        "verdict": true,
+        "rmsd_angstrom": 0.00043376170656440297,
+        "max_atom_error_angstrom": 0.000532814452796576
+      }
+    ]
+  },
+  "interpretation_limits": [
+    "This is deterministic synthetic oracle evidence, not a real task or evaluator run.",
+    "The named tolerances are experimental policies, not approved task requirements.",
+    "False-accept/reject counts apply only to the authored synthetic control set.",
+    "Identity and record-preservation cases are static hypotheses about possible native false acceptance.",
+    "No D3 image inputs, data rights, image evaluator, or scientific assessor were validated."
+  ]
+}

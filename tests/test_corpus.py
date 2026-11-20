@@ -7,6 +7,7 @@ import pytest
 from scientific_notebook_agents.corpus.fixtures import create_miniature_database
 from scientific_notebook_agents.corpus.sqlite import (
     execute_funnel,
+    inspect_database,
     inspect_schema,
     readonly_database,
 )
@@ -39,6 +40,81 @@ def test_no_silent_database_creation(tmp_path):
     with pytest.raises(FileNotFoundError):
         inspect_schema(path)
     assert not path.exists()
+
+
+def test_profile_counts_synthetic_rows_without_modifying_database(tmp_path):
+    path = tmp_path / "synthetic.sqlite"
+    create_miniature_database(path)
+    before = path.read_bytes()
+    report = inspect_database(path)
+    assert report["integrity"] == {
+        "status": "PASS",
+        "sql": "PRAGMA integrity_check",
+        "messages": ["ok"],
+    }
+    counts = {t["name"]: t["row_count"] for t in report["tables"]}
+    assert counts["fixture_notebooks"] == 6
+    assert counts["fixture_attempts"] > counts["fixture_notebooks"]
+    assert all(t["status"] == "MEASURED" for t in report["tables"])
+    assert report["database_sha256"] == hashlib.sha256(before).hexdigest()
+    assert report["database_size_bytes"] == len(before)
+    assert report["file_unchanged"]
+    assert path.read_bytes() == before
+
+
+def test_profile_quotes_observed_identifiers_and_retains_real_zero(tmp_path):
+    path = tmp_path / "synthetic.sqlite"
+    with sqlite3.connect(path) as connection:
+        connection.execute('CREATE TABLE "odd"" table" (value INTEGER)')
+        connection.execute("CREATE VIEW ignored_view AS SELECT 1")
+    report = inspect_database(path)
+    assert report["tables"] == [
+        {
+            "name": 'odd" table',
+            "status": "MEASURED",
+            "row_count": 0,
+            "sql": 'SELECT COUNT(*) FROM "odd"" table"',
+        }
+    ]
+
+
+def test_profile_rejects_live_database_and_symlink(tmp_path):
+    path = tmp_path / "synthetic.sqlite"
+    create_miniature_database(path)
+    linked = tmp_path / "linked.sqlite"
+    linked.symlink_to(path)
+    with pytest.raises(ValueError, match="symlink"):
+        inspect_database(linked)
+    path.with_name(path.name + "-wal").touch()
+    with pytest.raises(ValueError, match="stable export"):
+        inspect_database(path)
+
+
+def test_profile_interruption_never_becomes_a_passing_empty_count(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    from scientific_notebook_agents.corpus import sqlite as module
+
+    path = tmp_path / "synthetic.sqlite"
+    create_miniature_database(path)
+
+    @contextmanager
+    def interrupted_connection(path, **kwargs):
+        with readonly_database(path) as connection:
+            connection.set_authorizer(
+                lambda action, first, *_: (
+                    sqlite3.SQLITE_DENY
+                    if action == sqlite3.SQLITE_PRAGMA and first == "integrity_check"
+                    else sqlite3.SQLITE_OK
+                )
+            )
+            yield connection
+
+    monkeypatch.setattr(module, "readonly_database", interrupted_connection)
+    report = inspect_database(path)
+    assert report["integrity"]["status"] == "ERROR"
+    assert report["integrity"]["error"]
+    assert all(t["status"] == "NOT_RUN" and t["row_count"] is None for t in report["tables"])
 
 
 def test_arbitrary_schema_names(tmp_path):

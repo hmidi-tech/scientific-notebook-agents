@@ -65,6 +65,7 @@ def test_complete_private_evaluation_process(submission, tmp_path, fixture_root)
     create = next(cmd for cmd in boundary.calls if cmd[1] == "create")
     assert str(submission / "solution.py") not in " ".join(create)
     assert "--network=none" in create and "--read-only" in create
+    assert "--log-opt=max-file=1" in create and "--log-opt=compress=false" in create
     assert "readonly" in create[create.index("--mount") + 1]
     assert (tmp_path / "private-evaluation/evaluator.stdout.txt").exists()
     assert json.loads((tmp_path / "private-evaluation/evaluation.json").read_text()) == result

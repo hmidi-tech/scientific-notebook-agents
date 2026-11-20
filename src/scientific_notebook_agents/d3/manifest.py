@@ -2,6 +2,7 @@
 
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
@@ -114,7 +115,17 @@ class TaskManifest:
         private = [p for group in restricted.values() for p in group]
         if any(not isinstance(p, str) for p in [*paths, *private]):
             raise ValueError("All manifest paths must be strings")
-        if len(paths) != len(set(paths)) or set(paths) & set(private):
+        if any(
+            Path(p).as_posix() != p
+            or unicodedata.normalize("NFC", p) != p
+            or ":" in p
+            or not p.isprintable()
+            or any(part.rstrip(" .") != part for part in Path(p).parts)
+            for p in [*paths, *private]
+        ):
+            raise SafetyError("Manifest paths must use a canonical portable spelling")
+        public_names = {p.casefold() for p in paths}
+        if len(paths) != len(public_names) or public_names & {p.casefold() for p in private}:
             raise SafetyError("Public paths must be unique and disjoint from restricted paths")
         for item in [*paths, *private]:
             file = contained(path.parent, item)

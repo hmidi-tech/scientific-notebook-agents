@@ -1,0 +1,1172 @@
+{
+  "evidence_type": "REAL_INPUT_VERIFICATION_OF_FROZEN_CONTROLS",
+  "script_sha256": "852d30529792fe053851519386120e7d0a888e11f2cb2d43703f70b9dca68b9f",
+  "policy": "task95_fixed_columns_and_connectivity_v1",
+  "scope": "Task 95 subset, including CRLF; numerical bounds are experimental",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "native_rerun": "NOT_RUN",
+  "human_scientific_review": "NOT_RUN",
+  "inputs_sha256": {
+    "VALSARTAN.pdb": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+    "tran.txt": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+    "task_instruction.txt": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+    "entrypoint.sh": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+    "eval_script.py": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+    "requirements.txt": "e09f656c130b9c08b2c5ab7187c891295e449ed77febea2a6ceee9cc98ccb0fc"
+  },
+  "native_receipt_sha256": "1774ba8dd3a33dd4cca6a48d2a7064138c467e356fb547f62c7f41f4d5bff921",
+  "frozen_receipt_sha256": "beed1e62627fea9851a0ccd35154b46f92d803d9e27a6e369f8ed59898596ac6",
+  "source_profile": {
+    "atom_count": 60,
+    "duplicate_serials": 0,
+    "malformed_fixed_coordinates": 60,
+    "dangling_serials": [],
+    "malformed_conect_count": 0
+  },
+  "reference_profile": {
+    "atom_count": 60,
+    "duplicate_serials": 0,
+    "malformed_fixed_coordinates": 0,
+    "dangling_serials": [],
+    "malformed_conect_count": 0
+  },
+  "translation_angstrom": [
+    -5.706527913361121,
+    6.445634999474725,
+    -7.580644936634575
+  ],
+  "maximum_rounding_vector_error_angstrom": 0.0008660254037844386,
+  "single_atom_0_5A_ideal_rmsd_angstrom": 0.06454972243679027,
+  "defects": {
+    "atom_name": {
+      "serial": 1,
+      "columns": [
+        13,
+        16
+      ],
+      "before": " O  ",
+      "after": " XX ",
+      "unchanged_element": ""
+    },
+    "connectivity": {
+      "before_serials": [
+        1,
+        16
+      ],
+      "after_serials": [
+        9999,
+        9998
+      ],
+      "dangling_serials": [
+        9998,
+        9999
+      ]
+    },
+    "coordinate_columns": {
+      "invalid_atom_records": 60,
+      "appended_triples_match_reference": true
+    }
+  },
+  "controls": [
+    {
+      "control_id": "correct_3dp",
+      "category": "valid",
+      "modification_and_rationale": "Decimal reference; 0.001 A coordinate quantum",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "Coordinate fields x/y/z occupy columns 31–38, 39–46 and 47–54 as Real(8.3).",
+      "invariant": "Prescribed transformed coordinates, rounded to 0.001 Å",
+      "frozen_label": "ACCEPT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "a90b6e8731d449659cf5302e5d1cbfb6",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.000510 Å (method: orig=fixed_cols, pred=split[5:8])",
+      "strict_v1": {
+        "verdict": "ACCEPT",
+        "issues": [],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+      }
+    },
+    {
+      "control_id": "correct_crlf",
+      "category": "valid",
+      "modification_and_rationale": "Same PDB fields and coordinates; CRLF line endings",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "The fixed-width field layout is preserved.",
+      "invariant": "Coordinate and record equivalence across line endings",
+      "frozen_label": "ACCEPT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "f55b77ecb4df47e99390a96a572421ca",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.000510 Å (method: orig=fixed_cols, pred=split[5:8])",
+      "strict_v1": {
+        "verdict": "ACCEPT",
+        "issues": [],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "f26fcdf65108fc4ed27dc6804bef7ee03981b032430791c621bcb123c7c665eb"
+      }
+    },
+    {
+      "control_id": "missing_output",
+      "category": "explicit path violation",
+      "modification_and_rationale": "Required output absent",
+      "task_requirement": "Submit the named PDB artifact",
+      "pdb_reference": null,
+      "invariant": "Required output exists",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "26a21f60b06a42a3a44e60552272d1c8",
+      "native_reason": "Predicted PDB file not found: pred_results/SavePDBtran_pred.pdb",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "MISSING_OUTPUT"
+        ],
+        "profile": null,
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "control.txt": "1635965f12b58b3b116f4581e482a8580670b61314dcad4ee734f433a301211e"
+      }
+    },
+    {
+      "control_id": "wrong_filename",
+      "category": "explicit path violation",
+      "modification_and_rationale": "Required output path absent",
+      "task_requirement": "Submit the named PDB artifact",
+      "pdb_reference": null,
+      "invariant": "Required output basename matches",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "f6bfc95ec674458dbf898e1146a3db9f",
+      "native_reason": "Predicted PDB file not found: pred_results/SavePDBtran_pred.pdb",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "MISSING_OUTPUT"
+        ],
+        "profile": null,
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "wrong-name.pdb": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+      }
+    },
+    {
+      "control_id": "unchanged",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "Nontrivial prescribed transform omitted",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Coordinatewise agreement with prescribed Rp+t",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "b0d348cda0ac46a499a7e9052674ef50",
+      "native_reason": "Coordinates appear unchanged - transformation was not applied",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE",
+          "INVALID_F8_3_COORDINATES"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 60,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 16.1249901 A exceeds 0.001 A.",
+            "Maximum per-atom error 26.5089237 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 16.12499013072324,
+          "max_atom_error_angstrom": 26.508923749150146,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2"
+      }
+    },
+    {
+      "control_id": "wrong_rotation",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "Rotation replaced with identity",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Prescribed rotation, beyond rigid invariance",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "3bbc067c128d41879606509f36595243",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 8.549251 Å (threshold: 0.1 Å). Standard parsing RMSD: 11.289952 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.2899523 A exceeds 0.001 A.",
+            "Maximum per-atom error 19.4230298 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.289952257979548,
+          "max_atom_error_angstrom": 19.42302980480016,
+          "max_pairwise_distance_error_angstrom": 3.552713678800501e-15,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "801e5d99c104b26ac3b8fd0a1bbebe54fc3ad7b50381e28890036ad2a40dcf2a"
+      }
+    },
+    {
+      "control_id": "omitted_translation",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "Translation omitted",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Prescribed translation, beyond distances",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "a0022e0325bc489d952c9dc53a70f4cc",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 8.877666 Å (threshold: 0.1 Å). Standard parsing RMSD: 11.470733 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.4707332 A exceeds 0.001 A.",
+            "Maximum per-atom error 11.4713709 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.470733195105428,
+          "max_atom_error_angstrom": 11.471370939801139,
+          "max_pairwise_distance_error_angstrom": 0.0012235971187566363,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "fa0185f0f1e1433313a693675fa8c177c3f12631ec2fbff85a7c536f74894729"
+      }
+    },
+    {
+      "control_id": "transposed_rotation",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "Wrong row/column rotation convention",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Column-vector rotation convention",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "763b47161bc240a1ab1cfddcb05d5c5c",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 4.403489 Å (threshold: 0.1 Å). Standard parsing RMSD: 4.403489 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 4.40348899 A exceeds 0.001 A.",
+            "Maximum per-atom error 7.57568892 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 4.403488992235346,
+          "max_atom_error_angstrom": 7.575688922559139,
+          "max_pairwise_distance_error_angstrom": 0.0010716736583988862,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "e2804988f253e4e474daac07693d68b974938028be67f67d200dad221cddc4f1"
+      }
+    },
+    {
+      "control_id": "wrong_translation",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "All x coordinates displaced 1 A",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Absolute positions, beyond distances",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "a429fa13af9b429bafc1283201b9f12d",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 0.999983 Å (threshold: 0.1 Å). Standard parsing RMSD: 0.999983 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.999983017 A exceeds 0.001 A.",
+            "Maximum per-atom error 1.00048896 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.9999830168740894,
+          "max_atom_error_angstrom": 1.0004889617196167,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "1d8f9d134031ff501b3ea0d171cda0b11f48d2716c3a14f97df6fa03c47f0da7"
+      }
+    },
+    {
+      "control_id": "missing_atom",
+      "category": "structural violation",
+      "modification_and_rationale": "Atom removed",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "Coordinate records must support the atom serials listed by CONECT.",
+      "invariant": "Atom count and correspondence",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "7d227ed04e354823bc2c3c83cab75a68",
+      "native_reason": "Number of atoms mismatch: original has 60, predicted has 59",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "ATOM_COUNT_MISMATCH",
+          "ATOM_IDENTITY_MISMATCH",
+          "RECORD_PRESERVATION_FAILURE",
+          "INVALID_CONECT"
+        ],
+        "profile": {
+          "atom_count": 59,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [
+            1
+          ],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH",
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 59.",
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 59,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "0aac1d6f9446cdde1a0a20e3c3572f6b863fcd05551303ab21068c91bf1c2bf0"
+      }
+    },
+    {
+      "control_id": "extra_atom",
+      "category": "structural violation",
+      "modification_and_rationale": "Atom duplicated",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Atom count and unique coordinate correspondence",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "3b9fe07e1d0f4d2c952cdbdc46c547d9",
+      "native_reason": "Number of atoms mismatch: original has 60, predicted has 61",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "ATOM_COUNT_MISMATCH",
+          "ATOM_IDENTITY_MISMATCH",
+          "RECORD_PRESERVATION_FAILURE",
+          "DUPLICATE_ATOM_SERIAL"
+        ],
+        "profile": {
+          "atom_count": 61,
+          "duplicate_serials": 1,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH",
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 61.",
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 61,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "964811955955e8965fc5fcf79a5b0bac6c95b8b31afe5a1bc39a29c7960d66a6"
+      }
+    },
+    {
+      "control_id": "changed_atom_identity",
+      "category": "coordinate-only scope violation",
+      "modification_and_rationale": "Original atom name changed; not a coordinate-only transformation",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "Atom name occupies columns 13–16, distinct from element.",
+      "invariant": "Original atom correspondence",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "ba65caf7038b43b9b5041ac2eeeaa716",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.000510 Å (method: orig=fixed_cols, pred=split[5:8])",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "ATOM_IDENTITY_MISMATCH",
+          "RECORD_PRESERVATION_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": true,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "3256e342289e0e30d812fa38cbeab06dfd75106be72d3a5bb4d25fdb0ca5efb1"
+      }
+    },
+    {
+      "control_id": "changed_connectivity",
+      "category": "malformed connectivity",
+      "modification_and_rationale": "Bond record now references absent atom serials",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "CONECT source and neighbor serials resolve to coordinate records.",
+      "invariant": "All connectivity serials resolve",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "362f8118883048d4ac71bbe13596ad14",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.000510 Å (method: orig=fixed_cols, pred=split[5:8])",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "RECORD_PRESERVATION_FAILURE",
+          "INVALID_CONECT"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [
+            9998,
+            9999
+          ],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": true,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "f1f0cc71159408531bfd9b4927d0310cb07e761c652460f37757731390012cea"
+      }
+    },
+    {
+      "control_id": "changed_remark",
+      "category": "review-required",
+      "modification_and_rationale": "Instruction's metadata-preservation scope needs human review",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Original metadata scope requires review",
+      "frozen_label": "REVIEW_REQUIRED",
+      "label_confidence": "UNRESOLVED",
+      "human_review": "REQUIRED",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "fc1493da1a70434b81ee47f68ea990ec",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.000510 Å (method: orig=fixed_cols, pred=split[5:8])",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "RECORD_PRESERVATION_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": null,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "2e108d73677ff68d842bd089e4ed998fa9bcedfeafd4149684128458661b41f7"
+      }
+    },
+    {
+      "control_id": "nan_coordinate",
+      "category": "malformed numeric field",
+      "modification_and_rationale": "Coordinate not finite",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "Coordinate fields x/y/z occupy columns 31–38, 39–46 and 47–54 as Real(8.3).",
+      "invariant": "Coordinates are finite",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "c1992d44126e4a2ab18676a73ac1080a",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 11.291836 Å (threshold: 0.1 Å). Standard parsing RMSD: nan Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "NONFINITE_COORDINATES",
+          "INVALID_F8_3_COORDINATES"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 1,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "a8e06d5c969a383345f7b26083f93d1afc3f78a1309c5d901522e36db1da9770"
+      }
+    },
+    {
+      "control_id": "inf_coordinate",
+      "category": "malformed numeric field",
+      "modification_and_rationale": "Coordinate not finite",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "Coordinate fields x/y/z occupy columns 31–38, 39–46 and 47–54 as Real(8.3).",
+      "invariant": "Coordinates are finite",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "cda246a31fda4d6ea57aaf7d9203984e",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 11.291836 Å (threshold: 0.1 Å). Standard parsing RMSD: inf Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "NONFINITE_COORDINATES",
+          "INVALID_F8_3_COORDINATES"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 1,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "6bb2420ac314ed5207ab437ae74f3699d23ab9c0c3327b73fdc06add97d5a93c"
+      }
+    },
+    {
+      "control_id": "malformed_columns",
+      "category": "explicit format violation",
+      "modification_and_rationale": "Fixed PDB coordinate fields malformed; correct numbers appended elsewhere",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": "Coordinate fields x/y/z occupy columns 31–38, 39–46 and 47–54 as Real(8.3).",
+      "invariant": "Numeric values occupy their F8.3 fields",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "0ab104718ff34e59a7faeefc9540a85c",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.000510 Å (method: orig=fixed_cols, pred=split[10:13])",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "INVALID_PREDICTION_PDB",
+          "INVALID_F8_3_COORDINATES"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 60,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": true,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "36e6a5b6703d955a8a82187df14a214b1480a6a2e26a4ec4027c41bd8db50379"
+      }
+    },
+    {
+      "control_id": "single_atom_0.5A",
+      "category": "review-required",
+      "modification_and_rationale": "Localized error exceeds quantization but acceptable scientific tolerance unapproved",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Maximum per-atom tolerance requires review",
+      "frozen_label": "REVIEW_REQUIRED",
+      "label_confidence": "UNRESOLVED",
+      "human_review": "REQUIRED",
+      "native_verdict": "ACCEPT",
+      "native_run_id": "63cd15c7360149089335c37f16745c16",
+      "native_reason": "Transformation validation passed. Best RMSD: 0.064611 Å (method: orig=fixed_cols, pred=split[5:8])",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE",
+          "GEOMETRY_INVARIANT_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.0646114298 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.50046283 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 0.500292759 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.06461142983797295,
+          "max_atom_error_angstrom": 0.5004628302440486,
+          "max_pairwise_distance_error_angstrom": 0.5002927587389543,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": null,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "0b8fef1d4b5bcee65daef5e1d97c9c0cd43020688091bbdbb518519a4eb0f7cc"
+      }
+    },
+    {
+      "control_id": "reversed_atom_order",
+      "category": "coordinate-only scope violation",
+      "modification_and_rationale": "Atom ordering and coordinate alignment reversed",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Ordered atom correspondence",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "e62eb76036c44ca4a6394cb78b4c91e8",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 6.796500 Å (threshold: 0.1 Å). Standard parsing RMSD: 7.219116 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "ATOM_IDENTITY_MISMATCH",
+          "RECORD_PRESERVATION_FAILURE",
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE",
+          "GEOMETRY_INVARIANT_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE",
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed.",
+            "Per-atom vector RMSD 7.21911617 A exceeds 0.001 A.",
+            "Maximum per-atom error 14.873941 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 12.2166831 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 7.219116171307437,
+          "max_atom_error_angstrom": 14.873941020146873,
+          "max_pairwise_distance_error_angstrom": 12.21668314012533,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "5249dc44cdc5eceec3a2959eb16383b9a48a0fccfd0576ae14ce6bb0420ae54d"
+      }
+    },
+    {
+      "control_id": "reflection",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "Additional reflection of transformed x",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Prescribed proper rotation and handedness",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "8703625b2d464eb3842775c9d5f31e6b",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 8.032623 Å (threshold: 0.1 Å). Standard parsing RMSD: 8.032623 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 8.03262286 A exceeds 0.001 A.",
+            "Maximum per-atom error 14.4516029 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 8.032622863387237,
+          "max_atom_error_angstrom": 14.451602850432547,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "571a4337d1aefa80a9b9454b9184db38bb2c5c6a7893d8a40d9ded9678ca2ad3"
+      }
+    },
+    {
+      "control_id": "scale_1.1",
+      "category": "numerically incorrect",
+      "modification_and_rationale": "Additional non-rigid scale",
+      "task_requirement": "Apply the given matrix to atomic positions and preserve PDB format",
+      "pdb_reference": null,
+      "invariant": "Pairwise distances preserved within rounding",
+      "frozen_label": "REJECT",
+      "label_confidence": "HIGH under the stated Task 95 contract",
+      "human_review": "PENDING independent confirmation",
+      "native_verdict": "REJECT",
+      "native_run_id": "19f1d5178fa24d1fa9e0281a156f39da",
+      "native_reason": "Coordinate transformation is incorrect. Best RMSD found: 1.293935 Å (threshold: 0.1 Å). Standard parsing RMSD: 1.293935 Å",
+      "strict_v1": {
+        "verdict": "REJECT",
+        "issues": [
+          "TRANSFORMATION_MISMATCH",
+          "NUMERICAL_TOLERANCE_FAILURE",
+          "GEOMETRY_INVARIANT_FAILURE"
+        ],
+        "profile": {
+          "atom_count": 60,
+          "duplicate_serials": 0,
+          "malformed_fixed_coordinates": 0,
+          "dangling_serials": [],
+          "malformed_conect_count": 0
+        },
+        "geometry_and_records": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 1.29393484 A exceeds 0.001 A.",
+            "Maximum per-atom error 1.92336915 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 1.57046882 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 1.2939348390362853,
+          "max_atom_error_angstrom": 1.9233691477955228,
+          "max_pairwise_distance_error_angstrom": 1.5704688155889492,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      },
+      "observed_contract_false_acceptance": false,
+      "output_hashes_sha256": {
+        "SavePDBtran_pred.pdb": "bd14d5b71c24a429804182d5bdae4466cfef3024b659d62ecc30280c69113448"
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "label": "ACCEPT",
+      "native": "ACCEPT",
+      "strict": "ACCEPT",
+      "count": 2
+    },
+    {
+      "label": "REJECT",
+      "native": "ACCEPT",
+      "strict": "REJECT",
+      "count": 3
+    },
+    {
+      "label": "REJECT",
+      "native": "REJECT",
+      "strict": "REJECT",
+      "count": 14
+    },
+    {
+      "label": "REVIEW_REQUIRED",
+      "native": "ACCEPT",
+      "strict": "REJECT",
+      "count": 2
+    }
+  ]
+}

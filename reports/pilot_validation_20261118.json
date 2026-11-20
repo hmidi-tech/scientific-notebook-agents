@@ -1,0 +1,160 @@
+{
+  "evidence_type": "LOCAL_ENGINEERING_VALIDATION",
+  "scientific_experiments": "NOT_RUN",
+  "client_date": "2026-11-18",
+  "initial_retry_reason": "Continuation shell used base Python without pytest; explicit ml26 activation restored the existing test environment without installation.",
+  "started_at_utc": "2026-11-17T23:17:32.380575+00:00",
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "scripts/preflight.py"
+      ],
+      "started_at_utc": "2026-11-17T23:17:32.380588+00:00",
+      "duration_seconds": 0.192,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "f0c681883e204631eee89d92b2b14de2c272af4fe7c7beb9ba40bd25b0ad5236",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/00"
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "started_at_utc": "2026-11-17T23:17:32.572352+00:00",
+      "duration_seconds": 3.901,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "1bb3e25ba1981d39e5235694d13995647d976c41880d89564cd0cf29ea253eac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/01",
+      "summary": "165 passed, 2 skipped in 3.66s"
+    },
+    {
+      "argv": [
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "experiments/synthetic_solution"
+      ],
+      "started_at_utc": "2026-11-17T23:17:36.472988+00:00",
+      "duration_seconds": 0.013,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/02"
+    },
+    {
+      "argv": [
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "experiments/synthetic_solution"
+      ],
+      "started_at_utc": "2026-11-17T23:17:36.485649+00:00",
+      "duration_seconds": 0.007,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "b642d2f0cc49caff9e609808fb9c82854fc174b2f54b459a0d09dbe4c0f837ab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/03"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/pilot_registry.py"
+      ],
+      "started_at_utc": "2026-11-17T23:17:36.492901+00:00",
+      "duration_seconds": 0.03,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "94a6c577c8b2032dfb765be85d7e2fb0dc05f15918b73e918c7ac9dcefa841b1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/04"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/corpus_readiness.py",
+        "--output",
+        "reports/corpus_readiness.local.json"
+      ],
+      "started_at_utc": "2026-11-17T23:17:36.522702+00:00",
+      "duration_seconds": 0.024,
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "status": "BLOCKED",
+      "stdout_sha256": "bc1a8b0528cd4f5dc96e75a55ed43b838c5231eee15bdd3d94e07281eecdfcb3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/05"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/reproduce_local.sh"
+      ],
+      "started_at_utc": "2026-11-17T23:17:36.546381+00:00",
+      "duration_seconds": 4.138,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "dc6e1108af7a7d32f913516c750f7ddaa486b9ed4b13f1d8ffe8e3d339a5e767",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/06"
+    },
+    {
+      "argv": [
+        "python",
+        "scripts/review_initial_commit.py"
+      ],
+      "started_at_utc": "2026-11-17T23:17:40.684506+00:00",
+      "duration_seconds": 0.046,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "c8ca7688662f3a2896ede09194cc968baf3a177e164c3ebedc9a2a0f063e4190",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/07"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-11-17T23:17:40.730802+00:00",
+      "duration_seconds": 0.003,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "status": "PASS",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_log_prefix": ".local/pilot-validation-20261118-ml26/08"
+    }
+  ],
+  "finished_at_utc": "2026-11-17T23:17:40.734185+00:00",
+  "quality_gates_passed": true,
+  "git_commit": "97ec586bae7a65e07296746f0f9856dc802eee9f",
+  "branch": "feature/scientific-task-benchmark-pilot",
+  "working_tree_status": "UNCOMMITTED_CHANGES",
+  "limitations": [
+    "Tests and two demos are SYNTHETIC; registry validates REAL_METADATA only.",
+    "Corpus exit 2 is a blocker, not a successful schema inspection.",
+    "No real D3/model/notebook execution or full Zenodo download."
+  ]
+}

@@ -1,3 +1,17 @@
+# Current execution update — 18 November 2026
+
+The workflow source audit below is historical. Task_95 image entrypoint/evaluator are now inspected and trusted native controls executed; this does not reproduce the four-stage creation workflow. Tasks 88/290 image sources are inspected without execution.
+
+See [verified real results](TASK95_REAL_RESULTS.md) and [current status](STATUS.md).
+
+---
+
+## Historical observations and earlier protocol (retained)
+
+The text below records the state before the current execution update. Statements
+about missing Docker/images or unrun task_95 controls are historical. Current
+authorization comes from the user, not this manual runbook.
+
 # D3-Gym audit — source read, not executed
 
 Pinned source: [OSU-NLP-Group/D3-Gym](https://github.com/OSU-NLP-Group/D3-Gym/tree/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb),
@@ -55,3 +69,20 @@ The follow-up d3/submission.py and d3/evaluator.py implement freezing and the pr
 create/start/wait/logs/rm lifecycle for eval. Tests run an independent synthetic
 evaluator through a simulated Docker protocol. Real agent launching and
 run_and_eval remain NOT_RUN. See the [integration audit](INTEGRATION_AUDIT.md).
+
+## Current task-specific extension — 17 November 2026
+
+The pinned public tree was freshly inspected and has no image entrypoint or
+Dockerfile. HF metadata at revision 8499689ac98882a7cac9b5ef9e93365cc37df57e
+provides task-specific evaluator strings, which were read statically only.
+The new [pilot audit](PILOT_EVALUATOR_AUDIT.md) documents differing stdout formats,
+scientific limitations, rejected candidates and why native/separated equivalence
+remains unverified. No upstream code was changed or executed. Existing json_v1
+remains synthetic; no production parser was guessed from these text snippets.
+
+## Workflow integration update — 19 November 2026
+
+The audit above describes the pinned upstream source. Mohamed Yebari's
+[Codex CLI patch](../patches/d3_gym/README.md) adds an upstream engine for
+Stages 1, 3 and 4. The [Task 389 creation record](TRACK_A2_REAL_TASK_PLAN.md)
+describes the isolated Stage 2 runner and the gold-results path reconciliation.

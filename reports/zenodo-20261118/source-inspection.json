@@ -1,0 +1,37 @@
+{
+  "evidence_label": "STATIC_SOURCE_INSPECTION",
+  "archive_sha256": "14cd6056c20cd2b582388945378c329d6c321b3a4fd2891976044ff3befbc61d",
+  "members": [
+    {
+      "member": "computational-reproducibility-pmc/computational-reproducibility-pmc/archaeology/consts.py",
+      "size": 5111,
+      "sha256": "c38b3a2002df64bcf8fbd775ec74d912c07a5ab4910cf3814ede94cac9a09740",
+      "action": "STATIC_TEXT_READ_ONLY"
+    },
+    {
+      "member": "computational-reproducibility-pmc/computational-reproducibility-pmc/archaeology/db.py",
+      "size": 56999,
+      "sha256": "5e0a8e8b7a88c20e4750ce9885c4c8833facfcdebfa0e67cdaabb03ba77648f0",
+      "action": "STATIC_TEXT_READ_ONLY"
+    },
+    {
+      "member": "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/analysis_helpers_executions.py",
+      "size": 32086,
+      "sha256": "97e38c28fa9521c4d51771b082e469bec9b5af99d729427f262a1e73fcc5d598",
+      "action": "STATIC_TEXT_READ_ONLY"
+    },
+    {
+      "member": "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/PMC3.ReproducibilityStudy.ipynb",
+      "size": 4765574,
+      "sha256": "566507a5f7f58a4fa16aaefa62929fb6387e60de30153a54a616d438349a20f8",
+      "action": "STATIC_TEXT_READ_ONLY"
+    },
+    {
+      "member": "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/N8.Execution.ipynb",
+      "size": 665695,
+      "sha256": "2da670cfe1f97d0c81ffddf7378ec0b682e13b88d4852a6933af6862aae42a7a",
+      "action": "STATIC_TEXT_READ_ONLY"
+    }
+  ],
+  "execution_status": "NOT_RUN"
+}

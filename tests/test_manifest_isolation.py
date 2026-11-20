@@ -107,3 +107,24 @@ def test_malformed_json_types_are_validation_errors(task, key, value):
     mutate(task, key, value)
     with pytest.raises(ValueError):
         TaskManifest.load(task / "manifest.json")
+
+
+def test_reject_noncanonical_alias_for_a_restricted_file(task, tmp_path):
+    # SYNTHETIC: two spellings address the same content in the task directory.
+    (task / "datasets/private.csv").write_text("SYNTHETIC private file")
+    mutate(task, "restricted", {"reference_code": [], "eval": [], "gold": ["datasets/private.csv"]})
+    mutate(task, "datasets", ["datasets//private.csv"])
+    destination = tmp_path / "solver"
+    with pytest.raises(SafetyError, match="canonical"):
+        export_solver_inputs(task / "manifest.json", destination)
+    assert not destination.exists()
+
+
+def test_changed_reviewed_input_leaves_no_solver_directory(task, tmp_path):
+    destination = tmp_path / "solver"
+    hashes = export_solver_inputs(task / "manifest.json", tmp_path / "first")
+    (task / "datasets/numbers.csv").write_text("SYNTHETIC change after review")
+    with pytest.raises(SafetyError, match="changed since review"):
+        export_solver_inputs(task / "manifest.json", destination, expected_hashes=hashes)
+    assert not destination.exists()
+    assert not list(tmp_path.glob(".solver-export-*"))

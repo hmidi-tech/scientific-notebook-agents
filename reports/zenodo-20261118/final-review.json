@@ -1,0 +1,18 @@
+{
+  "evidence_type": "LOCAL_REVIEW_RECEIPT",
+  "created_utc": "2026-11-17T23:38:04.279939+00:00",
+  "source_hashes_checked": 113,
+  "source_hash_mismatches": [],
+  "final_audit_script_hash_matches": true,
+  "funnel_definition_hashes_match": true,
+  "missing_markdown_targets": [],
+  "git_diff_check_exit_code": 0,
+  "staged_files": [],
+  "candidate_review": {
+    "command": "python scripts/review_initial_commit.py --manifest .local/zenodo-review-files.txt",
+    "observed_status": "PASS",
+    "candidate_count": 147,
+    "findings": [],
+    "limitation": "Heuristic scan, not independent scientific peer review"
+  }
+}

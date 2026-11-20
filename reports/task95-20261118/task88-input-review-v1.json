@@ -1,0 +1,31 @@
+{
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "created_utc": "2026-11-18T11:37:16.350321+00:00",
+  "script_sha256": "7112d90a20810bd0cde537a6bddc7c8ec08f0f6b68777907d581b1431c4a1495",
+  "inspection_receipt_sha256": "c61d7ce8d83768c46e6233efa54867b1b79192569dbbb1390a066586decd4cf0",
+  "fasta_sha256": "9c423fd5c065dc5b70f1e272642ab1e891e1ecfb106894943c711f401a72b578",
+  "native_evaluator_sha256": "f8a486be3f4ba0193d85ee7171b0e70d0a152192ae45d734133d9ebf83de3be7",
+  "image": "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+  "records": 204,
+  "unique_header_tokens": 204,
+  "ncbi_gi_style_headers": 204,
+  "ensembl_gene_tags": 0,
+  "explicit_isoform_or_transcript_variant": 0,
+  "distinct_descriptions_without_accession": 173,
+  "description_group_size_histogram": {
+    "1": 168,
+    "2": 3,
+    "3": 1,
+    "27": 1
+  },
+  "repeated_descriptions_with_distinct_sequences": 5,
+  "largest_group": {
+    "records": 27,
+    "distinct_sequences": 27
+  },
+  "gene_identity_verification": "BLOCKED: no transcript-to-gene mapping for this input",
+  "complete_input_inventory": "UNVERIFIED: one identified image file",
+  "decision": "Exclude from longest-isoform scoring pending input and grouping review",
+  "native_evaluation": "NOT_RUN",
+  "human_scientific_review": "NOT_RUN"
+}

@@ -1,44 +1,43 @@
 # D3-Gym Codex CLI workflow patch
 
-This directory is the pushable source for the local D3-Gym task-creation
-changes. The upstream checkout under `external/D3-Gym/` is intentionally
-ignored by the parent repository. The patch was prepared against D3-Gym commit
-`5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb`.
+Mohamed Yebari prepared this patch against D3-Gym commit
+`5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb`. It adds a text-only Codex CLI
+engine to the upstream `LLMEngine.respond` interface, routes Stage 1 through
+the engine when requested, recognizes generated previews, and retains judge
+responses with unknown token usage and cost recorded as null.
 
-`codex_cli_workflow.patch` changes these seven workflow files:
+## Obtain and apply the pinned checkout
 
-- `workflow/engine/base_engine.py`
-- `workflow/engine/codex_cli_engine.py` (new)
-- `workflow/filter_tasks.py`
-- `workflow/judge_results.py`
-- `workflow/run_d3_creation_workflow.py`
-- `workflow/utils/cost_tracking.py`
-- `workflow/utils/file_utils.py`
-
-The changes add the Codex CLI backend, route Stage 1 and the main workflow to
-it, handle missing CLI token usage, read the generated dataset previews in
-Stages 3 and 4, and retain the Stage 3 judge response. They do not include
-candidate datasets, reference programs, gold outputs, generated evaluators,
-credentials, or planner/coder logs.
-
-Apply only to a **clean** checkout at the pinned commit:
+Run from this repository's root. Use a fresh, ignored destination named
+`external/D3-Gym-codex` so any existing inspection snapshot stays intact.
 
 ```bash
-git -C external/D3-Gym rev-parse HEAD
-git -C external/D3-Gym status --short
-git -C external/D3-Gym apply --check ../../patches/d3_gym/codex_cli_workflow.patch
-git -C external/D3-Gym apply ../../patches/d3_gym/codex_cli_workflow.patch
+upstream=external/D3-Gym-codex
+pin=5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb
+test ! -e "$upstream" &&
+  git init -q "$upstream" &&
+  git -C "$upstream" fetch --depth=1 https://github.com/OSU-NLP-Group/D3-Gym.git "$pin" &&
+  git -C "$upstream" checkout --detach FETCH_HEAD &&
+  test "$(git -C "$upstream" rev-parse HEAD)" = "$pin" &&
+  test -z "$(git -C "$upstream" status --porcelain)" &&
+  git -C "$upstream" apply --check ../../patches/d3_gym/codex_cli_workflow.patch &&
+  git -C "$upstream" apply ../../patches/d3_gym/codex_cli_workflow.patch
 ```
 
-The current local external checkout already contains these changes. Do not
-apply the patch to it again. To check that the patch corresponds to that
-checkout without changing files, run:
+For an already patched checkout, confirm its revision and check the reverse
+application without changing files.
 
 ```bash
-git -C external/D3-Gym apply --reverse --check ../../patches/d3_gym/codex_cli_workflow.patch
+git -C external/D3-Gym-codex rev-parse HEAD
+git -C external/D3-Gym-codex apply --reverse --check ../../patches/d3_gym/codex_cli_workflow.patch
 ```
 
-The upstream D3-Gym source is MIT-licensed. Its permission notice is retained
-in `UPSTREAM_LICENSE`. Dataset rights must be checked separately. This patch
-does not authorize publication or a push; follow the project's review and
-sharing workflow.
+Run approved creation stages from the patched checkout's `workflow/`
+directory. They expect preassembled `matched_tasks/task_*` directories.
+Task 389 uses the project's isolated Stage 2 runner and the patched driver
+for Stages 1, 3 and 4. The patch's Codex sessions are for curators and may
+receive reference material. Keep them outside benchmark-solving sessions.
+See [Task 389's commands and receipts](../../docs/TRACK_A2_REAL_TASK_PLAN.md).
+
+D3-Gym source uses the MIT license in [UPSTREAM_LICENSE](UPSTREAM_LICENSE).
+Review the candidate repositories' code and dataset rights separately.

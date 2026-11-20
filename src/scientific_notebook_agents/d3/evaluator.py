@@ -16,6 +16,11 @@ from ..safety import SafetyError, project_output
 from .isolation import validate_solver_workspace
 from .submission import verify_submission
 
+TASK95_IMAGE = (
+    "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+)
+TASK95_EVALUATOR_SHA256 = "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf"
+
 
 @dataclass(frozen=True)
 class EvaluationConfig:
@@ -26,6 +31,7 @@ class EvaluationConfig:
     timeout_seconds: float = 120
     verdict_contract: str | None = None
     verdict_contract_review_sha256: str | None = None
+    execution_role: str = "SOLVER"
 
     def __post_init__(self):
         if not re.fullmatch(r"task_[A-Za-z0-9_-]+", self.task_id):
@@ -40,14 +46,40 @@ class EvaluationConfig:
             raise ValueError("Real task provenance requires HTTPS")
         if self.evidence_type == "REAL" and not re.fullmatch(r"task_[0-9]+", self.task_id):
             raise ValueError("Real D3 task IDs must be task_<number>")
-        if self.verdict_contract not in {None, "json_v1"}:
+        if self.verdict_contract not in {None, "json_v1", "task95_text_v1"}:
             raise ValueError("Unrecognized verdict contract")
+        if self.execution_role not in {"SOLVER", "TRUSTED_CONTROL"}:
+            raise ValueError("Unknown execution role")
+        if self.verdict_contract == "task95_text_v1" or self.execution_role == "TRUSTED_CONTROL":
+            if not self.reviewed_task95:
+                raise ValueError("Trusted controls/parser require the exact reviewed task_95 image")
         if (
             self.evidence_type == "REAL"
             and self.verdict_contract is not None
             and not re.fullmatch(r"[a-f0-9]{64}", self.verdict_contract_review_sha256 or "")
         ):
             raise ValueError("Real verdict parsing needs an image-specific reviewed contract")
+
+    @property
+    def reviewed_task95(self) -> bool:
+        """Bind the reviewed text contract to an immutable image, not a mutable tag."""
+        return (
+            self.task_id == "task_95"
+            and self.image == TASK95_IMAGE
+            and self.verdict_contract == "task95_text_v1"
+            and self.verdict_contract_review_sha256 == TASK95_EVALUATOR_SHA256
+        )
+
+
+def parse_task95_verdict(output: str) -> dict:
+    """Parse the inspected task_95 eval entrypoint; ambiguous logs remain unscored."""
+    match = re.fullmatch(
+        r"(?:=== Running evaluation ===\n)?Success: (True|False)\nReason: ([^\r\n]+)\n?",
+        output,
+    )
+    if match is None:
+        raise ValueError("Unrecognized task_95 verdict output")
+    return {"passed": match[1] == "True", "reason": match[2]}
 
 
 def parse_verdict(output: str) -> dict:
@@ -78,7 +110,11 @@ def evaluate_submission(
     """
     if command is not None and config.evidence_type != "SYNTHETIC":
         raise SafetyError("Injected transports cannot produce TESTED_REAL evidence")
-    if config.evidence_type == "REAL" and (solver_inputs is None or not solver_session_terminated):
+    if (
+        config.evidence_type == "REAL"
+        and config.execution_role == "SOLVER"
+        and (solver_inputs is None or not solver_session_terminated)
+    ):
         raise SafetyError(
             "Real evaluation requires public input boundary and terminated solver session"
         )
@@ -130,6 +166,8 @@ def evaluate_submission(
         "model": None,
         "model_calls": 0,
         "solution_authoring_status": "NOT_RUN",
+        "execution_role": config.execution_role,
+        "agent_run_status": "NOT_RUN",
         "commands": [],
         "timeout_seconds": config.timeout_seconds,
         "verdict_contract": config.verdict_contract,
@@ -142,8 +180,21 @@ def evaluate_submission(
 
     def call(arguments, timeout=10):
         argv = [docker, *arguments]
-        result["commands"].append({"argv": argv, "timeout_seconds": timeout})
-        response = invoke(argv, cwd=output, timeout=timeout, max_bytes=1_000_000)
+        record = {
+            "argv": argv,
+            "timeout_seconds": timeout,
+            "start_utc": datetime.now(UTC).isoformat(),
+        }
+        result["commands"].append(record)
+        command_start = time.monotonic()
+        try:
+            response = invoke(argv, cwd=output, timeout=timeout, max_bytes=1_000_000)
+            record["returncode"] = response.returncode
+        except BackendError as exc:
+            record["error"] = str(exc)
+            raise
+        finally:
+            record["seconds"] = time.monotonic() - command_start
         if response.stderr:
             (output / f"command-{len(result['commands']):02d}.stderr.txt").write_text(
                 response.stderr, encoding="utf-8"
@@ -168,9 +219,13 @@ def evaluate_submission(
             or config.image not in inspected["RepoDigests"]
         ):
             raise ValueError("Image inspection does not match requested digest")
-        if config.evidence_type == "REAL" and (
-            not isinstance(inspected.get("RepoTags"), list)
-            or f"hananemoussa/d3-gym:{config.task_id}" not in inspected["RepoTags"]
+        if (
+            config.evidence_type == "REAL"
+            and not config.reviewed_task95
+            and (
+                not isinstance(inspected.get("RepoTags"), list)
+                or f"hananemoussa/d3-gym:{config.task_id}" not in inspected["RepoTags"]
+            )
         ):
             raise BackendError("IMAGE_TASK_MISMATCH", "Pinned image lacks the reviewed task tag")
         result["image_inspection"] = {
@@ -197,6 +252,7 @@ def evaluate_submission(
             "--log-driver=local",
             "--log-opt=max-size=1m",
             "--log-opt=max-file=1",
+            "--log-opt=compress=false",
             "--mount",
             f"type=bind,src={predictions},dst=/task/pred_results,readonly",
             config.image,
@@ -225,6 +281,13 @@ def evaluate_submission(
         verify_submission(submission)
         if config.verdict_contract == "json_v1":
             verdict = parse_verdict(logs)
+            result.update(
+                evaluation_pass=verdict["passed"],
+                verdict_status="PARSED",
+                verdict_reason=verdict["reason"],
+            )
+        elif config.verdict_contract == "task95_text_v1":
+            verdict = parse_task95_verdict(logs)
             result.update(
                 evaluation_pass=verdict["passed"],
                 verdict_status="PARSED",

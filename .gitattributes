@@ -1,0 +1,2 @@
+# Unified diffs use one space for blank context lines.
+patches/d3_gym/codex_cli_workflow.patch whitespace=-blank-at-eol

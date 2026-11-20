@@ -1,0 +1,1656 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T04:30:54.882428+00:00",
+  "evidence_type": "TESTED_REAL",
+  "experiment": "TRUSTED_REFERENCE_AND_FROZEN_CONTROLS",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "inspection_receipt": "reports/task95-20261118/image-inspection-v2.json",
+  "inspection_sha256": "0239d405f911bcc60c9e8defcbec0e284bd788d92cb659350134e2d1c6917fce",
+  "agent_run": "NOT_RUN",
+  "native_evaluator_run": "NOT_RUN",
+  "human_scientific_review": "NOT_RUN",
+  "source_hashes": {
+    "scripts/task95_controls.py": "2d8fd32fa4d1a43be4bd27b3ecfa4ab2f6b741a748c2d93ab10abc1b248edeb0",
+    "scripts/task95_reference.py": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+    "src/scientific_notebook_agents/evaluation/pdb_rigid.py": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+    "src/scientific_notebook_agents/d3/evaluator.py": "83b5ebfab72f273f5df831fb9182c8f7fa5812ddcaa2f6ca964ed84d9edb1d7c"
+  },
+  "input_files": {
+    "VALSARTAN.pdb": {
+      "source_path": "/task/benchmark/datasets/sensaas/examples/VALSARTAN.pdb",
+      "local_path": ".local/task95-session/image-v2/VALSARTAN.pdb",
+      "bytes": 5125,
+      "sha256": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+      "source_snapshot_comparison": "MATCH",
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "tran.txt": {
+      "source_path": "/task/benchmark/datasets/sensaas/examples/tran.txt",
+      "local_path": ".local/task95-session/image-v2/tran.txt",
+      "bytes": 412,
+      "sha256": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+      "source_snapshot_comparison": "MATCH",
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "task_instruction.txt": {
+      "source_path": "/task/task_instruction.txt",
+      "local_path": ".local/task95-session/image-v2/task_instruction.txt",
+      "bytes": 408,
+      "sha256": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "entrypoint.sh": {
+      "source_path": "/task/entrypoint.sh",
+      "local_path": ".local/task95-session/image-v2/entrypoint.sh",
+      "bytes": 2283,
+      "sha256": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "eval_script.py": {
+      "source_path": "/task/eval_script.py",
+      "local_path": ".local/task95-session/image-v2/eval_script.py",
+      "bytes": 12254,
+      "sha256": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "requirements.txt": {
+      "source_path": "/task/requirements.txt",
+      "local_path": ".local/task95-session/image-v2/requirements.txt",
+      "bytes": 6,
+      "sha256": "e09f656c130b9c08b2c5ab7187c891295e449ed77febea2a6ceee9cc98ccb0fc",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    }
+  },
+  "identity": {
+    "evaluator_byte_match": true,
+    "evaluator_ast_match": true,
+    "instruction_byte_match": true
+  },
+  "matrix": {
+    "shape": [
+      4,
+      4
+    ],
+    "finite": true,
+    "homogeneous_row": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "determinant": 1.0000000000000016,
+    "max_orthogonality_error": 1.3322676295501878e-15,
+    "translation_norm_angstrom": 11.47069522861394
+  },
+  "pdb": {
+    "atom_count": 60,
+    "record_counts": {
+      "REMARK": 1,
+      "HETATM": 60,
+      "CONECT": 62,
+      "TER": 1
+    },
+    "all_coordinates_finite": true,
+    "atom_serials_unique": true,
+    "residue_keys": [
+      "MOL| |   1| "
+    ],
+    "coordinate_precision_decimals": 3
+  },
+  "reference": {
+    "policy": "record_preserving_rmsd_0.001A",
+    "passed": true,
+    "failure_codes": [],
+    "messages": [],
+    "original_atom_count": 60,
+    "predicted_atom_count": 60,
+    "rmsd_angstrom": 0.000510255765555916,
+    "max_atom_error_angstrom": 0.0006884040468270572,
+    "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+    "atom_identity_preserved": true,
+    "noncoordinate_records_preserved": true,
+    "proper_rigid_matrix": true
+  },
+  "quantization_bound_angstrom": 0.0008660254037844386,
+  "policy_scope": "Experimental software policies; no human-approved biological tolerance",
+  "controls": [
+    {
+      "control_id": "correct_3dp",
+      "expected_verdict": "ACCEPT",
+      "label_basis": "Decimal reference; 0.001 A coordinate quantum",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/correct_3dp/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "correct_crlf",
+      "expected_verdict": "ACCEPT",
+      "label_basis": "Same PDB fields and coordinates; CRLF line endings",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/correct_crlf/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "f26fcdf65108fc4ed27dc6804bef7ee03981b032430791c621bcb123c7c665eb"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "missing_output",
+      "expected_verdict": "REJECT",
+      "label_basis": "Required output absent",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/missing_output/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "control.txt": "1635965f12b58b3b116f4581e482a8580670b61314dcad4ee734f433a301211e"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "wrong_filename",
+      "expected_verdict": "REJECT",
+      "label_basis": "Required output path absent",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/wrong_filename/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "wrong-name.pdb": "caa4a992b46aaee0257c3e025719e7210b76d6bccf140666e572c3e9872bddd6"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "MISSING_OUTPUT"
+          ],
+          "messages": [
+            "Prediction PDB is missing."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "unchanged",
+      "expected_verdict": "REJECT",
+      "label_basis": "Nontrivial prescribed transform omitted",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/unchanged/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 16.1249901 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 16.12499013072324,
+          "max_atom_error_angstrom": 26.508923749150146,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 16.1249901 A exceeds 0.001 A.",
+            "Maximum per-atom error 26.5089237 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 16.12499013072324,
+          "max_atom_error_angstrom": 26.508923749150146,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 16.1249901 A exceeds 0.001 A.",
+            "Maximum per-atom error 26.5089237 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 16.12499013072324,
+          "max_atom_error_angstrom": 26.508923749150146,
+          "max_pairwise_distance_error_angstrom": 0.0,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "wrong_rotation",
+      "expected_verdict": "REJECT",
+      "label_basis": "Rotation replaced with identity",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/wrong_rotation/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "801e5d99c104b26ac3b8fd0a1bbebe54fc3ad7b50381e28890036ad2a40dcf2a"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.2899523 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.289952257979548,
+          "max_atom_error_angstrom": 19.42302980480016,
+          "max_pairwise_distance_error_angstrom": 3.552713678800501e-15,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.2899523 A exceeds 0.001 A.",
+            "Maximum per-atom error 19.4230298 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.289952257979548,
+          "max_atom_error_angstrom": 19.42302980480016,
+          "max_pairwise_distance_error_angstrom": 3.552713678800501e-15,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.2899523 A exceeds 0.001 A.",
+            "Maximum per-atom error 19.4230298 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.289952257979548,
+          "max_atom_error_angstrom": 19.42302980480016,
+          "max_pairwise_distance_error_angstrom": 3.552713678800501e-15,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "omitted_translation",
+      "expected_verdict": "REJECT",
+      "label_basis": "Translation omitted",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/omitted_translation/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "fa0185f0f1e1433313a693675fa8c177c3f12631ec2fbff85a7c536f74894729"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.4707332 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.470733195105428,
+          "max_atom_error_angstrom": 11.471370939801139,
+          "max_pairwise_distance_error_angstrom": 0.0012235971187566363,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.4707332 A exceeds 0.001 A.",
+            "Maximum per-atom error 11.4713709 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.470733195105428,
+          "max_atom_error_angstrom": 11.471370939801139,
+          "max_pairwise_distance_error_angstrom": 0.0012235971187566363,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 11.4707332 A exceeds 0.001 A.",
+            "Maximum per-atom error 11.4713709 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 11.470733195105428,
+          "max_atom_error_angstrom": 11.471370939801139,
+          "max_pairwise_distance_error_angstrom": 0.0012235971187566363,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "transposed_rotation",
+      "expected_verdict": "REJECT",
+      "label_basis": "Wrong row/column rotation convention",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/transposed_rotation/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "e2804988f253e4e474daac07693d68b974938028be67f67d200dad221cddc4f1"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 4.40348899 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 4.403488992235346,
+          "max_atom_error_angstrom": 7.575688922559139,
+          "max_pairwise_distance_error_angstrom": 0.0010716736583988862,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 4.40348899 A exceeds 0.001 A.",
+            "Maximum per-atom error 7.57568892 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 4.403488992235346,
+          "max_atom_error_angstrom": 7.575688922559139,
+          "max_pairwise_distance_error_angstrom": 0.0010716736583988862,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 4.40348899 A exceeds 0.001 A.",
+            "Maximum per-atom error 7.57568892 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 4.403488992235346,
+          "max_atom_error_angstrom": 7.575688922559139,
+          "max_pairwise_distance_error_angstrom": 0.0010716736583988862,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "wrong_translation",
+      "expected_verdict": "REJECT",
+      "label_basis": "All x coordinates displaced 1 A",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/wrong_translation/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "1d8f9d134031ff501b3ea0d171cda0b11f48d2716c3a14f97df6fa03c47f0da7"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.999983017 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.9999830168740894,
+          "max_atom_error_angstrom": 1.0004889617196167,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.999983017 A exceeds 0.001 A.",
+            "Maximum per-atom error 1.00048896 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.9999830168740894,
+          "max_atom_error_angstrom": 1.0004889617196167,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.999983017 A exceeds 0.001 A.",
+            "Maximum per-atom error 1.00048896 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.9999830168740894,
+          "max_atom_error_angstrom": 1.0004889617196167,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "missing_atom",
+      "expected_verdict": "REJECT",
+      "label_basis": "Atom removed",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/missing_atom/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "0aac1d6f9446cdde1a0a20e3c3572f6b863fcd05551303ab21068c91bf1c2bf0"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 59."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 59,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 59."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 59,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH",
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 59.",
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 59,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "extra_atom",
+      "expected_verdict": "REJECT",
+      "label_basis": "Atom duplicated",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/extra_atom/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "964811955955e8965fc5fcf79a5b0bac6c95b8b31afe5a1bc39a29c7960d66a6"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 61."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 61,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 61."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 61,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_COUNT_MISMATCH",
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Original has 60 atoms; prediction has 61.",
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 61,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "changed_atom_identity",
+      "expected_verdict": "REJECT",
+      "label_basis": "Original atom name changed; not a coordinate-only transformation",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/changed_atom_identity/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "3256e342289e0e30d812fa38cbeab06dfd75106be72d3a5bb4d25fdb0ca5efb1"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "changed_connectivity",
+      "expected_verdict": "REJECT",
+      "label_basis": "Bond record now references absent atom serials",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/changed_connectivity/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "f1f0cc71159408531bfd9b4927d0310cb07e761c652460f37757731390012cea"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "changed_remark",
+      "expected_verdict": "REVIEW_REQUIRED",
+      "label_basis": "Instruction's metadata-preservation scope needs human review",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/changed_remark/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "2e108d73677ff68d842bd089e4ed998fa9bcedfeafd4149684128458661b41f7"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "RECORD_PRESERVATION_FAILURE"
+          ],
+          "messages": [
+            "PDB records or non-coordinate fields changed."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.000510255765555916,
+          "max_atom_error_angstrom": 0.0006884040468270572,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "nan_coordinate",
+      "expected_verdict": "REJECT",
+      "label_basis": "Coordinate not finite",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/nan_coordinate/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "a8e06d5c969a383345f7b26083f93d1afc3f78a1309c5d901522e36db1da9770"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "inf_coordinate",
+      "expected_verdict": "REJECT",
+      "label_basis": "Coordinate not finite",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/inf_coordinate/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "6bb2420ac314ed5207ab437ae74f3699d23ab9c0c3327b73fdc06add97d5a93c"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "NONFINITE_COORDINATES"
+          ],
+          "messages": [
+            "Non-finite coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "malformed_columns",
+      "expected_verdict": "REJECT",
+      "label_basis": "Fixed PDB coordinate fields malformed; correct numbers appended elsewhere",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/malformed_columns/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "36e6a5b6703d955a8a82187df14a214b1480a6a2e26a4ec4027c41bd8db50379"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "INVALID_PREDICTION_PDB"
+          ],
+          "messages": [
+            "Non-numeric coordinate at line 2"
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": null,
+          "rmsd_angstrom": null,
+          "max_atom_error_angstrom": null,
+          "max_pairwise_distance_error_angstrom": null,
+          "atom_identity_preserved": null,
+          "noncoordinate_records_preserved": null,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "single_atom_0.5A",
+      "expected_verdict": "REVIEW_REQUIRED",
+      "label_basis": "Localized error exceeds quantization but acceptable scientific tolerance unapproved",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/single_atom_0.5A/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "0b8fef1d4b5bcee65daef5e1d97c9c0cd43020688091bbdbb518519a4eb0f7cc"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": true,
+          "failure_codes": [],
+          "messages": [],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.06461142983797295,
+          "max_atom_error_angstrom": 0.5004628302440486,
+          "max_pairwise_distance_error_angstrom": 0.5002927587389543,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.0646114298 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.50046283 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 0.500292759 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.06461142983797295,
+          "max_atom_error_angstrom": 0.5004628302440486,
+          "max_pairwise_distance_error_angstrom": 0.5002927587389543,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 0.0646114298 A exceeds 0.001 A.",
+            "Maximum per-atom error 0.50046283 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 0.500292759 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 0.06461142983797295,
+          "max_atom_error_angstrom": 0.5004628302440486,
+          "max_pairwise_distance_error_angstrom": 0.5002927587389543,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "reversed_atom_order",
+      "expected_verdict": "REJECT",
+      "label_basis": "Atom ordering and coordinate alignment reversed",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/reversed_atom_order/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "5249dc44cdc5eceec3a2959eb16383b9a48a0fccfd0576ae14ce6bb0420ae54d"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 7.21911617 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 7.219116171307437,
+          "max_atom_error_angstrom": 14.873941020146873,
+          "max_pairwise_distance_error_angstrom": 12.21668314012533,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 7.21911617 A exceeds 0.001 A.",
+            "Maximum per-atom error 14.873941 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 12.2166831 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 7.219116171307437,
+          "max_atom_error_angstrom": 14.873941020146873,
+          "max_pairwise_distance_error_angstrom": 12.21668314012533,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "ATOM_IDENTITY_MISMATCH",
+            "RECORD_PRESERVATION_FAILURE",
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Atom identities or order changed.",
+            "PDB records or non-coordinate fields changed.",
+            "Per-atom vector RMSD 7.21911617 A exceeds 0.001 A.",
+            "Maximum per-atom error 14.873941 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 12.2166831 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 7.219116171307437,
+          "max_atom_error_angstrom": 14.873941020146873,
+          "max_pairwise_distance_error_angstrom": 12.21668314012533,
+          "atom_identity_preserved": false,
+          "noncoordinate_records_preserved": false,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "reflection",
+      "expected_verdict": "REJECT",
+      "label_basis": "Additional reflection of transformed x",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/reflection/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "571a4337d1aefa80a9b9454b9184db38bb2c5c6a7893d8a40d9ded9678ca2ad3"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 8.03262286 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 8.032622863387237,
+          "max_atom_error_angstrom": 14.451602850432547,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 8.03262286 A exceeds 0.001 A.",
+            "Maximum per-atom error 14.4516029 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 8.032622863387237,
+          "max_atom_error_angstrom": 14.451602850432547,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 8.03262286 A exceeds 0.001 A.",
+            "Maximum per-atom error 14.4516029 A exceeds 0.001 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 8.032622863387237,
+          "max_atom_error_angstrom": 14.451602850432547,
+          "max_pairwise_distance_error_angstrom": 0.0012291788409055648,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    },
+    {
+      "control_id": "scale_1.1",
+      "expected_verdict": "REJECT",
+      "label_basis": "Additional non-rigid scale",
+      "human_scientific_review": "NOT_RUN",
+      "evidence_type": "REAL_INPUT_AUTHORED_CONTROL",
+      "submission_path": ".local/task95-session/controls-v1/scale_1.1/sealed",
+      "submission": {
+        "schema_version": 1,
+        "solution_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+        "prediction_hashes_sha256": {
+          "SavePDBtran_pred.pdb": "bd14d5b71c24a429804182d5bdae4466cfef3024b659d62ecc30280c69113448"
+        },
+        "solution_authoring_status": "NOT_RUN"
+      },
+      "independent_policies": {
+        "coordinate_only_rmsd_0.1A": {
+          "policy": "coordinate_only_rmsd_0.1A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 1.29393484 A exceeds 0.1 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 1.2939348390362853,
+          "max_atom_error_angstrom": 1.9233691477955228,
+          "max_pairwise_distance_error_angstrom": 1.5704688155889492,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "geometry_aware_rmsd_0.001A": {
+          "policy": "geometry_aware_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 1.29393484 A exceeds 0.001 A.",
+            "Maximum per-atom error 1.92336915 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 1.57046882 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 1.2939348390362853,
+          "max_atom_error_angstrom": 1.9233691477955228,
+          "max_pairwise_distance_error_angstrom": 1.5704688155889492,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        },
+        "record_preserving_rmsd_0.001A": {
+          "policy": "record_preserving_rmsd_0.001A",
+          "passed": false,
+          "failure_codes": [
+            "TRANSFORMATION_MISMATCH",
+            "NUMERICAL_TOLERANCE_FAILURE",
+            "GEOMETRY_INVARIANT_FAILURE"
+          ],
+          "messages": [
+            "Per-atom vector RMSD 1.29393484 A exceeds 0.001 A.",
+            "Maximum per-atom error 1.92336915 A exceeds 0.001 A.",
+            "Maximum pairwise-distance change 1.57046882 A exceeds 0.002 A."
+          ],
+          "original_atom_count": 60,
+          "predicted_atom_count": 60,
+          "rmsd_angstrom": 1.2939348390362853,
+          "max_atom_error_angstrom": 1.9233691477955228,
+          "max_pairwise_distance_error_angstrom": 1.5704688155889492,
+          "atom_identity_preserved": true,
+          "noncoordinate_records_preserved": true,
+          "proper_rigid_matrix": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "evidence_type": "REAL_METADATA",
+  "scope": "METADATA_AND_REMOTE_ZIP_DIRECTORY_ONLY",
+  "accessed_at": "2026-11-17T19:17:31.332347+00:00",
+  "source_url": "https://zenodo.org/records/8226725",
+  "record_version": null,
+  "archive_size_bytes": 415649384,
+  "publisher_checksum_unverified": "md5:a8c528be034878b166aa591f5eaa5378",
+  "archive_sha256": null,
+  "database": {
+    "name": "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/db.sqlite",
+    "size": 1492819968,
+    "compressed_size": 294831288
+  },
+  "database_sha256": null,
+  "database_integrity_status": "NOT_RUN",
+  "schema_status": "BLOCKED/MISSING_DATABASE",
+  "schema_sha256": null,
+  "real_funnel_status": "NOT_RUN",
+  "metadata_license": {
+    "id": "cc-zero"
+  },
+  "internal_license": "GNU GPL version 3 header; does not establish all dataset rights",
+  "transferred_bytes": 136186,
+  "range_requests": 9,
+  "member_count": 634,
+  "disk_free_bytes_observed": 829963841536,
+  "response_sha256": {
+    "metadata": "b52bee1fdeac7e66ec983985cddcc807ea4acfd044ac157fbfb0e0e60acf06d2",
+    "remote_manifest": "d089317a973c42302dc621d043ec4dfdfff2f68b04bb86426dbfce75ab31a590"
+  },
+  "document_sha256": {
+    "computational-reproducibility-pmc/README.md": "040f2da0272c755b56e8808ba31a4880f6e53fe92555a40b08e071ca95c8dabb",
+    "computational-reproducibility-pmc/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "readiness_exit_code": 2,
+  "next_action": "Approve guarded 415649384-byte retrieval or provide a verified local database; then inspect actual schema before SQL."
+}

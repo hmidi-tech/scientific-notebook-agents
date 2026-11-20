@@ -1,0 +1,194 @@
+{
+  "evidence_type": "REAL_METADATA",
+  "accessed_at": "2026-11-17T19:22:55.519499+00:00",
+  "scope": "CURATOR_ONLY; metadata/static source inspection, no code execution",
+  "dataset_revision": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+  "dataset_pages": [
+    {
+      "url": "https://datasets-server.huggingface.co/rows?dataset=osunlp%2FD3-Gym&config=default&split=train&offset=0&length=100",
+      "revision_header": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+      "sha256": "883d356accb501561eec30f2c66159b5e90bff257a81c347fd0949c7c7d03ae7",
+      "bytes": 1129367,
+      "retrieved_at": "2026-11-17T19:17:09.290644+00:00"
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/rows?dataset=osunlp%2FD3-Gym&config=default&split=train&offset=100&length=100",
+      "revision_header": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+      "sha256": "9ad527c3c49f6ae8b1aed6876663f6cdeed14d16d91fec81f895ebb96a897813",
+      "bytes": 1065097,
+      "retrieved_at": "2026-11-17T19:17:09.651832+00:00"
+    },
+    {
+      "url": "https://datasets-server.huggingface.co/rows?dataset=osunlp%2FD3-Gym&config=default&split=train&offset=200&length=100",
+      "revision_header": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+      "sha256": "a90c365f3bdee45a1cd18cc8302802e1559ce9c504b58fbcf1323fd216e1f4a6",
+      "bytes": 1055456,
+      "retrieved_at": "2026-11-17T19:17:10.125629+00:00"
+    }
+  ],
+  "upstream_workflow_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "selected": {
+    "task_95": {
+      "row_sha256": "382481bba1d5ac1975bfd53aa3ad8a0c1db80cb260e0749523f05577b1a5976a",
+      "public_metadata_sha256": "de81c973248dc7e683ebd270d75c7c678a65424bb8e7a013454100451dcb9274",
+      "instruction_sha256": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+      "preview_sha256": "59abc46e522b14b458946c4972f6eb947226aaa50a3f25719c1d2e0cc55e8e30",
+      "evaluator_sha256": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+      "row_index": 94,
+      "source_repo": "SENSAAS/sensaas"
+    },
+    "task_88": {
+      "row_sha256": "648f0a7106e38508eb75a8774d177a9c628332943cf08929f820afc24e9205cd",
+      "public_metadata_sha256": "f6f028f120d010e52288194d75d5fdc9e363e896596b194591b93bc311f24516",
+      "instruction_sha256": "61312a21fd5e1ef99e21a41cfe19f1190b55addbc30e548e9e0027537437c225",
+      "preview_sha256": "2e477cfdb616787772a700b8e1b895d23c35f3de03c5347d4c87e18c06a695c5",
+      "evaluator_sha256": "f8a486be3f4ba0193d85ee7171b0e70d0a152192ae45d734133d9ebf83de3be7",
+      "row_index": 87,
+      "source_repo": "davidemms/OrthoFinder"
+    },
+    "task_290": {
+      "row_sha256": "ee6076ba6fc5336b268261bb2de4dbb154e3af39bc8e84615c686e2a760576a1",
+      "public_metadata_sha256": "e2431cab09fdc0c614eb1751ed532de17c8f3e8d40c503030cc2d8196948d76f",
+      "instruction_sha256": "cb1868f04aee32a92629741c1ae337b9a8d332efb8792fc9a871c2c1f2dc3b89",
+      "preview_sha256": "be613285b7f0bd51d08b3c0bf8620507ae9b432cca5a7de291123d9c72ac284d",
+      "evaluator_sha256": "436e73c37d77784bf2042a6476e7c1220d49d821093ad798c9dcf83523e00ad2",
+      "row_index": 289,
+      "source_repo": "GeoStat-Framework/GSTools"
+    }
+  },
+  "excluded": {
+    "task_96": {
+      "row_sha256": "ea7514b10879261acf694dee1c35d9e5b6024f0dbc97acb7a4a6bac39bd846fd",
+      "public_metadata_sha256": "ec4d06c8e6946f26a1dd3b58372375c40e9787480dfe771deb9216047e2bdc84",
+      "instruction_sha256": "dbb3f176a5d79aba8432c2975c2fbf6bdc89fbd05438141d040122f8ec86608f",
+      "preview_sha256": "6a62232e693d164022cfb5bb33b4f77d1262229118db887630d67cf8548f0502",
+      "evaluator_sha256": "78631d82e1d5c78653911c24d0fafed5a4d987f7478f2ff407e44f34d1714e94",
+      "row_index": 95,
+      "source_repo": "sourmash-bio/sourmash"
+    },
+    "task_291": {
+      "row_sha256": "7a4573d78196dd23df9334245618249fe8247446c922f4ee6bcc2372f69cb605",
+      "public_metadata_sha256": "76f9af4a0c01f62a9643d3ab76551f854bdbcef93a9f40707ac2dfdc9c993e50",
+      "instruction_sha256": "731f6537e9f2c06383de6773af6249a2bdf7e20efad367418145cac1b526b623",
+      "preview_sha256": "9a16088b65e1d18a657f04d18da7cda5096440b416c45a4d79bf8f280de1bfcf",
+      "evaluator_sha256": "40e2ad8a4203bc244aac1f4953b68d0b6b69b79f613558d71833f70d5b9db966",
+      "row_index": 290,
+      "source_repo": "lmbett/Introduction-to-Urban-Science-Course-Materials"
+    },
+    "task_212": {
+      "row_sha256": "0865b707a51cf82b43006938dd6e054dc0682e96d327a6b4ffd5836e1ecff996",
+      "public_metadata_sha256": "aa16758ea21184717350238ba9e2017cfd3e16db393fd0bd669b3eb8449de128",
+      "instruction_sha256": "187e6b9d70ff74f51e433caae45311f9f3e079afba98f38918a3724a7cecc8fa",
+      "preview_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "evaluator_sha256": "62f1f560348d2102fbdf8dca2d2b03141ea8c1bf216446fcab3b5128d00ca76b",
+      "row_index": 211,
+      "source_repo": "xiejx5/baseflow"
+    }
+  },
+  "registry": {
+    "task_95": {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_95",
+      "response_sha256": "ac0cb8910e98e65299867ad891a15c595d20af2dcbd87a586b72324f305456f2",
+      "registry_digest": "sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+      "compressed_size_bytes": 171377184,
+      "platforms": [
+        "linux/amd64"
+      ],
+      "local_image_status": "NOT_AVAILABLE",
+      "retrieved_date": "2026-11-17"
+    },
+    "task_88": {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_88",
+      "response_sha256": "3524e72c8b6383fae20dcb8573eaea0e9a09dc9d61b9b7fc1475f0cc831c5b35",
+      "registry_digest": "sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+      "compressed_size_bytes": 163479662,
+      "platforms": [
+        "linux/amd64"
+      ],
+      "local_image_status": "NOT_AVAILABLE",
+      "retrieved_date": "2026-11-17"
+    },
+    "task_290": {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_290",
+      "response_sha256": "9c8875c130493e520d6a970088fe2d7f9d49f68a448fc7f062eaa328baf3d485",
+      "registry_digest": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+      "compressed_size_bytes": 249079288,
+      "platforms": [
+        "linux/amd64"
+      ],
+      "local_image_status": "NOT_AVAILABLE",
+      "retrieved_date": "2026-11-17"
+    },
+    "task_96": {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_96",
+      "response_sha256": "fb8f52f1d643edcbc9af654b67fea58118633bd9d0f959dd6adabb0ca038be0d",
+      "registry_digest": "sha256:b0e1da286c8823a172efeee83c2f8aab26c598f71ae977a49cf883aab65aee98",
+      "compressed_size_bytes": 149446253,
+      "platforms": [
+        "linux/amd64"
+      ],
+      "local_image_status": "NOT_AVAILABLE",
+      "retrieved_date": "2026-11-17"
+    },
+    "task_291": {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_291",
+      "response_sha256": "9d694f34a0de4fa5aa2693132ebc9c3be333f36d4a03e496b9a8bfe8d9347d0d",
+      "registry_digest": "sha256:3a2e1d55053b7eb79515dd7ecbf6c1a32723e02f1893205c237b42934a847629",
+      "compressed_size_bytes": 215796007,
+      "platforms": [
+        "linux/amd64"
+      ],
+      "local_image_status": "NOT_AVAILABLE",
+      "retrieved_date": "2026-11-17"
+    }
+  },
+  "hash_definition": "Rows: UTF-8 JSON, sorted keys, compact separators, ensure_ascii=False. Text fields: exact decoded UTF-8 bytes, no added newline. Page hashes: raw HTTP response bodies.",
+  "access_failures": [
+    "Sandbox DNS failed; bounded public requests succeeded through approved network execution.",
+    "HF filter IN syntax returned 422; equality queries returned 500 temporary upstream authentication-check failures. Revision-checked rows endpoint succeeded without credentials."
+  ],
+  "current_source_inspections": {
+    "sensaas-pdb": {
+      "url": "https://api.github.com/repos/SENSAAS/sensaas/contents/examples/VALSARTAN.pdb?ref=f78fafda4407c9da63c06e9f536d31931c39425e",
+      "text_sha256": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+      "text_bytes": 5125,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    },
+    "sensaas-transform": {
+      "url": "https://api.github.com/repos/SENSAAS/sensaas/contents/examples/tran.txt?ref=f78fafda4407c9da63c06e9f536d31931c39425e",
+      "text_sha256": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+      "text_bytes": 412,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    },
+    "sourmash-taxonomy": {
+      "url": "https://api.github.com/repos/sourmash-bio/sourmash/contents/tests/test-data/tax/test.taxonomy.csv?ref=43f64cb7b472dc6a6fde3dd0fb7ac65af43a9fea",
+      "text_sha256": "9a56ffecf7b133efdc168d8975a7129d87e30fbf395eab9473305b542100d6a1",
+      "text_bytes": 880,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    },
+    "sourmash-gather": {
+      "url": "https://api.github.com/repos/sourmash-bio/sourmash/contents/tests/test-data/tax/test1.gather.csv?ref=43f64cb7b472dc6a6fde3dd0fb7ac65af43a9fea",
+      "text_sha256": "3017425bcec9d56a7300aa5a0ec36beb43ee93ed247f27e66933a8249461a6ab",
+      "text_bytes": 1755,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    },
+    "gstools-readme": {
+      "url": "https://api.github.com/repos/GeoStat-Framework/GSTools/contents/examples/08_geo_coordinates/README.rst?ref=a31e5fc514126fc82abcfc52b67c3d2b62a348dc",
+      "text_sha256": "b4be259d5bada7e1e3f64ff26f19090f4666e3729612d751ae6709a22f3c9f8c",
+      "text_bytes": 2428,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    },
+    "orthofinder-license": {
+      "url": "https://api.github.com/repos/davidemms/OrthoFinder/contents/License.md?ref=43f9bc7273a33d2e7a4e8d1c55b5117ed7f08a42",
+      "text_sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "text_bytes": 35141,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    },
+    "orthofinder-input": {
+      "url": "https://api.github.com/repos/davidemms/OrthoFinder/contents/tests/ArgumentCombinations/FileStore/Mycoplasma/Mycoplasma_hyopneumoniae_small.faa?ref=43f9bc7273a33d2e7a4e8d1c55b5117ed7f08a42",
+      "text_sha256": "9c423fd5c065dc5b70f1e272642ab1e891e1ecfb106894943c711f401a72b578",
+      "text_bytes": 87623,
+      "packaged_D3_input_equivalence": "UNKNOWN"
+    }
+  }
+}

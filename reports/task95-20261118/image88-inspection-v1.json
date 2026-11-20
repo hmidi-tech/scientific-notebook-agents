@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "created_utc": "2026-11-18T10:26:52.161513+00:00",
+  "image": "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+  "task_id": "task_88",
+  "script_sha256": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+  "execution_status": "NOT_RUN",
+  "files": {
+    "Mycoplasma_hyopneumoniae_small.faa": {
+      "source_path": "/task/benchmark/datasets/OrthoFinder/tests/ArgumentCombinations/FileStore/Mycoplasma/Mycoplasma_hyopneumoniae_small.faa",
+      "local_path": ".local/task95-session/image88-v1/Mycoplasma_hyopneumoniae_small.faa",
+      "bytes": 87623,
+      "sha256": "9c423fd5c065dc5b70f1e272642ab1e891e1ecfb106894943c711f401a72b578",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "task_instruction.txt": {
+      "source_path": "/task/task_instruction.txt",
+      "local_path": ".local/task95-session/image88-v1/task_instruction.txt",
+      "bytes": 761,
+      "sha256": "61312a21fd5e1ef99e21a41cfe19f1190b55addbc30e548e9e0027537437c225",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "entrypoint.sh": {
+      "source_path": "/task/entrypoint.sh",
+      "local_path": ".local/task95-session/image88-v1/entrypoint.sh",
+      "bytes": 2283,
+      "sha256": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "eval_script.py": {
+      "source_path": "/task/eval_script.py",
+      "local_path": ".local/task95-session/image88-v1/eval_script.py",
+      "bytes": 7801,
+      "sha256": "f8a486be3f4ba0193d85ee7171b0e70d0a152192ae45d734133d9ebf83de3be7",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "requirements.txt": {
+      "source_path": "/task/requirements.txt",
+      "local_path": ".local/task95-session/image88-v1/requirements.txt",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"RepoTags\":{{json .RepoTags}},\"Size\":{{.Size}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}},\"WorkingDir\":{{json .Config.WorkingDir}},\"Entrypoint\":{{json .Config.Entrypoint}},\"Cmd\":{{json (index .Config \"Cmd\")}},\"User\":{{json (index .Config \"User\")}}}",
+        "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9"
+      ],
+      "start_utc": "2026-11-18T10:26:52.161588+00:00",
+      "returncode": 0,
+      "stdout": "{\"Id\":\"sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9\",\"RepoDigests\":[\"hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9\"],\"RepoTags\":[\"hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9\"],\"Size\":641180818,\"Os\":\"linux\",\"Architecture\":\"amd64\",\"WorkingDir\":\"/task\",\"Entrypoint\":[\"/task/entrypoint.sh\"],\"Cmd\":null,\"User\":null}\n",
+      "stderr": "",
+      "seconds": 0.04282078200049
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd",
+        "--label",
+        "sna.run_id=b245201113754f688bf45fe9d72fd4bd",
+        "--pull=never",
+        "--network=none",
+        "--entrypoint=/bin/true",
+        "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9"
+      ],
+      "start_utc": "2026-11-18T10:26:52.204433+00:00",
+      "returncode": 0,
+      "stdout": "d477c7b3e3f8c09ed9f7c846178fb79e91acffe0f995f5d270acd6f47670a61b\n",
+      "stderr": "",
+      "seconds": 0.07409709700004896
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd:/task/benchmark/datasets/OrthoFinder/tests/ArgumentCombinations/FileStore/Mycoplasma/Mycoplasma_hyopneumoniae_small.faa",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image88-v1/Mycoplasma_hyopneumoniae_small.faa"
+      ],
+      "start_utc": "2026-11-18T10:26:52.278574+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.024072871998214396
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd:/task/task_instruction.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image88-v1/task_instruction.txt"
+      ],
+      "start_utc": "2026-11-18T10:26:52.302853+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.027668701000948204
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd:/task/entrypoint.sh",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image88-v1/entrypoint.sh"
+      ],
+      "start_utc": "2026-11-18T10:26:52.330692+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.023502338997786865
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd:/task/eval_script.py",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image88-v1/eval_script.py"
+      ],
+      "start_utc": "2026-11-18T10:26:52.354354+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.024038636998739094
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd:/task/requirements.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image88-v1/requirements.txt"
+      ],
+      "start_utc": "2026-11-18T10:26:52.378560+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.025599281001632335
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd"
+      ],
+      "start_utc": "2026-11-18T10:26:52.405365+00:00",
+      "returncode": 0,
+      "stdout": "{\"Status\":\"created\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"0001-01-01T00:00:00Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}\n",
+      "stderr": "",
+      "seconds": 0.02474215800248203
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{index .Config.Labels \"sna.run_id\"}}",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd"
+      ],
+      "start_utc": "2026-11-18T10:26:52.430125+00:00",
+      "returncode": 0,
+      "stdout": "b245201113754f688bf45fe9d72fd4bd\n",
+      "stderr": "",
+      "seconds": 0.023311316999752307
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "sna-inspect-b245201113754f688bf45fe9d72fd4bd"
+      ],
+      "start_utc": "2026-11-18T10:26:52.453441+00:00",
+      "returncode": 0,
+      "stdout": "sna-inspect-b245201113754f688bf45fe9d72fd4bd\n",
+      "stderr": "",
+      "seconds": 0.04224899700056994
+    }
+  ],
+  "cleanup": "REMOVED",
+  "image_inspection": {
+    "Id": "sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+    "RepoDigests": [
+      "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9"
+    ],
+    "RepoTags": [
+      "hananemoussa/d3-gym@sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9"
+    ],
+    "Size": 641180818,
+    "Os": "linux",
+    "Architecture": "amd64",
+    "WorkingDir": "/task",
+    "Entrypoint": [
+      "/task/entrypoint.sh"
+    ],
+    "Cmd": null,
+    "User": null
+  },
+  "container_state": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "status": "PASS"
+}

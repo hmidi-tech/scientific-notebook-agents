@@ -31,3 +31,30 @@ def test_cli_fixture_and_funnel(tmp_path, capsys):
     assert main(["fixture-db", str(path)]) == 0
     assert main(["inspect-db", str(path)]) == 0
     assert "fixture_attempts" in capsys.readouterr().out
+
+
+def test_cli_rank_notebooks_requires_explicit_list(tmp_path, capsys):
+    candidates = tmp_path / "candidates.json"
+    candidates.write_text(
+        json.dumps(
+            [
+                {
+                    "notebook_id": "18",
+                    "repository": "draeger-lab/pymCADRE",
+                    "source_revision": "a" * 40,
+                    "notebook_license": "gpl-3.0",
+                    "data_license": None,
+                    "source_available": True,
+                    "data_available": False,
+                    "environment_reconstructable": False,
+                    "scientific_output_clear": False,
+                    "computational_feasible": False,
+                    "historical_status": "CLEAN",
+                }
+            ]
+        )
+    )
+    assert main(["rank-notebooks", str(candidates)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result[0]["notebook_id"] == "18"
+    assert result[0]["status"] == "REVIEW_REQUIRED"
