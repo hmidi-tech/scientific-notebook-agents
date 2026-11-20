@@ -1,0 +1,112 @@
+{
+  "selection": "Purposive one-notebook screen after inspecting archived failure metadata. Named missing dependency, three code cells, inline deterministic inputs, version-pinned CC BY 4.0 source, formula with independent scalar reference.",
+  "database_acquisition": {
+    "evidence_type": "REAL_DATA_ACQUISITION",
+    "record_doi": "10.5281/zenodo.8226725",
+    "archive_sha256": "14cd6056c20cd2b582388945378c329d6c321b3a4fd2891976044ff3befbc61d",
+    "archive_md5": "md5:a8c528be034878b166aa591f5eaa5378",
+    "database": {
+      "member": "computational-reproducibility-pmc/computational-reproducibility-pmc/analyses/db.sqlite",
+      "size": 1492819968,
+      "sha256": "069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e"
+    }
+  },
+  "database_query": "SELECT n.id, n.name, n.language_version, n.code_cells,\n        r.repository, r.\"commit\" AS source_commit, a.doi, d.license_key,\n        e.id AS execution_id, e.reason, e.processed, e.cell, e.mode\n        FROM notebooks n JOIN repositories r ON r.id=n.repository_id\n        JOIN executions e ON e.notebook_id=n.id LEFT JOIN article a ON a.id=r.article_id\n        LEFT JOIN repository_data d ON d.repository_id=r.id WHERE n.id=?",
+  "database_row": {
+    "id": 22652,
+    "name": "notebooks/KinematicsOfRigidBody.ipynb",
+    "language_version": "3.9.13",
+    "code_cells": 3,
+    "repository": "demotu/BMC",
+    "source_commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+    "doi": "10.1038/s41586-019-1563-y",
+    "license_key": "cc-by-4.0",
+    "execution_id": 17545,
+    "reason": "ModuleNotFoundError",
+    "processed": 55,
+    "cell": -1,
+    "mode": 3
+  },
+  "source_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/KinematicsOfRigidBody.ipynb",
+  "notebook_sha256": "554288278eaa3d5caab3e660701b5c842a506a58acbebb9eab97ad2ae8ce23b9",
+  "notebook_git_blob": "2fb8d37971ae6ea31e36faaf3456079a3d8ae08c",
+  "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+  "license_sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+  "inputs": "Parameters are inline in the CC BY 4.0 notebook, with no external datasets.",
+  "baseline": "Execute original code cells in notebook order in a fresh Jupyter kernel. Only saved outputs and execution state are cleared. Stop at first error.",
+  "expected_historical_failure": "ModuleNotFoundError: No module named 'ipympl'",
+  "historical_environment_reconstructed": false,
+  "intervention": "Extract numeric statements from cell 17 and move the NumPy import into the slice so it does not load the interactive widget backend.",
+  "excluded": "Interactive animation, display and the second motion case in cell 19.",
+  "target_cells": [
+    17
+  ],
+  "code_cell_indices": [
+    4,
+    17,
+    19
+  ],
+  "selected_statements": [
+    "theta",
+    "phi",
+    "B",
+    "Baum",
+    "roa",
+    "R",
+    "T",
+    "BRot",
+    "BRotTr",
+    "element",
+    "Vp"
+  ],
+  "recovery_source_sha256": "e10d1e44ff5f8dc9baee45453e5126ca95e00ec7048ecf4243bae1dbc35b80c2",
+  "frames": [
+    0,
+    13,
+    39
+  ],
+  "atol": 1e-12,
+  "rtol": 1e-12,
+  "threshold_justification": "Double-precision scalar and matrix computations of the same small analytic expressions. No measured error informed the threshold.",
+  "reference": [
+    {
+      "frame": 0,
+      "time_s": 0.0,
+      "position": [
+        0.09516383164748476,
+        -5.9932040350980476
+      ],
+      "velocity": [
+        2.582820576812873,
+        0.5298965994391194
+      ]
+    },
+    {
+      "frame": 13,
+      "time_s": 4.333333333333333,
+      "position": [
+        8.915357154115176,
+        1.0136937559162358
+      ],
+      "velocity": [
+        1.0622171226201593,
+        2.3478922823608404
+      ]
+    },
+    {
+      "frame": 39,
+      "time_s": 13.0,
+      "position": [
+        4.195460188055136,
+        9.945727788757722
+      ],
+      "velocity": [
+        -0.3825073107431465,
+        -1.0408066242444651
+      ]
+    }
+  ],
+  "negative_control": "Add 0.01 to the first position component, test comparator only.",
+  "repeat_count": 2,
+  "frozen_utc": "2026-11-20T00:26:57.162302+00:00"
+}
