@@ -1,10 +1,9 @@
 # Notebook protocol — available tools and proposed real experiments
 
-Current tools read JSON/AST and database metadata only. Three real metadata
-candidates are selected below; original-file inspection, historical environments
-and reruns remain NOT_RUN. No unknown notebook executes in ml26. Missing-file reads
-and intentional exceptions in the fixture are static observations, not failures
-observed during a real notebook execution.
+The repository tools inspect JSON/AST and database metadata. Three metadata
+candidates have pinned source inspections and no execution receipts. The
+separate notebook 22652 archive includes a contributor's isolated recovery
+pilot. Run notebook code only in the reviewed disposable environment.
 
 After rights review, record repository URL/commit, approximate historical date
 and justification, notebook path/SHA-256, kernel/Python metadata, dependencies at
@@ -35,6 +34,48 @@ NUMERIC_MISMATCH, UNSUPPORTED_OUTPUT, LICENSE_UNKNOWN and LEAKAGE_RISK.
 For each intervention record eligible/recovered/rejected counts, cost/runtime
 and verifier errors against independent annotations. A zero denominator is N/A.
 Stochastic reruns and image evaluation are not implemented.
+
+## Next recovery and conversion experiments
+
+Use notebook 22652 for integration. The archived result covers 15 values per
+run across two runs of a hand-selected rigid-body numerical slice and frame
+bounds for two repaired animations. The replay is pinned to Linux ARM64.
+The 23 November host's Docker daemon reports x86_64. Verify an ARM64 runtime
+or independently validate a hash-pinned native rebuild before comparing
+results. Preserve the published notebook version, source/data rights and
+attribution. [Notebook 22652 receipt](../experiments/track_b_notebook_22652/README.md)
+
+Build one curator-only matched task from that slice. Specify frames, outputs,
+units, row keys and numeric tolerances before running the model. The numerical
+oracle and expected values for this pilot are already tracked in the curator
+repository in `verify.py` and `protocol.json`. Use the slice for curator-side
+task creation. A blinded benchmark requires a separate case whose reference
+material is outside the solver's read boundary. Package a reviewed reference
+for the Stage 2 container, verify its outputs against the analytical oracle,
+and exercise generated evaluation on a correct result, a scientifically wrong
+result, a malformed result and a missing output. Record source, program,
+dataset, container, response and evaluator hashes. This integration is `NOT_RUN`.
+[D3 creation audit](D3_WORKFLOW_AUDIT.md)
+
+Estimate recovery with a separate probability sample. Before inspecting
+individual outcomes, freeze the SQLite/schema hashes, versioned SQL, sample
+size, seed, and rule for selecting distinct notebook IDs. Define an archived
+failure population such as active attempts with no clean completion flag.
+Record frame counts. If stratifying by failure mode, define exclusive group
+assignments and sampling fractions before selection. Track rights/availability
+and execution blockers for sampled IDs without replacing those IDs.
+
+Measure two notebook-level endpoints on the frozen sample: successful recovery
+of at least one predeclared scientifically verified output, and conversion of
+at least one such output into a D3 task that passes independent controls.
+Report each endpoint over the sampled failures, report conversion conditional
+on verified recovery, and retain full-notebook and slice recovery separately.
+Use design weights and intervals suited to the recorded sample. If outcomes
+are unresolved, report the unresolved count and bounds that count these
+outcomes first as failures and then as successes. Report costs and failure
+reasons by intervention. The purposive integration case and the three
+source-inspection cases do not estimate the corpus rate. The estimate is
+`NOT_RUN`.
 
 ## Initial metadata sample — 18 November 2026
 

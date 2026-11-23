@@ -60,8 +60,11 @@ Read the [architecture](docs/ARCHITECTURE.md), [methodology](docs/METHODOLOGY.md
   Filter and judge results are model verdicts. [Task 389 workflow](docs/TRACK_A2_REAL_TASK_PLAN.md)
 - **Notebook corpus.** Amine measured archived Zenodo flags of 27,271 → 1,203 →
   879. The alternative 1,287/947 counts include timeout records. Three notebook
-  sources were examined at pinned commits. Notebook execution and recovery
-  remain `NOT_RUN`. [Funnel definitions](docs/FUNNEL_ANALYSIS.md)
+  sources were examined at pinned commits. [Funnel definitions](docs/FUNNEL_ANALYSIS.md)
+- **Notebook 22652.** Bensaid's archived recovery pilot verified a numeric slice
+  across two runs and checked both repaired animations' frame bounds. A fresh
+  replay and a corpus-wide recovery estimate are `NOT_RUN`.
+  [Recovery pilot](experiments/track_b_notebook_22652/README.md)
 
 Agent benchmarking under the team's blinded protocol remains `NOT_RUN`.
 Solver environments receive only instructions, datasets and previews. The
