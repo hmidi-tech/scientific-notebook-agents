@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "seed": "track-b-2026-11-26",
+  "per_stratum": 4,
+  "database_doi": "10.5281/zenodo.8226725",
+  "database_sha256": "069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e",
+  "population": "Distinct notebook IDs with an unskipped archived execution carrying an exception or timeout flag, or the explicit dependency-install error reason.",
+  "sample_rule": "Rank within mutually exclusive strata by SHA-256 of seed, colon, and decimal notebook ID. Keep the first four per stratum. Retain every drawn case, without replacement or substitution.",
+  "budgets": {
+    "maximum_source_bytes_per_file": 4000000,
+    "maximum_code_cells_for_full_notebook_attempt": 30,
+    "container_seconds": 45,
+    "cell_seconds": 12,
+    "repair_attempts_per_notebook": 2,
+    "required_successful_replays": 2
+  },
+  "baseline": "Run reviewed Python notebooks in the existing offline Jupyter image, in source order. Record differences from archived conditions. Classify rights, safety and source blockers before execution.",
+  "repairs": [
+    "Correct a specific import, path, or frontend dependency using reviewed artifacts available within the existing environment and budget.",
+    "Extract a bounded numerical subtask from original source when its inputs and dependency chain can be documented explicitly."
+  ],
+  "success": "A clear data-analysis task has reviewed input and code rights, a well-defined answer and reference, passing isolated runs in fresh containers, and a check that rejects an intentionally wrong output.",
+  "unresolved": "An outcome that cannot be established within the available rights, inputs, software, safety constraints, or compute budget. Record the actual reason and retain the case for nonresponse bounds.",
+  "confirmed_no": "The reviewed notebook does not define a task suitable under the stated rubric. An environment failure or missing artifact alone is not proof of infeasibility.",
+  "inference": "Report stratum-weighted confirmed and possible totals. Include simultaneous 95% finite-population hypergeometric limits with a Bonferroni adjustment and worst-case assignments of unresolved outcomes.",
+  "prior_case": "Notebook 22652 was a purposive pilot. Do not use its earlier result to estimate the rate in this draw."
+}

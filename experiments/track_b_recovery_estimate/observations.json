@@ -1,0 +1,128 @@
+{
+  "evidence_type": "REAL_CORPUS_CASE_REVIEW",
+  "sources": "source-receipt.json",
+  "baselines": "baselines.json",
+  "repairs": "repairs.json",
+  "cases": [
+    {
+      "id": 11965,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The baseline stops at tqdm. The downstream embedding requires the CUDA-backed cuML stack and prepared spectrograms. These inputs and their reuse terms were not verified."
+    },
+    {
+      "id": 18779,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The baseline stops at pandas. The local configuration was identifiable, but the archived experiment inputs and serialized model artifacts required after configuration were not verified."
+    },
+    {
+      "id": 20931,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 22804,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The baseline stops at requests. The source calls a local Cytoscape API and generates an unseeded synthetic graph. An offline task definition and its reference were not verified."
+    },
+    {
+      "id": 18279,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 1905,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The baseline stops at pandas. The notebook also expects derived coverage tables and participant metadata through relative paths. No rights-cleared input subset was established."
+    },
+    {
+      "id": 14965,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "Metadata-only case outside the reviewed subject scope."
+    },
+    {
+      "id": 25671,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 11483,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The source could not be retrieved as a regular notebook file within the 4 MB per-file budget."
+    },
+    {
+      "id": 13286,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 7321,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The baseline stops at tifffile. The later image segmentation workflow relies on additional imaging libraries and data or model artifacts with unverified reuse terms."
+    },
+    {
+      "id": 21139,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 26814,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "Metadata-only case outside the reviewed subject scope."
+    },
+    {
+      "id": 18879,
+      "outcome": "TASK_READY",
+      "repair": "VALIDATED_NUMERICAL_SUBTASK",
+      "reason": "The original baseline stops at pandas. The bounded solar normalization task passed two isolated runs, agreed with an exact rational reference, and rejected a perturbed result. Both inputs match the separately licensed Zenodo-linked data release."
+    },
+    {
+      "id": 26344,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "Metadata-only case outside the reviewed subject scope."
+    },
+    {
+      "id": 11199,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 12361,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The original notebook bytes were verified. The code license for the pinned commit was not established."
+    },
+    {
+      "id": 6959,
+      "outcome": "UNRESOLVED",
+      "repair": "VALIDATED_NUMERICAL_SUBTASK",
+      "reason": "The original baseline stops at mlreflect. The scan extraction and momentum-transfer calculation passed two isolated runs and rejected a perturbed result. The data reuse terms for this exact SPEC file were not verified."
+    },
+    {
+      "id": 12469,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "Two shell cells were suppressed. The baseline stops at scipy, and the downstream simulator was not installed or run."
+    },
+    {
+      "id": 7044,
+      "outcome": "UNRESOLVED",
+      "repair": "NOT_RUN",
+      "reason": "The baseline stops at pandas. The public research corpus includes participant metadata and GPS alongside motion sensors. A bounded, rights-reviewed sensor-only task input was not prepared."
+    }
+  ]
+}

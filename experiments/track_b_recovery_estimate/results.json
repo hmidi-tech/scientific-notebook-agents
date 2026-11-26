@@ -1,0 +1,78 @@
+{
+  "evidence_type": "REAL_CORPUS_EXPLORATORY_ESTIMATE",
+  "population": 14614,
+  "sampled": 20,
+  "strata": {
+    "dependency_install": {
+      "population": 5429,
+      "sampled": 4,
+      "task_ready": 0,
+      "not_task_ready": 0,
+      "unresolved": 4,
+      "weighted_confirmed": 0.0,
+      "weighted_possible": 5429.0,
+      "simultaneous_95_percent_limits": [
+        0,
+        5429
+      ]
+    },
+    "file_io": {
+      "population": 1249,
+      "sampled": 4,
+      "task_ready": 0,
+      "not_task_ready": 0,
+      "unresolved": 4,
+      "weighted_confirmed": 0.0,
+      "weighted_possible": 1249.0,
+      "simultaneous_95_percent_limits": [
+        0,
+        1249
+      ]
+    },
+    "import_error": {
+      "population": 6588,
+      "sampled": 4,
+      "task_ready": 0,
+      "not_task_ready": 0,
+      "unresolved": 4,
+      "weighted_confirmed": 0.0,
+      "weighted_possible": 6588.0,
+      "simultaneous_95_percent_limits": [
+        0,
+        6588
+      ]
+    },
+    "other_exception": {
+      "population": 1264,
+      "sampled": 4,
+      "task_ready": 1,
+      "not_task_ready": 0,
+      "unresolved": 3,
+      "weighted_confirmed": 316.0,
+      "weighted_possible": 1264.0,
+      "simultaneous_95_percent_limits": [
+        2,
+        1264
+      ]
+    },
+    "timeout": {
+      "population": 84,
+      "sampled": 4,
+      "task_ready": 0,
+      "not_task_ready": 0,
+      "unresolved": 4,
+      "weighted_confirmed": 0.0,
+      "weighted_possible": 84.0,
+      "simultaneous_95_percent_limits": [
+        0,
+        84
+      ]
+    }
+  },
+  "weighted_confirmed": 316.0,
+  "weighted_possible": 14614.0,
+  "conservative_95_percent_limits": [
+    2,
+    14614
+  ]
+}
