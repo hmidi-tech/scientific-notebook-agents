@@ -40,23 +40,54 @@ index ba8e526..ac80bba 100644
  
      def respond_with_thinking(self, user_input, max_tokens=16000,
 diff --git a/workflow/filter_tasks.py b/workflow/filter_tasks.py
-index cab9c8d..0045643 100644
+index cab9c8d..ed87e4d 100644
 --- a/workflow/filter_tasks.py
 +++ b/workflow/filter_tasks.py
-@@ -1,5 +1,5 @@
+@@ -1,9 +1,10 @@
  #!/usr/bin/env python3
 -"""Validate tasks for real data and generate dataset previews via Claude Code headless."""
 +"""Validate tasks for real data and generate dataset previews via a CLI agent."""
  
  import argparse
  import json
-@@ -95,6 +95,20 @@ def call_claude_headless(prompt: str, cwd: str, timeout: int = 300) -> str:
+ import os
++import re
+ import shutil
+ import subprocess
+ import time
+@@ -57,7 +58,7 @@ Each preview must follow the format:
+ [END Preview of <file_path>]
+ Do not include explanations, analysis, or task-solving guidance in previews.
+ 
+-Output Format. Return exactly the following four lines at the end of your response:
++Output Format. Return exactly the following four lines, with no additional text:
+ 
+ #### dummy_data: 0 or 1
+ #### has_mock: 0 or 1
+@@ -95,39 +96,64 @@ def call_claude_headless(prompt: str, cwd: str, timeout: int = 300) -> str:
      return proc.stdout.decode("utf-8", errors="ignore")
  
  
+-def parse_filter_response(response: str) -> dict:
+-    result = {"dummy_data": None, "has_mock": None, "valid": None, "response": ""}
+-    for line in response.split("\n"):
+-        if line.startswith("#### dummy_data:"):
+-            try: result["dummy_data"] = int(line.split(":")[-1].strip())
+-            except ValueError: pass
+-        elif line.startswith("#### has_mock:"):
+-            try: result["has_mock"] = int(line.split(":")[-1].strip())
+-            except ValueError: pass
+-        elif line.startswith("#### valid:"):
+-            try: result["valid"] = int(line.split(":")[-1].strip())
+-            except ValueError: pass
+-        elif line.startswith("#### response:"):
+-            result["response"] = line.split(":", 1)[-1].strip()
 +def call_codex_headless(prompt: str, cwd: str, timeout: int = 300) -> str:
 +    from engine.codex_cli_engine import CodexCliEngine
-+
+ 
+-    if result["valid"] is None and result["dummy_data"] is not None and result["has_mock"] is not None:
+-        result["valid"] = 1 if result["dummy_data"] == 0 and result["has_mock"] == 0 else 0
+-    return result
 +    try:
 +        response, _, _, _ = CodexCliEngine().respond(
 +            prompt, cwd=cwd, sandbox="workspace-write", timeout=timeout,
@@ -68,11 +99,25 @@ index cab9c8d..0045643 100644
 +        return f"[codex-exception] {e}"
 +
 +
- def parse_filter_response(response: str) -> dict:
-     result = {"dummy_data": None, "has_mock": None, "valid": None, "response": ""}
-     for line in response.split("\n"):
-@@ -115,14 +129,19 @@ def parse_filter_response(response: str) -> dict:
-     return result
++def parse_filter_response(raw: str) -> dict:
++    match = re.fullmatch(
++        r"#### dummy_data:[ \t]+([01])[ \t]*\n"
++        r"#### has_mock:[ \t]+([01])[ \t]*\n"
++        r"#### valid:[ \t]+([01])[ \t]*\n"
++        r"#### response:[ \t]+([^\r\n]+)",
++        "\n".join(raw.strip().splitlines()),
++    )
++    if match is None or not match[4].strip():
++        raise ValueError("Expected exactly four filter lines with binary flags and a reason")
++    dummy_data, has_mock, valid = map(int, match.groups()[:3])
++    if valid != int(dummy_data == has_mock == 0):
++        raise ValueError("Contradictory filter verdict")
++    return {
++        "dummy_data": dummy_data,
++        "has_mock": has_mock,
++        "valid": valid,
++        "response": match[4].strip(),
++    }
  
  
 -def process_task(task_path: Path, output_path: Path) -> dict:
@@ -95,7 +140,18 @@ index cab9c8d..0045643 100644
          info["error"] = f"Filter agent error: {raw[:300]}"
          logging.error(f"[{task_name}] {info['error']}")
          return info
-@@ -157,6 +176,8 @@ def main():
+ 
+-    parsed = parse_filter_response(raw)
++    try:
++        parsed = parse_filter_response(raw)
++    except ValueError as error:
++        info["error"] = f"Invalid filter verdict: {error}"
++        logging.info(f"[{task_name}] {info['error']}")
++        return info
+     info["filter_result"] = parsed
+ 
+     if parsed["valid"] != 1:
+@@ -157,6 +183,8 @@ def main():
                          help="Output directory for valid tasks with previews")
      parser.add_argument("--max-workers", type=int, default=16,
                          help="Parallel workers (default: 16)")
@@ -104,7 +160,7 @@ index cab9c8d..0045643 100644
      args = parser.parse_args()
  
      input_path = Path(args.input_dir).resolve()
-@@ -185,7 +206,7 @@ def main():
+@@ -185,7 +213,7 @@ def main():
  
      with ThreadPoolExecutor(max_workers=args.max_workers) as pool:
          futures = {

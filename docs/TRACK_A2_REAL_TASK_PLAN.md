@@ -23,11 +23,13 @@ provider model identifier, matched-task hashes, prompts, tool policy,
 retry rules and budgets. Run one worker per model stage. Plan for one
 filter, one judge and one planner/coder pair per attempted complete
 candidate, with independent provider turn/time/spending limits. Obtain
-approval for the selected candidate material and egress. The reported
-interactive Qwen3.7-Plus connection is a transport lead. Confirm a specific
-licensed open-weight model separately before counting a run toward the open
-model objective. An approved closed-model smoke run can target integration.
-All new runs are `NOT_RUN`.
+approval for the selected candidate material and egress. Use an authorized
+programmatic API for future automated runs. The reported interactive
+Qwen3.7-Plus connection used Alibaba Token Plan, whose interactive-use
+scope excludes the automated workflow. Confirm a specific licensed
+open-weight model separately before counting a run toward the open model
+objective. All new runs are `NOT_RUN`.
+[Current Stage 1 runbook](NOTEBOOK_PROTOCOL.md#stage-1-programmatic-api-runbook)
 
 ## Source and candidate selection
 
@@ -115,12 +117,12 @@ county GeoJSON `9e428cbeab4882930b334abd972b9ca39c2d2e606c04f0653e2cd39902581084
   upstream Stage 2 runner provides no OS security boundary. Task 389 used the
   isolated runner below.
 
-## Exact command plan
+## Historical Task 389 command record
 
 Follow the [pinned checkout and patch instructions](../patches/d3_gym/README.md).
 Set these paths from the project root after preparing reviewed private inputs.
-Run these commands only for an approved curator experiment. Use a fresh output
-directory to preserve prior artifacts. The original run directory was
+The CLI commands below document the historical pilot. Future automated
+experiments follow the programmatic API runbook above. The original run directory was
 `experiments/runs/track_a2_task_389`. Set `D3_WORKFLOW` first if you prepared
 a different pinned checkout.
 

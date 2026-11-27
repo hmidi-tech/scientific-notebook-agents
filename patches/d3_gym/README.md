@@ -7,6 +7,10 @@ the engine when requested, recognizes generated previews, and retains judge
 responses with unknown token usage and cost recorded as null.
 The portability update selects an explicit experimental CLI and uses the
 final-message file. Codex runs need no LiteLLM import for cost tracking.
+Stage 1 rejects malformed or contradictory verdicts before copying a task.
+For future automated experiments use the
+[approved programmatic API runbook](../../docs/NOTEBOOK_PROTOCOL.md#stage-1-programmatic-api-runbook).
+Alibaba Token Plan is restricted to interactive use.
 
 ## Obtain and apply the pinned checkout
 
@@ -39,22 +43,12 @@ use the setup commands with a new ignored destination, such as
 `external/D3-Gym-codex-research`, and point `D3_WORKFLOW` at its `workflow/`
 directory. This preserves the previous checkout and its logs.
 
-## Select the curator CLI
+## Historical curator CLI compatibility
 
 By default the engine resolves `codex` from `PATH` and requests an ephemeral
 session. The executable's configuration supplies the provider and model.
-For the observed experimental 0.93.0 installation, set these variables in
-the shell that launches the approved workflow, or within its subshell.
-
-```bash
-export CODEX_CLI_EXECUTABLE="$HOME/.local/share/cs433-codex/node_modules/.bin/codex"
-export CODEX_HOME="$HOME/.config/cs433-codex-alibaba"
-export CODEX_CLI_ALLOW_PERSISTENT_SESSIONS=1
-"$CODEX_CLI_EXECUTABLE" --version
-"$CODEX_CLI_EXECUTABLE" exec --help
-```
-
-The last two commands are model-free checks. The executable override requires
+Version and `exec --help` checks used the experimental 0.93.0 installation
+without calling a model. The executable override requires
 an absolute path and an absolute `CODEX_HOME` containing `config.toml`. The
 adapter resolves both paths and passes the resolved home to the child CLI.
 It rejects the regular `~/.codex` home and aliases into it, including a
@@ -79,8 +73,8 @@ require separate controls. The adapter does not forward D3-Gym's sampling
 parameters. Token counts and costs remain unknown in workflow receipts.
 See the [workflow audit](../../docs/D3_WORKFLOW_AUDIT.md).
 
-Run approved creation stages from the patched checkout's `workflow/`
-directory. They expect preassembled `matched_tasks/task_*` directories.
+The pinned driver expects preassembled `matched_tasks/task_*` directories
+and runs from the patched checkout's `workflow/` directory.
 Task 389 uses the project's isolated Stage 2 runner and the patched driver
 for Stages 1, 3 and 4. The patch's Codex sessions are for curators and may
 receive reference material. Keep them outside benchmark-solving sessions.

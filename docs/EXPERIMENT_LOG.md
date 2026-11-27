@@ -1,4 +1,4 @@
-# Execution log — 16–17 November 2026
+# Execution log — November 2026
 
 ## LOCAL-001 — observed host diagnostics (16 November)
 
@@ -477,3 +477,203 @@ suite reached `224 passed, 1 skipped`, with Docker skipped because its daemon
 is unavailable in the current session. Ruff lint and formatting pass. No
 network download, notebook execution, Docker container, model call or paid API
 occurred in this continuation.
+
+## 2026-11-24 — Zenodo 22652 standalone Stage 2 reference rehearsal
+
+`TESTED_REAL / PASS` for one trusted reference execution in Docker. Start time
+was `2026-11-24T00:41:37.048339+00:00`. The pinned official image was Python
+3.12.14 slim Bookworm `linux/amd64`, with repository manifest digest and local
+ID `sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a`.
+The candidate index was
+`df82262acbf7c09f639f8b52e71d65a3e967f8f5024cf546ab449e152c90305e`.
+
+The container ran as UID/GID `1000:1000` with no network, read-only root and
+scientific inputs, and a single writable results mount. Exit code was `0`.
+The attached Docker command took `0.527474` s. Container absence was confirmed
+by ID and run label. The original candidate hashes and mounted input hashes
+matched. The only output, `pred_results/kinematics.json`, was 605 bytes with
+SHA-256 `e2c8f62fbe2b90ba13dea07f2f285e45d64e8f3b77025610d953e0cf08ac11bb`.
+The independent scalar oracle and frozen pilot each matched `15/15` values at
+`atol=rtol=1e-12`, with maximum absolute error `0.0` for both comparisons.
+
+The private receipt is
+`experiments/runs/zenodo_22652_stage2_docker_01/stage2_rehearsal.json`
+with SHA-256 `d025f0f9e51ff7cdc2bc5ef82e7a63e8e43376b4b8b057769d28ab3cd296dc23`.
+It records the exact commands, mount inspection, execution status and separate
+SYNTHETIC verifier controls. The scientific result came from the real container.
+External model calls were zero. Zenodo 22652 Stages 1, 3 and 4, full D3-Gym
+creation and full notebook replay remain `NOT_RUN`.
+
+## 2026-11-24 — Zenodo 22652 SYNTHETIC Stage 1 HTTP transport
+
+The mock accepted a valid four-line verdict, recorded a consistent rejection,
+and rejected contradictory flags, malformed or oversized responses, a wrong
+model, truncation, tool calls and refusal. HTTP redirects and errors produced
+one attempt each. Modified candidate or envelope bytes stopped before socket
+connection. The existing real envelope's hash and all five file hashes matched
+the archived Stage 2 receipt in a separate read-only check without HTTP.
+Targeted transport, envelope and parser tests passed `40/40`. Real Stage 1
+remains `NOT_RUN` with zero external calls.
+
+## 2026-11-24 — Zenodo 22652 SYNTHETIC integration with the pinned Stage 1 driver
+
+Executed the real `filter_tasks.py` entry point from D3-Gym commit
+`5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb` with an in-memory direct API mock
+callback and the local strict filter parser. The verified upstream rubric was
+included verbatim with a tool-free execution note. The reviewed five-file
+candidate used index SHA-256
+`df82262acbf7c09f639f8b52e71d65a3e967f8f5024cf546ab449e152c90305e`.
+
+One worker and one loopback request per case. The pinned driver copied one
+coherent accepted candidate with all five original file hashes. A coherent
+rejection, contradictory flags, and malformed text each produced zero
+filtered copies. The hashes agreed with the archived standalone Stage 2 receipt.
+The accepted-case mock wire-body SHA-256 was
+`71a400043d37e4af364beb5fc6d2e79ad4dc53928c53f54bc68bceb4b481ba0f`.
+Four receipts and upstream summaries are stored in the private ignored
+directory `experiments/runs/zenodo_22652_stage1_pinned_mock_20261124/`.
+The exact-candidate integration passed `4/4` and the targeted suite,
+including Simo's separate synthetic Codex CLI checks, passed `77/77`.
+Real Stage 1 remains `NOT_RUN`. External model calls were zero. No new Docker
+experiment or evaluator generation ran.
+
+## 2026-11-27 — Zenodo 22652 objective 3 HTTPS preflight and follow-up
+
+`OFFLINE_PREFLIGHT` froze one tool-free OpenAI Chat Completions body for
+`gpt-5.4-mini-2026-03-17`. The final body uses standard-tier pricing and
+has SHA-256
+`2913c5817ca3bf6b814e9764e78a86d66c025ab06ba61d0de5a4a5627e576158`
+over 8,191 bytes. It is archived with its receipt in
+`experiments/runs/zenodo_22652_stage1_openai_preflight_20261127_v2/`.
+The earlier local preflight remains archived. API project access, five-file
+transfer permission and enforceable pre-send spending control are pending.
+No credentials were used and zero external model requests were attempted.
+
+`TESTED_SYNTHETIC` exercised the pinned filter's HTTPS callback, wrong and
+malformed responses, request ID and usage capture, authorization replay under
+a copied filename, and the Stage 2 handoff. The genuine handoff rejects a
+synthetic receipt. The test materialized the archived output at both pinned
+paths and detected modified response or reference bytes. The original Docker
+receipt and 605-byte output still match their recorded hashes. Stage 2 was
+reused as evidence from the existing standalone experiment.
+
+The pinned Stage 3 and 4 per-task entry points consumed one mock judge and
+two mock generation completions for the accepted case. Rejection, invalid
+verdict types, duplicate keys and nonfinite confidence prevented generation.
+The mock evaluator fixture passed the static interface check. Live Stages
+1, 3 and 4, generated evaluator execution and end-to-end creation remain
+`NOT_RUN`. See the [objective 3 meeting update](OBJECTIVE_3_20261127.md) and
+[provider and handoff runbook](NOTEBOOK_PROTOCOL.md#objective-3--one-shot-https-and-verified-reference-handoff).
+
+Validation in `ml26` with Python 3.12.14 reached 34 focused tests and
+327 passed with two opt-in skips in the full local reproducer. Ruff lint,
+format checking and Git whitespace checking passed. The sandboxed baseline
+reported 21 setup errors because it denied the existing synthetic loopback
+server. The full offline reproducer ran with loopback available and the
+optional Docker and real database checks disabled.
+
+## 2026-11-27 — Objective 3 cap and input-bound review
+
+`OFFLINE_PREFLIGHT` reproduced the archived 8,191-byte Chat Completions
+body with the same SHA-256. The request limits generated tokens to 512.
+The billable input-token upper bound and externally verified USD cap are
+recorded as `null`. No project-owner evidence established a reservation for
+this request. The documented monthly limit and prepaid cutoffs can lag.
+The runner now rejects live options before inspecting credentials or
+creating a run. A well-formed synthetic attestation exercised this guard.
+[Project controls and verification](NOTEBOOK_PROTOCOL.md#verify-the-project-spend-and-token-bounds)
+
+The [meeting demo](OBJECTIVE_3_20261127.md#offline-demo) checked the request,
+Stage 2 receipt and result hashes, compared the archived result again with
+both references (15/15 each, maximum absolute error 0.0) and passed 23
+selected offline tests. Separately, the trusted oracle accepted the correct
+and near-correct controls and rejected the wrong, malformed and missing
+controls proposed in the [isolation design](ISOLATION_PROTOCOL.md#zenodo-22652-generated-evaluator-acceptance).
+These are `SYNTHETIC` control expectations. No model-generated evaluator was
+executed. The full offline suite passed 328 tests with two opt-in skips.
+No model, authenticated API or Docker run occurred. The end-to-end creation
+experiment remains `NOT_RUN`.
+
+## 2026-11-27 — Objective 3 Codex Stage 1 verification, handoff, and offline Stage 3/4 readiness
+
+Independently verified the prior ChatGPT-authenticated Codex CLI Stage 1 run
+(`experiments/runs/zenodo_22652_stage1_codex_01/stage1_receipt.json`, SHA-256
+`107e50525bff554a0ffa586b354020fda46c949dc1b21bcbbd6ad65e4f3375af`, model
+`gpt-6.2-sol`, `codex-cli 0.171.0`, `dummy_data=0`, `has_mock=0`, `valid=1`,
+elapsed `26.907369` s, 1 CLI launch) and the archived Stage 2 Docker run
+(`experiments/runs/zenodo_22652_stage2_docker_01/stage2_rehearsal.json`, SHA-256
+`d025f0f9e51ff7cdc2bc5ef82e7a63e8e43376b4b8b057769d28ab3cd296dc23`, prediction
+SHA-256 `e2c8f62fbe2b90ba13dea07f2f285e45d64e8f3b77025610d953e0cf08ac11bb`,
+15/15 scalar match, max absolute error `0.0`).
+
+Completed `scripts/zenodo_22652_codex_transport.py` to close the pending tool-
+permission and login-verification findings: generated a stripped per-workspace
+`model-catalog.json` (`shell_type="disabled"`, `experimental_supported_tools=[]`,
+`supports_search_tool=False`, `base_instructions` replacing the coding-agent
+template, removing `tool_mode`, `apply_patch_tool_type`, `model_messages`, and
+`multi_agent_version`), disabled bundled `.system` skills via `[[skills.config]]`,
+removed un-disableable `unified_exec` from the `codex features list` check while
+enforcing `shell_type="disabled"` and inspecting `codex debug prompt-input` tools
+directly (`exposed_tools: ["request_user_input"]`), and combined `stderr` in
+`verify_chatgpt_login` because `codex login status` prints to `stderr`.
+
+Prepared and verified `experiments/runs/zenodo_22652_creation_01` offline:
+- `handoff/handoff.json` (`4f86234af69a188589756b5262510f43a1f50cacdeb9efa799fca6668823fe91`),
+  labeled `REUSED_VERIFIED_REFERENCE`, materializing `step2_executed/task_zenodo_22652`
+  with identical 605-byte `pred_results/kinematics.json` and
+  `benchmark/eval_programs/gold_results/kinematics.json`.
+- `preflight.json` (`fc6d20a4fa23fc81df8d571b64377600619b1dc638d82fff34b42aaee973c930`),
+  freezing exact `prompts/judge.txt`, `prompts/planner.txt`,
+  `prompts/coder-template.txt`, and 12 `SYNTHETIC` evaluator controls.
+- `verification.json` (`9f3e14eaaa5a9302d87a5bf53756c7fb17cf99c53e9cff89224950a389391742`),
+  `OFFLINE_VERIFIED` (`codex_cli_chatgpt`, `PASS_OFFLINE`, 0 external model calls).
+
+Offline test suite in `ml26`: 371 passed, 2 skipped (opt-in Docker/DB); Ruff
+check and format check passed; `git diff --check` passed. Real Stage 3, Stage 4,
+and isolated Docker evaluator validation remain `NOT_RUN` pending explicit user
+approval, an active Docker daemon in WSL (`/var/run/docker.sock` currently absent),
+and ChatGPT Codex quota availability (`live_access_or_quota: null`).
+
+## 2026-11-27 — Objective 3 `creation_01` Stage 3 host-init failure and `creation_02` recovery preparation
+
+Docker Desktop (`29.9.3`, `linux/x86_64`, `name=seccomp,profile=builtin`,
+`/var/run/docker.sock`, `/usr/bin/docker -> /mnt/wsl/docker-desktop/cli-tools/usr/bin/docker`)
+and the local digest-pinned `docker.io/library/python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a`
+image (`Volumes=null`) were verified without pulling.
+
+The single authorized execution on `experiments/runs/zenodo_22652_creation_01`
+(`approval.json` `0c2868f5...`, `attempt_started.json` `4ab2122e...`) failed at
+Stage 3 host initialization (`creation_receipt.json` `2b1a45f8...`,
+`real_stage3_status: "FAILED"`): `scripts/zenodo_22652_codex_transport.py::complete()`
+wrote `transport/attempts/judge.json` (`aa5b154d...`) and then called
+`output.mkdir(mode=0o700)` on `calls/judge` when `calls/` did not yet exist,
+raising `FileNotFoundError` **before** `subprocess.Popen` launched `codex exec`.
+No model judgment was obtained, 0 external `codex exec` processes ran, 0 new
+model tokens were consumed, Stage 4 and the 12 Docker controls remained
+`NOT_RUN`, and temporary `auth.json` was cleaned up. `zenodo_22652_creation_01`
+is preserved untouched as an immutable failed-attempt audit record.
+
+Fixed `scripts/zenodo_22652_codex_transport.py` (`7d6ba39a...`) to create
+`output.parent.mkdir(mode=0o700, parents=True, exist_ok=True)` before writing
+the attempt marker, added regression tests in
+`tests/test_zenodo_22652_codex_transport.py` and `tests/test_zenodo_22652_creation.py`,
+and prepared/verified the fresh checkpoint `experiments/runs/zenodo_22652_creation_02`
+(`preflight.json` `f67b4404...`, `OFFLINE_VERIFIED`, `PASS_OFFLINE`, 0 external
+model calls, no `approval.json`). Stage 1 (`107e5052...`) and Stage 2
+(`d025f0f9...` / `e2c8f62f...`) remain unchanged.
+
+## 2026-11-27 — Objective 3 `creation_02` real Stage 3 Judge attempt (quota limit)
+
+Authorized `experiments/runs/zenodo_22652_creation_02` (`approval.json`
+`ae8c39f4...`, `attempt_started.json` `55e8c2aa...`) verified Docker (`29.9.3`,
+`sha256:1aaa65...`, `seccomp`) and ChatGPT login, created `calls/judge` (`0o700`),
+and launched 1 real `codex exec` process (`gpt-6.2-sol`, `codex-cli 0.171.0`,
+prompt `20f767bf...`). After `3.071931` s, `codex exec` exited `1`
+(`NONZERO_EXIT`, `creation_receipt.json` `cb1ae27f...`, `calls/judge/receipt.json`
+`667cd782...`); `calls/judge/events.jsonl` (`036e132d...`) recorded
+`turn.failed`: `"You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 8:37 AM."`
+`completion.txt` was empty (`0` bytes), `usage` and `cost_usd` were `null`,
+Stage 4 (`Planner`, `Coder`) and the 12 isolated Docker evaluator controls
+remained `NOT_RUN` (`0` Docker start attempts), and temporary `auth.json` was
+cleaned up. `creation_01`, `creation_02`, Stage 1, and Stage 2 artifacts are
+preserved.

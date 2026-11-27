@@ -409,3 +409,49 @@ def test_cost_receipt_preserves_known_tokens_without_litellm(
     assert receipt["total_prompt_tokens"] == 11
     assert receipt["total_completion_tokens"] == 7
     assert receipt["total_cost_usd"] is None
+
+
+SYNTHETIC_VALID = "#### dummy_data: 0\n#### has_mock: 0\n#### valid: 1\n#### response: SYNTHETIC"
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        SYNTHETIC_VALID.replace("dummy_data: 0", "dummy_data: 1"),
+        SYNTHETIC_VALID.replace("has_mock: 0", "has_mock: 1"),
+        SYNTHETIC_VALID.replace("dummy_data: 0", "dummy_data: 1").replace(
+            "has_mock: 0", "has_mock: 1"
+        ),
+        SYNTHETIC_VALID.replace("dummy_data: 0", "dummy_data: yes"),
+        SYNTHETIC_VALID.replace("has_mock: 0", "has_mock: 2"),
+        SYNTHETIC_VALID.replace("valid: 1", "valid: true"),
+        SYNTHETIC_VALID.replace("valid: 1", "valid: 0"),
+        SYNTHETIC_VALID.replace("#### dummy_data: 0\n", ""),
+        SYNTHETIC_VALID.replace("#### has_mock: 0\n", ""),
+        SYNTHETIC_VALID.replace("#### valid: 1\n", ""),
+        SYNTHETIC_VALID.replace("#### response: SYNTHETIC", "#### response: "),
+        "#### dummy_data: invalid\n" + SYNTHETIC_VALID,
+        SYNTHETIC_VALID + "\n#### valid: 1",
+        SYNTHETIC_VALID + "\u2028#### valid: 0",
+        SYNTHETIC_VALID + "\v#### valid: 0",
+        SYNTHETIC_VALID.replace("dummy_data: 0", "dummy_data: 1").replace("valid: 1", "valid: 0"),
+        SYNTHETIC_VALID.replace("has_mock: 0", "has_mock: 1").replace("valid: 1", "valid: 0"),
+        SYNTHETIC_VALID.replace("dummy_data: 0", "dummy_data: 1")
+        .replace("has_mock: 0", "has_mock: 1")
+        .replace("valid: 1", "valid: 0"),
+    ],
+)
+def test_pinned_stage1_rejects_bad_verdict_before_copy(
+    pinned_workflow, tmp_path, monkeypatch, reply
+):
+    stage = runpy.run_path(str(pinned_workflow / "filter_tasks.py"))
+    process = stage["process_task"]
+    monkeypatch.setitem(process.__globals__, "call_codex_headless", lambda *_a, **_kw: reply)
+    task = tmp_path / "task_SYNTHETIC"
+    task.mkdir()
+    out = tmp_path / "filtered"
+    out.mkdir()
+    verdict = process(task, out, backend="codex_cli")
+    assert verdict["valid"] is False
+    assert verdict["error"]
+    assert not (out / task.name).exists()

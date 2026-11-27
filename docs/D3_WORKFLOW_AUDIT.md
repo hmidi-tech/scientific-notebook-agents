@@ -1,3 +1,22 @@
+# Stage 1 hardening — 24 November 2026
+
+The pinned upstream source accepts some malformed or contradictory flags.
+The current versioned patch and local parser now require four ordered
+verdict lines, three binary flags and a nonempty reason. Contradictions
+fail before a task can be copied. A consistent rejection with
+`valid=0` is recorded as a rejection.
+
+Future automated experiments use an authorized programmatic API. The
+interactive-only Alibaba Token Plan is excluded. The model-free request
+preparation and its Linux worker are described in the
+[Stage 1 runbook](NOTEBOOK_PROTOCOL.md#stage-1-programmatic-api-runbook).
+The curated request envelope contains no tools or model credentials.
+The direct API transport has a SYNTHETIC loopback test through the `main()`
+entry point of the exact pinned filter. The adapter substitutes the filter
+completion callback and strict parser in memory. It keeps the upstream
+rubric, one-worker processing and filtered copy/summary behavior. Real
+Stage 1 and the provider-specific launcher remain pending.
+
 # Current readiness audit — 23 November 2026
 
 The editable `external/D3-Gym-codex` checkout is at
