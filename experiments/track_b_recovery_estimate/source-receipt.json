@@ -1,0 +1,201 @@
+[
+  {
+    "id": 11965,
+    "source_url": "https://raw.githubusercontent.com/timsainb/avgn_paper/63e25ca535a230f96b7fb1017728ead6ee0bf36b/notebooks/02.5-make-projection-dfs/batsong-umap-indv.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "e358b2d822e0a74b476192f07e68a5bb87cdcb817b5f55a4e9453e5b773e5c53",
+    "git_blob_sha1": "d0e4c6cff83f7e66734a748dfb14cb27cdd3b3d0",
+    "bytes": 1750269,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "9bc4b721acea749687ba269b46494358a670778828a261ba7d6cb2b696d4011c",
+    "license_spdx": "MIT"
+  },
+  {
+    "id": 18779,
+    "source_url": "https://raw.githubusercontent.com/greenelab/simulate-expression-compendia/d707321346de48de5e63cf251280bdf9372be59c/archive/scripts/experiment_1/3_add_batch_effects.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "d3b9cd6735bdfe7f586d605e133fc34af6c96ee4919462a6b0ca55faad3beaec",
+    "git_blob_sha1": "4002341e76d181d031683e61c5b31971dc09df0a",
+    "bytes": 13731,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "6656deb583e3f9f955fe2276469a377cb8a759d9be70d11e5c7337a6a6365465",
+    "license_spdx": "BSD-3-Clause"
+  },
+  {
+    "id": 20931,
+    "source_url": "https://raw.githubusercontent.com/alessaan/rhapsody-in-blue/f6376c53b88ffc90c6ec258e748c0b6c9e6a92e4/06b_2017FF_Treatment-III_normFF_to_maskedAVGspectra_600.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "02a6face028752b7b44d7f1817460c6503a75c2e087012588407c465487fa450",
+    "git_blob_sha1": "44988d3f5f4074a3a1a38aa20a544c055b657078",
+    "bytes": 558001,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 22804,
+    "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape-automation/07c8aa96df8c5a380621b6ccbd3277f5a87f9b37/temp/Python%2Bcode%2Bto%2Bdrive%2BCytoscape.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "1881400d8cef47c06e145380d183ab207d31ed011162f4b2c7018e5e8af2a490",
+    "git_blob_sha1": "c11f8031d50d4aadda6e2906b29275b5b0c08fc6",
+    "bytes": 208851,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "license_spdx": "CC0-1.0"
+  },
+  {
+    "id": 18279,
+    "source_url": "https://raw.githubusercontent.com/ysudha/NetDI/aba4c9eb04c04dc29df8741e125a47fbc51d2d53/DCS/ts016_DCS_classification_kfold_augmentation_In_Out_kcores_Pat5.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "a5095fd02ef2868e8b29839dc85af44d918c55afee87dfce9381f711739cd90c",
+    "git_blob_sha1": "293cb2858d9a4c2338e8d8010f92ed5b11ccc7e3",
+    "bytes": 37709,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 1905,
+    "source_url": "https://raw.githubusercontent.com/adoebley/Griffin_analyses/75467e438a88029206d8d778ddce05eb0ab6efa8/MBC/DHS_nucleosome_profiling/analysis/merge_results_other_MBC_analysis.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "cf63a44592ce39ac7b3aa3583cd0a821dda0e760037240becbd0c8991edbdf92",
+    "git_blob_sha1": "74979cc4d470379eaa1ee37e82b3ef24bc9ce3dd",
+    "bytes": 145371,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "2838fb6e09207b01dfeeb207ba59a1237f0943a87583d9c7ecf0dc7d00a2b352",
+    "license_spdx": "NOASSERTION"
+  },
+  {
+    "id": 14965,
+    "source_status": "NOT_RUN",
+    "reason": "Outside reviewed scope"
+  },
+  {
+    "id": 25671,
+    "source_url": "https://raw.githubusercontent.com/baumgast/gene_transcription_SMC_ABC/e4b5fc6cd962a962bc9164ca62311a9b2453f7aa/figure_5.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "a06fa482863a2bee61e1271822968bc3116be84d22b432dda8986294f5f3868d",
+    "git_blob_sha1": "8fbb43c33a419d55a2c5026449e35b5d389e4d23",
+    "bytes": 379989,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 11483,
+    "source_url": "https://raw.githubusercontent.com/bedapub/besca_publication_results/3e8790331486d1a9e60159d7184e4fa03b8acf02/hematopoietic/Kotliarov2020/standard_workflow_besca2.0.ipynb",
+    "source_status": "UNAVAILABLE",
+    "reason": "ValueError: Source is not a bounded regular file"
+  },
+  {
+    "id": 13286,
+    "source_url": "https://raw.githubusercontent.com/lhqing/mouse_brain_2020/8a26ec62ab1875e856878319045e47c9feeab115/study/ClusterCardRecipe/Test/PlotDMRProfile.NP-L6_Cyp7b1.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "ca6ec960f49c40c22fc6700d591881a2b930466996b3f0f0b5535b1b9e6d3dbb",
+    "git_blob_sha1": "4c4fd37862ae58de9dd66211e161640323ddc626",
+    "bytes": 637263,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 7321,
+    "source_url": "https://raw.githubusercontent.com/trasse/OpSeF-IV/ed7401996ebbd5231794574bef12e4ff92600b86/OpSeF_IV_Reimport_002.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "f25308c444ad8f00fd25eeca755b679dd5514a4f47b1f30424eb2f1cea3eb0ac",
+    "git_blob_sha1": "6d4d565a2a014998ce9a544f686d28a8254baec9",
+    "bytes": 508726,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "b9defa0e042aac2c100191200db1c9f67ab381eb078139ce988276155f0d2914",
+    "license_spdx": "BSD-3-Clause"
+  },
+  {
+    "id": 21139,
+    "source_url": "https://raw.githubusercontent.com/chloepasturel/AnticipatorySPEM/eff7a1258eb6fb7ed3fbfd4cef80e5966c8b05ba/4_Results_2_fitting_BBCP.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "8eaa7ec39df3e8b7d32a219b35fe24e3fc19eaae128d66b75738a371c50366e8",
+    "git_blob_sha1": "9aab931d498c0e5d1c1bcc4a11041803e454dee4",
+    "bytes": 1521397,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 26814,
+    "source_status": "NOT_RUN",
+    "reason": "Outside reviewed scope"
+  },
+  {
+    "id": 18879,
+    "source_url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/a6f3e17dd9a80cd4176928bc229fc185bc1cfa4e/notebooks/04_Normalized-consumption.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "1f304c69661e82f1f1887255d369c334c9ead2cb024e8de85ebe19dabaace59f",
+    "git_blob_sha1": "128a1131abd1fa610abce96365482f61529f0864",
+    "bytes": 424377,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "993c6e1211fabe1623e577c506a277a0d4c670fd6036b55c0607b5f1cf48887c",
+    "license_spdx": "MIT"
+  },
+  {
+    "id": 26344,
+    "source_status": "NOT_RUN",
+    "reason": "Outside reviewed scope"
+  },
+  {
+    "id": 11199,
+    "source_url": "https://raw.githubusercontent.com/gpeyre/numerical-tours/85e097d6f57a9a0505850c615ec37d62339fd88f/python/nt_solutions/optimization/lab2-forward-backward-corrected.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "3f38883e9a791d03a2c66482827f957bef8e74f2dbe78d7077cc25c7303a40bf",
+    "git_blob_sha1": "dfc9a676df559398ba0747951514d050fb5459f9",
+    "bytes": 214937,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 12361,
+    "source_url": "https://raw.githubusercontent.com/duke-malaria-collaboratory/Sickle-trait-RNAseq/5f0897503d1ac8f31e9fd56efbb61e41e5f578b1/Notebooks/TAKT/scripts/TAKT_analysis.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "4c23fe20f479eab00b2f0fd0aa48e28c9ba3279957291a8f3e16b78b947f471d",
+    "git_blob_sha1": "21f9fbad47c3fe5c235d644f2c7f2523a19454f3",
+    "bytes": 13441,
+    "license_status": "UNVERIFIED",
+    "license_reason": "HTTPError: HTTP Error 404: Not Found"
+  },
+  {
+    "id": 6959,
+    "source_url": "https://raw.githubusercontent.com/schreiber-lab/mlreflect/88a80ccac48461cc8934a46041726b70e469c6b8/examples/notebooks/spec_fitter_example.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "d3960a58ac0373eb11d360351094afb8cfed2324ecac23d129bda69f0d934044",
+    "git_blob_sha1": "f638d0134b810eb6f004fadeb5de14bb592c087b",
+    "bytes": 344930,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "514e562dbe80922c8f27acf5598895b1efed9c95e9e76863a739c3e324cf7205",
+    "license_spdx": "NOASSERTION"
+  },
+  {
+    "id": 12469,
+    "source_url": "https://raw.githubusercontent.com/roschkoenig/SodMod/144824ea6ba5bbe8f078fe0622cef9a58b8fd47e/README.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "ccf91a85e672c2aeb9161ae37e2591fd67a92673e19646410645f45db8fef5e4",
+    "git_blob_sha1": "edd25ec43a2063ebe13e5cf742be6a0264bea4a7",
+    "bytes": 1959057,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "ba86138aadbf1ee65eba05f28043f97e8ab13ee5a270146870be9fa4380f38d2",
+    "license_spdx": "MIT"
+  },
+  {
+    "id": 7044,
+    "source_url": "https://raw.githubusercontent.com/impires/JupyterNotebooksMotionlessActivities/f77f4d0e6a97dab34244644a22e47c0c2ff7ad82/Dataset_Overview.ipynb",
+    "source_status": "PINNED_VERIFIED",
+    "source_sha256": "580ef9c924e9cf3b95233090ddc49ea6994d42e30c157e1c24dd805863fd1ba4",
+    "git_blob_sha1": "0301078ead21175395269e9dc12bd7969fa8e959",
+    "bytes": 456962,
+    "license_status": "PINNED_VERIFIED",
+    "license_path": "LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "license_spdx": "Apache-2.0"
+  }
+]
