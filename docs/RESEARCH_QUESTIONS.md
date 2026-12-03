@@ -1,5 +1,11 @@
 # Proposed research questions and hypotheses — not results
 
+Central question: can diverse real-world scientific coding tasks be packaged into
+secure, reproducible, independently verifiable environments suitable for evaluating
+open language models such as Apertus? The model, harness, environment and verifier
+are separate objects. See BENCHMARK_METHODS for the current pilot endpoints.
+
+
 - RQ1: What fraction of a small approved D3 sample can a blinded solver complete?
   Distinguish authorship/execution/evaluation, model/version and budget.
 - RQ2: Which version/attempt/join definitions explain the discrepancy between

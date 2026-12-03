@@ -1,45 +1,25 @@
-# Verified project status — 19 November 2026
+# Project status — 19 November 2026
 
-**Latest full offline baseline (17 November): 145 tests passed, 2 optional
-integrations skipped; Ruff passed. Task 389 completed the real D3-Gym
-task-creation workflow on 19 November. No solver benchmark score has been
-measured.**
+The team has a D3-Gym task-creation pilot, two archived solver submissions,
+independent evaluator and geostatistical results, and a measured notebook corpus
+funnel. Benchmark-solving trials under the project's blinded protocol remain
+`NOT_RUN`.
 
-| Milestone | Status | Evidence / next action |
+| Workstream | State | Evidence |
 |---|---|---|
-| Local baseline and transport | IMPLEMENTED, TESTED_SYNTHETIC | Portable timeouts, bounded streamed capture and descendant cleanup; ml26 preserved |
-| D3 manifest/public export | IMPLEMENTED, TESTED_SYNTHETIC | References excluded; separate solver-image plan; actual OS boundary NOT_RUN |
-| Private D3 evaluation | IMPLEMENTED, TESTED_SYNTHETIC | Frozen hashes, separate process, logs, labelled cleanup on timeout; real Docker BLOCKED |
-| Real agent launcher | BLOCKED, NOT_RUN | OCI/Codex plans only; isolated model transport/session not implemented |
-| Real task-creation workflow | TESTED_REAL task_389; other candidates NOT_RUN | Stages 1–4 completed with Codex CLI; Stage 2 gold SHA-256 `60f8affa…69cc31ea`; generated evaluator accepted gold and rejected one SYNTHETIC wrong CSV in Docker. See TRACK_A2_REAL_TASK_PLAN.md; task_207/task_525 NOT_RUN |
-| SQLite introspection/funnel engine | IMPLEMENTED, TESTED_SYNTHETIC | Observed schema fingerprint, versioned database/definitions, explicit duplicates/denominators |
-| Real Zenodo schema and SQL | BLOCKED, NOT_RUN | Database absent; no actual schema/SQL invented; corpus_readiness.json records the blocker |
-| Real notebook recovery | BLOCKED, NOT_RUN | Static/numeric tools tested; historical environments and human-reviewed sample missing |
-| Reproducer and communication | IMPLEMENTED, TESTED_SYNTHETIC | Two demos, complete suite, hashes, integration audit and four slides |
-| TESTED_REAL scientific result | NOT_RUN | No measured agent score, real corpus funnel or notebook recovery |
+| Task 389 creation | CONTRIBUTOR_REPORTED, Stages 1–4 complete | Codex accepted 1/1 candidate at Stage 1. The isolated reference ran at Stage 2 and all 24 numerical cells matched a standard-library calculation. Stage 3 PASS was a model judgment. The generated evaluator accepted gold and rejected one SYNTHETIC wrong CSV in Docker. The raw receipts remain outside this checkout. [Workflow and provenance](TRACK_A2_REAL_TASK_PLAN.md) |
+| Yebari's Task 95 submission | CODE_AND_PREDICTION_ARCHIVED | The archived PDB matches the SHA-256 of Amine's trusted native control. A native run of Yebari's solution and its execution receipt are unavailable. [Artifact receipt](../reports/d3-team-integration-20261119.json) |
+| Amine's Task 95 reference and controls | TESTED_REAL | 60 atoms; Decimal reference checked against a float oracle; RMSD 0.00051026 Å. Native evaluator accepted 2 positive controls and 3 contract violations, rejected 14 negatives, and accepted 2 review-required controls. Trusted `run_and_eval` and sealed evaluation agreed on output hash and verdict. [Native evidence](TASK95_REAL_RESULTS.md) |
+| Yebari's Task 290 submission | CODE_AND_PREDICTIONS_ARCHIVED | Two 92 × 112 grids, three plots and model information were archived with the solution and two earlier CSV-format attempts. Native `run_and_eval` remains `NOT_RUN`. [Artifact receipt](../reports/d3-team-integration-20261119.json) |
+| Amine's Tasks 88 and 290 work | STATIC_SOURCE_INSPECTION; Task 290 TESTED_REAL cross-validation | Stopped images inspected and real inputs hashed. Task 290 pooled kriging RMSE was 2.129 versus 2.969 for latitude OLS across 493 held-out station predictions. Image runtime, gold agreement and plot semantics remain unverified. Task 88 native controls remain `NOT_RUN`. [Input and cross-validation evidence](ADDITIONAL_TASKS_INSPECTION.md) |
+| Gold-free release and agent benchmark | BLOCKED / NOT_RUN | Export and freeze guards are tested offline. A rights-cleared input package, a separate solver read boundary, and model transport are pending. No benchmark performance rate is available. [Isolation protocol](ISOLATION_PROTOCOL.md) |
+| Zenodo corpus | REAL_METADATA_ANALYSIS | Verified database and schema; historical flags give 27,271 → 1,203 → 879. Exploratory counts 1,287/947 include 84/68 timeout records, respectively. The six-license selection of 426 is exploratory. [Definitions and SQL](FUNNEL_ANALYSIS.md) |
+| Notebook recovery | STATIC_SOURCE_INSPECTION / NOT_RUN execution | Three archived sources match their Git blobs; syntax, data, state and dependency findings are recorded. Historical environments and rights-cleared inputs are pending. [Source audit](../reports/zenodo-20261118/notebook-source-audit-v2.json) |
+| Zenodo recovery estimate (26 November) | TESTED_REAL, EXPLORATORY | Stratified draw of 20 from 14,614 archived failures. Nine offline baselines and two validated numerical recoveries yielded one task with reviewed code and data rights. The other 19 remain unresolved for task use. [Study report](../reports/track-b-recovery-estimate.md) |
+| Engineering and delivery | READY_FOR_TEAM_REVIEW | Installable package, offline checks and CI workflow. Scientific report and supervisor material remain drafts for team review. [Contribution workflow](../CONTRIBUTING.md) |
 
-Observed environment: Python 3.12.14, Conda 26.9.4, unchanged ml26; see
-`ENVIRONMENT.md`. The real Codex backend refuses to launch until read isolation
-and experiment approval are established.
-
-Git: the parent repository is on `main` at commit `97ec586` and has an `origin`
-remote. The D3-Gym Codex changes are carried in
-`patches/d3_gym/codex_cli_workflow.patch`; the external checkout is ignored.
-No files were staged, committed or pushed in this patch-preparation turn.
-
-Evidence: `reports/synthetic_demo.json`, `reports/d3_lifecycle.synthetic.json`,
-`reports/reproducibility.json` and metadata receipts under `docs/sources/`.
-Local preflight, command plans and corpus-readiness diagnostics are regenerable
-host-specific reports excluded from the recommended initial commit.
-
-The lifecycle receipt records two processes, no model and a simulated Docker
-protocol. The corpus-readiness report records BLOCKED/MISSING_DATABASE. Neither
-is a scientific benchmark result. TESTED_REAL applies only to the specific object
-actually tested against a real resource, never a fixture or binary-presence check.
-
-Collaboration preparation: owned documentation and slides use English; supervisor
-affiliation is University of Basel pending hosting-lab confirmation. See
-`CONTRIBUTING.md`, `INITIAL_COMMIT_FILES.txt` and `PUBLISHING_CHECKLIST.md`.
-Server-side branch protection has not been configured; it requires an approved
-remote and support from its hosting account. Review `INTEGRATION_AUDIT.md` and
-`BLOCKERS.md` before selecting the next real experiment.
+Task 95 registry acceptance gates are G0/G2 PASS, G1/G3/G4 BLOCKED, and
+G5/G6 NOT_RUN. The trusted-reference and evaluator-control measurements inform
+G3/G4 review. Tasks 88 and 290 retain G0 PASS only. Task 207 and Task 525 creation
+remain `NOT_RUN`. See [current blockers](BLOCKERS.md) and the
+[experiment log](EXPERIMENT_LOG.md) for historical attempts and receipts.

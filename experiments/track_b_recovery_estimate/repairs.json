@@ -1,0 +1,83 @@
+{
+  "image": "sha256:52c309a21b8bd0c1537ac0e30213b40bedcae7f3847fa1ca4e7cf57f34057dc2",
+  "cases": [
+    {
+      "id": 18879,
+      "status": "VALIDATED_NUMERICAL_SUBTASK",
+      "source_sha256": "b2489c503ab28cf5ca5b6b9c26368561ecd019d088404c9cac571f5b9f81f94d",
+      "data_license": "CC-BY-4.0",
+      "absolute_tolerance": 1e-12,
+      "relative_tolerance": 1e-10,
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.145,
+          "check": {
+            "passed": true,
+            "rows": 21,
+            "compared_values": 42,
+            "max_absolute_error": 3.3306690738754696e-16
+          },
+          "output_sha256": "65e05eb364d6c2ea39fc43819c566eff62236b77f42d5dff47c648b609d2c371"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.109,
+          "check": {
+            "passed": true,
+            "rows": 21,
+            "compared_values": 42,
+            "max_absolute_error": 3.3306690738754696e-16
+          },
+          "output_sha256": "65e05eb364d6c2ea39fc43819c566eff62236b77f42d5dff47c648b609d2c371"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "rows": 21,
+        "compared_values": 42,
+        "max_absolute_error": 0.010000000000000009
+      }
+    },
+    {
+      "id": 6959,
+      "status": "VALIDATED_NUMERICAL_SUBTASK",
+      "source_sha256": "dba1c8ebd1892d9fae512aba77c4ac81ab8b69fdf4269f84f969f737fbd06b8c",
+      "data_license": "UNVERIFIED",
+      "absolute_tolerance": 1e-12,
+      "relative_tolerance": 1e-10,
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.081,
+          "check": {
+            "passed": true,
+            "rows": 94,
+            "compared_values": 282,
+            "max_absolute_error": 4.163336342344337e-17
+          },
+          "output_sha256": "b4a7609c8bee4f0875fd2638cdda724d192e5c0239f9235b1edd617bc4f2bc02"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.082,
+          "check": {
+            "passed": true,
+            "rows": 94,
+            "compared_values": 282,
+            "max_absolute_error": 4.163336342344337e-17
+          },
+          "output_sha256": "b4a7609c8bee4f0875fd2638cdda724d192e5c0239f9235b1edd617bc4f2bc02"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "rows": 94,
+        "compared_values": 282,
+        "max_absolute_error": 0.010000000000000002
+      }
+    }
+  ]
+}

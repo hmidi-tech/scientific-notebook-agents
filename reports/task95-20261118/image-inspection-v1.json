@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "created_utc": "2026-11-18T04:26:48.719079+00:00",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "script_sha256": "b70cc4a566b4fc79a7e6080211218c329ca6deaa191ba49fec56b8b82e30c23a",
+  "execution_status": "NOT_RUN",
+  "files": {},
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"RepoTags\":{{json .RepoTags}},\"Size\":{{.Size}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}},\"WorkingDir\":{{json .Config.WorkingDir}},\"Entrypoint\":{{json .Config.Entrypoint}},\"Cmd\":{{json .Config.Cmd}},\"User\":{{json .Config.User}}}",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+      ],
+      "start_utc": "2026-11-18T04:26:48.719132+00:00",
+      "error": "NONZERO_EXIT: rc=1; template parsing error: template: :1:260: executing \"\" at <.Config.Cmd>: map has no entry for key \"Cmd\"\n \n",
+      "seconds": 0.0345363010019355
+    }
+  ],
+  "cleanup": "NOT_RUN",
+  "status": "BLOCKED",
+  "failure_reason": "NONZERO_EXIT: rc=1; template parsing error: template: :1:260: executing \"\" at <.Config.Cmd>: map has no entry for key \"Cmd\"\n \n"
+}

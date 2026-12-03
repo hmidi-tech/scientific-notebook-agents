@@ -1,0 +1,11 @@
+{
+  "input": "reports/task95-20261118/scientific-review-v1.json",
+  "input_sha256": "0af6ddde4b925b5cd158a5faee727f99c8924fa061efda42b3f03d896ab0251a",
+  "source_sha256": "ec77f7bafb12eafba5572e09534101dc4fe7a13d83823f5b888f53c705f1032a",
+  "matplotlib": "3.11.1",
+  "outputs_sha256": {
+    "task95-acceptances.pdf": "a16c757262c9e997b9fb302b6e0de88a6443b1a96dadcb31a6c2950ab54da5c0",
+    "task95-acceptances.png": "4279d2420fbe8e2608f00b5fcc2cd02a8047580f1838df901a6dac0d7242e206",
+    "task95-acceptances.svg": "8f9e3bcc1af432949ed42bd8165822b7b6f76cfbc305e891941d94fa9ebfaf83"
+  }
+}

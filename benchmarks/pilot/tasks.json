@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "benchmark_id": "sna-d3-pilot",
+  "package_version": "0.1.0",
+  "evidence_type": "REAL_METADATA",
+  "scope": "CURATOR_ONLY",
+  "tasks": [
+    {
+      "task_id": "task_95",
+      "discipline": "Chemistry",
+      "scientific_purpose": "Apply a rigid coordinate transformation to a molecular structure while preserving its PDB records. This tests geometry, atom identity and scientific file handling, rather than molecular dynamics or drug efficacy.",
+      "source": {
+        "repo_url": "https://github.com/SENSAAS/sensaas",
+        "source_commit": null,
+        "inspected_commit": "f78fafda4407c9da63c06e9f536d31931c39425e",
+        "commit_scope": "Current source inspection; NOT the unknown commit packaged by D3",
+        "license_url": "https://github.com/SENSAAS/sensaas/blob/f78fafda4407c9da63c06e9f536d31931c39425e/LICENSE",
+        "license_text": "BSD-3-Clause"
+      },
+      "upstream": {
+        "dataset_url": "https://huggingface.co/datasets/osunlp/D3-Gym/tree/8499689ac98882a7cac9b5ef9e93365cc37df57e",
+        "revision": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+        "row_index": 94,
+        "row_sha256": "382481bba1d5ac1975bfd53aa3ad8a0c1db80cb260e0749523f05577b1a5976a",
+        "public_metadata_sha256": "de81c973248dc7e683ebd270d75c7c678a65424bb8e7a013454100451dcb9274",
+        "workflow_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+        "retrieved_at": "2026-11-17T19:17:09.290644+00:00"
+      },
+      "public_bundle": {
+        "instruction": {
+          "path": "instructions/task_95.txt",
+          "sha256": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+          "size_bytes": 408
+        },
+        "preview_metadata": {
+          "source_field": "dataset_previews",
+          "sha256": "59abc46e522b14b458946c4972f6eb947226aaa50a3f25719c1d2e0cc55e8e30",
+          "size_bytes": 1374,
+          "retrieval_status": "METADATA_INSPECTED",
+          "image_filenames": null
+        },
+        "preview_files": [],
+        "data_files": [
+          {
+            "source_path": "benchmark/datasets/sensaas/examples/VALSARTAN.pdb",
+            "export_path": "datasets/sensaas/examples/VALSARTAN.pdb",
+            "size_bytes": 5125,
+            "sha256": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+            "retrieval_status": "VERIFIED_IMAGE_BYTES_PRIVATE_CURATION",
+            "license_status": "UNKNOWN"
+          },
+          {
+            "source_path": "benchmark/datasets/sensaas/examples/tran.txt",
+            "export_path": "datasets/sensaas/examples/tran.txt",
+            "size_bytes": 412,
+            "sha256": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+            "retrieval_status": "VERIFIED_IMAGE_BYTES_PRIVATE_CURATION",
+            "license_status": "UNKNOWN"
+          }
+        ],
+        "inventory_complete": false,
+        "path_mapping_status": "UNVERIFIED",
+        "content_review_sha256": null
+      },
+      "outputs": [
+        {
+          "path": "pred_results/SavePDBtran_pred.pdb",
+          "format": "PDB",
+          "shape": "60 HETATM records; preserve original atom identity and PDB format",
+          "units": "Coordinates: Angstrom according to evaluator; confirm input units",
+          "precision": "Instruction does not specify rounding",
+          "basis": "PUBLIC_INSTRUCTION"
+        }
+      ],
+      "environment": {
+        "image_tag": "hananemoussa/d3-gym:task_95",
+        "registry_digest": "sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+        "registry_size_bytes": 171377184,
+        "platform": "linux/amd64",
+        "local_digest": "sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+        "solver_image_digest": null,
+        "runtime_versions": {
+          "python": "3.9.25",
+          "numpy": "2.0.2"
+        },
+        "dependencies_observed_or_expected": [
+          "Python",
+          "NumPy (evaluator)"
+        ],
+        "measured_runtime_seconds": null,
+        "measured_peak_memory_bytes": null,
+        "proposed_limits": {
+          "cpu": 1,
+          "memory_bytes": 2147483648,
+          "pids": 128,
+          "wall_seconds": 20,
+          "network": "none",
+          "rootfs": "read_only",
+          "user": "nonroot",
+          "capabilities": "drop_all",
+          "no_new_privileges": true
+        },
+        "limits_status": "TESTED_REAL_TRUSTED_CONTROLS_ONLY"
+      },
+      "evaluation": {
+        "script_sha256": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+        "source_field": "eval_script",
+        "confidentiality": "PRIVATE_EVALUATION_METADATA_ONLY",
+        "oracle": "Recomputes transformed coordinates from public inputs; checks atom count and RMSD. No gold output read in the retrieved script.",
+        "static_stdout_contract": "Success: True|False followed by Reason: text (static __main__ inspection only)",
+        "image_stdout_contract": "=== Running evaluation ===; Success: True|False; Reason: text",
+        "verdict_parser": "task95_text_v1",
+        "confidence": "TESTED_REAL_CONTROLS; SCIENTIFIC_ACCEPTANCE_BLOCKED",
+        "reviewer": "Codex curator; gold-exposed session, not an independent human assessor",
+        "human_review_status": "NOT_RUN",
+        "native_vs_separate": "TESTED_REAL trusted reference: identical output hash and positive verdict; native-compatibility-v2.json"
+      },
+      "validation": {
+        "METADATA_INSPECTED": {
+          "status": "PASS",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [
+            "docs/sources/pilot_20261117.json"
+          ],
+          "reason": "Pinned official row, instruction, preview, evaluator text and registry metadata inspected; no task execution."
+        },
+        "PUBLIC_BUNDLE_AUDITED": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T04:41:01.070442+00:00",
+          "evidence": [
+            "reports/task95-20261118/image-inspection-v2.json"
+          ],
+          "reason": "Exact private input bytes verified; dataset redistribution rights, complete preview audit and public path adaptation unresolved."
+        },
+        "ENVIRONMENT_AVAILABLE": {
+          "status": "PASS",
+          "timestamp": "2026-11-18T04:41:01.070442+00:00",
+          "evidence": [
+            "reports/task95-20261118/image-inspection-v2.json",
+            "reports/task95-20261118/runtime-v1.json",
+            "reports/task95-20261118/native-controls-v3.json"
+          ],
+          "reason": "Pinned local image and bounded nonroot evaluator verified; this is not a solver image."
+        },
+        "REFERENCE_CHECKED": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T04:41:01.070442+00:00",
+          "evidence": [
+            "reports/task95-20261118/prepared-controls-v3.json"
+          ],
+          "reason": "Trusted Decimal reference passes real-input independent checks. Formal benchmark gate remains blocked by public-bundle rights and human review."
+        },
+        "EVALUATOR_VALIDATED": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T04:41:01.070442+00:00",
+          "evidence": [
+            "reports/task95-20261118/native-controls-v3.json"
+          ],
+          "reason": "21 native controls measured: three authored contract violations accepted. Native scoring is not accepted as a scientific benchmark; human review pending."
+        },
+        "AGENT_RUN_VALIDATED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "Fresh isolated solver, model transport and experiment authorization absent."
+        },
+        "REPEATED_MEASUREMENT": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "No real agent attempt or repetition protocol execution."
+        }
+      },
+      "licenses": {
+        "metadata": "MIT declared by D3 dataset card",
+        "repository_code": "BSD-3-Clause",
+        "datasets": "UNKNOWN",
+        "redistribution": "BLOCKED_PENDING_DATA_RIGHTS"
+      },
+      "limitations": [
+        "Image input paths under /task/benchmark/datasets are verified; exporter datasets alias remains unverified.",
+        "Native evaluator accepts altered atom name, invalid connectivity and malformed fixed columns in measured controls.",
+        "D3 source commit remains unknown; two image inputs exactly match the current-source snapshots.",
+        "No real solver, model or human scientific review; data redistribution rights unresolved."
+      ],
+      "next_action": "Review observed native contract violations and data rights; keep agent execution blocked.",
+      "card_path": "cards/task_95.md"
+    },
+    {
+      "task_id": "task_88",
+      "discipline": "Bioinformatics",
+      "scientific_purpose": "Select the longest protein isoform for each gene, retaining FASTA records and detecting NCBI or Ensembl header conventions. This is biological sequence preprocessing; the supplied preview comes from a repository test dataset, not a newly measured biological experiment.",
+      "source": {
+        "repo_url": "https://github.com/davidemms/OrthoFinder",
+        "source_commit": null,
+        "inspected_commit": "43f9bc7273a33d2e7a4e8d1c55b5117ed7f08a42",
+        "commit_scope": "Current source inspection; NOT the unknown commit packaged by D3",
+        "license_url": "https://github.com/davidemms/OrthoFinder/blob/43f9bc7273a33d2e7a4e8d1c55b5117ed7f08a42/License.md",
+        "license_text": "GPL-3.0 (version text inspected; or-later grant not established)"
+      },
+      "upstream": {
+        "dataset_url": "https://huggingface.co/datasets/osunlp/D3-Gym/tree/8499689ac98882a7cac9b5ef9e93365cc37df57e",
+        "revision": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+        "row_index": 87,
+        "row_sha256": "648f0a7106e38508eb75a8774d177a9c628332943cf08929f820afc24e9205cd",
+        "public_metadata_sha256": "f6f028f120d010e52288194d75d5fdc9e363e896596b194591b93bc311f24516",
+        "workflow_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+        "retrieved_at": "2026-11-17T19:17:09.290644+00:00"
+      },
+      "public_bundle": {
+        "instruction": {
+          "path": "instructions/task_88.txt",
+          "sha256": "61312a21fd5e1ef99e21a41cfe19f1190b55addbc30e548e9e0027537437c225",
+          "size_bytes": 761
+        },
+        "preview_metadata": {
+          "source_field": "dataset_previews",
+          "sha256": "2e477cfdb616787772a700b8e1b895d23c35f3de03c5347d4c87e18c06a695c5",
+          "size_bytes": 1647,
+          "retrieval_status": "METADATA_INSPECTED",
+          "image_filenames": null
+        },
+        "preview_files": [],
+        "data_files": [
+          {
+            "source_path": "benchmark/datasets/OrthoFinder/tests/ArgumentCombinations/FileStore/Mycoplasma/Mycoplasma_hyopneumoniae_small.faa",
+            "export_path": "datasets/OrthoFinder/tests/ArgumentCombinations/FileStore/Mycoplasma/Mycoplasma_hyopneumoniae_small.faa",
+            "size_bytes": 87623,
+            "sha256": "9c423fd5c065dc5b70f1e272642ab1e891e1ecfb106894943c711f401a72b578",
+            "retrieval_status": "VERIFIED_IMAGE_BYTES_PRIVATE_CURATION",
+            "license_status": "UNKNOWN"
+          }
+        ],
+        "inventory_complete": false,
+        "path_mapping_status": "UNVERIFIED",
+        "content_review_sha256": null
+      },
+      "outputs": [
+        {
+          "path": "pred_results/Mycoplasma_hyopneumoniae_small.faa",
+          "format": "FASTA",
+          "shape": "One retained isoform per gene; complete input file set unknown",
+          "units": "Protein sequences: amino acid characters",
+          "precision": "Sequence content is discrete; upstream oracle nevertheless permits partial overlap",
+          "basis": "PUBLIC_INSTRUCTION_AND_PREVIEW; inventory incomplete"
+        }
+      ],
+      "environment": {
+        "image_tag": "hananemoussa/d3-gym:task_88",
+        "registry_digest": "sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+        "registry_size_bytes": 163479662,
+        "platform": "linux/amd64",
+        "local_digest": "sha256:704abce16f89f4113831a64176a63fb33f27473f07850bc8c93593dac77b60f9",
+        "solver_image_digest": null,
+        "runtime_versions": null,
+        "dependencies_observed_or_expected": [
+          "Python standard library (evaluator)"
+        ],
+        "measured_runtime_seconds": null,
+        "measured_peak_memory_bytes": null,
+        "proposed_limits": {
+          "cpu": 1,
+          "memory_bytes": 2000000000,
+          "pids": 128,
+          "wall_seconds": 300,
+          "network": "none",
+          "rootfs": "read_only",
+          "user": "nonroot",
+          "capabilities": "drop_all",
+          "no_new_privileges": true
+        },
+        "limits_status": "PROPOSED_NOT_APPROVED_OR_MEASURED"
+      },
+      "evaluation": {
+        "script_sha256": "f8a486be3f4ba0193d85ee7171b0e70d0a152192ae45d734133d9ebf83de3be7",
+        "source_field": "eval_script",
+        "confidentiality": "PRIVATE_EVALUATION_METADATA_ONLY",
+        "oracle": "Compares FASTA contents against private gold, with count/overlap/length tolerances and format/duplicate checks.",
+        "static_stdout_contract": "Result: PASS|FAIL followed by Reason: text (static __main__ inspection only)",
+        "image_stdout_contract": null,
+        "verdict_parser": null,
+        "confidence": "STATIC_IMAGE_SOURCE_INSPECTION",
+        "reviewer": "Codex curator; gold-exposed session, not an independent human assessor",
+        "human_review_status": "NOT_RUN",
+        "native_vs_separate": "NOT_RUN; image/metadata evaluator identity verified statically"
+      },
+      "validation": {
+        "METADATA_INSPECTED": {
+          "status": "PASS",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [
+            "docs/sources/pilot_20261117.json"
+          ],
+          "reason": "Pinned official row, instruction, preview, evaluator text and registry metadata inspected; no task execution."
+        },
+        "PUBLIC_BUNDLE_AUDITED": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T10:31:35.063446+00:00",
+          "evidence": [
+            "reports/task95-20261118/additional-tasks-v1.json"
+          ],
+          "reason": "Identified input bytes hashed; dataset rights, full inventory and public adaptation unresolved."
+        },
+        "ENVIRONMENT_AVAILABLE": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T10:31:35.063446+00:00",
+          "evidence": [
+            "reports/task95-20261118/image88-inspection-v1.json"
+          ],
+          "reason": "Approved pinned image is local and statically inspected; runtime/nonroot compatibility remains NOT_RUN."
+        },
+        "REFERENCE_CHECKED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "No approved reference/control execution."
+        },
+        "EVALUATOR_VALIDATED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "Static source review only; no positive/negative real evaluator execution."
+        },
+        "AGENT_RUN_VALIDATED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "Fresh isolated solver, model transport and experiment authorization absent."
+        },
+        "REPEATED_MEASUREMENT": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "No real agent attempt or repetition protocol execution."
+        }
+      },
+      "licenses": {
+        "metadata": "MIT declared by D3 dataset card",
+        "repository_code": "GPL-3.0 (version text inspected; or-later grant not established)",
+        "datasets": "UNKNOWN",
+        "redistribution": "BLOCKED_PENDING_DATA_RIGHTS"
+      },
+      "limitations": [
+        "Input file inventory and tie handling are not exhaustive in the instruction. Do not infer missing inputs from private gold filenames.",
+        "Tolerance-based sequence overlap does not establish exact longest-isoform selection or faithful headers. Requires independent gene-level controls.",
+        "The public instruction gives no exhaustive file list; one input filename is observed in the preview.",
+        "Equal-length tie policy is unspecified. No claim that the visible bacterial sample exercises alternative isoforms or Ensembl parsing."
+      ],
+      "next_action": "Inspect approved image inputs and licenses; confirm input inventory and useful isoform diversity; validate oracle on wrong, omitted, duplicated and renamed sequences.",
+      "card_path": "cards/task_88.md"
+    },
+    {
+      "task_id": "task_290",
+      "discipline": "Geographic Information Science",
+      "scientific_purpose": "Interpolate German temperature observations using universal kriging with a latitude drift and a fitted spherical variogram. The task combines spatial statistics, numeric raster fields and plots, enabling checks beyond artifact existence.",
+      "source": {
+        "repo_url": "https://github.com/GeoStat-Framework/GSTools",
+        "source_commit": null,
+        "inspected_commit": "a31e5fc514126fc82abcfc52b67c3d2b62a348dc",
+        "commit_scope": "Current source inspection; NOT the unknown commit packaged by D3",
+        "license_url": "https://github.com/GeoStat-Framework/GSTools/blob/a31e5fc514126fc82abcfc52b67c3d2b62a348dc/LICENSE",
+        "license_text": "LGPL-3.0 (version text inspected; or-later grant not established)"
+      },
+      "upstream": {
+        "dataset_url": "https://huggingface.co/datasets/osunlp/D3-Gym/tree/8499689ac98882a7cac9b5ef9e93365cc37df57e",
+        "revision": "8499689ac98882a7cac9b5ef9e93365cc37df57e",
+        "row_index": 289,
+        "row_sha256": "ee6076ba6fc5336b268261bb2de4dbb154e3af39bc8e84615c686e2a760576a1",
+        "public_metadata_sha256": "e2431cab09fdc0c614eb1751ed532de17c8f3e8d40c503030cc2d8196948d76f",
+        "workflow_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+        "retrieved_at": "2026-11-17T19:17:10.125629+00:00"
+      },
+      "public_bundle": {
+        "instruction": {
+          "path": "instructions/task_290.txt",
+          "sha256": "cb1868f04aee32a92629741c1ae337b9a8d332efb8792fc9a871c2c1f2dc3b89",
+          "size_bytes": 1208
+        },
+        "preview_metadata": {
+          "source_field": "dataset_previews",
+          "sha256": "be613285b7f0bd51d08b3c0bf8620507ae9b432cca5a7de291123d9c72ac284d",
+          "size_bytes": 1043,
+          "retrieval_status": "METADATA_INSPECTED",
+          "image_filenames": null
+        },
+        "preview_files": [],
+        "data_files": [
+          {
+            "source_path": "benchmark/datasets/GSTools/examples/08_geo_coordinates/de_borders.txt",
+            "export_path": "datasets/GSTools/examples/08_geo_coordinates/de_borders.txt",
+            "size_bytes": 24600,
+            "sha256": "c18b24a165bfcfebf5104f0bbf593714950acfcbf5a0f8370d28fd9b500f17ed",
+            "retrieval_status": "VERIFIED_IMAGE_BYTES_PRIVATE_CURATION",
+            "license_status": "UNKNOWN"
+          },
+          {
+            "source_path": "benchmark/datasets/GSTools/examples/08_geo_coordinates/temp_obs.txt",
+            "export_path": "datasets/GSTools/examples/08_geo_coordinates/temp_obs.txt",
+            "size_bytes": 49321,
+            "sha256": "7f5d21e4b9cd1dd192f9d44119a10dafdd52e7a11c1f6fa7c521ecb76746c179",
+            "retrieval_status": "VERIFIED_IMAGE_BYTES_PRIVATE_CURATION",
+            "license_status": "UNKNOWN"
+          }
+        ],
+        "inventory_complete": false,
+        "path_mapping_status": "UNVERIFIED",
+        "content_review_sha256": null
+      },
+      "outputs": [
+        {
+          "path": "pred_results/pred_01_dwd_krige_variogram.png",
+          "format": "PNG",
+          "shape": null,
+          "units": null,
+          "precision": null,
+          "basis": "PUBLIC_INSTRUCTION"
+        },
+        {
+          "path": "pred_results/pred_01_dwd_krige_temp_field.csv",
+          "format": "CSV",
+          "shape": "Latitude by longitude; endpoint convention unresolved",
+          "units": "Latitude/longitude degrees; temperature unit requires source review",
+          "precision": null,
+          "basis": "PUBLIC_INSTRUCTION"
+        },
+        {
+          "path": "pred_results/pred_01_dwd_krige_mean_field.csv",
+          "format": "CSV",
+          "shape": "Same grid as temperature field",
+          "units": "Same temperature unit",
+          "precision": null,
+          "basis": "PUBLIC_INSTRUCTION"
+        },
+        {
+          "path": "pred_results/pred_01_dwd_krige_temperature_maps.png",
+          "format": "PNG",
+          "shape": null,
+          "units": null,
+          "precision": null,
+          "basis": "PUBLIC_INSTRUCTION"
+        },
+        {
+          "path": "pred_results/pred_01_dwd_krige_cross_section.png",
+          "format": "PNG",
+          "shape": null,
+          "units": null,
+          "precision": null,
+          "basis": "PUBLIC_INSTRUCTION"
+        },
+        {
+          "path": "pred_results/pred_01_dwd_krige_model_info.txt",
+          "format": "text",
+          "shape": null,
+          "units": "Range unit in evaluator: km; confirm fitted model scale",
+          "precision": null,
+          "basis": "PUBLIC_INSTRUCTION"
+        }
+      ],
+      "environment": {
+        "image_tag": "hananemoussa/d3-gym:task_290",
+        "registry_digest": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+        "registry_size_bytes": 249079288,
+        "platform": "linux/amd64",
+        "local_digest": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+        "solver_image_digest": null,
+        "runtime_versions": null,
+        "dependencies_observed_or_expected": [
+          "Python",
+          "NumPy (evaluator)",
+          "Pillow (evaluator)",
+          "GSTools / fitting and plotting dependencies: expected from task, versions UNKNOWN"
+        ],
+        "measured_runtime_seconds": null,
+        "measured_peak_memory_bytes": null,
+        "proposed_limits": {
+          "cpu": 1,
+          "memory_bytes": 2000000000,
+          "pids": 128,
+          "wall_seconds": 300,
+          "network": "none",
+          "rootfs": "read_only",
+          "user": "nonroot",
+          "capabilities": "drop_all",
+          "no_new_privileges": true
+        },
+        "limits_status": "PROPOSED_NOT_APPROVED_OR_MEASURED"
+      },
+      "evaluation": {
+        "script_sha256": "436e73c37d77784bf2042a6476e7c1220d49d821093ad798c9dcf83523e00ad2",
+        "source_field": "eval_script",
+        "confidentiality": "PRIVATE_EVALUATION_METADATA_ONLY",
+        "oracle": "Mandatory gold field comparison, shape and finite-value checks, model parameter checks and PNG decoding. Plot scientific meaning is not independently assessed.",
+        "static_stdout_contract": "Result: True|False followed by Reason: text (static __main__ inspection only)",
+        "image_stdout_contract": null,
+        "verdict_parser": null,
+        "confidence": "STATIC_IMAGE_SOURCE_INSPECTION",
+        "reviewer": "Codex curator; gold-exposed session, not an independent human assessor",
+        "human_review_status": "NOT_RUN",
+        "native_vs_separate": "NOT_RUN; image/metadata evaluator identity verified statically"
+      },
+      "validation": {
+        "METADATA_INSPECTED": {
+          "status": "PASS",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [
+            "docs/sources/pilot_20261117.json"
+          ],
+          "reason": "Pinned official row, instruction, preview, evaluator text and registry metadata inspected; no task execution."
+        },
+        "PUBLIC_BUNDLE_AUDITED": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T10:31:35.063446+00:00",
+          "evidence": [
+            "reports/task95-20261118/additional-tasks-v1.json"
+          ],
+          "reason": "Identified input bytes hashed; dataset rights, full inventory and public adaptation unresolved."
+        },
+        "ENVIRONMENT_AVAILABLE": {
+          "status": "BLOCKED",
+          "timestamp": "2026-11-18T10:31:35.063446+00:00",
+          "evidence": [
+            "reports/task95-20261118/image290-inspection-v1.json"
+          ],
+          "reason": "Approved pinned image is local and statically inspected; runtime/nonroot compatibility remains NOT_RUN."
+        },
+        "REFERENCE_CHECKED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "No approved reference/control execution."
+        },
+        "EVALUATOR_VALIDATED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "Static source review only; no positive/negative real evaluator execution."
+        },
+        "AGENT_RUN_VALIDATED": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "Fresh isolated solver, model transport and experiment authorization absent."
+        },
+        "REPEATED_MEASUREMENT": {
+          "status": "NOT_RUN",
+          "timestamp": "2026-11-17T19:22:55.519499+00:00",
+          "evidence": [],
+          "reason": "No real agent attempt or repetition protocol execution."
+        }
+      },
+      "licenses": {
+        "metadata": "MIT declared by D3 dataset card",
+        "repository_code": "LGPL-3.0 (version text inspected; or-later grant not established)",
+        "datasets": "UNKNOWN",
+        "redistribution": "BLOCKED_PENDING_DATA_RIGHTS"
+      },
+      "limitations": [
+        "Instruction specifies 47\u201356.1 degrees N and 5\u201316.1 degrees E at 0.1-degree resolution but not endpoint inclusion. Exact dimensions remain unverified.",
+        "Public endpoints and evaluator arange conventions need reconciliation; do not convert evaluator comments into a verified shape.",
+        "Image compressed size exceeds 200 MB; no pull approved. Runtime and peak RAM are unmeasured.",
+        "Gold numeric tolerances and directional-gradient check need domain review; valid PNG encoding is not scientific plot validation.",
+        "Source code license does not settle rights of DWD observations or border coordinates."
+      ],
+      "next_action": "Review DWD/border data rights, approve image inspection and determine pinned GSTools/runtime versions; compare justified numeric controls and plot review.",
+      "card_path": "cards/task_290.md"
+    }
+  ]
+}

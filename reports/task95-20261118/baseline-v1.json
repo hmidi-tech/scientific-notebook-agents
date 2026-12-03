@@ -1,0 +1,172 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "start_utc": "2026-11-18T04:25:51.329160+00:00",
+      "seconds": 0.0019320739993418101,
+      "returncode": 0,
+      "stdout": "## feature/scientific-task-benchmark-pilot\n M .gitignore\n M README.md\n M docs/BLOCKERS.md\n M docs/D3_WORKFLOW_AUDIT.md\n M docs/DATA_ACCESS.md\n M docs/DATA_PROVENANCE.md\n M docs/DECISIONS.md\n M docs/ENVIRONMENT.md\n M docs/EXPERIMENT_LOG.md\n M docs/FUNNEL_ANALYSIS.md\n M docs/INTEGRATION_AUDIT.md\n M docs/LITERATURE_NOTES.md\n M docs/MEETING_UPDATE.md\n M docs/NOTEBOOK_PROTOCOL.md\n M docs/PLAN.md\n M docs/QUESTIONS_FOR_ANTONIO.md\n M docs/RESEARCH_QUESTIONS.md\n M docs/STATUS.md\n M reports/report_outline.md\n M scripts/corpus_readiness.py\n M scripts/reproduce_local.sh\n M scripts/snapshot_evidence.py\n M slides/update.md\n M src/scientific_notebook_agents/corpus/sqlite.py\n M tests/test_corpus.py\n M tests/test_integration_resources.py\n?? benchmarks/\n?? docs/APERTUS_EVALUATION_PROTOCOL.md\n?? docs/BENCHMARK_METHODS.md\n?? docs/D3_IMAGE_CHECKLIST.md\n?? docs/PILOT_EVALUATOR_AUDIT.md\n?? docs/PILOT_FILE_INVENTORY.md\n?? docs/sources/pilot_20261117.json\n?? docs/sources/zenodo_20261117_refresh.json\n?? experiments/configs/zenodo_8226725_active_v1.json\n?? experiments/configs/zenodo_8226725_all_flags_v1.json\n?? experiments/configs/zenodo_8226725_null_reason_v1.json\n?? reports/local-runs/\n?? reports/pilot-task95-oracle-synthetic-20261118-v1.json\n?? reports/pilot-task95-oracle-synthetic-20261118-v2.json\n?? reports/pilot-task95-oracle-synthetic-20261118-v3.json\n?? reports/pilot-task95-static-audit-20261118-v1.json\n?? reports/pilot_sources_20261118.json\n?? reports/pilot_validation_20261118.json\n?? reports/zenodo-20261118/\n?? scripts/pdb_rigid_experiment.py\n?? scripts/pdb_rigid_fixtures.py\n?? scripts/pilot_registry.py\n?? scripts/zenodo_audit.py\n?? src/scientific_notebook_agents/d3/registry.py\n?? src/scientific_notebook_agents/evaluation/pdb_rigid.py\n?? tests/test_evidence_snapshot.py\n?? tests/test_pdb_rigid.py\n?? tests/test_pilot_registry.py\n?? tests/test_zenodo_definitions.py\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "start_utc": "2026-11-18T04:25:51.331152+00:00",
+      "seconds": 0.0009966949983208906,
+      "returncode": 0,
+      "stdout": "97ec586bae7a65e07296746f0f9856dc802eee9f\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "python",
+        "--version"
+      ],
+      "start_utc": "2026-11-18T04:25:51.332197+00:00",
+      "seconds": 0.001557953997689765,
+      "returncode": 0,
+      "stdout": "Python 3.12.14\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "conda",
+        "--version"
+      ],
+      "start_utc": "2026-11-18T04:25:51.333804+00:00",
+      "seconds": 0.0269127399988065,
+      "returncode": 0,
+      "stdout": "conda 26.9.4\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "start_utc": "2026-11-18T04:25:51.360793+00:00",
+      "seconds": 0.02448134100268362,
+      "returncode": 0,
+      "stdout": "Client:\n Version:           29.9.3\n API version:       1.56\n Go version:        go1.26.10\n Git commit:        5457199\n Built:             Tue Nov  3 21:42:08 2026\n OS/Arch:           linux/amd64\n Context:           default\n\nServer: Docker Desktop 4.99.0 (245822)\n Engine:\n  Version:          29.9.3\n  API version:      1.56 (minimum version 1.40)\n  Go version:       go1.26.10\n  Git commit:       70efc0e\n  Built:            Tue Nov  3 21:41:42 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.4.2\n  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51\n runc:\n  Version:          1.5.2\n  GitCommit:        v1.5.2-0-g29dd3dc2\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "Server={{.ServerVersion}} OS={{.OSType}} Architecture={{.Architecture}} CPUs={{.NCPU}} Memory={{.MemTotal}}"
+      ],
+      "start_utc": "2026-11-18T04:25:51.385353+00:00",
+      "seconds": 0.5632253990006575,
+      "returncode": 0,
+      "stdout": "Server=29.9.3 OS=linux Architecture=x86_64 CPUs=24 Memory=16467849216\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "docker",
+        "image",
+        "ls",
+        "--digests"
+      ],
+      "start_utc": "2026-11-18T04:25:51.948658+00:00",
+      "seconds": 0.03919806100020651,
+      "returncode": 0,
+      "stdout": "REPOSITORY            TAG       DIGEST                                                                    IMAGE ID       CREATED        SIZE\nhananemoussa/d3-gym   <none>    sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d   5198bf29dc81   6 months ago   689MB\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "docker",
+        "ps",
+        "-a",
+        "--format",
+        "{{.ID}} {{.Names}} {{.Status}}"
+      ],
+      "start_utc": "2026-11-18T04:25:51.987932+00:00",
+      "seconds": 0.017851058997621294,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "start_utc": "2026-11-18T04:25:52.005858+00:00",
+      "seconds": 4.062320665001607,
+      "returncode": 0,
+      "stdout": "........................................................................ [ 36%]\n.................ss..................................................... [ 73%]\n....................................................                     [100%]\n194 passed, 2 skipped in 3.83s\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts",
+        "experiments/synthetic_solution"
+      ],
+      "start_utc": "2026-11-18T04:25:56.068259+00:00",
+      "seconds": 0.0195364069986681,
+      "returncode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts",
+        "experiments/synthetic_solution"
+      ],
+      "start_utc": "2026-11-18T04:25:56.087872+00:00",
+      "seconds": 0.007433752998622367,
+      "returncode": 0,
+      "stdout": "62 files already formatted\n",
+      "stderr": "",
+      "integration_opt_in": false
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "start_utc": "2026-11-18T04:25:56.095378+00:00",
+      "seconds": 4.023415522002324,
+      "returncode": 0,
+      "stdout": "........................................................................ [ 36%]\n........................................................................ [ 73%]\n....................................................                     [100%]\n196 passed in 3.88s\n",
+      "stderr": "",
+      "integration_opt_in": true
+    }
+  ],
+  "evidence_type": "ENGINEERING_VALIDATION"
+}

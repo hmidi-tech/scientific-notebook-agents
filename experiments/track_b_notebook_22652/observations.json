@@ -1,0 +1,515 @@
+{
+  "evidence_type": "TESTED_REAL",
+  "notebook_id": 22652,
+  "numeric_pilot": {
+    "run_id": "20261120T002657Z-notebook-22652-047dad05",
+    "evidence_type": "TESTED_REAL",
+    "protocol_sha256": "72e410e482d9d1356640e0efd01c2cb7ba4ea720dcfd4a2aea9665c5bcc12cfe",
+    "harness_sha256": "f1dcbf2215001635502b5d74a0ca6e06a572f3b22c594d2be408faca1165832c",
+    "notebook_sha256": "554288278eaa3d5caab3e660701b5c842a506a58acbebb9eab97ad2ae8ce23b9",
+    "docker_engine": "29.9.3",
+    "image_id": "sha256:854da2fe8ee18fa6b5eea54da9f163f154eee57f36dd396a807d8cb1a18c01a8",
+    "limits": [
+      "--pull=never",
+      "--platform=linux/arm64",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=96",
+      "--memory=768m",
+      "--cpus=1",
+      "--user=65534:65534",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,mode=1777,size=64m",
+      "--env=HOME=/tmp",
+      "--env=JUPYTER_RUNTIME_DIR=/tmp/jupyter",
+      "--env=MPLCONFIGDIR=/tmp/matplotlib",
+      "--env=OPENBLAS_NUM_THREADS=1"
+    ],
+    "baseline_status": "EXECUTION_FAILED",
+    "baseline_errors": [
+      {
+        "cell_index": 4,
+        "error_type": "ModuleNotFoundError",
+        "message": "No module named 'ipympl'"
+      }
+    ],
+    "historical_missing_backend_observed": true,
+    "historical_environment_reconstructed": false,
+    "historical_exception_type_matched": true,
+    "selected_notebook_count": 1,
+    "prespecified_numeric_target_count": 1,
+    "numeric_targets_recovered": 1,
+    "recovery_status": "PARTIAL_RECOVERY",
+    "full_notebook_recovered": false,
+    "numeric_checks": [
+      {
+        "passed": true,
+        "compared_values": 15,
+        "max_absolute_error": 2.220446049250313e-16,
+        "values": [
+          {
+            "frame": 0,
+            "field": "time_s",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "position_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "position_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "velocity_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "velocity_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "time_s",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "position_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "position_y",
+            "absolute_error": 2.220446049250313e-16,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "velocity_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "velocity_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "time_s",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "position_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "position_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "velocity_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "velocity_y",
+            "absolute_error": 0.0,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "compared_values": 15,
+        "max_absolute_error": 2.220446049250313e-16,
+        "values": [
+          {
+            "frame": 0,
+            "field": "time_s",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "position_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "position_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "velocity_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 0,
+            "field": "velocity_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "time_s",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "position_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "position_y",
+            "absolute_error": 2.220446049250313e-16,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "velocity_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 13,
+            "field": "velocity_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "time_s",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "position_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "position_y",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "velocity_x",
+            "absolute_error": 0.0,
+            "passed": true
+          },
+          {
+            "frame": 39,
+            "field": "velocity_y",
+            "absolute_error": 0.0,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "negative_control": {
+      "evidence_type": "SYNTHETIC",
+      "passed": false,
+      "compared_values": 15,
+      "max_absolute_error": 0.009999999999999995,
+      "values": [
+        {
+          "frame": 0,
+          "field": "time_s",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 0,
+          "field": "position_x",
+          "absolute_error": 0.009999999999999995,
+          "passed": false
+        },
+        {
+          "frame": 0,
+          "field": "position_y",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 0,
+          "field": "velocity_x",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 0,
+          "field": "velocity_y",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 13,
+          "field": "time_s",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 13,
+          "field": "position_x",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 13,
+          "field": "position_y",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 13,
+          "field": "velocity_x",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 13,
+          "field": "velocity_y",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 39,
+          "field": "time_s",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 39,
+          "field": "position_x",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 39,
+          "field": "position_y",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 39,
+          "field": "velocity_x",
+          "absolute_error": 0.0,
+          "passed": true
+        },
+        {
+          "frame": 39,
+          "field": "velocity_y",
+          "absolute_error": 0.0,
+          "passed": true
+        }
+      ]
+    },
+    "scope": "Three frames of the first motion example. No widget or image evaluation."
+  },
+  "numeric_outputs": [
+    {
+      "status": "EXECUTED",
+      "values": [
+        {
+          "frame": 0,
+          "time_s": 0.0,
+          "position": [
+            0.09516383164748476,
+            -5.9932040350980476
+          ],
+          "velocity": [
+            2.582820576812873,
+            0.5298965994391194
+          ]
+        },
+        {
+          "frame": 13,
+          "time_s": 4.333333333333333,
+          "position": [
+            8.915357154115176,
+            1.013693755916236
+          ],
+          "velocity": [
+            1.0622171226201593,
+            2.3478922823608404
+          ]
+        },
+        {
+          "frame": 39,
+          "time_s": 13.0,
+          "position": [
+            4.195460188055136,
+            9.945727788757722
+          ],
+          "velocity": [
+            -0.3825073107431465,
+            -1.0408066242444651
+          ]
+        }
+      ],
+      "numpy": "1.26.4",
+      "python": "3.12.16",
+      "only_loopback_up": true,
+      "elapsed_seconds": 0.1987
+    },
+    {
+      "status": "EXECUTED",
+      "values": [
+        {
+          "frame": 0,
+          "time_s": 0.0,
+          "position": [
+            0.09516383164748476,
+            -5.9932040350980476
+          ],
+          "velocity": [
+            2.582820576812873,
+            0.5298965994391194
+          ]
+        },
+        {
+          "frame": 13,
+          "time_s": 4.333333333333333,
+          "position": [
+            8.915357154115176,
+            1.013693755916236
+          ],
+          "velocity": [
+            1.0622171226201593,
+            2.3478922823608404
+          ]
+        },
+        {
+          "frame": 39,
+          "time_s": 13.0,
+          "position": [
+            4.195460188055136,
+            9.945727788757722
+          ],
+          "velocity": [
+            -0.3825073107431465,
+            -1.0408066242444651
+          ]
+        }
+      ],
+      "numpy": "1.26.4",
+      "python": "3.12.16",
+      "only_loopback_up": true,
+      "elapsed_seconds": 0.1914
+    }
+  ],
+  "notebook_repair": {
+    "evidence_type": "TESTED_REAL",
+    "run_id": "20261120T004356Z-repair-22652-981b04d7",
+    "notebook_id": 22652,
+    "source_sha256": "554288278eaa3d5caab3e660701b5c842a506a58acbebb9eab97ad2ae8ce23b9",
+    "repaired_notebook_sha256": "ff663ded366cfe9317b0a1cd5bfd78656615655c52f68b389dc8a2aef12b10be",
+    "image_id": "sha256:b6628699cf7a64322f219e82403d825b99527e5a58fa1fa11d5c5ae0796b1c02",
+    "dockerfile_sha256": "ce86aed335edc632d5736897f85ddf5a16baed3b6bf9375384fe5b63db177632",
+    "harness_sha256": "8a2b9811479cb12cd53198d391eec5df586c0910637f0246e2b0b8212717116f",
+    "installation_report": "packages.json",
+    "added_package_count": 4,
+    "limits": [
+      "--pull=never",
+      "--platform=linux/arm64",
+      "--network=none",
+      "--read-only",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--pids-limit=96",
+      "--memory=768m",
+      "--cpus=1",
+      "--user=65534:65534",
+      "--tmpfs=/tmp:rw,noexec,nosuid,nodev,mode=1777,size=64m",
+      "--env=HOME=/tmp",
+      "--env=JUPYTER_RUNTIME_DIR=/tmp/jupyter",
+      "--env=MPLCONFIGDIR=/tmp/matplotlib",
+      "--env=OPENBLAS_NUM_THREADS=1"
+    ],
+    "browser_playback": "NOT_RUN",
+    "results": {
+      "dependency_only": {
+        "status": "EXECUTED",
+        "python": "3.12.16",
+        "ipympl": "0.9.8",
+        "matplotlib": "3.8.4",
+        "original_code_cells_executed": 3,
+        "errors": [],
+        "probe_results": [],
+        "elapsed_seconds": 1.4222
+      },
+      "animation_bounds_original": {
+        "status": "EXECUTION_FAILED",
+        "python": "3.12.16",
+        "ipympl": "0.9.8",
+        "matplotlib": "3.8.4",
+        "original_code_cells_executed": 2,
+        "errors": [
+          {
+            "probe_for_original_cell": 17,
+            "error_type": "AssertionError",
+            "message": "Animation declares 50 frames but the time grid has 40 samples"
+          }
+        ],
+        "probe_results": [],
+        "elapsed_seconds": 1.3919
+      },
+      "repaired_notebook_and_probes": {
+        "status": "EXECUTED",
+        "python": "3.12.16",
+        "ipympl": "0.9.8",
+        "matplotlib": "3.8.4",
+        "original_code_cells_executed": 3,
+        "errors": [],
+        "probe_results": [
+          {
+            "original_cell": 17,
+            "result": "FRAME_CHECK frames=40 first=0 last=39"
+          },
+          {
+            "original_cell": 19,
+            "result": "FRAME_CHECK frames=40 first=0 last=39"
+          }
+        ],
+        "elapsed_seconds": 1.3851
+      }
+    }
+  },
+  "previous_attempt": {
+    "run_id": "20261120T002629Z-notebook-22652-82f20510",
+    "result": "CONTAINER_ERROR",
+    "reason": "Notebook line arrays were not normalized before NBClient; the notebook baseline did not execute."
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "created_utc": "2026-11-18T10:29:09.817695+00:00",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "task_id": "task_95",
+  "script_sha256": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+  "execution_status": "NOT_RUN",
+  "files": {
+    "VALSARTAN.pdb": {
+      "source_path": "/task/benchmark/datasets/sensaas/examples/VALSARTAN.pdb",
+      "local_path": ".local/task95-session/image-v3/VALSARTAN.pdb",
+      "bytes": 5125,
+      "sha256": "71bb8b00b701448790539b6b66db6b02c980b9c70d5fd37ffa0dc29c59db4fb2",
+      "source_snapshot_comparison": "MATCH",
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "tran.txt": {
+      "source_path": "/task/benchmark/datasets/sensaas/examples/tran.txt",
+      "local_path": ".local/task95-session/image-v3/tran.txt",
+      "bytes": 412,
+      "sha256": "05417fac9ece6eeeabbfebf420355fe9c3c1d82d0f0f7251d9531b841bdf7d5a",
+      "source_snapshot_comparison": "MATCH",
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "task_instruction.txt": {
+      "source_path": "/task/task_instruction.txt",
+      "local_path": ".local/task95-session/image-v3/task_instruction.txt",
+      "bytes": 408,
+      "sha256": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "entrypoint.sh": {
+      "source_path": "/task/entrypoint.sh",
+      "local_path": ".local/task95-session/image-v3/entrypoint.sh",
+      "bytes": 2283,
+      "sha256": "3caff8c289501f04c1a6bf90216f2bf1ee114f4ab3d4ce9abfc85ed8642038c2",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "eval_script.py": {
+      "source_path": "/task/eval_script.py",
+      "local_path": ".local/task95-session/image-v3/eval_script.py",
+      "bytes": 12254,
+      "sha256": "677f3ed1f0c58ac977da1142d9b6609e9bcb8d1f4d4ed53fd04ea3de4ac19acf",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    },
+    "requirements.txt": {
+      "source_path": "/task/requirements.txt",
+      "local_path": ".local/task95-session/image-v3/requirements.txt",
+      "bytes": 6,
+      "sha256": "e09f656c130b9c08b2c5ab7187c891295e449ed77febea2a6ceee9cc98ccb0fc",
+      "source_snapshot_comparison": null,
+      "data_rights_independently_verified": false,
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "method": "docker cp; container never started"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"RepoDigests\":{{json .RepoDigests}},\"RepoTags\":{{json .RepoTags}},\"Size\":{{.Size}},\"Os\":{{json .Os}},\"Architecture\":{{json .Architecture}},\"WorkingDir\":{{json .Config.WorkingDir}},\"Entrypoint\":{{json .Config.Entrypoint}},\"Cmd\":{{json (index .Config \"Cmd\")}},\"User\":{{json (index .Config \"User\")}}}",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+      ],
+      "start_utc": "2026-11-18T10:29:09.817752+00:00",
+      "returncode": 0,
+      "stdout": "{\"Id\":\"sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d\",\"RepoDigests\":[\"hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d\"],\"RepoTags\":[\"hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d\"],\"Size\":689251899,\"Os\":\"linux\",\"Architecture\":\"amd64\",\"WorkingDir\":\"/task\",\"Entrypoint\":[\"/task/entrypoint.sh\"],\"Cmd\":null,\"User\":null}\n",
+      "stderr": "",
+      "seconds": 0.09001101600006223
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c",
+        "--label",
+        "sna.run_id=47781ffdf404488a9fb2b1fdebbd5e2c",
+        "--pull=never",
+        "--network=none",
+        "--entrypoint=/bin/true",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+      ],
+      "start_utc": "2026-11-18T10:29:09.907783+00:00",
+      "returncode": 0,
+      "stdout": "347986d9969b00e1c438b5793b8906ecd81f5d046e7ada4bddfa06a91f9d1dc6\n",
+      "stderr": "",
+      "seconds": 0.08400508900012937
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c:/task/benchmark/datasets/sensaas/examples/VALSARTAN.pdb",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image-v3/VALSARTAN.pdb"
+      ],
+      "start_utc": "2026-11-18T10:29:09.991824+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.02864449999833596
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c:/task/benchmark/datasets/sensaas/examples/tran.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image-v3/tran.txt"
+      ],
+      "start_utc": "2026-11-18T10:29:10.020627+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.032252187997073634
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c:/task/task_instruction.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image-v3/task_instruction.txt"
+      ],
+      "start_utc": "2026-11-18T10:29:10.053037+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.027276411001366796
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c:/task/entrypoint.sh",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image-v3/entrypoint.sh"
+      ],
+      "start_utc": "2026-11-18T10:29:10.080469+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.028536145997350104
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c:/task/eval_script.py",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image-v3/eval_script.py"
+      ],
+      "start_utc": "2026-11-18T10:29:10.109161+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.027749174001655774
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c:/task/requirements.txt",
+        "/home/amine/Projects_WSL/project2ML/.local/task95-session/image-v3/requirements.txt"
+      ],
+      "start_utc": "2026-11-18T10:29:10.137057+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.022556635998626007
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c"
+      ],
+      "start_utc": "2026-11-18T10:29:10.161495+00:00",
+      "returncode": 0,
+      "stdout": "{\"Status\":\"created\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":0,\"Error\":\"\",\"StartedAt\":\"0001-01-01T00:00:00Z\",\"FinishedAt\":\"0001-01-01T00:00:00Z\"}\n",
+      "stderr": "",
+      "seconds": 0.024357594000321114
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{index .Config.Labels \"sna.run_id\"}}",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c"
+      ],
+      "start_utc": "2026-11-18T10:29:10.185867+00:00",
+      "returncode": 0,
+      "stdout": "47781ffdf404488a9fb2b1fdebbd5e2c\n",
+      "stderr": "",
+      "seconds": 0.02129367599991383
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c"
+      ],
+      "start_utc": "2026-11-18T10:29:10.207164+00:00",
+      "returncode": 0,
+      "stdout": "sna-inspect-47781ffdf404488a9fb2b1fdebbd5e2c\n",
+      "stderr": "",
+      "seconds": 0.043975167001917725
+    }
+  ],
+  "cleanup": "REMOVED",
+  "image_inspection": {
+    "Id": "sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+    "RepoDigests": [
+      "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+    ],
+    "RepoTags": [
+      "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+    ],
+    "Size": 689251899,
+    "Os": "linux",
+    "Architecture": "amd64",
+    "WorkingDir": "/task",
+    "Entrypoint": [
+      "/task/entrypoint.sh"
+    ],
+    "Cmd": null,
+    "User": null
+  },
+  "container_state": {
+    "Status": "created",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "status": "PASS"
+}

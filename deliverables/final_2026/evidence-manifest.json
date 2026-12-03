@@ -1,0 +1,33 @@
+{
+  "evidence_type": "FINAL_REVIEW_PACKAGE_MANIFEST",
+  "submission_state": "NOT_SUBMITTED",
+  "course_deadline": "2026-12-17T16:00:00",
+  "report": "reports/scientific_report.pdf",
+  "latex_source": "reports/scientific_report.tex",
+  "markdown_source": "reports/scientific_report.md",
+  "artifact_sha256": {
+    "reports/scientific_report.pdf": "9df88a56d225f03b69b2b291124a1cf72f1c1b7ad4d74f2135ece6fc84640f2e",
+    "reports/scientific_report.tex": "439b5902059c4bfd6990a79ddc889313cf57cc346d661a9126ab78a589aa01d5",
+    "reports/scientific_report.md": "663330f68c11a0580bc0f4e1d2adb102706445bedffd7b9839c1fd8c92096722",
+    "reports/figures/final-20261118-v2/task95-acceptances.pdf": "a16c757262c9e997b9fb302b6e0de88a6443b1a96dadcb31a6c2950ab54da5c0"
+  },
+  "main_report_page_limit": "Verified by the 18 November 2026 Tectonic build",
+  "ethics_section": "Outside the main report page count",
+  "ai_disclosure": "Included in the appendix",
+  "scientific_status": {
+    "task95_real_controls": "TESTED_REAL",
+    "task95_human_review": "NOT_RUN",
+    "task290_project_owned_real_input": "TESTED_REAL",
+    "task290_native_evaluator": "NOT_RUN",
+    "task88_native_evaluator": "NOT_RUN",
+    "notebook_recovery": "NOT_RUN",
+    "blinded_agent_study": "NOT_RUN"
+  },
+  "provenance_limits": [
+    "Restricted inputs and gold-bearing images are excluded.",
+    "The native Task 95 findings are a purposive control study, not a population error rate.",
+    "The independent policy uses experimental tolerances pending domain review.",
+    "No model call or real solver attempt is recorded.",
+    "No publication, commit, staging or submission is authorized."
+  ]
+}

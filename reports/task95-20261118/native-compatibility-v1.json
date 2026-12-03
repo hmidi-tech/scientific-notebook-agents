@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T10:25:21.254314+00:00",
+  "evidence_type": "TESTED_REAL",
+  "execution_role": "TRUSTED_REFERENCE",
+  "image": "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+  "agent_run": "NOT_RUN",
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .RepoDigests}}",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d"
+      ],
+      "start_utc": "2026-11-18T10:25:21.254517+00:00",
+      "returncode": 0,
+      "stdout": "[\"hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d\"]\n",
+      "stderr": "",
+      "seconds": 0.03826768300132244
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--name",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c",
+        "--label",
+        "sna.run_id=36dba5d03365499fb41bb240c32b9f5c",
+        "--pull=never",
+        "--network=none",
+        "--read-only",
+        "--user=65534:65534",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "--cpus=1",
+        "--memory=2g",
+        "--memory-swap=2g",
+        "--pids-limit=128",
+        "--no-healthcheck",
+        "--tmpfs=/tmp:rw,noexec,nosuid,size=64m",
+        "--tmpfs=/task/pred_results:rw,noexec,nosuid,size=1m,mode=1777",
+        "--log-driver=local",
+        "--log-opt=max-size=1m",
+        "--log-opt=max-file=1",
+        "--log-opt=compress=false",
+        "--mount",
+        "type=bind,src=/home/amine/Projects_WSL/project2ML/scripts/task95_reference.py,dst=/reviewed/reference.py,readonly",
+        "--mount",
+        "type=bind,src=/home/amine/Projects_WSL/project2ML/.local/task95-session/compatibility-v1/solution.py,dst=/task/solution.py,readonly",
+        "hananemoussa/d3-gym@sha256:5198bf29dc812e5cec1c45f5ad366e8ecbac573291b7af0f627de5714a527e9d",
+        "run_and_eval"
+      ],
+      "start_utc": "2026-11-18T10:25:21.292809+00:00",
+      "returncode": 0,
+      "stdout": "f3135c6ad2ea7291fd3ebc99cf67b8613ec1c1f0151689f1b090d4126fc43f69\n",
+      "stderr": "",
+      "seconds": 0.06984422499954235
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c"
+      ],
+      "start_utc": "2026-11-18T10:25:21.362670+00:00",
+      "returncode": 0,
+      "stdout": "sna-compat-36dba5d03365499fb41bb240c32b9f5c\n",
+      "stderr": "",
+      "seconds": 0.11083793099896866
+    },
+    {
+      "argv": [
+        "docker",
+        "wait",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c"
+      ],
+      "start_utc": "2026-11-18T10:25:21.473528+00:00",
+      "returncode": 0,
+      "stdout": "1\n",
+      "stderr": "",
+      "seconds": 0.35059895899757976
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{json .State}}",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c"
+      ],
+      "start_utc": "2026-11-18T10:25:21.824148+00:00",
+      "returncode": 0,
+      "stdout": "{\"Status\":\"exited\",\"Running\":false,\"Paused\":false,\"Restarting\":false,\"OOMKilled\":false,\"Dead\":false,\"Pid\":0,\"ExitCode\":1,\"Error\":\"\",\"StartedAt\":\"2026-11-18T10:25:21.401549211Z\",\"FinishedAt\":\"2026-11-18T10:25:21.780956688Z\"}\n",
+      "stderr": "",
+      "seconds": 0.019035553999856347
+    },
+    {
+      "argv": [
+        "docker",
+        "logs",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c"
+      ],
+      "start_utc": "2026-11-18T10:25:21.843219+00:00",
+      "returncode": 0,
+      "stdout": "=== Running solution ===\n",
+      "stderr": "Traceback (most recent call last):\n  File \"/task/solution.py\", line 4, in <module>\n    runpy.run_path(\"/reviewed/reference.py\", run_name=\"__main__\")\n  File \"/usr/local/lib/python3.9/runpy.py\", line 288, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/usr/local/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/usr/local/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/reviewed/reference.py\", line 55, in <module>\n    stream.write(transform_pdb(source, matrix).encode(\"ascii\"))\n  File \"/reviewed/reference.py\", line 34, in transform_pdb\n    transformed = [\n  File \"/reviewed/reference.py\", line 35, in <listcomp>\n    sum(a * b for a, b in zip(row, point, strict=True)) for row in matrix[:3]\nTypeError: zip() takes no keyword arguments\n",
+      "seconds": 0.0206576810014667
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "--format",
+        "{{index .Config.Labels \"sna.run_id\"}}",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c"
+      ],
+      "start_utc": "2026-11-18T10:25:21.863901+00:00",
+      "returncode": 0,
+      "stdout": "36dba5d03365499fb41bb240c32b9f5c\n",
+      "stderr": "",
+      "seconds": 0.019179353999788873
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "sna-compat-36dba5d03365499fb41bb240c32b9f5c"
+      ],
+      "start_utc": "2026-11-18T10:25:21.883102+00:00",
+      "returncode": 0,
+      "stdout": "sna-compat-36dba5d03365499fb41bb240c32b9f5c\n",
+      "stderr": "",
+      "seconds": 0.035488414996507345
+    }
+  ],
+  "separated_receipt": "reports/task95-20261118/native-controls-v2.json",
+  "separated_sha256": "e6483847563d5d3bc47cb486c091e36efacf2a733b63786d5f4db189b3853617",
+  "reference_sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+  "wrapper_sha256": "73130649e08c899cdff4cde6a843b2d0224dc2cf247b893511d20f87c6f7806d",
+  "script_sha256": "3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa",
+  "status": "FAILED_EXPERIMENT",
+  "cleanup": "REMOVED",
+  "container_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-11-18T10:25:21.401549211Z",
+    "FinishedAt": "2026-11-18T10:25:21.780956688Z"
+  },
+  "logs": "=== Running solution ===\n",
+  "failure_reason": "Native trusted reference execution failed"
+}

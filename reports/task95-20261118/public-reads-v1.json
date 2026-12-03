@@ -1,0 +1,59 @@
+{
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "requests": [
+    {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_88",
+      "filename": "docker88.json",
+      "start_utc": "2026-11-18T04:35:18.071770+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_290",
+      "filename": "docker290.json",
+      "start_utc": "2026-11-18T04:35:18.081150+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://api.github.com/repos/rionbr/CANA/git/trees/863565440cbbe90b4e0e355f02285b21fda32df4?recursive=1",
+      "filename": "cana-tree.json",
+      "start_utc": "2026-11-18T04:35:18.081277+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/tutorials/Control%20-%20Thaliana.ipynb",
+      "filename": "cana.ipynb",
+      "start_utc": "2026-11-18T04:35:18.081330+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/LICENSE",
+      "filename": "cana-license.txt",
+      "start_utc": "2026-11-18T04:35:18.081372+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/setup.py",
+      "filename": "cana-setup.py.txt",
+      "start_utc": "2026-11-18T04:35:18.081413+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/draeger-lab/pymCADRE/13b3dc9c04804a6d9e01d5fce2bbcce05a303456/LICENSE",
+      "filename": "pymcadre-license.txt",
+      "start_utc": "2026-11-18T04:35:18.081453+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/draeger-lab/pymCADRE/13b3dc9c04804a6d9e01d5fce2bbcce05a303456/requirements.txt",
+      "filename": "pymcadre-requirements.txt",
+      "start_utc": "2026-11-18T04:35:18.081491+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/epfml/ML_course/main/projects/project2/project2_description.pdf",
+      "filename": "course-project2.pdf",
+      "start_utc": "2026-11-18T04:35:18.081526+00:00",
+      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+    }
+  ]
+}

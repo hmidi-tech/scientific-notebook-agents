@@ -7,10 +7,22 @@ name = "scientific-notebook-agents"
 version = "0.1.0"
 description = "Local reproducibility tools for EPFL CS-433 ML4Science"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+figures = [
+    "matplotlib>=3.8",
+]
+notebooks = [
+    "nbformat>=5.10",
+]
 
 [project.scripts]
 sna = "scientific_notebook_agents.cli:main"

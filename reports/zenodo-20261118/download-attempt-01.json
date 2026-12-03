@@ -1,0 +1,20 @@
+{
+  "evidence_label": "REAL_DATA_ACQUISITION",
+  "started_utc": "2026-11-17T23:25:58.364796+00:00",
+  "elapsed_seconds": 11.795,
+  "command": [
+    "/home/amine/miniforge3/envs/ml26/bin/python",
+    "scripts/zenodo.py",
+    "download",
+    "--metadata",
+    "data/raw/pilot-20261117/zenodo-metadata.json",
+    "--output",
+    "data/raw/computational-reproducibility-pmc.zip",
+    "--license-reviewed",
+    "--approve-large-download"
+  ],
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"DOWNLOADED_VERIFIED\",\n  \"size\": 415649384,\n  \"sha256\": \"14cd6056c20cd2b582388945378c329d6c321b3a4fd2891976044ff3befbc61d\",\n  \"source_url\": \"https://zenodo.org/api/records/8226725/files/computational-reproducibility-pmc.zip/content\"\n}\n",
+  "stderr": "",
+  "authorization": "User explicitly approved the 415649384-byte archive download, checksum verification, selected SQLite extraction and read-only inspection."
+}

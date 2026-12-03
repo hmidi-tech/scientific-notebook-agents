@@ -1,0 +1,1066 @@
+{
+  "created_utc": "2026-11-18T10:41:53.323472+00:00",
+  "evidence_type": "ENGINEERING_ARTIFACT_AUDIT",
+  "script_sha256": "ac402ef6112b83bee0360bdade5a0aa58b6ffb1a1231a5ba4a2c5a40669d57bf",
+  "status": "FAILED",
+  "checks": [
+    {
+      "check": "Nonignored JSON parse",
+      "status": "PASS",
+      "detail": 74
+    },
+    {
+      "check": "All final successful scientific source hashes",
+      "status": "PASS",
+      "detail": 38
+    },
+    {
+      "check": "image-inspection-v2.json image identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json cleanup",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json VALSARTAN.pdb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json tran.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json task_instruction.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json entrypoint.sh",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json eval_script.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v2.json requirements.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json image identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json cleanup",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json VALSARTAN.pdb",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json tran.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json task_instruction.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json entrypoint.sh",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json eval_script.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image-inspection-v3.json requirements.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json image identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json cleanup",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json Mycoplasma_hyopneumoniae_small.faa",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json task_instruction.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json entrypoint.sh",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json eval_script.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image88-inspection-v1.json requirements.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json image identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json cleanup",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json de_borders.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json temp_obs.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json task_instruction.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json entrypoint.sh",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json eval_script.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "image290-inspection-v1.json requirements.txt",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "prepared-controls-v3.json receipt chain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native-controls-v3.json receipt chain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native-compatibility-v2.json receipt chain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed correct_3dp",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup correct_3dp",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed correct_crlf",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup correct_crlf",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed missing_output",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup missing_output",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed wrong_filename",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup wrong_filename",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed unchanged",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup unchanged",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed wrong_rotation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup wrong_rotation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed omitted_translation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup omitted_translation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed transposed_rotation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup transposed_rotation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed wrong_translation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup wrong_translation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed missing_atom",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup missing_atom",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed extra_atom",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup extra_atom",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed changed_atom_identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup changed_atom_identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed changed_connectivity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup changed_connectivity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed changed_remark",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup changed_remark",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed nan_coordinate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup nan_coordinate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed inf_coordinate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup inf_coordinate",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed malformed_columns",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup malformed_columns",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed single_atom_0.5A",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup single_atom_0.5A",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed reversed_atom_order",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup reversed_atom_order",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed reflection",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup reflection",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "sealed scale_1.1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "native cleanup scale_1.1",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Reference precision and record invariants",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Exactly 21 prelabelled controls",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Native/separated reference compatibility",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Compatibility wrapper hash",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Notebook sample hash",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Notebook 18 source",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Notebook 1727 source",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Notebook 242 source",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/task95-20261118/native-controls-v3.json",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/zenodo-20261118/cohort-audit-v6.local.json",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance scripts/pilot_figures.py",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/funnel.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/native-controls.csv",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/task95-decisions.pdf",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/task95-decisions.png",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/task95-decisions.svg",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/zenodo-counts.pdf",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/zenodo-counts.png",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Figure provenance reports/figures/pilot-20261118-v2/zenodo-counts.svg",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Local Markdown file links",
+      "status": "FAIL",
+      "detail": {
+        "checked": 185,
+        "broken": [
+          {
+            "source": "docs/SESSION_HANDOFF_20261118.md",
+            "target": "../reports/task95-20261118/final-artifact-audit-v1.json",
+            "exists": false
+          },
+          {
+            "source": "docs/EXPERIMENT_LOG.md",
+            "target": "../reports/task95-20261118/final-artifact-audit-v1.json",
+            "exists": false
+          },
+          {
+            "source": "docs/STATUS.md",
+            "target": "../reports/task95-20261118/final-artifact-audit-v1.json",
+            "exists": false
+          }
+        ],
+        "scope": "File targets, not heading anchors or external URLs"
+      }
+    },
+    {
+      "check": "Common credential-pattern screening",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "check": "No nonignored raw scientific payload files",
+      "status": "FAIL",
+      "detail": [
+        "tests/fixtures/notebooks/dependencies.ipynb"
+      ]
+    },
+    {
+      "check": "Nonignored binaries limited to generated figures",
+      "status": "PASS",
+      "detail": [
+        "reports/figures/pilot-20261118-v1/task95-decisions.pdf",
+        "reports/figures/pilot-20261118-v1/task95-decisions.png",
+        "reports/figures/pilot-20261118-v1/zenodo-counts.pdf",
+        "reports/figures/pilot-20261118-v1/zenodo-counts.png",
+        "reports/figures/pilot-20261118-v2/task95-decisions.pdf",
+        "reports/figures/pilot-20261118-v2/task95-decisions.png",
+        "reports/figures/pilot-20261118-v2/zenodo-counts.pdf",
+        "reports/figures/pilot-20261118-v2/zenodo-counts.png"
+      ]
+    },
+    {
+      "check": "Private input ignore rules",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Database remains exact original bytes",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "Empty Git index",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "check": "No diff whitespace errors",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "source_hash_verification": [
+    {
+      "receipt": "reports/task95-20261118/additional-tasks-v1.json",
+      "key": "script_sha256",
+      "sha256": "2260a298a30a06cb97d7f1d9928c8745fa4b0ddb115bc0b0b984169c8881cc2f",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/pilot_additional_audit.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/image-inspection-v1.json",
+      "key": "script_sha256",
+      "sha256": "b70cc4a566b4fc79a7e6080211218c329ca6deaa191ba49fec56b8b82e30c23a",
+      "status": "UNVERIFIABLE_SOURCE_BYTES",
+      "matching_paths": []
+    },
+    {
+      "receipt": "reports/task95-20261118/image-inspection-v2.json",
+      "key": "script_sha256",
+      "sha256": "23cabbafdf66c149e8efba08f167921c3e1a83fe3efe11c0d6c55fd618d5dd3b",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/23cabbafdf66c149e8efba08f167921c3e1a83fe3efe11c0d6c55fd618d5dd3b.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/image-inspection-v3.json",
+      "key": "script_sha256",
+      "sha256": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_inspect.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/image290-inspection-v1.json",
+      "key": "script_sha256",
+      "sha256": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_inspect.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/image88-inspection-v1.json",
+      "key": "script_sha256",
+      "sha256": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_inspect.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-compatibility-v1.json",
+      "key": "script_sha256",
+      "sha256": "3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_compatibility.py",
+        ".local/task95-session/source-versions/3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-compatibility-v1.json",
+      "key": "reference_sha256",
+      "sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-compatibility-v2.json",
+      "key": "script_sha256",
+      "sha256": "3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_compatibility.py",
+        ".local/task95-session/source-versions/3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-compatibility-v2.json",
+      "key": "reference_sha256",
+      "sha256": "3ee2742122697349d9a95914f74695a3fa521c9a04f19fd42cf9f9f8e669374a",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_reference.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v1.json",
+      "key": "scripts/task95_controls.py",
+      "sha256": "2d8fd32fa4d1a43be4bd27b3ecfa4ab2f6b741a748c2d93ab10abc1b248edeb0",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/2d8fd32fa4d1a43be4bd27b3ecfa4ab2f6b741a748c2d93ab10abc1b248edeb0.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v1.json",
+      "key": "scripts/task95_reference.py",
+      "sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v1.json",
+      "key": "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+      "sha256": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+        ".local/task95-session/source-versions/a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v1.json",
+      "key": "src/scientific_notebook_agents/d3/evaluator.py",
+      "sha256": "83b5ebfab72f273f5df831fb9182c8f7fa5812ddcaa2f6ca964ed84d9edb1d7c",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/83b5ebfab72f273f5df831fb9182c8f7fa5812ddcaa2f6ca964ed84d9edb1d7c.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v2.json",
+      "key": "scripts/task95_controls.py",
+      "sha256": "fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_controls.py",
+        ".local/task95-session/source-versions/fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v2.json",
+      "key": "scripts/task95_reference.py",
+      "sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v2.json",
+      "key": "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+      "sha256": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+        ".local/task95-session/source-versions/a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v2.json",
+      "key": "src/scientific_notebook_agents/d3/evaluator.py",
+      "sha256": "ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/d3/evaluator.py",
+        ".local/task95-session/source-versions/ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v3.json",
+      "key": "scripts/task95_controls.py",
+      "sha256": "fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_controls.py",
+        ".local/task95-session/source-versions/fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v3.json",
+      "key": "scripts/task95_reference.py",
+      "sha256": "3ee2742122697349d9a95914f74695a3fa521c9a04f19fd42cf9f9f8e669374a",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_reference.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v3.json",
+      "key": "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+      "sha256": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+        ".local/task95-session/source-versions/a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/native-controls-v3.json",
+      "key": "src/scientific_notebook_agents/d3/evaluator.py",
+      "sha256": "ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/d3/evaluator.py",
+        ".local/task95-session/source-versions/ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v1.json",
+      "key": "scripts/task95_controls.py",
+      "sha256": "2d8fd32fa4d1a43be4bd27b3ecfa4ab2f6b741a748c2d93ab10abc1b248edeb0",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/2d8fd32fa4d1a43be4bd27b3ecfa4ab2f6b741a748c2d93ab10abc1b248edeb0.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v1.json",
+      "key": "scripts/task95_reference.py",
+      "sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v1.json",
+      "key": "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+      "sha256": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+        ".local/task95-session/source-versions/a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v1.json",
+      "key": "src/scientific_notebook_agents/d3/evaluator.py",
+      "sha256": "83b5ebfab72f273f5df831fb9182c8f7fa5812ddcaa2f6ca964ed84d9edb1d7c",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/83b5ebfab72f273f5df831fb9182c8f7fa5812ddcaa2f6ca964ed84d9edb1d7c.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v2.json",
+      "key": "scripts/task95_controls.py",
+      "sha256": "fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_controls.py",
+        ".local/task95-session/source-versions/fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v2.json",
+      "key": "scripts/task95_reference.py",
+      "sha256": "7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/7894dc3299744be1d542abdbd7a862a1fe8cc3519d2d77f5198c583583c8b2d1.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v2.json",
+      "key": "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+      "sha256": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+        ".local/task95-session/source-versions/a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v2.json",
+      "key": "src/scientific_notebook_agents/d3/evaluator.py",
+      "sha256": "ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/d3/evaluator.py",
+        ".local/task95-session/source-versions/ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v3.json",
+      "key": "scripts/task95_controls.py",
+      "sha256": "fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_controls.py",
+        ".local/task95-session/source-versions/fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v3.json",
+      "key": "scripts/task95_reference.py",
+      "sha256": "3ee2742122697349d9a95914f74695a3fa521c9a04f19fd42cf9f9f8e669374a",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/task95_reference.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v3.json",
+      "key": "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+      "sha256": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/evaluation/pdb_rigid.py",
+        ".local/task95-session/source-versions/a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/prepared-controls-v3.json",
+      "key": "src/scientific_notebook_agents/d3/evaluator.py",
+      "sha256": "ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052",
+      "status": "MATCH",
+      "matching_paths": [
+        "src/scientific_notebook_agents/d3/evaluator.py",
+        ".local/task95-session/source-versions/ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052.py"
+      ]
+    },
+    {
+      "receipt": "reports/task95-20261118/runtime-v1.json",
+      "key": "script_sha256",
+      "sha256": "ba2ad2bafd110ab72604a54ea8e180d10f562d41851673f8131d81e03084a53e",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/runtime.py"
+      ]
+    },
+    {
+      "receipt": "reports/zenodo-20261118/cohort-audit-v6.local.json",
+      "key": "script_sha256",
+      "sha256": "9da2ca1a8e20ef91e734104c7117410ec278db59518ff07d75691fee29970931",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/zenodo_audit.py"
+      ]
+    },
+    {
+      "receipt": "reports/zenodo-20261118/notebook-source-audit-v1.json",
+      "key": "script_sha256",
+      "sha256": "441237ba44143f2e39b3d1fe69471325824862d5f54b926b006813e54acc8414",
+      "status": "MATCH",
+      "matching_paths": [
+        ".local/task95-session/source-versions/441237ba44143f2e39b3d1fe69471325824862d5f54b926b006813e54acc8414.py"
+      ]
+    },
+    {
+      "receipt": "reports/zenodo-20261118/notebook-source-audit-v2.json",
+      "key": "script_sha256",
+      "sha256": "803ec595c1b83df8d8e9662cce8d9f6e38fded2dcbc7fffe7b65e54b07953fcb",
+      "status": "MATCH",
+      "matching_paths": [
+        "scripts/notebook_recovery_audit.py"
+      ]
+    }
+  ],
+  "historical_source_gaps": [
+    {
+      "receipt": "reports/task95-20261118/image-inspection-v1.json",
+      "key": "script_sha256",
+      "sha256": "b70cc4a566b4fc79a7e6080211218c329ca6deaa191ba49fec56b8b82e30c23a",
+      "status": "UNVERIFIABLE_SOURCE_BYTES",
+      "matching_paths": []
+    }
+  ],
+  "final_source_hashes_sha256": {
+    "benchmarks/pilot/README.md": "8041a32edb9ca5c95d474932ca22399ce01e88069ff3207f8fa201ddda81c037",
+    "benchmarks/pilot/SCHEMA.md": "778fe1bf561b8495af50af80272958a14298aedd73cd6dff59784057d50e68cb",
+    "benchmarks/pilot/THIRD_PARTY_NOTICES.md": "b92212832d342551722a6d059184b3475166bad8b3b925a96005f982bd4844f1",
+    "benchmarks/pilot/cards/task_290.md": "fb050888ab84d8c18f2880b09aaac26a73b259cb7d62d4c897b65e5aba1bf3de",
+    "benchmarks/pilot/cards/task_88.md": "3dce5ce42317e69093a977701305de0e2d60aa5d0f4d7e47a3057f973a45579f",
+    "benchmarks/pilot/cards/task_95.md": "7fb4fa94309c197dee73739983db74554105c67ba051d4dae16bf5ab1888b415",
+    "benchmarks/pilot/instructions/task_290.txt": "cb1868f04aee32a92629741c1ae337b9a8d332efb8792fc9a871c2c1f2dc3b89",
+    "benchmarks/pilot/instructions/task_88.txt": "61312a21fd5e1ef99e21a41cfe19f1190b55addbc30e548e9e0027537437c225",
+    "benchmarks/pilot/instructions/task_95.txt": "576d0bca0a4d06932f7be022eeda5145a18181dca3b9b3bc5647b2d3ed60f2d8",
+    "benchmarks/pilot/tasks.json": "1401083c5509d0c63d64f6fec77be9d50e59f965c0d09eae88c311981808e164",
+    "docs/ADDITIONAL_TASKS_INSPECTION.md": "6a89eda6741e37be6201a2f80c67d931e07694113887439475ee89677bf44857",
+    "docs/APERTUS_EVALUATION_PROTOCOL.md": "bf8de409d04c98abd5a3dc793a78ee611e0bb1b7939797331ea051b411934b36",
+    "docs/BENCHMARK_METHODS.md": "0c42f23cb84da3481aec4e3fa8e8fb7724e1a0d539a50a0727d57154f0e2734a",
+    "docs/D3_IMAGE_CHECKLIST.md": "be2b2958c42cee22ad842caa3c11c52a71067a4609e9e65b8ae11e3f3b24ec8e",
+    "docs/PILOT_EVALUATOR_AUDIT.md": "116f1b9d2c6bff931ce61e9ded6b104dd82283d5d49f004c770ba94d3de5e91c",
+    "docs/PILOT_FILE_INVENTORY.md": "0bb79cfef0024acaf8ec4e114d84120b87a8f6098c02453085b23f914ce2f3a9",
+    "docs/SESSION_HANDOFF_20261118.md": "0ef0e4070ab7043470bcaffea28a8e2ee5b540b0a5324ecb4e7f3755557e9ba3",
+    "docs/TASK95_EXECUTION_REVIEW.md": "e1f569b8b01f157a5ee51f1171106948003fd2713370fa4aad6aaeb035aee4fb",
+    "docs/TASK95_REAL_RESULTS.md": "2cb10d07b8c82128932c5cd72e7bd46ef552cd4059fab5888f5d522dc6874128",
+    "docs/sources/pilot_20261117.json": "1b23dce40fc4a3b9b51d4c0d13d9dd3186833dd6d8a79885e57578c0b55f7aed",
+    "docs/sources/zenodo_20261117_refresh.json": "e7c1c4270800ea45cb216d3ed80e87a481976ea428d2763d4c612c9a93075ce5",
+    "reports/scientific_report.md": "0693ac4b726d2576224ea5661f783a034d3ee2bee02031236ccb6de3483a9b42",
+    "reports/scientific_report.tex": "7a0ed7227e206c5c52baa688b04542a056f7ab87078aced55829c7087d0d8cc9",
+    "scripts/notebook_recovery_audit.py": "803ec595c1b83df8d8e9662cce8d9f6e38fded2dcbc7fffe7b65e54b07953fcb",
+    "scripts/pdb_rigid_experiment.py": "fa8cb6f2a908ca81791e3816a73ae7f2d9a03d714093c0c4b8ffe3f31aa8ffe8",
+    "scripts/pdb_rigid_fixtures.py": "9a1fcb432996a6f96cb5115a166a7f3eb73e326224ae440fe64c4f9559f57a01",
+    "scripts/pilot_additional_audit.py": "2260a298a30a06cb97d7f1d9928c8745fa4b0ddb115bc0b0b984169c8881cc2f",
+    "scripts/pilot_figures.py": "cbd11ceca36a85cd21c991a0913e3e59b0d499298244e53fa033852d4d0c9e54",
+    "scripts/pilot_registry.py": "cc08c4387930d11c81f301bdea13eaff2ae38e77d737dfb3afdc140004b146b0",
+    "scripts/task95_compatibility.py": "3179375ad0248b6f5e83708cd4cbeeb388f9ca21dbe7fd6f781ed7803b7f2bfa",
+    "scripts/task95_controls.py": "fad609272e106b17da8663ae096ae8b0929ba03ace97b6552333178de6141c92",
+    "scripts/task95_inspect.py": "58f743bc35f1f16c6e4504c79c98ef14f88fb135b7795c850a1fed45f5ef18af",
+    "scripts/task95_reference.py": "3ee2742122697349d9a95914f74695a3fa521c9a04f19fd42cf9f9f8e669374a",
+    "scripts/zenodo_audit.py": "9da2ca1a8e20ef91e734104c7117410ec278db59518ff07d75691fee29970931",
+    "src/scientific_notebook_agents/d3/registry.py": "8d1e5510c5235df061ebe3c02335635f136f3f561fa21599fb4f23f023da5b4d",
+    "src/scientific_notebook_agents/evaluation/pdb_rigid.py": "a79bb05c8dc8a25492e037881215c23aa30ec0a9159c0852c9daa862f7421b20",
+    "tests/test_evidence_snapshot.py": "2bf978362263717195de8cc6ecb5fb4052bd55fe62fe5df6f84b05d1beb3fd7d",
+    "tests/test_pdb_rigid.py": "c9b9b2e6138c3c8648cf391fdd8e8df812866cd4912112f552588a48005f53c6",
+    "tests/test_pilot_registry.py": "86ed4dfeda9042f4057649f2eb23d8cb7973360872fb440dac5b35d5e2ee7ae8",
+    "tests/test_task95_controls.py": "ee582ed9df8383d03a13443ffab0304a40392045d27ced0754a42d81463b1cdd",
+    "tests/test_zenodo_definitions.py": "695029684df3d38f2715a6c39806f0b1d2775ce0b6fa87d90f93b85a5d3cbd5c",
+    "README.md": "6fb0e59215418eddc8a3aa62c5d9f0d027c06bb45fb1843bdbe661a1ba92abc5",
+    "docs/BLOCKERS.md": "4d055f81c99919450622a8f0706ac6e16d760ea9b94e39acf4d753481385a57c",
+    "docs/D3_WORKFLOW_AUDIT.md": "0d86a5917e74001d892ba90fb25a43ec299e6bfdb3efc4be59d1ed3997939737",
+    "docs/DATA_ACCESS.md": "50045a65addf4e002d97ebe5d3ed5c54a0e98e4cf65af4d92f8ed8509042f70c",
+    "docs/DATA_PROVENANCE.md": "9f03c04d671d7ad20b300e3bbe8de10dc7dd74e1effe6015f1a19464e963157e",
+    "docs/DECISIONS.md": "7be7f2619da15bf787c5b8643e0b48fb1dc3f37de7974791dc567a633bb78395",
+    "docs/ENVIRONMENT.md": "183dc25f9aab4b543c11381569eefefbf60345c6fb2b8735c6fa72f5e5f77c06",
+    "docs/EXPERIMENT_LOG.md": "f9b34d396a0f936893473942b777c250c64655f921a32df5778acafb724db73b",
+    "docs/FILE_INVENTORY.md": "68526c068cd42b61679cd49af1c7079b32d72244cee1212022896d63864521f8",
+    "docs/FUNNEL_ANALYSIS.md": "6ac53df0a40dce95aacc9dde9eb56466c699f42dc180737a3db836eca2ccf881",
+    "docs/INITIAL_COMMIT_FILES.txt": "74b154d211b314b9afa6a13304da3404c8dc3b9ac6c6152ea4ec1a25a4335de4",
+    "docs/INTEGRATION_AUDIT.md": "5fb6216b03cf39db326bd293a5bbb5f62b6f14f0e9395484315eb4468e71a806",
+    "docs/ISOLATION_PROTOCOL.md": "e7e5bece8030ae80fdebad5097427fce488f974793e00e8e6d08fb79a916ffc3",
+    "docs/KOHLER_NOTES.md": "4e248d57bd855b66c8b4187d87229df00fd6e4f1b972cef03f590fc479023270",
+    "docs/LITERATURE_NOTES.md": "90b6a7ac4812cda902aacc3fda493c203714290af584c348c43edb6e4bb0d2ce",
+    "docs/MEETING_UPDATE.md": "b83af748c407280aa771191c35242380f016e2272e7428f10638e377ca70b10c",
+    "docs/NOTEBOOK_PROTOCOL.md": "a826022a98a839aae090c15c96ad8470a60c4bd1e20b59deada801abd5455d95",
+    "docs/PLAN.md": "27e915d8592687bfce505f776519cf0a8a77465ef70c54e85d152dd48cf771e2",
+    "docs/PUBLISHING_CHECKLIST.md": "42093a2c46a8affb66723858db70ffe8d15fcf4a835177577335d8d3881099d2",
+    "docs/QUESTIONS_FOR_ANTONIO.md": "4fa275290f5a6c8cc2fef1d0f4d68b416a174696b1ab823887179c1bba60a491",
+    "docs/RESEARCH_QUESTIONS.md": "03e0af37c45b5b5fd86b3297d33ad72f6d1283c9732d8bd8fa4a985d84cdf3ed",
+    "docs/STATUS.md": "57f74a8e392a6f62486cb3a9f1b4f194d3b4b0b1d967490c3504b2aafa812d72",
+    "docs/configs/main_branch_protection.json": "d7ca24028221ea4c4e2779b4552f8c04e37c8075a46378966abf55d44b92528d",
+    "docs/sources/d3_upstream.json": "744310608c73e454f0ccdf2d295befe6a81cd37aaadaac2881a8fcecbfac8ae7",
+    "docs/sources/zenodo_8226725.json": "18687d0a713dbc7bbca7ecd7f7730df9a66dc6e346d8806050649253d4e9188c",
+    "scripts/corpus_readiness.py": "146bc2221998839709238ba2103b107d4a09d51a498ab67f58a7c6f1121d3d50",
+    "scripts/d3_evaluate.py": "50c6031fefa92646c280c18f1fc8cd71fd50fd5425d137b1b0d10fd01839a3eb",
+    "scripts/d3_lifecycle_demo.py": "5f6af392d1c9418f29d7d21e0d193d1b087c9ab019871de8db77e2441df6e830",
+    "scripts/d3_smoke.py": "d42ce39457eec9ef43fbc7fe4c8d3591865104e4c9f8553ba20dfcf5fed7acb9",
+    "scripts/offline_demo.py": "4e293aa2be62cc042b7418bda54dc96c61a10791bcb556bd5804f94354b409f9",
+    "scripts/preflight.py": "26ac9d7fd4b5791dff437edcccf5be9aabfeca444668d43bfa532d0369be9bfb",
+    "scripts/reproduce_local.sh": "a44f7bdb1ac79d12aab24b8ba633407226aa5253f9fc31180cb9614d7c46a5a9",
+    "scripts/review_initial_commit.py": "18056eae95dbcc2270ca49c682591ed961a21d94c675555abb92daf0f20a5580",
+    "scripts/snapshot_evidence.py": "d62873c7fd10d3cac7fd93a85e7c15998d4a4d2c8238955609157ad8cefe36ee",
+    "scripts/workflow_plan.py": "fad3e161da7208f0c38b43f62e03883bbff726483199dba22e8119c79997b300",
+    "scripts/zenodo.py": "9690d98113d2d826264d90163b81ab45c341f89ce7d5136b9f12fe39562e9eee",
+    "slides/update.md": "60575c8869b116ede4114288d71c6ab7ee11ba7b6c547d795c9a4d45a72ae47e",
+    "src/scientific_notebook_agents/__init__.py": "4b100c6c9cdc77c4eb7a8c4585638659209480d8fd83c50712bedc4f81c80d60",
+    "src/scientific_notebook_agents/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "src/scientific_notebook_agents/agents/__init__.py": "0bf9878d930739565f74cbc2faea8cb57f39dc30d910b20601d9026c2ff8d49d",
+    "src/scientific_notebook_agents/agents/backends.py": "7dd0087038bfd232ce4a2b17e7f646ccfb989820bbe3b5d53f493f0a7adc350b",
+    "src/scientific_notebook_agents/agents/process.py": "448743be472c5b9d3df745b7fe3dc110b83abcd9e33ba0106795ba56457cf076",
+    "src/scientific_notebook_agents/cli.py": "1e3f6d016e2b0e8fec078a403dab576fda77ac53d8f4aa29c65b3616c5875995",
+    "src/scientific_notebook_agents/corpus/__init__.py": "cc38875f625cfbcaf3dd4bf2ab49454e86701fa356f21d525734bc06a1c3b59c",
+    "src/scientific_notebook_agents/corpus/download.py": "14d2499b0fc9f19034805349c6e826da4e4b0f9892924dd1f81f38fab1f4caef",
+    "src/scientific_notebook_agents/corpus/fixtures.py": "b0a195b1c71ce47c111d93a237bbcf8b2052ab83ffd52ee7a8374de7d734608e",
+    "src/scientific_notebook_agents/corpus/sqlite.py": "3ad81cc69ff69b2ceb3ae18389aea8cb40d240549d8a3ed5b7025e99558abbb2",
+    "src/scientific_notebook_agents/d3/__init__.py": "04cfe95a21bbbf47d7c13a35023c4426856d81b18464c6c8c2bfbbf2b077c0fc",
+    "src/scientific_notebook_agents/d3/docker.py": "b5a86dd84ff1d1f7653f49c35debe1c994aa9380744e37e4ec0b6fa431c19894",
+    "src/scientific_notebook_agents/d3/evaluator.py": "ad64565f1dcd83b5558fbf682ab5a68f8b1ab72e19420c370032e826b7b36052",
+    "src/scientific_notebook_agents/d3/isolation.py": "cf26a748a8b7862f805fea0eff74b2af1fd367b3646a51f8df64d06f518ca5e2",
+    "src/scientific_notebook_agents/d3/manifest.py": "32709ebca898d4c34d1a6350123bf1a2268b9a8353fe15f5c1c1820154667919",
+    "src/scientific_notebook_agents/d3/submission.py": "d1e593d6d08ac8d55f56d3cee5a5574223f3c2574e71779e0170e9c42201ea01",
+    "src/scientific_notebook_agents/d3/workflow.py": "6a274fe0a626ffac47a75c3bd340036e13fb2a30bb2647cad27596c5073136a0",
+    "src/scientific_notebook_agents/demo.py": "122d2a382af2361a8deb37ea9d6f1b3d390e9c240aa25b5bb29df59c7d03342e",
+    "src/scientific_notebook_agents/evaluation/__init__.py": "5a88dbab7ca03344ea31a00d9a95e029478f85c0848a7c6c127fa7c981b72470",
+    "src/scientific_notebook_agents/evaluation/numeric.py": "fa4a0689037766a831d5d9d372060b7fd86da49f85f03d7bfd836e56e40de8fe",
+    "src/scientific_notebook_agents/evaluation/quality.py": "16d7da9730ebee2071308d61358272448c14c4570a5acb99610f8e41d9dfd379",
+    "src/scientific_notebook_agents/notebooks/__init__.py": "a188f384db35a509eb3e7c3a70be3dd0a6c19c8c6fae575e9ecc217d0ea21c7d",
+    "src/scientific_notebook_agents/notebooks/audit.py": "533b0c9dc5cd84dbc2c0b20b31540b725266a5a99e73796c7a20a761f27bb129",
+    "src/scientific_notebook_agents/preflight.py": "f1fc9818bf4c300e0497cdc7ef6badef11b590101ef9b37ef6eb0f2587e10b6e",
+    "src/scientific_notebook_agents/safety.py": "45282fde7bb6c77815564c03ad367e3026343d7daabc8ba0645d1afd8b7dd335",
+    "tests/conftest.py": "3d08baedd23a07e640cd3b0e50c4b2a800500e9156232c69e2146015348a63d6",
+    "tests/fixtures/d3/task_synthetic_mean/datasets/numbers.csv": "33f0b66bafc2460c0a3a835d0eb6742e355046beaeca02b512d478dbda1196bb",
+    "tests/fixtures/d3/task_synthetic_mean/gold_program.py": "fb949f58b83db3ee24a914f19ef07833554a8f0ee6d03fd97adfb9d10a391477",
+    "tests/fixtures/d3/task_synthetic_mean/manifest.json": "34386bc9f98412acb9e0b590e3ee8c21593f415325e030cb5032488be448e6f9",
+    "tests/fixtures/d3/task_synthetic_mean/numbers_preview.txt": "0aea03d5c6c26c0159d60f32a1e462d95bc8f18cebc402bdf4a07dffe41ce743",
+    "tests/fixtures/d3/task_synthetic_mean/private/expected.json": "c8adda43f1b9896a1959609a98ff15c27034d1da05c8bd0cae913cf98a0ec63e",
+    "tests/fixtures/d3/task_synthetic_mean/task_instruction.txt": "f601c275471289cd5a8a9d80e1c37f25a069736948085d9b8b1c61b2b2a67265",
+    "tests/fixtures/notebooks/dependencies.ipynb": "931b3e9d7dd42493b5c6a147c532fc53a2c7fce1d15bc45a81fddac4d994805b",
+    "tests/support/docker_fixture.py": "6d6329ae52a0c6ea4a88bd22bfd9c6cf6395794827bb1d5eabc0ec4ee80c2aea",
+    "tests/support/evaluate_prediction_fixture.py": "02012dce64a26fadf98f037400c1597dfeff67b0818791170e2ff1770a85c229",
+    "tests/test_backends.py": "049164bbdaf2698cb3dc4ae15df38ac447c043167b59610e9f4b4a7453a354c9",
+    "tests/test_cli_demo.py": "dd80d7d2d9b8bcee25eb318b9d7b2c06b2aba2dd167b7565dd67e44d4125d28e",
+    "tests/test_commit_review.py": "63976e261f7eeaac4d23642263041d9dddc3a9ea9222da551cbd4771a4666292",
+    "tests/test_corpus.py": "129df59af51cde42803f8becd5d36860070f7f22f1c4716cf1dc4ec4c1eae2c7",
+    "tests/test_corpus_boundaries.py": "f9398e434848c1e6e428b0cb0f8c2e983b1c7c11c7f6b40296dccb6bf8522135",
+    "tests/test_d3_evaluation.py": "465d604cffffdcaaadd056df5ddff63b9ca334e40e38df0eedab92f4be927aab",
+    "tests/test_download.py": "4b8c6afe1cc31ec751530e3740a4c1154889beb797b91f33df7bfd7bb92239ef",
+    "tests/test_gitignore.py": "9feaf3abd41a6a6cdfce882865c94a5cf61a6d107baa9395753eb8966c7691fb",
+    "tests/test_integration_commands.py": "b88e71c80d0876bad5c2411efd57f23aeeff6832be9a132971cd5309622d84e8",
+    "tests/test_integration_resources.py": "0feb1455678c72daef1d0faff0f3c545d8a0acbf0d830dd5f996b82b81cd1e57",
+    "tests/test_manifest_isolation.py": "0e8c0ddba6c317aa5bad91255ef85b5b7bec944f99e682e3c6b86555b86ed591",
+    "tests/test_numeric.py": "614ee6ee6a9fafa35cccb017f2a3e3b4150b7eb38f2c9aa63538902a819708de",
+    "tests/test_workflow_notebooks.py": "4996d3425e6f606e833a857cd76cd16ca6fb6c9b8a52706266eb143452069caf"
+  },
+  "transfer_scope": "Docker pulls and bounded public source reads only; no experiment model call, upload, push, message or publication. Codex itself assisted this curator session.",
+  "limitations": [
+    "One failed historical image-inspection script revision is not recoverable byte-for-byte; original failure receipt retained.",
+    "No independent domain reviewer; no gold-free solver execution; no untrusted notebook execution.",
+    "Credential screening is pattern based; absence of all secrets or arbitrary covert transfers is not proven.",
+    "No LaTeX compiler installed; compilation and report page-count validation NOT_RUN."
+  ]
+}

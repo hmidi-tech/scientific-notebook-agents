@@ -1,32 +1,48 @@
-# 1. Objective and local baseline
+# Friday update — Scientific Notebook Agents
 
-Scientific Notebook Agents, EPFL CS-433; Hmidi / Yebari / Bensaid.
-Supervisor: Antonio Lopardo, University of Basel; hosting lab awaiting confirmation.
-Python 3.12.14/ml26 unchanged. Local repository, no commit or remote.
-145 tests passed, 2 optional integrations skipped; Ruff and offline reproducer passed.
-Demonstrations are SYNTHETIC, not scientific performance measurements.
+20 November 2026 · Evidence measured 18 November · Draft, not sent
 
-# 2. Track A — D3-Gym
+Mohamed Amine Hmidi / Mohamed Yebari / Omar Marouane Bensaid
+Supervisor: Antonio Lopardo, University of Basel
 
-Pinned upstream audit identifies prepared matched_tasks, four stages, respond
-contracts and path conventions needing verification. Frozen predictions, separate
-evaluation, bounded capture and cleanup are IMPLEMENTED/TESTED_SYNTHETIC.
-Docker/Claude absent; real agent runner incomplete. Separate eval differs from
-run_and_eval and requires agreement. Real D3 experiment NOT_RUN.
+## 1. Research question and evidence boundary
 
-# 3. Track B — corpus and notebooks
+Can scientific coding tasks be made reproducible and scored by trustworthy
+verifiers? We separate input provenance, trusted references, native evaluators,
+agent performance and historical notebook metadata. Agents and notebook recovery
+remain NOT_RUN; current new experiments are trusted real-input evaluator controls.
 
-Zenodo metadata/ZIP directory inspected without the full dataset: 415.65 MB ZIP,
-1.49 GB database located. Record cc-zero and internal GPL v3 header distinguished.
-Read-only schema inspection and versioned SQL/database hash binding tested on a
-miniature; duplicates and mutation checks covered. No actual Zenodo SQL invented.
-Real funnel/recovery NOT_RUN; Antonio/article count discrepancy retained.
+## 2. Track A: observed evaluator weaknesses
 
-# 4. Decisions and next actions
+The task_95 image and source inputs match exactly. A 60-atom Decimal reference
+has RMSD 0.00051026 Angstrom, below the 0.00086603-Angstrom quantization bound.
+Native run_and_eval and sealed-output eval produce the same file hash/verdict.
 
-Obtain prepared tasks, model/substitution agreement and Antonio's SQL definitions.
-Supply/approve the database, make Docker available and verify read isolation.
-Then run one bounded real task with frozen outputs and an audited verdict contract;
-inspect the actual corpus before writing real SQL. English collaboration standards,
-explicit initial-commit list and manual publishing instructions are prepared.
-No publication or invitation performed; see QUESTIONS_FOR_ANTONIO.md.
+Across 21 frozen controls, native scoring accepts both positive cases and rejects
+14 negatives. It also accepts three contract violations: changed atom name,
+invalid connectivity and malformed fixed PDB columns. Two accepted cases
+(remark change and a 0.5-Angstrom local perturbation) need scientific review.
+No population error rate or agent score is claimed. Tasks 88/290 now have pinned
+local images and inspected inputs; their native controls remain NOT_RUN.
+
+## 3. Track B: definitions and source-level recovery obstacles
+
+Read-only reanalysis confirms 27,271 notebooks, 1,203 historical clean-finish flags
+and 879 identical-output flags. The 1,287/947 alternative includes 84/68 timeout
+records. The exploratory six-license 426 = 400 + 26 partition is not an approved
+allowlist. Three notebooks were retrieved at archived commits and verified against
+Git blobs. Findings: syntax/dependency errors (18), unavailable absolute data paths
+and missing textual state (1727), compiled dependencies/expensive searches (242).
+No notebook has been rerun or scientifically recovered.
+
+## 4. Decisions and next experiment
+
+Request independent review of the task_95 labels, tolerances and native defects;
+confirm input rights and whether to use a separately versioned stricter verifier.
+Confirm the Zenodo SQL/license/timeout interpretation and the first recoverable
+notebook. Choose an approved model/harness and truly separate solver environment
+before any agent attempt. Proposed teammate work split is in the handoff; no
+ownership is assumed. The final report draft and measured figures are available.
+
+[Real results](TASK95_REAL_RESULTS.md) · [Four slides](../slides/update.md) ·
+[Handoff](SESSION_HANDOFF_20261118.md) · [Report draft](../reports/scientific_report.md)

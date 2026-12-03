@@ -1,0 +1,1448 @@
+{
+  "schema_version": 1,
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "created_utc": "2026-11-18T04:39:11.901185+00:00",
+  "script_sha256": "803ec595c1b83df8d8e9662cce8d9f6e38fded2dcbc7fffe7b65e54b07953fcb",
+  "sample_receipt": "reports/zenodo-20261118/cohort-audit-v6.local.json",
+  "sample_sha256": "201ccb87da8d6964614dddf32f925e78ac3e20188ffa9036eeadea0291f549bb",
+  "sampling_changed": false,
+  "notebooks_inspected": 3,
+  "notebooks": [
+    {
+      "notebook_id": 18,
+      "category": "dependency_install",
+      "repository": "draeger-lab/pymCADRE",
+      "commit": "13b3dc9c04804a6d9e01d5fce2bbcce05a303456",
+      "notebook_path": "pymCADRE_code/code/test_scripts/python_recon1_with_BOF_and_VBOF__BEC1_method2.ipynb",
+      "source_url": "https://github.com/draeger-lab/pymCADRE/blob/13b3dc9c04804a6d9e01d5fce2bbcce05a303456/pymCADRE_code/code/test_scripts/python_recon1_with_BOF_and_VBOF__BEC1_method2.ipynb",
+      "bytes": 890124,
+      "sha256": "aa5011e3663c6f06b2c07de224f85ef6f20b2cb735d9ad3bf9499120f0f0b6e7",
+      "git_blob_sha1": "012c0b37a5f991a95e445fa1aa3b65507b0f640c",
+      "pinned_blob_match": true,
+      "archived_source_sha1": "d7f824169b9f7af1e8f8ce6dfd15203f7f564b7b",
+      "archived_source_sha1_semantics": "Not assumed to be a raw-file or Git-blob digest",
+      "cell_types": {
+        "code": 16
+      },
+      "kernel": {
+        "display_name": "Python 3",
+        "language": "python",
+        "name": "python3"
+      },
+      "language": {
+        "codemirror_mode": {
+          "name": "ipython",
+          "version": 3
+        },
+        "file_extension": ".py",
+        "mimetype": "text/x-python",
+        "name": "python",
+        "nbconvert_exporter": "python",
+        "pygments_lexer": "ipython3",
+        "version": "3.7.4"
+      },
+      "static_syntax_findings": [
+        {
+          "cell_index": 0,
+          "line": 14,
+          "error": "unterminated string literal (detected at line 14)",
+          "magic_present": false
+        }
+      ],
+      "literal_file_reads": [],
+      "unresolved_names_by_cell": {
+        "1": [
+          "G",
+          "U",
+          "confidence_scores",
+          "model",
+          "rank_reactions"
+        ],
+        "8": [
+          "process_time",
+          "prune_model"
+        ],
+        "14": [
+          "io"
+        ]
+      },
+      "static_audit": {
+        "notebook_sha256": "aa5011e3663c6f06b2c07de224f85ef6f20b2cb735d9ad3bf9499120f0f0b6e7",
+        "metadata": {
+          "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3"
+          },
+          "language_info": {
+            "codemirror_mode": {
+              "name": "ipython",
+              "version": 3
+            },
+            "file_extension": ".py",
+            "mimetype": "text/x-python",
+            "name": "python",
+            "nbconvert_exporter": "python",
+            "pygments_lexer": "ipython3",
+            "version": "3.7.4"
+          }
+        },
+        "execution_status": "NOT_RUN",
+        "cells": [
+          {
+            "index": 0,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "8d2486fd39514aa760b57ad2920ddbec4ed058bbe1c5bc8ac1b4fcf1d4a76b28",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 1,
+            "stored_output_count": 0,
+            "parse_status": "UNSUPPORTED_SYNTAX_OR_MAGIC"
+          },
+          {
+            "index": 1,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "6a5e7f494bcafa373a0f45665077c11c82abdba710eb8a4700307286e4eb157b",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 2,
+            "stored_output_count": 2,
+            "parse_status": "PARSED",
+            "defines": [
+              "*",
+              "C",
+              "GM",
+              "NC",
+              "P",
+              "Z",
+              "model_C"
+            ],
+            "uses": [
+              "G",
+              "U",
+              "confidence_scores",
+              "model",
+              "rank_reactions"
+            ],
+            "depends_on_cells": [],
+            "unresolved_names": [
+              "G",
+              "U",
+              "confidence_scores",
+              "model",
+              "rank_reactions"
+            ],
+            "imports": [
+              "rank.rank_reactions"
+            ],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 2,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "8070c4402f556ff9eb62d6e72adebef95ff6d8e886555f1c1ef2e83c5d183e4f",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 3,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "GM",
+              "len"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 3,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "013e0493578f7c3d40c802858fc3a37b9e13bcc86d0d73735407aa1b51cf3b4d",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 4,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "GM",
+              "len"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 4,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "f03497d0219161511321f6ff72456996ded4496c50c95f3641a1a8ea88a7ee9b",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 5,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "GM",
+              "len"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 5,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "7ab18e18589b1a7d52b6cc1e3b715f58ebeade9aa02e8549f22c74d686b06121",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 6,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "C",
+              "len"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 6,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "3b1ce278a43908c633422969251f98732574ce5fbf030b310bbdce7f77301cfb",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 7,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "NC",
+              "len"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 7,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "232b97d27c6fcd21b3b3b1d8fb9da310974e4b51244cb059a475f6d09b2c2446",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 8,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "len",
+              "model_C"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 8,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "2e687244659fd400c9ef3068b3c8300677d58462523f08debda08c75d162d07a",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 9,
+            "stored_output_count": 81,
+            "parse_status": "PARSED",
+            "defines": [
+              "*",
+              "PM",
+              "cRes",
+              "pruneTime",
+              "t0",
+              "t_stop"
+            ],
+            "uses": [
+              "C",
+              "GM",
+              "P",
+              "Z",
+              "print",
+              "process_time",
+              "prune_model",
+              "t0",
+              "t_stop"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [
+              "process_time",
+              "prune_model"
+            ],
+            "imports": [
+              "prune.prune_model"
+            ],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 9,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "808e9357b3758e339eb0d50a04619d4d48bed696d0c1d8b7776927c2577b8853",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 10,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "PM",
+              "len"
+            ],
+            "depends_on_cells": [
+              8
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 10,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "ac691f1dcffbd82d5251039f48c9911f11f576ac799ab2b8492310ab05d7fa22",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 11,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "PM",
+              "len"
+            ],
+            "depends_on_cells": [
+              8
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 11,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "e62d470a66f8782f9c92f2ef460e2e7323e10b03dac5f65d46b69fd0d6be7f76",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 12,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "PM",
+              "len"
+            ],
+            "depends_on_cells": [
+              8
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 12,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "bb95cc0322b9c43e7d13a1b11ab4154ce866cbbdc7c7d4d31ba5adcf062a247a",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 13,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "pruneTime"
+            ],
+            "depends_on_cells": [
+              8
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [],
+            "literal_open_paths": []
+          },
+          {
+            "index": 13,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "5445bfa1d142850f738f9a5e850553f794513143bd537acaad3c7a7ae0633645",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": null,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [],
+            "literal_open_paths": []
+          },
+          {
+            "index": 14,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "c6569f6641c5ba8d46fb4b78c8f3054258f3804fc0599d64f15c1c61bb66ecd6",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 14,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "PM",
+              "io"
+            ],
+            "depends_on_cells": [
+              8
+            ],
+            "unresolved_names": [
+              "io"
+            ],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 15,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": null,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [],
+            "literal_open_paths": []
+          }
+        ],
+        "limitations": [
+          "AST scope/order heuristic",
+          "Side effects and dynamic dependencies unknown",
+          "Stored outputs are not evidence of a new execution"
+        ]
+      },
+      "execution_status": "NOT_RUN",
+      "recovery_status": "NOT_RUN",
+      "environment_reconstruction": "NOT_RUN",
+      "scientific_output_comparison": "NOT_RUN",
+      "repository_license_archived": "gpl-3.0",
+      "data_rights": "UNKNOWN",
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "static_repair_probe": {
+        "intervention": "Remove one extra quote in the first cell's CSV filename literal",
+        "result": "AST_PARSE_PASS_ONLY",
+        "execution_status": "NOT_RUN",
+        "before_sha256": "8d2486fd39514aa760b57ad2920ddbec4ed058bbe1c5bc8ac1b4fcf1d4a76b28",
+        "after_sha256": "503baa9bc3e7d2b0212834a7b23102c4922ae18214d14e1283c9f4eee03b7e6a",
+        "scientific_validity": "UNASSESSED"
+      },
+      "blockers": [
+        "First code cell has an unterminated string literal",
+        "Pinned setup.py lists os as an install requirement and a pmCADRE_code package path",
+        "Metabolic models/data rights and transitive scientific dependencies need review"
+      ]
+    },
+    {
+      "notebook_id": 1727,
+      "category": "missing_data",
+      "repository": "dvdylus/read2tree_paper",
+      "commit": "e28f641eea3e88e4706074fff46df956734ce4bd",
+      "notebook_path": "yeast/shen_r2t_species_overlap.ipynb",
+      "source_url": "https://github.com/dvdylus/read2tree_paper/blob/e28f641eea3e88e4706074fff46df956734ce4bd/yeast/shen_r2t_species_overlap.ipynb",
+      "bytes": 35602,
+      "sha256": "e5ecae8a6f40bcee867c962ecfe3f08f31f53fe5c8025f331d6851ec16d716dd",
+      "git_blob_sha1": "6e48222c6cead0887704931ff25a035f87f79fca",
+      "pinned_blob_match": true,
+      "archived_source_sha1": "76b14c2575df908d5af297f88f64790a0154d892",
+      "archived_source_sha1_semantics": "Not assumed to be a raw-file or Git-blob digest",
+      "cell_types": {
+        "code": 11
+      },
+      "kernel": {
+        "display_name": "Python 3 (ipykernel)",
+        "language": "python",
+        "name": "python3"
+      },
+      "language": {
+        "codemirror_mode": {
+          "name": "ipython",
+          "version": 3
+        },
+        "file_extension": ".py",
+        "mimetype": "text/x-python",
+        "name": "python",
+        "nbconvert_exporter": "python",
+        "pygments_lexer": "ipython3",
+        "version": "3.10.0"
+      },
+      "static_syntax_findings": [],
+      "literal_file_reads": [
+        {
+          "cell_index": 1,
+          "call": "pd.read_csv",
+          "path": "/Users/daviddylus/Projects/r2t/yeast/r2t_437_info_v2.csv",
+          "absolute": true,
+          "exact_relative_path_in_tree": false
+        },
+        {
+          "cell_index": 1,
+          "call": "pd.read_csv",
+          "path": "/Users/daviddylus/Projects/r2t/yeast/SraRunTable_rokas_sequenced.csv",
+          "absolute": true,
+          "exact_relative_path_in_tree": false
+        },
+        {
+          "cell_index": 1,
+          "call": "pd.read_csv",
+          "path": "/Users/daviddylus/Projects/r2t/yeast/mmc1.csv",
+          "absolute": true,
+          "exact_relative_path_in_tree": false
+        },
+        {
+          "cell_index": 6,
+          "call": "pd.read_csv",
+          "path": "/Users/daviddylus/Desktop/test_m2.csv",
+          "absolute": true,
+          "exact_relative_path_in_tree": false
+        }
+      ],
+      "unresolved_names_by_cell": {
+        "2": [
+          "r2t"
+        ]
+      },
+      "static_audit": {
+        "notebook_sha256": "e5ecae8a6f40bcee867c962ecfe3f08f31f53fe5c8025f331d6851ec16d716dd",
+        "metadata": {
+          "kernelspec": {
+            "display_name": "Python 3 (ipykernel)",
+            "language": "python",
+            "name": "python3"
+          },
+          "language_info": {
+            "codemirror_mode": {
+              "name": "ipython",
+              "version": 3
+            },
+            "file_extension": ".py",
+            "mimetype": "text/x-python",
+            "name": "python",
+            "nbconvert_exporter": "python",
+            "pygments_lexer": "ipython3",
+            "version": "3.10.0"
+          }
+        },
+        "execution_status": "NOT_RUN",
+        "cells": [
+          {
+            "index": 0,
+            "cell_id": "107339e0",
+            "cell_type": "code",
+            "source_sha256": "3928de94cbf5a16e140df9d2371f015ee0f0595f379a52bd5e55bf29f43c189b",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 66,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "np",
+              "pd"
+            ],
+            "uses": [],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [
+              "numpy",
+              "pandas"
+            ],
+            "flags": [],
+            "literal_open_paths": []
+          },
+          {
+            "index": 1,
+            "cell_id": "c4b2faec",
+            "cell_type": "code",
+            "source_sha256": "1e1cd4b981187cc432bd895fe194d8c1b860152c59a7c9167f94c391326282a7",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 67,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [
+              "r2t_sra",
+              "rokas",
+              "rokas_sra"
+            ],
+            "uses": [
+              "pd",
+              "r2t_sra"
+            ],
+            "depends_on_cells": [
+              0
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 2,
+            "cell_id": "5e1fa6e1",
+            "cell_type": "code",
+            "source_sha256": "562da16dc1c96a586c107f65e03abf265a89395c144f1697a03014b1bfcf34fb",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 68,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [
+              "intersect"
+            ],
+            "uses": [
+              "intersect",
+              "len",
+              "list",
+              "print",
+              "r2t",
+              "rokas_sra",
+              "set"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [
+              "r2t"
+            ],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 3,
+            "cell_id": "c45a517a",
+            "cell_type": "code",
+            "source_sha256": "f44892f3378555e75b4118e5eab4f73b723f5610bf34d30371e4786b2400614c",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 69,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "not_in_r2t"
+            ],
+            "uses": [
+              "list",
+              "r2t_sra",
+              "rokas_sra",
+              "set"
+            ],
+            "depends_on_cells": [
+              1
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 4,
+            "cell_id": "6eea5ec4",
+            "cell_type": "code",
+            "source_sha256": "7a94f9b8365f7e03418ba4846fd94f3bc7283103e9586a7015eb35ee59b43eb6",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 70,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "missing_species_in_r2t"
+            ],
+            "uses": [
+              "list",
+              "not_in_r2t",
+              "rokas_sra"
+            ],
+            "depends_on_cells": [
+              1,
+              3
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 5,
+            "cell_id": "a35d20ae",
+            "cell_type": "code",
+            "source_sha256": "96edf3e829c690d86f8cdd5176a0db5c9848a279bbbad5c557e26c032daf8ac1",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 71,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "missing_species_in_r2t",
+              "r2t_sra"
+            ],
+            "depends_on_cells": [
+              1,
+              4
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 6,
+            "cell_id": "4a7d727a",
+            "cell_type": "code",
+            "source_sha256": "fe14355ded5c183d8356b695faa723260485ec32210d8d10694b654f556338d2",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 72,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [
+              "r2t_info"
+            ],
+            "uses": [
+              "pd",
+              "r2t_info"
+            ],
+            "depends_on_cells": [
+              0
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 7,
+            "cell_id": "8b74585b",
+            "cell_type": "code",
+            "source_sha256": "a8981d2ed21b2cc4dcda18674068db18e1c95f745a3065df13b937dd44d40db1",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 73,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "i",
+              "r",
+              "r2t_sra_run",
+              "r2tid",
+              "rokas_id"
+            ],
+            "uses": [
+              "i",
+              "list",
+              "r",
+              "r2t_info",
+              "r2t_sra",
+              "r2t_sra_run",
+              "r2tid",
+              "rokas",
+              "rokas_id",
+              "rokas_sra"
+            ],
+            "depends_on_cells": [
+              1,
+              6
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 8,
+            "cell_id": "348635bf",
+            "cell_type": "code",
+            "source_sha256": "474662975d1e3750f8e6d4c8b497bbb16efe24299bcaa6ebdaa6d72e70e1a2b9",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 74,
+            "stored_output_count": 1,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "r2t_info"
+            ],
+            "depends_on_cells": [
+              6
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 9,
+            "cell_id": "5e97d573",
+            "cell_type": "code",
+            "source_sha256": "775b37f8977dffc98986cf19eb6605c71f82c61606a1f6c221ef2d5c83114cfa",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 75,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [
+              "r2t_info"
+            ],
+            "depends_on_cells": [
+              6
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 10,
+            "cell_id": "ea502040",
+            "cell_type": "code",
+            "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": null,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [],
+            "literal_open_paths": []
+          }
+        ],
+        "limitations": [
+          "AST scope/order heuristic",
+          "Side effects and dynamic dependencies unknown",
+          "Stored outputs are not evidence of a new execution"
+        ]
+      },
+      "execution_status": "NOT_RUN",
+      "recovery_status": "NOT_RUN",
+      "environment_reconstruction": "NOT_RUN",
+      "scientific_output_comparison": "NOT_RUN",
+      "repository_license_archived": null,
+      "data_rights": "UNKNOWN",
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "blockers": [
+        "Absolute author-machine CSV paths unavailable",
+        "Cell 2 uses r2t without a prior textual definition; stored state may differ",
+        "Pinned tree contains no license file; data rights unresolved"
+      ]
+    },
+    {
+      "notebook_id": 242,
+      "category": "timeout",
+      "repository": "rionbr/CANA",
+      "commit": "863565440cbbe90b4e0e355f02285b21fda32df4",
+      "notebook_path": "tutorials/Control - Thaliana.ipynb",
+      "source_url": "https://github.com/rionbr/CANA/blob/863565440cbbe90b4e0e355f02285b21fda32df4/tutorials/Control - Thaliana.ipynb",
+      "bytes": 42448,
+      "sha256": "65aa5adbf5d7a7aba978a7778a360eb0f8b9590318f0ec907b311581e1a9b52e",
+      "git_blob_sha1": "be696f5833d58f773405a3a1abe86ce3e4dabd17",
+      "pinned_blob_match": true,
+      "archived_source_sha1": "d6f2b263cde1eb881c9dc002412612dd4bf95b4e",
+      "archived_source_sha1_semantics": "Not assumed to be a raw-file or Git-blob digest",
+      "cell_types": {
+        "markdown": 3,
+        "code": 12
+      },
+      "kernel": {
+        "display_name": "Python 3",
+        "language": "python",
+        "name": "python3"
+      },
+      "language": {
+        "codemirror_mode": {
+          "name": "ipython",
+          "version": 3
+        },
+        "file_extension": ".py",
+        "mimetype": "text/x-python",
+        "name": "python",
+        "nbconvert_exporter": "python",
+        "pygments_lexer": "ipython3",
+        "version": "3.7.7"
+      },
+      "static_syntax_findings": [
+        {
+          "cell_index": 1,
+          "line": 1,
+          "error": "invalid syntax",
+          "magic_present": true
+        }
+      ],
+      "literal_file_reads": [],
+      "unresolved_names_by_cell": {
+        "12": [
+          "u",
+          "v"
+        ]
+      },
+      "static_audit": {
+        "notebook_sha256": "65aa5adbf5d7a7aba978a7778a360eb0f8b9590318f0ec907b311581e1a9b52e",
+        "metadata": {
+          "kernelspec": {
+            "display_name": "Python 3",
+            "language": "python",
+            "name": "python3"
+          },
+          "language_info": {
+            "codemirror_mode": {
+              "name": "ipython",
+              "version": 3
+            },
+            "file_extension": ".py",
+            "mimetype": "text/x-python",
+            "name": "python",
+            "nbconvert_exporter": "python",
+            "pygments_lexer": "ipython3",
+            "version": "3.7.7"
+          }
+        },
+        "execution_status": "NOT_RUN",
+        "cells": [
+          {
+            "index": 0,
+            "cell_id": null,
+            "cell_type": "markdown",
+            "source_sha256": "9cd4717544523ee5466343e46fee5a1933237dcd280753d5052be8e4e4742679",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN"
+          },
+          {
+            "index": 1,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "bff31da05e9bb9a666bdd73bcfe10942bb5bef4bba230cc682709ff7da1ef35f",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 1,
+            "stored_output_count": 0,
+            "parse_status": "UNSUPPORTED_SYNTAX_OR_MAGIC"
+          },
+          {
+            "index": 2,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "ba97557c674736bbe9a5389085c978529a46f76f7f0e701db1004d417f7de259",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 2,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "HTML",
+              "THALIANA",
+              "display",
+              "division",
+              "fvs",
+              "mds",
+              "np",
+              "product",
+              "sc"
+            ],
+            "uses": [],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [
+              "IPython.core.display",
+              "IPython.display",
+              "__future__",
+              "cana.control",
+              "cana.datasets.bio",
+              "itertools",
+              "numpy"
+            ],
+            "flags": [],
+            "literal_open_paths": []
+          },
+          {
+            "index": 3,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "a63b941a90991e449636d95b9139dfb0c9a9cc5152dfe5b10e7a14f2195aa77d",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 3,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "N"
+            ],
+            "uses": [
+              "THALIANA"
+            ],
+            "depends_on_cells": [
+              2
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 4,
+            "cell_id": null,
+            "cell_type": "markdown",
+            "source_sha256": "e717783c58a6a5ad771638ba60965293ed2f652eed54ff9f06d562b4d95b4d14",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN"
+          },
+          {
+            "index": 5,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "0576db447a2187c540eca23e1b621d4779e58af562aaab84c129255b7a39935f",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 4,
+            "stored_output_count": 3,
+            "parse_status": "PARSED",
+            "defines": [
+              "driver_nodes"
+            ],
+            "uses": [
+              "HTML",
+              "N",
+              "display",
+              "driver_nodes",
+              "print"
+            ],
+            "depends_on_cells": [
+              2,
+              3
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 6,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "86ab8e1e258377bba5a66f43acb97025ff8b849c3cb6559db13e082fb5e878ff",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 5,
+            "stored_output_count": 2,
+            "parse_status": "PARSED",
+            "defines": [
+              "SC"
+            ],
+            "uses": [
+              "HTML",
+              "N",
+              "SC",
+              "display",
+              "print"
+            ],
+            "depends_on_cells": [
+              2,
+              3
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 7,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "37360cfceb65db8b7200cf67d9d49f825876724d005dd42193f6e73f5f2b5510",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 6,
+            "stored_output_count": 2,
+            "parse_status": "PARSED",
+            "defines": [
+              "MDS"
+            ],
+            "uses": [
+              "HTML",
+              "MDS",
+              "N",
+              "display",
+              "print"
+            ],
+            "depends_on_cells": [
+              2,
+              3
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 8,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "3a5ccf22b96dbb70ea997c7c86b5f97ccf05e532dc5473d00b62536bd0e4e2b0",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 7,
+            "stored_output_count": 2,
+            "parse_status": "PARSED",
+            "defines": [
+              "FVS_bf",
+              "FVS_g"
+            ],
+            "uses": [
+              "FVS_bf",
+              "FVS_g",
+              "HTML",
+              "N",
+              "display",
+              "print"
+            ],
+            "depends_on_cells": [
+              2,
+              3
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 9,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "475569ea77bc296656b9503663eb92a90e48d3219ba023a7c2ec91395bd9a329",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 8,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [],
+            "uses": [],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [],
+            "literal_open_paths": []
+          },
+          {
+            "index": 10,
+            "cell_id": null,
+            "cell_type": "markdown",
+            "source_sha256": "df054265baa59b67a6ef4c5a19079fc78486fb21f6941acef22ec97a1fd15b12",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN"
+          },
+          {
+            "index": 11,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "aba4226cd2fc518f91ac5f16112820cffea719d8a81a6a26e988183b1847bd3a",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 9,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "CSTGs",
+              "FVS_Objs",
+              "PCs",
+              "loops",
+              "name",
+              "sets",
+              "x"
+            ],
+            "uses": [
+              "CSTGs",
+              "FVS_Objs",
+              "PCs",
+              "loops",
+              "name",
+              "sets",
+              "sorted",
+              "x"
+            ],
+            "depends_on_cells": [],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 12,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "d90e2bedf166da5dc2074d7aa92fa1d358d46d915292d39adcba89a66bb6239a",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 10,
+            "stored_output_count": 0,
+            "parse_status": "PARSED",
+            "defines": [
+              "jaccard"
+            ],
+            "uses": [
+              "len",
+              "u",
+              "v"
+            ],
+            "depends_on_cells": [],
+            "unresolved_names": [
+              "u",
+              "v"
+            ],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE",
+              "SCOPES_APPROXIMATED"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 13,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "2f4f251db976f76f5f557539eda0b7911a92c765f33bc46c0014583b11eb6929",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 11,
+            "stored_output_count": 2,
+            "parse_status": "PARSED",
+            "defines": [
+              "FVS",
+              "FVS_O",
+              "FVSset",
+              "FVSstr",
+              "PC",
+              "PCset",
+              "PCstr",
+              "inclusion"
+            ],
+            "uses": [
+              "FVS",
+              "FVS_O",
+              "FVS_Objs",
+              "FVSset",
+              "FVSstr",
+              "HTML",
+              "PC",
+              "PCs",
+              "PCset",
+              "PCstr",
+              "display",
+              "inclusion",
+              "jaccard",
+              "print",
+              "product",
+              "set"
+            ],
+            "depends_on_cells": [
+              2,
+              11,
+              12
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          },
+          {
+            "index": 14,
+            "cell_id": null,
+            "cell_type": "code",
+            "source_sha256": "9c431f059136d0a26bd527922ea8b052352077e21456e1734e6aff69a8e72eb7",
+            "execution_status": "NOT_RUN",
+            "independence": "UNPROVEN",
+            "stored_execution_count": 12,
+            "stored_output_count": 2,
+            "parse_status": "PARSED",
+            "defines": [
+              "CSTG",
+              "CSTGset",
+              "CSTGstr",
+              "FVS",
+              "FVS_O",
+              "FVSset",
+              "FVSstr",
+              "inclusion"
+            ],
+            "uses": [
+              "CSTG",
+              "CSTGs",
+              "CSTGset",
+              "CSTGstr",
+              "FVS",
+              "FVS_O",
+              "FVS_Objs",
+              "FVSset",
+              "FVSstr",
+              "HTML",
+              "display",
+              "inclusion",
+              "jaccard",
+              "print",
+              "product",
+              "set"
+            ],
+            "depends_on_cells": [
+              2,
+              11,
+              12,
+              13
+            ],
+            "unresolved_names": [],
+            "imports": [],
+            "flags": [
+              "CALLS_MAY_HAVE_SIDE_EFFECTS_OR_HIDDEN_STATE"
+            ],
+            "literal_open_paths": []
+          }
+        ],
+        "limitations": [
+          "AST scope/order heuristic",
+          "Side effects and dynamic dependencies unknown",
+          "Stored outputs are not evidence of a new execution"
+        ]
+      },
+      "execution_status": "NOT_RUN",
+      "recovery_status": "NOT_RUN",
+      "environment_reconstruction": "NOT_RUN",
+      "scientific_output_comparison": "NOT_RUN",
+      "repository_license_archived": "mit",
+      "data_rights": "UNKNOWN",
+      "redistribution": "BLOCKED_FOR_RIGHTS",
+      "blockers": [
+        "CANA 0.2.0 setup requires Cython-compiled extensions and unpinned dependencies",
+        "Attractor-driver and brute-force control searches need a reviewed runtime budget",
+        "Biological input rights and method-level acceptance remain unverified"
+      ]
+    }
+  ],
+  "baseline_execution": "NOT_RUN",
+  "recovery_execution": "NOT_RUN",
+  "recovery_rate": null
+}

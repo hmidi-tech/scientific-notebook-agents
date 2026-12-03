@@ -1,8 +1,23 @@
+# Current execution update — 18 November 2026
+
+Task_95 private eval is TESTED_REAL under nonroot/read-only limits. Its digest-bound text parser and trusted-control role are implemented. Native run_and_eval output hash/verdict match for the trusted reference. Real agent launcher/transport remain absent.
+
+See [verified real results](TASK95_REAL_RESULTS.md) and [current status](STATUS.md).
+
+---
+
+## Historical observations and earlier protocol (retained)
+
+The text below records the state before the current execution update. Statements
+about missing Docker/images or unrun task_95 controls are historical. Current
+authorization comes from the user, not this manual runbook.
+
 # Integration audit — supervisor requirements and production boundary
 
 Implemented milestone: private evaluation of frozen predictions after the solver
-has stopped. Validation is **TESTED_SYNTHETIC**; no real D3 score or corpus funnel
-is available. Existing modules were extended rather than regenerated.
+has stopped. D3 validation remains **TESTED_SYNTHETIC**; no real D3 score is
+available. The approved real corpus was inspected and queried on 18 November;
+see [funnel evidence](FUNNEL_ANALYSIS.md). Existing modules were extended.
 
 | Requirement | Current functionality | Missing for a real experiment |
 |---|---|---|
@@ -10,9 +25,9 @@ is available. Existing modules were extended rather than regenerated.
 | Execute and score independently | Frozen hashes, private eval process, logs, timeout and cleanup | Docker/local image, nonroot compatibility and reviewed verdict contract; real run_and_eval NOT_RUN |
 | Reproduce task creation | Upstream audit and prepared command | Real matched_tasks, isolated environment and compatible engine; all four real stages NOT_RUN |
 | Claude wrapper or Codex investigation | Mock respond contract and Codex command plan | No production CLI wrapper connected to the workflow; Claude absent, substitution needs agreement |
-| Load db.sqlite and explain the funnel | Read-only introspection and definitions bound to database/schema/version | Database absent, actual columns/joins UNKNOWN; no Zenodo SQL definition written |
+| Load db.sqlite and explain the funnel | Verified real DB, 24 tables, hash-bound SQL gives 27,271/1,203/879; timeout discrepancy quantified | Antonio's original SQL/timeout policy and license allowlist remain unresolved |
 | Historical pinning and cell recovery | Static AST audit and numeric comparison | Environment reconstruction, isolated execution, real sample and human review not performed |
-| Literature and communication | Targeted Kohler notes and updated slides | Scientific measurements and real annotations absent; nothing sent/published |
+| Literature and communication | Targeted Kohler notes and updated slides | New execution/recovery measurements and real annotations absent; nothing sent/published |
 
 ## Available evaluation lifecycle
 
@@ -52,10 +67,10 @@ logs before removal, without claiming to copy a stopped tmpfs.
 
 ## Corpus readiness without invented SQL
 
-`python scripts/corpus_readiness.py` currently returns exit 2 and
-`BLOCKED/MISSING_DATABASE`, without downloading anything or inventing a schema.
-Once the approved database is supplied, inspect `schema.objects` and write a
-definition containing `definition_id`, `definition_version`, `schema_sha256`,
+`python scripts/corpus_readiness.py --profile` now succeeds on the approved local
+database and records integrity, schema and counts. A checkout without the ignored
+database still returns exit 2 / `BLOCKED/MISSING_DATABASE` without downloading.
+The three observed-schema definitions contain `definition_id`, `definition_version`, `schema_sha256`,
 `database_sha256`, `database_provenance_url`, `evidence_type=REAL`, and documented
 SQL stages returning `notebook_id`. Hashes are checked before analysis.
 
@@ -66,4 +81,4 @@ rejected. Version 1 of `miniature_funnel.json` remains strictly SYNTHETIC.
 
 Proposed first scientific experiment after approval: one real task, an audited
 solver image, one bounded fresh session, frozen outputs and independent evaluation.
-In parallel, inspect the supplied corpus and review SQL definitions with Antonio.
+In parallel, review the measured timeout discrepancy and license definitions with Antonio.

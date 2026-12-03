@@ -1,0 +1,83 @@
+{
+  "evidence_type": "STATIC_SOURCE_INSPECTION",
+  "requests": [
+    {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_88",
+      "filename": "docker88.json",
+      "start_utc": "2026-11-18T04:35:28.869296+00:00",
+      "status": 200,
+      "final_url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_88",
+      "bytes": 829,
+      "sha256": "3524e72c8b6383fae20dcb8573eaea0e9a09dc9d61b9b7fc1475f0cc831c5b35"
+    },
+    {
+      "url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_290",
+      "filename": "docker290.json",
+      "start_utc": "2026-11-18T04:35:29.026774+00:00",
+      "status": 200,
+      "final_url": "https://hub.docker.com/v2/repositories/hananemoussa/d3-gym/tags/task_290",
+      "bytes": 826,
+      "sha256": "9c8875c130493e520d6a970088fe2d7f9d49f68a448fc7f062eaa328baf3d485"
+    },
+    {
+      "url": "https://api.github.com/repos/rionbr/CANA/git/trees/863565440cbbe90b4e0e355f02285b21fda32df4?recursive=1",
+      "filename": "cana-tree.json",
+      "start_utc": "2026-11-18T04:35:29.182415+00:00",
+      "status": 200,
+      "final_url": "https://api.github.com/repositories/85943090/git/trees/863565440cbbe90b4e0e355f02285b21fda32df4?recursive=1",
+      "bytes": 43207,
+      "sha256": "e2c246e01e5b021cd504f1680f45f1f888bf65036c1e3dac4c907e0be7866f7c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/tutorials/Control%20-%20Thaliana.ipynb",
+      "filename": "cana.ipynb",
+      "start_utc": "2026-11-18T04:35:29.701266+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/tutorials/Control%20-%20Thaliana.ipynb",
+      "bytes": 42448,
+      "sha256": "65aa5adbf5d7a7aba978a7778a360eb0f8b9590318f0ec907b311581e1a9b52e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/LICENSE",
+      "filename": "cana-license.txt",
+      "start_utc": "2026-11-18T04:35:30.145848+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/LICENSE",
+      "bytes": 1077,
+      "sha256": "c60614552bd1ae3d9d14fde5ca0c5eeacbc4b7af4eb0faa9aa2f059b5191494c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/setup.py",
+      "filename": "cana-setup.py.txt",
+      "start_utc": "2026-11-18T04:35:30.472288+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/rionbr/CANA/863565440cbbe90b4e0e355f02285b21fda32df4/setup.py",
+      "bytes": 1647,
+      "sha256": "65ebcfbf23ddfa2e85facbd87a0baa40677317f54eb2130caed88bcb224d9948"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/draeger-lab/pymCADRE/13b3dc9c04804a6d9e01d5fce2bbcce05a303456/LICENSE",
+      "filename": "pymcadre-license.txt",
+      "start_utc": "2026-11-18T04:35:30.756706+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/draeger-lab/pymCADRE/13b3dc9c04804a6d9e01d5fce2bbcce05a303456/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/draeger-lab/pymCADRE/13b3dc9c04804a6d9e01d5fce2bbcce05a303456/requirements.txt",
+      "filename": "pymcadre-requirements.txt",
+      "start_utc": "2026-11-18T04:35:31.075011+00:00",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/epfml/ML_course/main/projects/project2/project2_description.pdf",
+      "filename": "course-project2.pdf",
+      "start_utc": "2026-11-18T04:35:31.340172+00:00",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/epfml/ML_course/main/projects/project2/project2_description.pdf",
+      "bytes": 97409,
+      "sha256": "531d9a003aba30e76d08ff9d33d66dc4a173c4c873e7688d9bd1c2a65cf5e856"
+    }
+  ]
+}

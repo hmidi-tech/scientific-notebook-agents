@@ -1,9 +1,11 @@
 # Track A2 real task preparation — 19 November 2026
 
-Status: **Task 389 completed Stages 1–4; tasks 207 and 525 NOT_RUN**. The
-selected task IDs are links to published D3-Gym
-metadata, not claims that these adapted programs reproduce the original hidden
-reference programs.
+Mohamed Yebari reported **Task 389 Stages 1–4 complete** on 19 November 2026.
+Tasks 207 and 525 remain `NOT_RUN`. The task IDs identify published D3-Gym
+metadata and each candidate uses an adaptation of its upstream analysis.
+The [integration receipt](../reports/d3-team-integration-20261119.json)
+summarizes the reported results. The raw receipts and reference artifacts are
+kept in the originating curator workspace and are unavailable in a fresh clone.
 
 ## Source and candidate selection
 
@@ -62,7 +64,8 @@ files are byte-for-byte copies from pinned source archives. Adaptations:
   were added to meet the published task instruction. This is a larger adaptation
   and is not claimed to be the original D3-Gym reference implementation.
 
-Program syntax was checked with `ast.parse`. No program was executed.
+The preparation step parsed all three programs with `ast.parse`. Task 389's
+reference was subsequently executed in the isolated Stage 2 run below.
 Input file SHA-256 values: Iris `4139c757d09d9d57535ba5755363ee34b7ee17a44331211f3df638860e3d8773`;
 unemployment `0202dc579b564021dd96f418a39323ed33564c27baf0196cad96e0a7119180bd`;
 flow CSV `ba36209bd56388f45967928a20d366c6828c4c72ff89191d73752e37d147cd45`;
@@ -86,27 +89,34 @@ county GeoJSON `9e428cbeab4882930b334abd972b9ca39c2d2e606c04f0653e2cd39902581084
 - Stage 2 invokes `pipreqs`, may install dependencies using `pip`, and runs
   the program in a Conda environment. `pipreqs`, `clevercsv`,
   `geopandas`, and `skmob` are absent from the observed base environment.
-  Conda exists, and Docker daemon version 29.3.0 was reachable with authorized
-  read-only inspection. Stage 2 does not provide an OS security boundary.
-  No dependency installation or reference execution has been authorized.
+  Docker daemon version 29.3.0 was available on the originating host. The
+  upstream Stage 2 runner provides no OS security boundary. Task 389 used the
+  isolated runner below.
 
 ## Exact command plan
 
-Run from `external/D3-Gym/workflow` after setting
-`PROJECT_ROOT=/Users/mohamedyebari/Documents/scientific-notebook-agents`.
-Use a new output directory so the upstream copy logic cannot replace prior
-artifacts.
+Follow the [pinned checkout and patch instructions](../patches/d3_gym/README.md).
+Set these paths from the project root after preparing reviewed private inputs.
+Run these commands only for an approved curator experiment. Use a fresh output
+directory to preserve prior artifacts. The original run directory was
+`experiments/runs/track_a2_task_389`.
+
+```bash
+PROJECT_ROOT=$(pwd -P)
+D3_WORKFLOW="$PROJECT_ROOT/external/D3-Gym-codex/workflow"
+RUN_DIR="$PROJECT_ROOT/experiments/runs/track_a2_task_389_$(date -u +%Y%m%dT%H%M%SZ)"
+```
 
 First Stage 1 run, **one task, one Codex CLI invocation, 300-second adapter timeout**.
 The CLI agent can make multiple internal model turns; a separate turn/call cap
 must be established before this real run:
 
 ```bash
-python run_d3_creation_workflow.py \
+(cd "$D3_WORKFLOW" && python run_d3_creation_workflow.py \
   --start-from 1 --stop-at 1 \
   --input-dir "$PROJECT_ROOT/data/raw/first_candidate/matched_tasks" \
-  --output-dir "$PROJECT_ROOT/experiments/runs/track_a2_task_389" \
-  --filter-backend codex_cli --filter-workers 1
+  --output-dir "$RUN_DIR" \
+  --filter-backend codex_cli --filter-workers 1)
 ```
 
 Inspect `step1_filtered/logs/filter_results_*.json`, the filter log, the
@@ -126,10 +136,11 @@ The upstream Stage 2 runner must not run on the host. It creates or reuses
 even with `--skip-env-setup`. For task_389, use the isolated one-task runner:
 
 ```bash
+cd "$PROJECT_ROOT"
 docker build --pull=false \
   -f scripts/docker/track_a2_task389.Dockerfile \
   -t d3gym-stage2-task389:pandas-2.2.3 scripts/docker
-python scripts/run_track_a2_task389_stage2.py --execute
+python scripts/run_track_a2_task389_stage2.py --run-dir "$RUN_DIR" --execute
 ```
 
 The cached `python:3.12-slim` image (local ID
@@ -148,8 +159,10 @@ for Stage 3 and is copied byte-for-byte to `gold_results/` and
 `benchmark/eval_programs/gold_results/` for provenance and Stage 4. This
 reconciles the downstream path mismatch without changing the computation.
 
-The runner independently recomputes the six statistics with Python's standard
-library and checks every numeric cell before copying the output. After
+The runner independently recomputes the six statistics for each of the four
+columns with Python's standard library and checks all 24 numeric cells before
+copying the output. It checks the recorded Stage 1 hashes, so a newly generated
+preview with different bytes requires curator review. After
 execution, inspect `step2_isolated_work/logs/execution_summary.json`, verify
 `status=SUCCESS`, and inspect the six-row CSV and its SHA-256 hash in all
 three locations. Mark failures and missing
@@ -158,10 +171,10 @@ outputs explicitly; never infer success from Docker exit code alone.
 Stage 3 was run with one task and one worker using the main workflow:
 
 ```bash
-python run_d3_creation_workflow.py --start-from 3 --stop-at 3 \
-  --input-dir "$PROJECT_ROOT/experiments/runs/track_a2_task_389/step2_executed" \
-  --output-dir "$PROJECT_ROOT/experiments/runs/track_a2_task_389" \
-  --judge-engine codex_cli --judge-workers 1
+(cd "$D3_WORKFLOW" && python run_d3_creation_workflow.py --start-from 3 --stop-at 3 \
+  --input-dir "$RUN_DIR/step2_executed" \
+  --output-dir "$RUN_DIR" \
+  --judge-engine codex_cli --judge-workers 1)
 ```
 
 The first two Stage 3 attempts failed before a model response because the
@@ -178,10 +191,10 @@ read `dataset_previews/*.preview.txt`; the Stage 2 copy already supplied the
 expected gold-results path. The command run from `external/D3-Gym/workflow` was:
 
 ```bash
-python run_d3_creation_workflow.py --start-from 4 --stop-at 4 \
-  --input-dir "$PROJECT_ROOT/experiments/runs/track_a2_task_389/step3_validated" \
-  --output-dir "$PROJECT_ROOT/experiments/runs/track_a2_task_389" \
-  --eval-engine codex_cli --eval-workers 1
+(cd "$D3_WORKFLOW" && python run_d3_creation_workflow.py --start-from 4 --stop-at 4 \
+  --input-dir "$RUN_DIR/step3_validated" \
+  --output-dir "$RUN_DIR" \
+  --eval-engine codex_cli --eval-workers 1)
 ```
 
 The generated `step4_final/task_389/eval_script.py` passed Python syntax
