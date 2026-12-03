@@ -1,5 +1,10 @@
 # D3-Gym Codex CLI workflow patch
 
+For the complete Codex and Claude CLI integration, use
+[`OPEN_MODELS.md`](OPEN_MODELS.md) and `open_model_workflow.patch` instead.
+The two patches are alternatives against the same upstream commit; do not
+apply them together. This file documents the earlier Codex-only patch.
+
 This directory is the pushable source for the local D3-Gym task-creation
 changes. The upstream checkout under `external/D3-Gym/` is intentionally
 ignored by the parent repository. The patch was prepared against D3-Gym commit
