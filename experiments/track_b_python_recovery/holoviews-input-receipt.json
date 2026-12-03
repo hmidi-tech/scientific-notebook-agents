@@ -1,0 +1,11 @@
+{
+  "pyviz/holoviews": [
+    {
+      "path": "examples/assets/energy.csv",
+      "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/assets/energy.csv",
+      "git_blob_sha1": "7754502133051ab793ece08ce19f07a8ea649d12",
+      "sha256": "cbbab3241079e5bd88735700c08fd8e44aa44ba573327b94316d791e5d8c87a2",
+      "bytes": 2272
+    }
+  ]
+}

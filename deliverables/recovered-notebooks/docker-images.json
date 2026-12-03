@@ -1,0 +1,21 @@
+{
+  "archive_name": "recovery-images.tar.gz",
+  "archive_local_path": "data/raw/track-b-python-campaign/recovery-images.tar.gz",
+  "archive_size_bytes": 629216245,
+  "archive_sha256": "b5e6e4e86f86a39ebd537891109eab03e19dd0be22fed9f5098efd3493ac6f6c",
+  "platform": "linux/arm64",
+  "images": [
+    {
+      "tag": "sna-track-b-python-recovery:compat-20261203",
+      "recorded_image_id": "sha256:1d6ee8820b5c473da505b7d376347b6e2e03654a234a99adb4ab217bf83e7d86"
+    },
+    {
+      "tag": "sna-track-b-python-recovery:campaign-20261203",
+      "recorded_image_id": "sha256:4d98846c5872ad4c04d54b9798d0d0d406c2b6db2015778d77f2b0650c264655"
+    },
+    {
+      "tag": "sna-track-b-python-recovery:scientific-20261203",
+      "recorded_image_id": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4d7f"
+    }
+  ]
+}

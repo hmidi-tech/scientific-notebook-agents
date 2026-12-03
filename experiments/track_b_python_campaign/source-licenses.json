@@ -1,0 +1,366 @@
+[
+  {
+    "repository": "mwaskom/seaborn",
+    "revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2/LICENSE.md",
+        "git_blob_sha1": "b5ebba626349f543886619b6007dee5430b3f345",
+        "sha256": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4",
+        "bytes": 1491,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE.md",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "voila-dashboards/voila",
+    "revision": "e30f6aafacd4cfc7a7d4d3758ca80ecd933ea044",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/voila-dashboards/voila/e30f6aafacd4cfc7a7d4d3758ca80ecd933ea044/LICENSE",
+        "git_blob_sha1": "3fc5b3f238382bbe2fe1becec0854332b4a1a39d",
+        "sha256": "96a9df624920a8b8b52f0d33bcbcf75e4d37fb485b337e0f9100fc8d3ea54148",
+        "bytes": 1538,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "konstantinweise/pygpc",
+    "revision": "c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "git_blob_sha1": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "bytes": 35149,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "zkbt/chromatic",
+    "revision": "194d16378331d8f9e82e1dcc19e22130f7fc6ea7",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/zkbt/chromatic/194d16378331d8f9e82e1dcc19e22130f7fc6ea7/LICENSE",
+        "git_blob_sha1": "dd816c71335a9dd0d466941bf6034e9eb7e7bff0",
+        "sha256": "c3313973e6fa5a6fd0185e987a9ccaca9d3fd035f6eedac0ba98d512806f37fc",
+        "bytes": 1076,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "spacetelescope/jwst",
+    "revision": "a53f9bfa9ff713cdc753b0e4bc3184b07ef88ffd",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/spacetelescope/jwst/a53f9bfa9ff713cdc753b0e4bc3184b07ef88ffd/LICENSE",
+        "git_blob_sha1": "fda34e3f82e3171c97aebe2f43fa0cea4398fe4e",
+        "sha256": "cf672e9d810aa8155337d432c9a1e97abb29db0cf0f98f665a9556244529cff7",
+        "bytes": 1463,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "flaport/fdtd",
+    "revision": "1f403a63efffd1915cee8d454b225c02dab06ad1",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/flaport/fdtd/1f403a63efffd1915cee8d454b225c02dab06ad1/LICENSE",
+        "git_blob_sha1": "d036c97cd07dfa7edee9fc206f81cc5d6a341965",
+        "sha256": "bc3ab04ba5464bee43c427b6ed8d62982a9e735e702c7b3d92364fe9243d0191",
+        "bytes": 1086,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "deepcharles/ruptures",
+    "revision": "71c8e1e471d3d913e0f5aa098ef8adc0d64b44a5",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/deepcharles/ruptures/71c8e1e471d3d913e0f5aa098ef8adc0d64b44a5/LICENSE",
+        "git_blob_sha1": "4ec697417a14a873a6d82436ebe4a61d5f51f345",
+        "sha256": "f29c48be39fff974e2d631b2317c194409531cc86e16e05f3968ead0456bc920",
+        "bytes": 1332,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "google/jax",
+    "revision": "6f2256ad17304ab2be667cdfc49302125220b81c",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/google/jax/6f2256ad17304ab2be667cdfc49302125220b81c/LICENSE",
+        "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "robertmartin8/PyPortfolioOpt",
+    "revision": "15a68e0b5450f866a9f8586ccf76648bf5853269",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/robertmartin8/PyPortfolioOpt/15a68e0b5450f866a9f8586ccf76648bf5853269/LICENSE.txt",
+        "git_blob_sha1": "9d1971ba64ddf933ba1572b77c1295e29ea9d225",
+        "sha256": "0e401d63a7b31bde363ca577a2537af1c345fccbf532edc55cb589f568b2a883",
+        "bytes": 1077,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE.txt",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "SeldonIO/alibi",
+    "revision": "c7f2c051cce74f074291efaca1c540024ef38338",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "git_blob_sha1": "9954b4c9df82a81bface03e021d52d05096ed6a8",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "bytes": 11354,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "interpretml/interpret",
+    "revision": "269b212e03ded5bad983f75b62c7923fbf9d77f2",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/interpretml/interpret/269b212e03ded5bad983f75b62c7923fbf9d77f2/LICENSE",
+        "git_blob_sha1": "0acb39fddf2bff8a936f243b99f3a45ed66d76b7",
+        "sha256": "eef953090d9648af300e3b97f51bf7e85a44fdb10fd4590c57171e570f954c6b",
+        "bytes": 1085,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "danylodanylo/math-model-epileptogenesis",
+    "revision": "bb998338a78568b51852541245837ce777706bbf",
+    "files": [],
+    "status": "TREE_UNAVAILABLE",
+    "error": "HTTPError"
+  },
+  {
+    "repository": "RobertRosenbaum/PredictiveCodingVsBackProp",
+    "revision": "8100c1c3e552f29beec8836a25b6925494ebce85",
+    "files": [],
+    "license_path": null,
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "jupyter/notebook",
+    "revision": "a5994d1a6351bdf7e74692238a3bbd43b3661fa1",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/jupyter/notebook/a5994d1a6351bdf7e74692238a3bbd43b3661fa1/LICENSE",
+        "git_blob_sha1": "076177a497fae1482179137af028465c4f6b9c94",
+        "sha256": "5ca74e4d2eeb9330b0d129c25f874d3544a13413bc62ae8d367819100d095072",
+        "bytes": 1588,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "tgandor/urban_oculus",
+    "revision": "069a69ea35fe5072377d9b9cac15d285920d29e8",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/tgandor/urban_oculus/069a69ea35fe5072377d9b9cac15d285920d29e8/LICENSE",
+        "git_blob_sha1": "8a1b1d57a405382ab2764290f7c971fdae1dd9bd",
+        "sha256": "436be33f05c8c6dd5bd2e528994a2be2aa972f635d3b720de0c39766638c7206",
+        "bytes": 1064,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "jupyter/docker-stacks",
+    "revision": "816fcb7354c125d0d1e725575c30d43864fa7009",
+    "files": [
+      {
+        "path": "LICENSE.md",
+        "url": "https://raw.githubusercontent.com/jupyter/docker-stacks/816fcb7354c125d0d1e725575c30d43864fa7009/LICENSE.md",
+        "git_blob_sha1": "247e5e32a38d3cff2d379d2d51d26e2ae5d8b503",
+        "sha256": "9048a4027f1b6acf65c2a397520dfb10c8ab6783d131577a14aa64c546be145f",
+        "bytes": 2887,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE.md",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "ray-project/ray",
+    "revision": "78282f647b3e637e06e82dbac08c5a1660ad7d95",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/ray-project/ray/78282f647b3e637e06e82dbac08c5a1660ad7d95/LICENSE",
+        "git_blob_sha1": "2ba7df1a32b1e068fea0d0d1228028fc2e0d96d0",
+        "sha256": "b9c4c81c1ad6b87dc490856f12094ca5d3161988cfa4c54fcbabda978caa33f6",
+        "bytes": 23844,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "martibosch/pylandstats-notebooks",
+    "revision": "973f259d361c61a89afdf87b36dd1ef3bbcffb33",
+    "files": [],
+    "license_path": null,
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "quantumlib/Cirq",
+    "revision": "cde65be8b05ea1f8fbbf5765637a2c951ec04ea5",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/quantumlib/Cirq/cde65be8b05ea1f8fbbf5765637a2c951ec04ea5/LICENSE",
+        "git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "bytes": 11357,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "quantumlib/OpenFermion",
+    "revision": "de0290e64719bb5eae8dc61003cfacdef16dc862",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/quantumlib/OpenFermion/de0290e64719bb5eae8dc61003cfacdef16dc862/LICENSE",
+        "git_blob_sha1": "8dada3edaf50dbc082c9a125058f25def75e625a",
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "bytes": 11357,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "twosigma/beakerx",
+    "revision": "b9c301e37a8b17827f384ee4af83a1e4b4528b43",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/twosigma/beakerx/b9c301e37a8b17827f384ee4af83a1e4b4528b43/LICENSE",
+        "git_blob_sha1": "e06d2081865a766a8668acc12878f98b27fc9ea0",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+        "bytes": 11325,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "ctn-waterloo/nengo",
+    "revision": "bb8ce8f1646c626415bf2290fa8b6fa47e1a8916",
+    "files": [],
+    "license_path": null,
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "ContinuumIO/Bokeh",
+    "revision": "0da7e85d29e529c2e5278d5021cc75ecbf4b0d3c",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/ContinuumIO/Bokeh/0da7e85d29e529c2e5278d5021cc75ecbf4b0d3c/LICENSE.txt",
+        "git_blob_sha1": "7a186140b1114fe94c9e0db655625c2543dbb998",
+        "sha256": "b730fad80183fadb179ad243f33d90c2c5f0d348e4ee0097bbacecfe7e2d55ba",
+        "bytes": 1494,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE.txt",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "deepmind/deepmind-research",
+    "revision": "cb555c241b20c661a3e46e5d1eb722a0a8b0e8f4",
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/deepmind/deepmind-research/cb555c241b20c661a3e46e5d1eb722a0a8b0e8f4/LICENSE",
+        "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358,
+        "status": "PINNED_VERIFIED"
+      }
+    ]
+  },
+  {
+    "repository": "google-research/google-research",
+    "revision": "c5ea772e4640ded13f58e03d1e0f503fce300e0f",
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/google-research/google-research/c5ea772e4640ded13f58e03d1e0f503fce300e0f/LICENSE",
+        "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "bytes": 11358,
+        "status": "PINNED_VERIFIED"
+      }
+    ]
+  }
+]

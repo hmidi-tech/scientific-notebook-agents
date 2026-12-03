@@ -1,0 +1,322 @@
+[
+  {
+    "repository": "jupyter-widgets/ipywidgets",
+    "revision": "511663a56324cea5324f49a65ebe25e2f1b04d87",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/jupyter-widgets/ipywidgets/511663a56324cea5324f49a65ebe25e2f1b04d87/LICENSE",
+        "git_blob_sha1": "deb2c38c8ecf6a0a88e5ad8cfdd42625dab32d05",
+        "sha256": "e5ac2be30b2bcefe330ee9e5ad7fe5b0d1156fecb3555fcaaa908a8d29f9fded",
+        "bytes": 1513,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "docs/source/examples/Beat Frequencies.ipynb",
+        "url": "https://raw.githubusercontent.com/jupyter-widgets/ipywidgets/511663a56324cea5324f49a65ebe25e2f1b04d87/docs/source/examples/Beat%20Frequencies.ipynb",
+        "git_blob_sha1": "2c501e39710cdb0bcd1e61e4fad1b5a325dd038c",
+        "sha256": "884155882886f25c1844e0368ebdd781d3f98a9f76b12c0f28c5e431f2f524ab",
+        "bytes": 2571,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "docs/source/examples/Exploring Graphs.ipynb",
+        "url": "https://raw.githubusercontent.com/jupyter-widgets/ipywidgets/511663a56324cea5324f49a65ebe25e2f1b04d87/docs/source/examples/Exploring%20Graphs.ipynb",
+        "git_blob_sha1": "fafefb115734f543a920fdf5f64bc84059215828",
+        "sha256": "ec33b997c0aa3ff8c05091d5dbc4e70a98fcd4c92a1e132153cf12f2caa269c4",
+        "bytes": 2753,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "docs/source/examples/Factoring.ipynb",
+        "url": "https://raw.githubusercontent.com/jupyter-widgets/ipywidgets/511663a56324cea5324f49a65ebe25e2f1b04d87/docs/source/examples/Factoring.ipynb",
+        "git_blob_sha1": "6e6c98d4782f3801a4b71b01c24c54ace160c849",
+        "sha256": "34a8a4957cbdb6ddbfe0059fcb0ecf5c1ef000dae2530cb7f748d9dfb5bb160b",
+        "bytes": 2019,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "docs/source/examples/Lorenz Differential Equations.ipynb",
+        "url": "https://raw.githubusercontent.com/jupyter-widgets/ipywidgets/511663a56324cea5324f49a65ebe25e2f1b04d87/docs/source/examples/Lorenz%20Differential%20Equations.ipynb",
+        "git_blob_sha1": "1c16767f78c4ec8a1383a10f5aca7f9ca3c1cae5",
+        "sha256": "f55c9477903204c7d8b6a92cf31c17b742bcf1010897cb0b9aef8a6a40a5102b",
+        "bytes": 7195,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "U-Shift/cyclands",
+    "revision": "9d020cffd8237b68ce6021e0f61e8dacd12d07bb",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/U-Shift/cyclands/9d020cffd8237b68ce6021e0f61e8dacd12d07bb/LICENSE",
+        "git_blob_sha1": "54ef26be7386f48db89f4a4afe9850d8c51f6a47",
+        "sha256": "a9735da379f61393ab58d1c7ffc1091dc321683a6d630bd38a81a57c325e74f1",
+        "bytes": 1068,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "README.md",
+        "url": "https://raw.githubusercontent.com/U-Shift/cyclands/9d020cffd8237b68ce6021e0f61e8dacd12d07bb/README.md",
+        "git_blob_sha1": "b12b59b0477204016855bec7b99246944beb3ee5",
+        "sha256": "5c6d1ea3dc3149c46dc301c51c6afa5e098f4226483257db1bb90de7ceaa0762",
+        "bytes": 1419,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "dataset_curation/datasetcsv_2_datasetgeojson.ipynb",
+        "url": "https://raw.githubusercontent.com/U-Shift/cyclands/9d020cffd8237b68ce6021e0f61e8dacd12d07bb/dataset_curation/datasetcsv_2_datasetgeojson.ipynb",
+        "git_blob_sha1": "e4e044a5d2429ab7820d43bc1469efff34b17fd3",
+        "sha256": "6ae76841dcf4152136fa62f509209db7072bb1b5a648648616e4ef327b77adfb",
+        "bytes": 4937,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "dataset_curation/datasets_summary.ipynb",
+        "url": "https://raw.githubusercontent.com/U-Shift/cyclands/9d020cffd8237b68ce6021e0f61e8dacd12d07bb/dataset_curation/datasets_summary.ipynb",
+        "git_blob_sha1": "83de52ef3ab9fd24f9a20ce646c4940bd331b207",
+        "sha256": "e4b893cc26986e814d3addabd395f50f1d6a801f0201da6d81fc5395919d3cc2",
+        "bytes": 4960,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "lukassnoek/NI-edu",
+    "revision": "4092401fb1b43a2c40a4798e2528049affb6649e",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/LICENSE",
+        "git_blob_sha1": "d5676efffd4a20d56fcdb31577eb87de80c94174",
+        "sha256": "5358c54e5e737a54a9ba801c0639319c528d22ebd29235a4731db90055c782c0",
+        "bytes": 1068,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "NI-edu/fMRI-introduction/week_2/glm_part1_estimation.ipynb",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/NI-edu/fMRI-introduction/week_2/glm_part1_estimation.ipynb",
+        "git_blob_sha1": "6397db246fb68030674e3c101397a1e88238e8d0",
+        "sha256": "d52e12753498f381c06b9bccc8886cf9fd81d8c21b1fb9ff56ef279b0be60fe6",
+        "bytes": 131735,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "NI-edu/fMRI-introduction/week_3/data_contrast_example.npz",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/NI-edu/fMRI-introduction/week_3/data_contrast_example.npz",
+        "git_blob_sha1": "28165e24a60f7ab8443a6c112624209bf2a74b30",
+        "sha256": "b4206e07cfbd5eb5f91def31448dc76940df99d0a1ff9d6f0007cc76bbfada85",
+        "bytes": 6850,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "NI-edu/fMRI-introduction/week_3/design_of_experiments.ipynb",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/NI-edu/fMRI-introduction/week_3/design_of_experiments.ipynb",
+        "git_blob_sha1": "397be6cd96a60e830b9170c31aa591b827979dcb",
+        "sha256": "a20d05d25c37470f84c06319624ca3479f2fe79a4b64de49b3253c02fffb2f77",
+        "bytes": 96423,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "NI-edu/fMRI-introduction/week_3/glm_part2_inference.ipynb",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/NI-edu/fMRI-introduction/week_3/glm_part2_inference.ipynb",
+        "git_blob_sha1": "8b3d0be3dcad2f9b766944e35dc5bbe4c3cad27a",
+        "sha256": "a90808c05e4d2bc7b0215005cc9db109846f89d66a4c6dac137c327d15b65463",
+        "bytes": 50994,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "NI-edu/fMRI-introduction/week_3/weight_height_data.npz",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/NI-edu/fMRI-introduction/week_3/weight_height_data.npz",
+        "git_blob_sha1": "1669d258f2f1ef7a37cb6c96eae212a7e1445060",
+        "sha256": "c9a6b5f4d71439a5195aa4e9cffe15cdc8aa160d7ed199c5efaf8526a6a94f41",
+        "bytes": 1954,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "NI-edu/fMRI-pattern-analysis/week_1/design_and_pattern_estimation.ipynb",
+        "url": "https://raw.githubusercontent.com/lukassnoek/NI-edu/4092401fb1b43a2c40a4798e2528049affb6649e/NI-edu/fMRI-pattern-analysis/week_1/design_and_pattern_estimation.ipynb",
+        "git_blob_sha1": "b95c356ea651be1abcb1420ab39a3db629add513",
+        "sha256": "64e5d91080c0268862656372fd07a623f842cb13d337c9e0f2cd44e2509c4f76",
+        "bytes": 109476,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "udacity/deep-learning",
+    "revision": "6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/LICENSE",
+        "git_blob_sha1": "1862e57475ebf4975a48badc737d0327b027f26c",
+        "sha256": "3c31eed8d5551104749e64717d8e5f7da43d954e6a9d01ec49af9e202b4b5d15",
+        "bytes": 1057,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "gradient-descent/GradientDescentSolutions.ipynb",
+        "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/gradient-descent/GradientDescentSolutions.ipynb",
+        "git_blob_sha1": "b1c2760e81a434fdc340315876af3dac926cee52",
+        "sha256": "76d90a8e74889ffca3573aff03bc2d88acd7e087ae667104b770cf60422a70c5",
+        "bytes": 1312,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "linear-regression/RegressionSolutions.ipynb",
+        "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/linear-regression/RegressionSolutions.ipynb",
+        "git_blob_sha1": "07935412b328e9c212b12c1c13d395e81f543141",
+        "sha256": "bf8bb3c3cd848f72daa78cff9216c166ba3ae3bb50c8b8d065672e2c02c6adc8",
+        "bytes": 2004,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "pastas/pastas",
+    "revision": "730251140dab2392b88dc15050f6c2ed006bf4b9",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/LICENSE",
+        "git_blob_sha1": "7fb413f5b68b990b962c1a3de04dec8ff42907de",
+        "sha256": "3ab31ee0c3eddc21f8c2838b9d50225e611460e66efc4e0767aed937b7a4ffe3",
+        "bytes": 1120,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "doc/examples/19_signatures.ipynb",
+        "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/doc/examples/19_signatures.ipynb",
+        "git_blob_sha1": "e3b30be14e317fb567bcc0520444e391458126e1",
+        "sha256": "0b7dcacc23dc328a581e6b8f52ac3d1b9f2a3bcd1337da559f42e55673427785",
+        "bytes": 8059,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "doc/userguide/response_functions.ipynb",
+        "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/doc/userguide/response_functions.ipynb",
+        "git_blob_sha1": "44e1ff50cce3d3c354470a52d20b4e5a09a43a7b",
+        "sha256": "99d7b0ded2aa1a68b5780ea8e2791b3d6f7b5a298f31f3f3ffd7e4d6de0f05e9",
+        "bytes": 8501,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "pastas/rfunc.py",
+        "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/pastas/rfunc.py",
+        "git_blob_sha1": "dd21c45e244d674489eb2e8ee0e7147de12a5dde",
+        "sha256": "8558587e6c0b32a66cf92b8260e88d3d7f799cc9bce6b9b82002a3d44ced5b51",
+        "bytes": 57874,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "pastas/stats/signatures.py",
+        "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/pastas/stats/signatures.py",
+        "git_blob_sha1": "b391fb8c533e69f072504d453a0871c8b6ac34bc",
+        "sha256": "b552e76ea1ab2703d78acbc3323f77683117ab54647506410987b58d799739ed",
+        "bytes": 32469,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "pythoninchemistry/sim_and_scat",
+    "revision": "103bf61297d58378eaa23496163ececb89e019f4",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/LICENSE",
+        "git_blob_sha1": "dab6ba48f3dcb26eae65920afb84113b1ebb141f",
+        "sha256": "6bbda9d2e8e339e9ef31556f437fbc95ef2d1ed3679618f63f0142f95c9b3705",
+        "bytes": 1071,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "content/calculating_scattering/debye_equation.ipynb",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/content/calculating_scattering/debye_equation.ipynb",
+        "git_blob_sha1": "711f0f0c4f218058392313d0baa30072f21fc181",
+        "sha256": "048cf5b9e1c2984662a807852ec6c1c7c8a276cefb319cbc3105ec8c4bfc4b0a",
+        "bytes": 5763,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "content/calculating_scattering/scaling.ipynb",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/content/calculating_scattering/scaling.ipynb",
+        "git_blob_sha1": "aeec7f0999d610bebcb99999c14827ae4721287a",
+        "sha256": "5afe513fe76517f64fc508384df9b7e7fda8bf1ce1a0411e43004a1d256badf2",
+        "bytes": 5912,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "content/calculating_scattering/temp.ipynb",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/content/calculating_scattering/temp.ipynb",
+        "git_blob_sha1": "3c9a642fcf010f41d876a7a8c9d0698ec9733cd7",
+        "sha256": "3ee91093c45d4579a816edf2a808a46e83562ff80b0003fafada421c0bf3201d",
+        "bytes": 4768,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "run_local/20_debye_equation.ipynb",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/run_local/20_debye_equation.ipynb",
+        "git_blob_sha1": "8f0601c9caf1fe362eb0eb01a386ecc6c66250a5",
+        "sha256": "e09b4d0285402a274f87fe63edec480c5478a722190d4a961f3beb6319351e85",
+        "bytes": 54,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "run_local/21_temp.ipynb",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/run_local/21_temp.ipynb",
+        "git_blob_sha1": "77469e1d95ea56d9e53ca90e1186e18283cfdd94",
+        "sha256": "452562a548e6b4b821e1c673da79b735b70a1e15f8d542aed939aefbb34f67a1",
+        "bytes": 44,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "run_local/22_scaling.ipynb",
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/run_local/22_scaling.ipynb",
+        "git_blob_sha1": "fea28b8f4b1c2574c92d1b7050b590029b5d512c",
+        "sha256": "0f022014c2b045b3cb887f3e4283e3f070023e7305b538f3a906521df7e29c44",
+        "bytes": 47,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "neyrinck/sectional-tess",
+    "revision": "dea54e8ad837a749adc7f2d82e85926ffb0b8880",
+    "files": [
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/neyrinck/sectional-tess/dea54e8ad837a749adc7f2d82e85926ffb0b8880/LICENSE",
+        "git_blob_sha1": "733c072369ca77331f392c40da7404c85c36542c",
+        "sha256": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+        "bytes": 35142,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "sec_voronoi_spiderweb.ipynb",
+        "url": "https://raw.githubusercontent.com/neyrinck/sectional-tess/dea54e8ad837a749adc7f2d82e85926ffb0b8880/sec_voronoi_spiderweb.ipynb",
+        "git_blob_sha1": "90266baff970dffebdbda1b6c5a107c6eaeb5426",
+        "sha256": "707c5f14a970b5877d7b5fbaabceb0791a15c157e9c71d829d6908b3041d4c70",
+        "bytes": 16437,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE",
+    "status": "REVIEWED_TREE"
+  }
+]

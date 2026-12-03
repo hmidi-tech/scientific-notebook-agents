@@ -1,0 +1,6 @@
+seaborn==0.13.2
+plotly==6.1.2
+hvplot==0.11.3
+bokeh-sampledata==2025.0
+jupyter-bokeh==4.0.5
+xarray==2024.11.0

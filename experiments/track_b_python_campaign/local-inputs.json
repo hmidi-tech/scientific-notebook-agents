@@ -1,0 +1,95 @@
+{
+  "penguins": {
+    "path": "penguins.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "git_blob_sha1": "51fd0fe50c4e01e6f42e54063925571c004ef25a",
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "bytes": 13478,
+    "license_basis": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "use": "LOCAL_EXECUTION"
+  },
+  "iris": {
+    "path": "iris.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/iris.csv",
+    "git_blob_sha1": "20bd6ee57729baea0cc8b05397cc34eb4af8b452",
+    "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+    "bytes": 3858,
+    "license_basis": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/53/iris",
+    "use": "LOCAL_EXECUTION"
+  },
+  "mpg": {
+    "path": "mpg.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+    "git_blob_sha1": "4013b0f0d4ac5bfb40381819ad76f926962192f1",
+    "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+    "bytes": 21222,
+    "license_basis": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "use": "LOCAL_EXECUTION"
+  },
+  "tips": {
+    "path": "tips.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/tips.csv",
+    "git_blob_sha1": "1280a10886c1f858b29c1be1740619cdef3d6be1",
+    "sha256": "e54cc4d2ce1bff65d32ca60b3e4b802e06bde1d7e7caf6f796f6bf7370e863b0",
+    "bytes": 9729,
+    "license_basis": "MIT terms for the reshape2 distribution",
+    "terms_url": "https://cran.r-project.org/web/packages/reshape2/",
+    "use": "LOCAL_EXECUTION"
+  },
+  "diamonds": {
+    "path": "diamonds.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/diamonds.csv",
+    "git_blob_sha1": "92259b40dbeea3165759a8f2cb576896612828ac",
+    "sha256": "9574730b03aba241d899c4a97511c5061b19358fab89510774fb6c24168345c4",
+    "bytes": 2772143,
+    "license_basis": "MIT terms for the ggplot2 distribution",
+    "terms_url": "https://cran.r-project.org/web/packages/ggplot2/index.html",
+    "use": "LOCAL_EXECUTION"
+  },
+  "planets": {
+    "path": "planets.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/planets.csv",
+    "git_blob_sha1": "337318354770d42471fd5ee21acd3deb40956f7c",
+    "sha256": "a6d10044887e17396974525a366f5fa2e4b34df70f491e64eb9943de0e3d3825",
+    "bytes": 36263,
+    "license_basis": "NASA Exoplanet Archive attribution and source references",
+    "terms_url": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html",
+    "use": "LOCAL_EXECUTION"
+  },
+  "flights": {
+    "path": "flights.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/flights.csv",
+    "git_blob_sha1": "831265b40b19695dd9bd4f7c5bf4baa43c7b54b1",
+    "sha256": "237d834127d9c6355630d8f443a7a2377b5925923010009b59809ba0b67f4fac",
+    "bytes": 2350,
+    "license_basis": "GPL-2 or GPL-3 terms for the R datasets distribution; derivative snapshot for local analysis",
+    "terms_url": "https://www.r-project.org/Licenses/",
+    "source_url": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html",
+    "use": "LOCAL_EXECUTION"
+  },
+  "anscombe": {
+    "path": "anscombe.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/anscombe.csv",
+    "git_blob_sha1": "62792b68fa5eed40eb75fe00e8daeaaf700f4f82",
+    "sha256": "a0c1f636aa0347101de76271e7efe4c86a22ef28cda62886eaff23a1bf1924b1",
+    "bytes": 556,
+    "license_basis": "GPL-2 or GPL-3 terms for the R datasets distribution; derivative snapshot for local analysis",
+    "terms_url": "https://www.r-project.org/Licenses/",
+    "source_url": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/anscombe.html",
+    "use": "LOCAL_EXECUTION"
+  },
+  "geyser": {
+    "path": "geyser.csv",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/geyser.csv",
+    "git_blob_sha1": "bc7cafc5cf0200b0c92eae896534770fa25bb9f1",
+    "sha256": "ce8f6bd15967c9a3dee345aaf268f6b92623abb1e1d313e04d79b720aa6b8bd6",
+    "bytes": 4199,
+    "license_basis": "GPL-2 or GPL-3 terms for the R datasets distribution; derivative snapshot for local analysis",
+    "terms_url": "https://www.r-project.org/Licenses/",
+    "source_url": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html",
+    "use": "LOCAL_EXECUTION"
+  }
+}
