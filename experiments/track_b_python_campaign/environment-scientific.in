@@ -1,0 +1,10 @@
+pastas==1.8.1
+interpret-core==0.6.10
+fdtd==0.3.5
+ruptures==1.1.10
+altair==5.5.0
+vega-datasets==0.9.0
+bqplot==0.12.45
+numba==0.61.2
+llvmlite==0.44.0
+traittypes==0.2.1

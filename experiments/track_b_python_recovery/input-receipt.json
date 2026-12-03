@@ -1,0 +1,19 @@
+{
+  "U-Shift/cyclands": [],
+  "pastas/pastas": [
+    {
+      "path": "doc/examples/data_notebook_20/head_threshold.csv",
+      "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/doc/examples/data_notebook_20/head_threshold.csv",
+      "git_blob_sha1": "11c6c3acd9e5eaab0da49f43a991baaab01164a5",
+      "sha256": "b3bd4f034734589a480db0b4a180157376f1a9e36759e390ce07b05d896a19fe",
+      "bytes": 71872
+    },
+    {
+      "path": "doc/examples/data_wagna/head_wagna.csv",
+      "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/doc/examples/data_wagna/head_wagna.csv",
+      "git_blob_sha1": "b0e2200fba953888aaa9c6d56dbdc9ca51b8cd3c",
+      "sha256": "7cd96b3c164ad7e4245007f181e94acfa7ec35e373c65b7034049ff9dedbffd3",
+      "bytes": 274617
+    }
+  ]
+}

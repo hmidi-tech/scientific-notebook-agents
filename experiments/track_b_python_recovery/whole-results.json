@@ -1,0 +1,805 @@
+{
+  "image": "sha256:1d6ee8820b5c473da505b7d376347b6e2e03654a234a99adb4ab217bf83e7d86",
+  "cases": [
+    {
+      "id": 4417,
+      "cohort": "missing_cell_numbers",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "f55c9477903204c7d8b6a92cf31c17b742bcf1010897cb0b9aef8a6a40a5102b",
+      "selected_code_cells": 12,
+      "omitted_install_cells": [
+        4
+      ],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            5,
+            6,
+            7,
+            10,
+            12,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.069
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            5,
+            6,
+            7,
+            10,
+            12,
+            14,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.671
+        }
+      ]
+    },
+    {
+      "id": 4425,
+      "cohort": "missing_cell_numbers",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "34a8a4957cbdb6ddbfe0059fcb0ecf5c1ef000dae2530cb7f748d9dfb5bb160b",
+      "selected_code_cells": 6,
+      "omitted_install_cells": [
+        2
+      ],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.736
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.399
+        }
+      ]
+    },
+    {
+      "id": 4432,
+      "cohort": "missing_cell_numbers",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "884155882886f25c1844e0368ebdd781d3f98a9f76b12c0f28c5e431f2f524ab",
+      "selected_code_cells": 6,
+      "omitted_install_cells": [
+        2
+      ],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.886
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.477
+        }
+      ]
+    },
+    {
+      "id": 4435,
+      "cohort": "missing_cell_numbers",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "ec33b997c0aa3ff8c05091d5dbc4e70a98fcd4c92a1e132153cf12f2caa269c4",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [
+        2
+      ],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.448
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.479
+        }
+      ]
+    },
+    {
+      "id": 16332,
+      "cohort": "missing_cell_numbers",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "76d90a8e74889ffca3573aff03bc2d88acd7e087ae667104b770cf60422a70c5",
+      "selected_code_cells": 1,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.013
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1
+          ],
+          "errors": [],
+          "elapsed_seconds": 1.038
+        }
+      ]
+    },
+    {
+      "id": 20303,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "d6ef3bcbd6bf7075a06fba3aa5877f13f5cc9587b1713d8cc1db015fb212ef3d",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.218
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.413
+        }
+      ]
+    },
+    {
+      "id": 20313,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "d4cda6c2a86a77d0b16cda02dbfb0aa69d681a3b595a41ad62df003ee29a8800",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.291
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.265
+        }
+      ]
+    },
+    {
+      "id": 20317,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "0ae3e3aff7b4d7672f9df2ef2384cd4803017c6e3f6d04c26b43873cf9ebb852",
+      "selected_code_cells": 6,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.437
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.293
+        }
+      ]
+    },
+    {
+      "id": 20319,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "8e5ba0ab62cb2b443aba837928e6f20ea0ef9308200f3826191d0b98e01aa28a",
+      "selected_code_cells": 6,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.688
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.603
+        }
+      ]
+    },
+    {
+      "id": 20321,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "1fd4457dd9cdd8dc8a36d8e0850e04751ef6a2db3026489c5a3887940cf1d839",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.373
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.262
+        }
+      ]
+    },
+    {
+      "id": 20322,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "227f201ccb588d9fd9f96d9ae2d2ad7d3f66eb4c894134911a54c2d745f9c4ee",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 3.606
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 3.372
+        }
+      ]
+    },
+    {
+      "id": 20324,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "a85529a10a495e0445354e379933fba0bb315aa21e81eb0521a20945b3d7794f",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.419
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.544
+        }
+      ]
+    },
+    {
+      "id": 20325,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "ac4636b4d4cdbccb95d61e02d9e5c622435a446aeae78a28b8859db26aacc937",
+      "selected_code_cells": 6,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.386
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.454
+        }
+      ]
+    },
+    {
+      "id": 20329,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "900c898ddd787f1552790fd7ad697f17659d53d6a759e065b620b79f2cb40a5c",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            7,
+            10,
+            13
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.748
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            7,
+            10,
+            13
+          ],
+          "errors": [],
+          "elapsed_seconds": 3.028
+        }
+      ]
+    },
+    {
+      "id": 20333,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "ea3a10a79c438f9205d44dd99e0d134d4311347451427ac476bbd4cddf6fcb93",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            6
+          ],
+          "errors": [],
+          "elapsed_seconds": 3.042
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            6
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.819
+        }
+      ]
+    },
+    {
+      "id": 20339,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "ee81084f4c494f0825e29f4d39a8011e098c4194f71c9fc76c80fd9fc1f51678",
+      "selected_code_cells": 6,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 3.568
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.689
+        }
+      ]
+    },
+    {
+      "id": 20344,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "7517b2482fed8de4d46ebf18cbcc17488ffa6b807964cc4e1b0ab0b0fe3a0d89",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.301
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.455
+        }
+      ]
+    },
+    {
+      "id": 20345,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "885f1dd5313953ee762a46821306cdb432097df39d2a8c0693a40012e7b50741",
+      "selected_code_cells": 5,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.972
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.983
+        }
+      ]
+    },
+    {
+      "id": 20348,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "368112e8065f0f69173ff5521af163cad644ec07fbbfd3272375014a77e4b537",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            7
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.257
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            7
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.362
+        }
+      ]
+    },
+    {
+      "id": 20440,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "33ed4e41bf804e4902db4afd8fea008bb57e734b6c2fb26431d49bd09429cb3b",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.255
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.102
+        }
+      ]
+    },
+    {
+      "id": 20454,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "296a80f57783965c4a69d5289fe728d9a770adb1b7446fa09bc501c5fed8a0de",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            6
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.884
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            4,
+            6
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.722
+        }
+      ]
+    },
+    {
+      "id": 20462,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "c5de4eae22bbde4a5ce138dad3950f603c16003fc7d89a754a82f654ad6d95c2",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "input_path_replacement": true,
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            0,
+            2,
+            4
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.714
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            0,
+            2,
+            4
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.163
+        }
+      ]
+    },
+    {
+      "id": 20464,
+      "cohort": "version_filter",
+      "evidence_type": "LOCAL_EXECUTION",
+      "status": "PASSED_HEADLESS_TWICE",
+      "notebook_sha256": "f722676e254c6c983eef1719deef5f56223cdc27984c194b1452f49951a60646",
+      "selected_code_cells": 3,
+      "omitted_install_cells": [],
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.434
+        },
+        {
+          "status": "EXECUTED",
+          "executed_cells": [
+            1,
+            3,
+            5
+          ],
+          "errors": [],
+          "elapsed_seconds": 2.289
+        }
+      ]
+    }
+  ]
+}

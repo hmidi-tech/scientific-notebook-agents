@@ -1,0 +1,100 @@
+{
+  "U-Shift/cyclands": [
+    {
+      "path": "zipped_data/barcelona/cycling_safety_barcelona_license.txt",
+      "archive_member": "barcelona/cycling_safety_barcelona_license.txt",
+      "url": "https://zenodo.org/records/5603036/files/barcelona.zip",
+      "archive_md5": "347fb3be8d25c3ca70bc45da534390f0",
+      "sha256": "8fdb0ccb285a934b8c848f79a65769fb3035b5859076acc856343d3105651da7",
+      "bytes": 677
+    },
+    {
+      "path": "zipped_data/barcelona/cycling_safety_barcelona.geojson",
+      "archive_member": "barcelona/cycling_safety_barcelona.geojson",
+      "url": "https://zenodo.org/records/5603036/files/barcelona.zip",
+      "archive_md5": "347fb3be8d25c3ca70bc45da534390f0",
+      "sha256": "e2779d751af21bf625f20b669221a6faa43a600949706f7649a854b8eddfc884",
+      "bytes": 6016597
+    },
+    {
+      "path": "zipped_data/barcelona/cycling_safety_barcelona_summary.csv",
+      "archive_member": "barcelona/cycling_safety_barcelona_summary.csv",
+      "url": "https://zenodo.org/records/5603036/files/barcelona.zip",
+      "archive_md5": "347fb3be8d25c3ca70bc45da534390f0",
+      "sha256": "40d61eabd95c57c2e11527b2ccd9be12e19c1c473825397331acb96b5af0cc26",
+      "bytes": 4586
+    },
+    {
+      "path": "zipped_data/barcelona/cycling_safety_barcelona.csv",
+      "archive_member": "barcelona/cycling_safety_barcelona.csv",
+      "url": "https://zenodo.org/records/5603036/files/barcelona.zip",
+      "archive_md5": "347fb3be8d25c3ca70bc45da534390f0",
+      "sha256": "4b12ce74278216fad4179eb43aa112c40f808401d4e921d1cc63c13eb34abe81",
+      "bytes": 1921032
+    },
+    {
+      "path": "zipped_data/helsinki/cycling_safety_helsinki_license.txt",
+      "archive_member": "helsinki/cycling_safety_helsinki_license.txt",
+      "url": "https://zenodo.org/records/5603036/files/helsinki.zip",
+      "archive_md5": "b6572f5616ceb5a9c6ca2703a8bb6fa3",
+      "sha256": "fb986a7159b98b9b6880301ce59174e2b69c523b30923c6f8841f968cb25c277",
+      "bytes": 694
+    },
+    {
+      "path": "zipped_data/helsinki/cycling_safety_helsinki.geojson",
+      "archive_member": "helsinki/cycling_safety_helsinki.geojson",
+      "url": "https://zenodo.org/records/5603036/files/helsinki.zip",
+      "archive_md5": "b6572f5616ceb5a9c6ca2703a8bb6fa3",
+      "sha256": "7f440d64b704b84472ceb41358f6228f80fb7bb4964b69a6d61dfbfc2580f5de",
+      "bytes": 1467360
+    },
+    {
+      "path": "zipped_data/helsinki/cycling_safety_helsinki_summary.csv",
+      "archive_member": "helsinki/cycling_safety_helsinki_summary.csv",
+      "url": "https://zenodo.org/records/5603036/files/helsinki.zip",
+      "archive_md5": "b6572f5616ceb5a9c6ca2703a8bb6fa3",
+      "sha256": "e6c3c8ed6e95f25dc9a9e3ebbe132307cbdff5b36e5902889ea2dbf01d7c8a69",
+      "bytes": 2519
+    },
+    {
+      "path": "zipped_data/helsinki/cycling_safety_helsinki.csv",
+      "archive_member": "helsinki/cycling_safety_helsinki.csv",
+      "url": "https://zenodo.org/records/5603036/files/helsinki.zip",
+      "archive_md5": "b6572f5616ceb5a9c6ca2703a8bb6fa3",
+      "sha256": "8b49cd4b3b92a167d085888985213dd0246bf7c8f6dc398652a8aaf585e6c81b",
+      "bytes": 562519
+    },
+    {
+      "path": "zipped_data/nantes/cycling_safety_nantes_license.txt",
+      "archive_member": "nantes/cycling_safety_nantes_license.txt",
+      "url": "https://zenodo.org/records/5603036/files/nantes.zip",
+      "archive_md5": "3bf2fdcef6c3a613a9faedfdffefe43f",
+      "sha256": "c80fcd434fb227309caef7d9d231bc963ed0bcc94254c7f7c7b59f9e85fa8020",
+      "bytes": 983
+    },
+    {
+      "path": "zipped_data/nantes/cycling_safety_nantes.geojson",
+      "archive_member": "nantes/cycling_safety_nantes.geojson",
+      "url": "https://zenodo.org/records/5603036/files/nantes.zip",
+      "archive_md5": "3bf2fdcef6c3a613a9faedfdffefe43f",
+      "sha256": "e6655dc2e768f3ad31136686b5a0ab30399c0c05ed80b115fe559fa89f933fea",
+      "bytes": 3097586
+    },
+    {
+      "path": "zipped_data/nantes/cycling_safety_nantes_summary.csv",
+      "archive_member": "nantes/cycling_safety_nantes_summary.csv",
+      "url": "https://zenodo.org/records/5603036/files/nantes.zip",
+      "archive_md5": "3bf2fdcef6c3a613a9faedfdffefe43f",
+      "sha256": "978f909647346937cf440eb30cbd3b30941362f3f0b6bf37de913e5e0b17c300",
+      "bytes": 7011
+    },
+    {
+      "path": "zipped_data/nantes/cycling_safety_nantes.csv",
+      "archive_member": "nantes/cycling_safety_nantes.csv",
+      "url": "https://zenodo.org/records/5603036/files/nantes.zip",
+      "archive_md5": "3bf2fdcef6c3a613a9faedfdffefe43f",
+      "sha256": "242111241e57e1f486c9b1aa279c0023e730d50baa39d93c9987aadff82284bb",
+      "bytes": 643390
+    }
+  ]
+}

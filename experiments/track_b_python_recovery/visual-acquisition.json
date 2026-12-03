@@ -1,0 +1,186 @@
+[
+  {
+    "repository": "holoviz/panel",
+    "revision": "2b347bb9743770f5679909c171769c858b32ba25",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/holoviz/panel/2b347bb9743770f5679909c171769c858b32ba25/LICENSE.txt",
+        "git_blob_sha1": "81cd5d5dba35d07427cc73ffb9a0ba882cdee731",
+        "sha256": "26a6e1ee7a1824aa406340945dfe5478c36d7b0e6f2e52c79916c1ac8a3a5eb1",
+        "bytes": 1515,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/gallery/simple/temperature_distribution.ipynb",
+        "url": "https://raw.githubusercontent.com/holoviz/panel/2b347bb9743770f5679909c171769c858b32ba25/examples/gallery/simple/temperature_distribution.ipynb",
+        "git_blob_sha1": "927629a77616a608d610a5127a7ba13ba70ac56f",
+        "sha256": "e804ffdb3bf3aae83a2bf49f7bbae890073fc21e35cc67cfec49ad8a68de2d0c",
+        "bytes": 3522,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE.txt",
+    "status": "REVIEWED_TREE"
+  },
+  {
+    "repository": "pyviz/holoviews",
+    "revision": "8b6296641bfe1bbbc5a951368e0e4b6a046bd31a",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/LICENSE.txt",
+        "git_blob_sha1": "1d0e65021c96de2de65d8bac5c5a84e0446f1d14",
+        "sha256": "968d4de496a1aca97ea98d877002c32411d59802dec999632c0de1a91a92dd9c",
+        "bytes": 1504,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/gallery/demos/bokeh/dragon_curve.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/gallery/demos/bokeh/dragon_curve.ipynb",
+        "git_blob_sha1": "2f8732c2120f0965082389c7f1d28f19480e2eaf",
+        "sha256": "296a80f57783965c4a69d5289fe728d9a770adb1b7446fa09bc501c5fed8a0de",
+        "bytes": 4022,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/gallery/demos/bokeh/energy_sankey.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/gallery/demos/bokeh/energy_sankey.ipynb",
+        "git_blob_sha1": "2a133093e52cfe6d5b1e6e84a23d451d085d00bd",
+        "sha256": "c5de4eae22bbde4a5ce138dad3950f603c16003fc7d89a754a82f654ad6d95c2",
+        "bytes": 1028,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/gallery/demos/bokeh/histogram_example.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/gallery/demos/bokeh/histogram_example.ipynb",
+        "git_blob_sha1": "ac25be03039149ebf627f2a5a0cd0ebf4af3a762",
+        "sha256": "f722676e254c6c983eef1719deef5f56223cdc27984c194b1452f49951a60646",
+        "bytes": 4180,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/gallery/demos/bokeh/step_chart.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/gallery/demos/bokeh/step_chart.ipynb",
+        "git_blob_sha1": "d901f7f34d92910641bdac75ecc9dc92510362b7",
+        "sha256": "33ed4e41bf804e4902db4afd8fea008bb57e734b6c2fb26431d49bd09429cb3b",
+        "bytes": 1969,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Bivariate.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Bivariate.ipynb",
+        "git_blob_sha1": "259a1cdbaaffe1c68714f0cc3bc5c385b082766c",
+        "sha256": "885f1dd5313953ee762a46821306cdb432097df39d2a8c0693a40012e7b50741",
+        "bytes": 4039,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/BoxWhisker.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/BoxWhisker.ipynb",
+        "git_blob_sha1": "a6b6ed25a2ec4e0ca1766e7746e7adf2879291e1",
+        "sha256": "ea3a10a79c438f9205d44dd99e0d134d4311347451427ac476bbd4cddf6fcb93",
+        "bytes": 3106,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Contours.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Contours.ipynb",
+        "git_blob_sha1": "b58d7c0bbe3084a074ef2534ce9de71500e5c659",
+        "sha256": "d6ef3bcbd6bf7075a06fba3aa5877f13f5cc9587b1713d8cc1db015fb212ef3d",
+        "bytes": 3265,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Curve.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Curve.ipynb",
+        "git_blob_sha1": "58a02a8cfbfb6e95471e90b65c5311166c7d3e8e",
+        "sha256": "368112e8065f0f69173ff5521af163cad644ec07fbbfd3272375014a77e4b537",
+        "bytes": 2897,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Distribution.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Distribution.ipynb",
+        "git_blob_sha1": "06d42c222c7f6db3f45ee70e554233a60fa30cea",
+        "sha256": "a85529a10a495e0445354e379933fba0bb315aa21e81eb0521a20945b3d7794f",
+        "bytes": 4454,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/ErrorBars.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/ErrorBars.ipynb",
+        "git_blob_sha1": "e12619684ca974725228b0c94c6485ee56580c07",
+        "sha256": "900c898ddd787f1552790fd7ad697f17659d53d6a759e065b620b79f2cb40a5c",
+        "bytes": 4704,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/HeatMap.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/HeatMap.ipynb",
+        "git_blob_sha1": "89e3059a8ae34bfa11dd694f20cc7aaad98c9485",
+        "sha256": "d4cda6c2a86a77d0b16cda02dbfb0aa69d681a3b595a41ad62df003ee29a8800",
+        "bytes": 4242,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/HexTiles.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/HexTiles.ipynb",
+        "git_blob_sha1": "749db1569c5c8616637ff2df947d2c6cc9ed46d0",
+        "sha256": "227f201ccb588d9fd9f96d9ae2d2ad7d3f66eb4c894134911a54c2d745f9c4ee",
+        "bytes": 4359,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Histogram.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Histogram.ipynb",
+        "git_blob_sha1": "4bc3dc61e0eafc37143050afc7343da9a968847d",
+        "sha256": "ee81084f4c494f0825e29f4d39a8011e098c4194f71c9fc76c80fd9fc1f51678",
+        "bytes": 4501,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Image.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Image.ipynb",
+        "git_blob_sha1": "b9127c279a594e1a5d463259e95ae28747066389",
+        "sha256": "0ae3e3aff7b4d7672f9df2ef2384cd4803017c6e3f6d04c26b43873cf9ebb852",
+        "bytes": 5702,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/RadialHeatMap.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/RadialHeatMap.ipynb",
+        "git_blob_sha1": "4f5ef04ed7241ebcdf4078fd13e653a082e857c7",
+        "sha256": "1fd4457dd9cdd8dc8a36d8e0850e04751ef6a2db3026489c5a3887940cf1d839",
+        "bytes": 4005,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Sankey.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Sankey.ipynb",
+        "git_blob_sha1": "fa5662bec86eeee8eb8edf6e1f307eb29d131d28",
+        "sha256": "7517b2482fed8de4d46ebf18cbcc17488ffa6b807964cc4e1b0ab0b0fe3a0d89",
+        "bytes": 3632,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/Spikes.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/Spikes.ipynb",
+        "git_blob_sha1": "3f863149e811b6151289834ba76a1c3725dff06b",
+        "sha256": "ac4636b4d4cdbccb95d61e02d9e5c622435a446aeae78a28b8859db26aacc937",
+        "bytes": 4519,
+        "status": "PINNED_VERIFIED"
+      },
+      {
+        "path": "examples/reference/elements/bokeh/VectorField.ipynb",
+        "url": "https://raw.githubusercontent.com/pyviz/holoviews/8b6296641bfe1bbbc5a951368e0e4b6a046bd31a/examples/reference/elements/bokeh/VectorField.ipynb",
+        "git_blob_sha1": "8d1177fc55f2290c72a74be2255ceec3ca0c288f",
+        "sha256": "8e5ba0ab62cb2b443aba837928e6f20ea0ef9308200f3826191d0b98e01aa28a",
+        "bytes": 5274,
+        "status": "PINNED_VERIFIED"
+      }
+    ],
+    "license_path": "LICENSE.txt",
+    "status": "REVIEWED_TREE"
+  }
+]

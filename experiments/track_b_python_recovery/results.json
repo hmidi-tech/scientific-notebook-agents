@@ -1,0 +1,1033 @@
+{
+  "image": "sha256:3e48e14f88d0f2a3c227efeae1b716c9ce4ba2ea6e587397762b9ea1b368c3b3",
+  "cases": [
+    {
+      "id": 986,
+      "cohort": "version_filter",
+      "status": "SEPARATE_PLOTTING_PACKAGE_AND_DATA_REQUIRED"
+    },
+    {
+      "id": 4417,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "lorenz-trajectory",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "f55c9477903204c7d8b6a92cf31c17b742bcf1010897cb0b9aef8a6a40a5102b",
+      "recovery_source_sha256": "8ab69f08e500f0d9194af6ec4a16f03a3443f7273ad9c93d3cb07e28e7932d3a",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.263,
+          "check": {
+            "passed": true,
+            "compared_values": 18,
+            "max_absolute_error": 6.584049194735542e-09
+          },
+          "output_sha256": "b578f82cdfbea9adf85b4a0d431a0730693233af9b042a1329b2f3336458bb6d"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.233,
+          "check": {
+            "passed": true,
+            "compared_values": 18,
+            "max_absolute_error": 6.584049194735542e-09
+          },
+          "output_sha256": "b578f82cdfbea9adf85b4a0d431a0730693233af9b042a1329b2f3336458bb6d"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 18,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 4425,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "polynomial-factorization",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "34a8a4957cbdb6ddbfe0059fcb0ecf5c1ef000dae2530cb7f748d9dfb5bb160b",
+      "recovery_source_sha256": "476084d5bae277f6d7d84cafc791fb4de890cb09c23a8672ad1d1f02d68031b7",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.371,
+          "check": {
+            "passed": true,
+            "compared_values": 30,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "65455e0d8e57c3c0bb27c61ba18d206edd4291ca07df35751832745363ba361d"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.316,
+          "check": {
+            "passed": true,
+            "compared_values": 30,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "65455e0d8e57c3c0bb27c61ba18d206edd4291ca07df35751832745363ba361d"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 30,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 0,
+      "relative_tolerance": 0
+    },
+    {
+      "id": 4432,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "beat-waveform",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "884155882886f25c1844e0368ebdd781d3f98a9f76b12c0f28c5e431f2f524ab",
+      "recovery_source_sha256": "44882d75eb7afada913815196ab38dc5f8d9299479dd80ba05716ac0809b5134",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.177,
+          "check": {
+            "passed": true,
+            "compared_values": 177,
+            "max_absolute_error": 9.094947017729282e-13
+          },
+          "output_sha256": "66b207a7846a4a5f4cfa455b2397c03a6a4fb4c9f6f8e3c7b4da5e699854b965"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.167,
+          "check": {
+            "passed": true,
+            "compared_values": 177,
+            "max_absolute_error": 9.094947017729282e-13
+          },
+          "output_sha256": "66b207a7846a4a5f4cfa455b2397c03a6a4fb4c9f6f8e3c7b4da5e699854b965"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 177,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-10,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 4435,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "graph-generator-endpoints",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "ec33b997c0aa3ff8c05091d5dbc4e70a98fcd4c92a1e132153cf12f2caa269c4",
+      "recovery_source_sha256": "ec9ff6bc8bdc013692439d215086b4547b9b47feb78d985780519653dc57abc1",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.206,
+          "check": {
+            "passed": true,
+            "compared_values": 132,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "47047362b18fe92224938f9483dba2a946026b1bd4106d904805f9d41f90fe80"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.219,
+          "check": {
+            "passed": true,
+            "compared_values": 132,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "47047362b18fe92224938f9483dba2a946026b1bd4106d904805f9d41f90fe80"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 132,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 0,
+      "relative_tolerance": 0
+    },
+    {
+      "id": 6154,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "TESTED_REAL",
+      "calculation_family": "cycling-coordinates-to-geojson",
+      "code_license_key": "mit",
+      "data_terms": "CC BY 4.0 (Barcelona and Helsinki); Open Licence v2 (Nantes)",
+      "notebook_sha256": "6ae76841dcf4152136fa62f509209db7072bb1b5a648648616e4ef327b77adfb",
+      "recovery_source_sha256": "16d019aeddf5beb6f39df6754cfe6d4a237dc94253c48ebb26dd07482f67f333",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.144,
+          "check": {
+            "passed": true,
+            "compared_values": 19972,
+            "max_absolute_error": 2.000000165480742e-09
+          },
+          "output_sha256": "c5d8286c2fd7b3c8606af0ba132c0dca859f6d940edb5c240d0019575c564741"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.127,
+          "check": {
+            "passed": true,
+            "compared_values": 19972,
+            "max_absolute_error": 2.000000165480742e-09
+          },
+          "output_sha256": "c5d8286c2fd7b3c8606af0ba132c0dca859f6d940edb5c240d0019575c564741"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 19972,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-07,
+      "relative_tolerance": 1e-10
+    },
+    {
+      "id": 6163,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "TESTED_REAL",
+      "calculation_family": "cycling-coordinate-summary",
+      "code_license_key": "mit",
+      "data_terms": "CC BY 4.0 (Barcelona and Helsinki); Open Licence v2 (Nantes)",
+      "notebook_sha256": "e4b893cc26986e814d3addabd395f50f1d6a801f0201da6d81fc5395919d3cc2",
+      "recovery_source_sha256": "f335475b831d292bfa818ef07870201e9ae6ce56980b955a810e3e0372fdbd03",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.303,
+          "check": {
+            "passed": true,
+            "compared_values": 48,
+            "max_absolute_error": 1.4210854715202004e-14
+          },
+          "output_sha256": "d769b8ae924c9a23e74624ceb1fed757f9a90732e7f7e4d23e2ce56e6c6322b8"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.389,
+          "check": {
+            "passed": true,
+            "compared_values": 48,
+            "max_absolute_error": 1.4210854715202004e-14
+          },
+          "output_sha256": "d769b8ae924c9a23e74624ceb1fed757f9a90732e7f7e4d23e2ce56e6c6322b8"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 48,
+        "max_absolute_error": 51.32999999999993
+      },
+      "absolute_tolerance": 1e-10,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 8124,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "design-efficiency",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "a20d05d25c37470f84c06319624ca3479f2fe79a4b64de49b3253c02fffb2f77",
+      "recovery_source_sha256": "122a9820a12ee16ca5bd1d6eb77e83795c51e4ddd15dfb5b13a17b54d865e659",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.099,
+          "check": {
+            "passed": true,
+            "compared_values": 6,
+            "max_absolute_error": 0.0
+          },
+          "output_sha256": "20ae8add2ae57f97f839ac42ce8c331636b0e41070ce6921b24581b0bae3d4f1"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.1,
+          "check": {
+            "passed": true,
+            "compared_values": 6,
+            "max_absolute_error": 0.0
+          },
+          "output_sha256": "20ae8add2ae57f97f839ac42ce8c331636b0e41070ce6921b24581b0bae3d4f1"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 6,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 8125,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "contrast-variance",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "a90808c05e4d2bc7b0215005cc9db109846f89d66a4c6dac137c327d15b65463",
+      "recovery_source_sha256": "c298e0657dac223fc0e0d7d475d339a541b9ddfa15593151201c8559081497c1",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.175,
+          "check": {
+            "passed": true,
+            "compared_values": 6,
+            "max_absolute_error": 1.1102230246251565e-16
+          },
+          "output_sha256": "72314850a52a9d5f77d7c6fc86db86950538411b76ae97086e6d97930a601098"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.151,
+          "check": {
+            "passed": true,
+            "compared_values": 6,
+            "max_absolute_error": 1.1102230246251565e-16
+          },
+          "output_sha256": "72314850a52a9d5f77d7c6fc86db86950538411b76ae97086e6d97930a601098"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 6,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 8130,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "least-squares-fit",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "d52e12753498f381c06b9bccc8886cf9fd81d8c21b1fb9ff56ef279b0be60fe6",
+      "recovery_source_sha256": "0f8d1c7b263b00b17e67e15a66a02656db7dc35b2bae5af2211ed086c608eb8f",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.14,
+          "check": {
+            "passed": true,
+            "compared_values": 3,
+            "max_absolute_error": 1.1546319456101628e-14
+          },
+          "output_sha256": "941eaf35906722de8ca859e4dacef6e7484275ee289910c8467c361c0a2a9653"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.172,
+          "check": {
+            "passed": true,
+            "compared_values": 3,
+            "max_absolute_error": 1.1546319456101628e-14
+          },
+          "output_sha256": "941eaf35906722de8ca859e4dacef6e7484275ee289910c8467c361c0a2a9653"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 3,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 8145,
+      "cohort": "missing_cell_numbers",
+      "status": "EXERCISE_REQUIRES_MULTIPLE_DEPENDENCIES"
+    },
+    {
+      "id": 16305,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "regression-sgd",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "bf8bb3c3cd848f72daa78cff9216c166ba3ae3bb50c8b8d065672e2c02c6adc8",
+      "recovery_source_sha256": "c0d90f849fcdd54e2d89c9684ece35cf05467e0bd91454c6b4d267b34ca97780",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.1,
+          "check": {
+            "passed": true,
+            "compared_values": 3,
+            "max_absolute_error": 6.661338147750939e-15
+          },
+          "output_sha256": "629e481a398df1489352c76002dd49f2565d9d3ea128562244595b0119c0784e"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.132,
+          "check": {
+            "passed": true,
+            "compared_values": 3,
+            "max_absolute_error": 6.661338147750939e-15
+          },
+          "output_sha256": "629e481a398df1489352c76002dd49f2565d9d3ea128562244595b0119c0784e"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 3,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 16332,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "logistic-gradient",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "76d90a8e74889ffca3573aff03bc2d88acd7e087ae667104b770cf60422a70c5",
+      "recovery_source_sha256": "5f64d2fcb4fad4652224eea9a6a932603b75a47363058c5ffe4ee9ec5659ce70",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.169,
+          "check": {
+            "passed": true,
+            "compared_values": 9,
+            "max_absolute_error": 2.6911806116913795e-12
+          },
+          "output_sha256": "ab9fb3a4801cc290af007f50ad465a1d3d43509b05674b59163f0ba1ba6672ae"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.137,
+          "check": {
+            "passed": true,
+            "compared_values": 9,
+            "max_absolute_error": 2.6911806116913795e-12
+          },
+          "output_sha256": "ab9fb3a4801cc290af007f50ad465a1d3d43509b05674b59163f0ba1ba6672ae"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 9,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-08,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 20303,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20313,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "heatmap-maximum",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "d4cda6c2a86a77d0b16cda02dbfb0aa69d681a3b595a41ad62df003ee29a8800",
+      "recovery_source_sha256": "cb5ae56b51becee4ad5096d82e6fb89c933d878f9114da2754097966e874f43b",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.491,
+          "check": {
+            "passed": true,
+            "compared_values": 9,
+            "max_absolute_error": 0.0
+          },
+          "output_sha256": "460d265f7397183560e59213db081da78baf9688fada5723e20dfea51f96b704"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.362,
+          "check": {
+            "passed": true,
+            "compared_values": 9,
+            "max_absolute_error": 0.0
+          },
+          "output_sha256": "460d265f7397183560e59213db081da78baf9688fada5723e20dfea51f96b704"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 9,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 0,
+      "relative_tolerance": 0
+    },
+    {
+      "id": 20317,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20319,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "vortex-vector-field",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "8e5ba0ab62cb2b443aba837928e6f20ea0ef9308200f3826191d0b98e01aa28a",
+      "recovery_source_sha256": "a485ec906132ae16cef1900265c3effc9a2db7b06d25dda8c93162fcc13d7cc1",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.157,
+          "check": {
+            "passed": true,
+            "compared_values": 800,
+            "max_absolute_error": 8.881784197001252e-16
+          },
+          "output_sha256": "59ca0c25450c5821ccb1764e8447465cc1535956f0061026745343a4d98508e0"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.152,
+          "check": {
+            "passed": true,
+            "compared_values": 800,
+            "max_absolute_error": 8.881784197001252e-16
+          },
+          "output_sha256": "59ca0c25450c5821ccb1764e8447465cc1535956f0061026745343a4d98508e0"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 800,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 20321,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20322,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20324,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20325,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20329,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20333,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20339,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "histogram-bin-counts",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "ee81084f4c494f0825e29f4d39a8011e098c4194f71c9fc76c80fd9fc1f51678",
+      "recovery_source_sha256": "f8e0100ed4ab204f7bf7a88c6a1b8faf8a463340a7c1d5e596876f38abec0298",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.158,
+          "check": {
+            "passed": true,
+            "compared_values": 41,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "316ee711bbec7469096ba9b70a796eeea1fd1c7e573955d36807d0123869a5bf"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.187,
+          "check": {
+            "passed": true,
+            "compared_values": 41,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "316ee711bbec7469096ba9b70a796eeea1fd1c7e573955d36807d0123869a5bf"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 41,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 20344,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20345,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20348,
+      "cohort": "version_filter",
+      "status": "NOT_SELECTED"
+    },
+    {
+      "id": 20440,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "TESTED_REAL",
+      "calculation_family": "postal-rate-series",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Historical rate figures published by the U.S. Postal Service",
+      "notebook_sha256": "33ed4e41bf804e4902db4afd8fea008bb57e734b6c2fb26431d49bd09429cb3b",
+      "recovery_source_sha256": "383993438fc0866de538cd8d35629c32ff38e169b0e97d1fd94fe82a4e3e6cae",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.361,
+          "check": {
+            "passed": true,
+            "compared_values": 34,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "fc74b5870fc6485bbf49a0f2d54b9b031429c8004f81f7fa561086ce5441199d"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.304,
+          "check": {
+            "passed": true,
+            "compared_values": 34,
+            "max_absolute_error": 0
+          },
+          "output_sha256": "fc74b5870fc6485bbf49a0f2d54b9b031429c8004f81f7fa561086ce5441199d"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 34,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 0,
+      "relative_tolerance": 0
+    },
+    {
+      "id": 20454,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "dragon-curve",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "296a80f57783965c4a69d5289fe728d9a770adb1b7446fa09bc501c5fed8a0de",
+      "recovery_source_sha256": "b74b820893ed77185f831b619b02647d5e5da4f4398ea806bbff94875fc0c826",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.144,
+          "check": {
+            "passed": true,
+            "compared_values": 352,
+            "max_absolute_error": 2.220446049250313e-15
+          },
+          "output_sha256": "91ef334df364add5e5c3a94b6dedbe250b0c793c9c45205ac95affd254d1a11c"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.14,
+          "check": {
+            "passed": true,
+            "compared_values": 352,
+            "max_absolute_error": 2.220446049250313e-15
+          },
+          "output_sha256": "91ef334df364add5e5c3a94b6dedbe250b0c793c9c45205ac95affd254d1a11c"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 352,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 20462,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "TESTED_REAL",
+      "calculation_family": "energy-flow-totals",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Unverified for the archived energy-flow example",
+      "notebook_sha256": "c5de4eae22bbde4a5ce138dad3950f603c16003fc7d89a754a82f654ad6d95c2",
+      "recovery_source_sha256": "cf2633ea7e78c1c93c31bc48ada1b382c5697ec340c416bcd63030197d1fec96",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.394,
+          "check": {
+            "passed": true,
+            "compared_values": 3,
+            "max_absolute_error": 9.094947017729282e-13
+          },
+          "output_sha256": "084273d2138fdb025f450c58bd162816c6e528e75476ef160e2f4ab71ce594d8"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.292,
+          "check": {
+            "passed": true,
+            "compared_values": 3,
+            "max_absolute_error": 9.094947017729282e-13
+          },
+          "output_sha256": "084273d2138fdb025f450c58bd162816c6e528e75476ef160e2f4ab71ce594d8"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 3,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 20464,
+      "cohort": "version_filter",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "normal-distribution",
+      "code_license_key": "bsd-3-clause",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "f722676e254c6c983eef1719deef5f56223cdc27984c194b1452f49951a60646",
+      "recovery_source_sha256": "21292370bc3a205f814946e5d543db51ed4d6769abc114e138d44a751af34bb5",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.191,
+          "check": {
+            "passed": true,
+            "compared_values": 2000,
+            "max_absolute_error": 4.440892098500626e-16
+          },
+          "output_sha256": "88e09872d011d7d37b2dfefae2dcb9d49efc56475c8abf7e462a459a4745fce3"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.183,
+          "check": {
+            "passed": true,
+            "compared_values": 2000,
+            "max_absolute_error": 4.440892098500626e-16
+          },
+          "output_sha256": "88e09872d011d7d37b2dfefae2dcb9d49efc56475c8abf7e462a459a4745fce3"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 2000,
+        "max_absolute_error": 0.9999999999999999
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 22842,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "TESTED_REAL",
+      "calculation_family": "groundwater-annual-maximum",
+      "code_license_key": "mit",
+      "data_terms": "Wagna redistribution requires provider permission; companion input terms unverified",
+      "notebook_sha256": "0b7dcacc23dc328a581e6b8f52ac3d1b9f2a3bcd1337da559f42e55673427785",
+      "recovery_source_sha256": "d3dad918fd760817782cd4f3025e20d36e7df00bf35e55f67d32043ad6de25e5",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.313,
+          "check": {
+            "passed": true,
+            "compared_values": 2,
+            "max_absolute_error": 3.552713678800501e-15
+          },
+          "output_sha256": "bb1a27379117f8f7aae3ba8e34c4d11b0f48454eb79648621dd11fc4241ef409"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.332,
+          "check": {
+            "passed": true,
+            "compared_values": 2,
+            "max_absolute_error": 3.552713678800501e-15
+          },
+          "output_sha256": "bb1a27379117f8f7aae3ba8e34c4d11b0f48454eb79648621dd11fc4241ef409"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 2,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 22860,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "groundwater-exponential-response",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "99d7b0ded2aa1a68b5780ea8e2791b3d6f7b5a298f31f3f3ffd7e4d6de0f05e9",
+      "recovery_source_sha256": "e0f0da34f11501ac52952d37262c863e7f5acaeac8cde463fd4df2b41289a7d5",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.134,
+          "check": {
+            "passed": true,
+            "compared_values": 12,
+            "max_absolute_error": 8.326672684688674e-17
+          },
+          "output_sha256": "fd365ede330a272373ef837b0c919b04b013ce82c8e22f8abfb8dabd66d02ea7"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.163,
+          "check": {
+            "passed": true,
+            "compared_values": 12,
+            "max_absolute_error": 8.326672684688674e-17
+          },
+          "output_sha256": "fd365ede330a272373ef837b0c919b04b013ce82c8e22f8abfb8dabd66d02ea7"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 12,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 23426,
+      "cohort": "missing_cell_numbers",
+      "status": "PINNED_SYMLINK_ALIAS"
+    },
+    {
+      "id": 23430,
+      "cohort": "missing_cell_numbers",
+      "status": "PINNED_SYMLINK_ALIAS"
+    },
+    {
+      "id": 23433,
+      "cohort": "missing_cell_numbers",
+      "status": "PINNED_SYMLINK_ALIAS"
+    },
+    {
+      "id": 23444,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "debye-scattering",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "5afe513fe76517f64fc508384df9b7e7fda8bf1ce1a0411e43004a1d256badf2",
+      "recovery_source_sha256": "917e7310155e2677458141fe6409601cef0f596a069608516a7822444fe617e1",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.15,
+          "check": {
+            "passed": true,
+            "compared_values": 8,
+            "max_absolute_error": 6.938893903907228e-18
+          },
+          "output_sha256": "6f40bedf266e2a9ed3948b5d56f04b5976b3a070dfba50ac94ca79674aae9787"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.137,
+          "check": {
+            "passed": true,
+            "compared_values": 8,
+            "max_absolute_error": 6.938893903907228e-18
+          },
+          "output_sha256": "6f40bedf266e2a9ed3948b5d56f04b5976b3a070dfba50ac94ca79674aae9787"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 8,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 23445,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "debye-scattering",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "3ee91093c45d4579a816edf2a808a46e83562ff80b0003fafada421c0bf3201d",
+      "recovery_source_sha256": "917e7310155e2677458141fe6409601cef0f596a069608516a7822444fe617e1",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.138,
+          "check": {
+            "passed": true,
+            "compared_values": 8,
+            "max_absolute_error": 6.938893903907228e-18
+          },
+          "output_sha256": "6f40bedf266e2a9ed3948b5d56f04b5976b3a070dfba50ac94ca79674aae9787"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.136,
+          "check": {
+            "passed": true,
+            "compared_values": 8,
+            "max_absolute_error": 6.938893903907228e-18
+          },
+          "output_sha256": "6f40bedf266e2a9ed3948b5d56f04b5976b3a070dfba50ac94ca79674aae9787"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 8,
+        "max_absolute_error": 1.0
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 23446,
+      "cohort": "missing_cell_numbers",
+      "status": "VALIDATED_CALCULATION",
+      "evidence_type": "SYNTHETIC",
+      "calculation_family": "debye-scattering",
+      "code_license_key": "mit",
+      "data_terms": "Generated numerical input",
+      "notebook_sha256": "048cf5b9e1c2984662a807852ec6c1c7c8a276cefb319cbc3105ec8c4bfc4b0a",
+      "recovery_source_sha256": "48cf6bf863d8617d5568181bf0c87a8d78522cdcf491ca355e03b11fc2cedec7",
+      "runs": [
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.12,
+          "check": {
+            "passed": true,
+            "compared_values": 16,
+            "max_absolute_error": 8.881784197001252e-16
+          },
+          "output_sha256": "f3cfcb77e4b171e608d00bee54352eb3845cbafe3db5dae54fb37c2382e12c76"
+        },
+        {
+          "status": "EXECUTED",
+          "elapsed_seconds": 0.11,
+          "check": {
+            "passed": true,
+            "compared_values": 16,
+            "max_absolute_error": 8.881784197001252e-16
+          },
+          "output_sha256": "f3cfcb77e4b171e608d00bee54352eb3845cbafe3db5dae54fb37c2382e12c76"
+        }
+      ],
+      "negative_control": {
+        "evidence_type": "SYNTHETIC",
+        "passed": false,
+        "compared_values": 16,
+        "max_absolute_error": 0.9999999999999998
+      },
+      "absolute_tolerance": 1e-09,
+      "relative_tolerance": 1e-08
+    },
+    {
+      "id": 25439,
+      "cohort": "version_filter",
+      "status": "INTERACTIVE_LOCAL_PACKAGE_UNAVAILABLE"
+    }
+  ]
+}

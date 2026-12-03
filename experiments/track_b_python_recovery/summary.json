@@ -1,0 +1,20 @@
+{
+  "cohort_size": 4524,
+  "reviewed_notebook_ids": 40,
+  "reviewed_by_cohort": {
+    "version_filter": 20,
+    "missing_cell_numbers": 20
+  },
+  "passed_whole_notebook_twice": 23,
+  "whole_notebook_attempts": 23,
+  "validated_numerical_notebooks": 23,
+  "distinct_validated_calculations": 21,
+  "numerical_notebooks_with_real_inputs": 5,
+  "numerical_notebooks_with_synthetic_inputs": 18,
+  "real_input_tasks_with_reviewed_terms": [
+    6154,
+    6163
+  ],
+  "passed_both": 12,
+  "notebooks_with_a_measured_recovery": 34
+}

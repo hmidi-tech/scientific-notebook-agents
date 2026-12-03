@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-03",
+  "source": "https://doi.org/10.5281/zenodo.8226725",
+  "database_sha256": "069e379dd8754638f3943aef0734ab5ca9914f86797fbe9adddc99cfac37185e",
+  "target": "Python notebooks without an execution row that did not meet the archived version filter or lacked a saved cell execution number.",
+  "selection": "Purposeful review for practical recovery. Start with safe self-contained numerical examples and public data with documented provenance. This selection cannot estimate the full cohort's success rate.",
+  "execution": "Check pinned original source and repository license. Isolate candidate runs with the existing no-network Docker runner and its recorded resource limits. Keep site, browser, network, and setup cells outside numerical slices.",
+  "validation": "A recovered calculation must execute in two fresh containers and agree with an independent reference at the recorded tolerance. The comparison must reject a changed result. Count source notebooks and unique calculations separately.",
+  "evidence": "Record archive flags separately from present-day results. Explicitly mark new or seeded simulation inputs SYNTHETIC. Claim whole-notebook recovery only after completing a separate full replay. Flag code and data terms separately."
+}
