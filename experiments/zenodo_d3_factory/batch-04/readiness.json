@@ -1,0 +1,28 @@
+{
+  "task_zenodo_5859_model_169a0e5a31": {
+    "task_id": "task_zenodo_5859_model_169a0e5a31",
+    "notebook_id": 5859,
+    "attempts": 1,
+    "recipe_sha256": "168b92d42eb2288a9ed9ff5114217d02e16c0491cd8e65657c58ad810cb53fc8",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_5859_model_169a0e5a31.json",
+    "elapsed_seconds": 1.258739,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "7f302db8e5a7c9aa89608fbd2a7a069d4906cc0ce52be21359cabfd3db8c5949"
+  },
+  "task_zenodo_5859_model_405c08e2be": {
+    "task_id": "task_zenodo_5859_model_405c08e2be",
+    "notebook_id": 5859,
+    "attempts": 1,
+    "recipe_sha256": "b09c0df11fa7a3094bc8959ffca8f50557fe60e8c0aec301e98abd3df2273c0c",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_5859_model_405c08e2be.json",
+    "elapsed_seconds": 1.257157,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "27f367f32d9fdaf4596dde7d1275cfbfe22ba9249b8a65e23b5dd18c1b59994c"
+  }
+}

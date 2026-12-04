@@ -677,6 +677,7 @@ def propose_recipes(root, args):
             model=args.model,
             timeout=args.model_timeout,
             provenance="SYNTHETIC_BACKEND" if args.synthetic_backend else "UNATTENDED_MODEL",
+            inputs_dir=root / "inputs",
         )
         backends.append(model_backend)
     selected, decisions = [], []

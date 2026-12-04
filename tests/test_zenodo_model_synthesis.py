@@ -182,6 +182,40 @@ def test_invalid_provenance_is_rejected(tmp_path):
         synthesis.ModelBackend(tmp_path / "c", provenance="GENUINE")
 
 
+def test_tab_delimited_asset_gets_projection_on_model_columns(tmp_path):
+    """A non-comma asset must receive a projection onto the model's columns."""
+    cache = tmp_path / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    (cache / "model-budget-ceiling").write_text("4")
+    assets = _assets()
+    assets["observations.csv"]["asset"]["delimiter"] = "\t"
+    command = _echo_command(
+        tmp_path,
+        {
+            "recipes": [
+                {
+                    "template": "describe",
+                    "filename": "observations.csv",
+                    "columns": ["temperature"],
+                    "group": ["station"],
+                    "cells": [2],
+                    "metric": None,
+                    "scientific_relation": "DERIVED_SUBTASK",
+                }
+            ]
+        },
+    )
+    backend = synthesis.ModelBackend(
+        cache, command=command, budget_dir=cache, model="demo-model"
+    )
+    produced = list(backend.proposals(_notebook_source(), _analysis(), assets))
+    assert len(produced) == 1
+    projection = produced[0]["inputs"][0].get("projection")
+    assert projection and projection["delimiter"] == "\t"
+    assert set(projection["mapping"]) == {"station", "temperature"}
+    assert "delimiter" not in produced[0]["inputs"][0]
+
+
 def test_context_payload_excludes_gold_and_names_datasets(tmp_path):
     payload = synthesis.context_payload(_notebook_source(), _analysis(), _assets())
     assert payload["notebook_sha256"] == "a" * 64

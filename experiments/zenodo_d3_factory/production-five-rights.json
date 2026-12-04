@@ -1,0 +1,118 @@
+[
+ {
+  "notebook_id": 5859,
+  "path": "3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+  "measure": "Ligand_X",
+  "unit": "Angstrom",
+  "group": [
+   "Interaction"
+  ],
+  "domain": "Structural biology",
+  "population": "RNA-ligand interaction atom pairs detected by fingeRNAt",
+  "asset": {
+   "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+   "bytes": 925655,
+   "sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087",
+   "filename": "interactions.csv",
+   "license": "Apache-2.0",
+   "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+   "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); authors analysis output over public PDB structures.",
+   "rights_scope": "Author-generated fingeRNAt interaction table (the repository is the authors own Apache-2.0 supplementary code and derived outputs over public PDB structures).",
+   "source_path": "3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+   "delimiter": "\t"
+  }
+ },
+ {
+  "notebook_id": 18910,
+  "path": "notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+  "measure": "pH",
+  "unit": "pH units",
+  "group": [
+   "condition"
+  ],
+  "domain": "Microbial physiology",
+  "population": "CCMB1 endpoint cultures",
+  "asset": {
+   "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+   "bytes": 2286,
+   "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+   "filename": "endpoint_ph.csv",
+   "license": "MIT",
+   "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+   "attribution": "Flamholz et al., carboxecoli repository, MIT license.",
+   "rights_scope": "Author-generated endpoint pH measurements committed to the authors' own MIT-licensed paper repository (figure 4S2 source data). Not third-party data.",
+   "source_path": "notebooks/data/fig4/082420_endpoint_pH_measurement.csv"
+  }
+ },
+ {
+  "notebook_id": 5859,
+  "path": "3-1-resolution/data/PDBs_method_resolution.tsv",
+  "measure": "Resolution",
+  "unit": "Angstrom",
+  "group": [
+   "Method"
+  ],
+  "domain": "Structural biology",
+  "population": "analysed PDB structures",
+  "asset": {
+   "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/data/PDBs_method_resolution.tsv",
+   "bytes": 5715,
+   "sha256": "b80ec1d3461e33a5ccd79d2e0a4fc815147df518d9312a70a18944455bddc616",
+   "filename": "pdb_resolution.csv",
+   "license": "Apache-2.0",
+   "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+   "attribution": "Szulc et al., fingeRNAt supplementary repository, Apache-2.0. Resolution values are public RCSB PDB structure metadata.",
+   "rights_scope": "Public RCSB Protein Data Bank structure metadata (experimental method and resolution), redistributed in the authors' Apache-2.0 supplementary repository. PDB metadata is public-domain factual data.",
+   "source_path": "3-1-resolution/data/PDBs_method_resolution.tsv",
+   "delimiter": "\t"
+  }
+ },
+ {
+  "notebook_id": 22642,
+  "path": "data/r_elbowflexors.mot",
+  "measure": "moment_arms.mot",
+  "unit": null,
+  "group": [],
+  "domain": "Biomechanics",
+  "population": "elbow flexor samples",
+  "asset": {
+   "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/r_elbowflexors.mot",
+   "bytes": 8708,
+   "sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c",
+   "filename": "moment_arms.mot",
+   "license": "CC-BY-4.0",
+   "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+   "attribution": "Duarte and Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, doi:10.5281/zenodo.4599319. Based on OpenSim arm26 by the OpenSim Development Team and Kate Holzbaur (CC BY 3.0).",
+   "rights_scope": "Author-exported model tables from the documented CC BY OpenSim arm26 model. These are published model parameters, not experimental measurements.",
+   "source_path": "data/r_elbowflexors.mot"
+  }
+ },
+ {
+  "notebook_id": 19519,
+  "path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+  "measure": "GDD_ss_2018",
+  "unit": "growing degree days",
+  "group": [
+   "state"
+  ],
+  "domain": "Agricultural climatology",
+  "population": "the 2018 sample sites in the Corn-Soy Data Layer weather export",
+  "asset": {
+   "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+   "bytes": 99653,
+   "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+   "filename": "weather.csv",
+   "license": "MIT",
+   "license_url": "https://github.com/LobellLab/csdl/blob/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+   "attribution": "Wang, Di Tommaso, Deines and Lobell, Corn-Soy Data Layer, doi:10.1038/s41597-020-00646-4.",
+   "rights_scope": "Author-exported GEE sample tables in the licensed repository, built from public USDA CDL and NASA/USGS Landsat inputs. The separate CSDL Zenodo map release is CC BY 4.0 and is not the input used here.",
+   "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+   "projection": {
+    "mapping": {
+     "state": "state",
+     "GDD_ss_2018": "GDD_ss_2018"
+    }
+   }
+  }
+ }
+]

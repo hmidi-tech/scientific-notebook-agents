@@ -1,5 +1,6 @@
 """Turn static notebook observations into curated, reproducible task specifications."""
 
+import csv
 import fcntl
 import hashlib
 import json
@@ -167,7 +168,7 @@ MODEL_SELECTOR = re.compile(r"[A-Za-z0-9_.:/-]{1,80}")
 CONTEXT_CELL_BUDGET = 40
 
 
-def context_payload(source, analysis, assets):
+def context_payload(source, analysis, assets, schemas=None):
     """Deterministic, side-effect-free context handed to a synthesis model.
 
     It carries exactly what Priority 2 requires: notebook cells and their
@@ -184,9 +185,10 @@ def context_payload(source, analysis, assets):
     datasets = []
     for path in sorted(loads.keys() & assets.keys()):
         asset = assets[path]
+        filename = asset["asset"]["filename"]
         datasets.append(
             {
-                "filename": asset["asset"]["filename"],
+                "filename": filename,
                 "repository_path": path,
                 "measure": asset.get("measure"),
                 "unit": asset.get("unit"),
@@ -195,6 +197,7 @@ def context_payload(source, analysis, assets):
                 "population": asset.get("population"),
                 "license": asset["asset"]["license"],
                 "load_cells": sorted(loads[path]),
+                "columns": (schemas or {}).get(filename, []),
             }
         )
     return {
@@ -279,6 +282,7 @@ class ModelBackend:
         model=None,
         timeout=120,
         provenance="UNATTENDED_MODEL",
+        inputs_dir=None,
     ):
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
@@ -286,6 +290,7 @@ class ModelBackend:
         self.budget_dir = Path(budget_dir) if budget_dir else None
         self.model = model
         self.timeout = timeout
+        self.inputs_dir = Path(inputs_dir) if inputs_dir else None
         if self.command and not self.budget_dir:
             raise ValueError("A live synthesis command requires a budget directory")
         if model and not MODEL_SELECTOR.fullmatch(model):
@@ -378,12 +383,28 @@ class ModelBackend:
             raise ValueError("Model recipe referenced cells outside the notebook")
         identity = (filename, template, record.get("metric", template), *group, *columns)
         slug = "model_" + hashlib.sha256(repr(identity).encode()).hexdigest()[:10]
-        measure = asset.get("measure") or ", ".join(columns)
+        # Describe the columns the model actually chose, not the asset's
+        # reference measure, so the instruction text matches the computation.
+        measure = ", ".join(columns)
         subject = asset.get("population", "the published input observations")
-        unit = f" ({asset['unit']})" if asset.get("unit") else ""
+        same_measure = [asset.get("measure")] == columns
+        unit = f" ({asset['unit']})" if same_measure and asset.get("unit") else ""
         spec = {"template": template, "group": group, "columns": columns}
         if template == "summary":
             spec["metric"] = record.get("metric", "mean")
+        # Build the input record from the reviewed asset. When the asset is not
+        # comma-delimited, attach a deterministic projection onto the exact
+        # columns the model named, using the asset's declared delimiter. This
+        # is mechanical plumbing (delimiter + the model's own column choice),
+        # not a hand-authored recipe.
+        source_input = dict(asset["asset"])
+        delimiter = source_input.pop("delimiter", ",")
+        needed = list(dict.fromkeys([*group, *columns]))
+        if delimiter != ",":
+            source_input["projection"] = {
+                "delimiter": delimiter,
+                "mapping": {name: name for name in needed},
+            }
         return {
             "id": source["id"],
             "notebook_sha256": source["sha256"],
@@ -396,7 +417,7 @@ class ModelBackend:
             "output": f"{slug}.json",
             "question": f"Summarize {measure}{unit} for {subject}.",
             "title": f"{template.replace('_', ' ').capitalize()} of {measure}",
-            "inputs": [asset["asset"]],
+            "inputs": [source_input],
             "domain": asset.get("domain"),
             "synthesis": self.provenance,
             "scientific_relation": record.get("scientific_relation", "DERIVED_SUBTASK")
@@ -407,10 +428,35 @@ class ModelBackend:
             "model": self.model,
         }
 
+    def _schemas(self, assets):
+        """Read the header row (column names) of each authorized dataset.
+
+        Deterministic and read-only: lets the model see the real column
+        schema so it can propose a genuinely new computation, without the
+        model touching any file itself.
+        """
+        if not self.inputs_dir:
+            return {}
+        schemas = {}
+        for asset in assets.values():
+            meta = asset["asset"]
+            blob = self.inputs_dir / meta["sha256"]
+            if not blob.exists():
+                continue
+            delimiter = meta.get("delimiter", ",")
+            try:
+                with blob.open("r", encoding="utf-8-sig", newline="") as stream:
+                    header = stream.readline()
+                reader = csv.reader([header], delimiter=delimiter)
+                schemas[meta["filename"]] = next(reader, [])
+            except (OSError, ValueError):
+                continue
+        return schemas
+
     def proposals(self, source, analysis, assets):
         if not assets:
             return
-        payload = context_payload(source, analysis, assets)
+        payload = context_payload(source, analysis, assets, self._schemas(assets))
         digest = context_digest(payload)
         response = self._cached(digest)
         if response is not None:

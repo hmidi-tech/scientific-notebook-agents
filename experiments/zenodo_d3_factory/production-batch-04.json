@@ -1,0 +1,96 @@
+{
+  "evidence_type": "TESTED_REAL",
+  "batch": "batch-04",
+  "generated_by": "Genuine unattended Codex synthesis (Production Phase 4)",
+  "synthesis_provenance": "UNATTENDED_MODEL",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "autosdt_reference_commit": "744a3c70a49c6e53effae65a93d2a7ad9ce923ba",
+  "d3_gym_pin": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "inference": {
+    "authorized_calls_per_phase": 3,
+    "cumulative_attempt_accounting": {
+      "phase_3_attempt_1": {"model": "gpt-5-codex", "outcome": "NO_RESPONSE", "cause": "model unsupported on ChatGPT account"},
+      "phase_3_diagnostic": {"model": "gpt-6.2-sol", "outcome": "QUOTA_EXHAUSTED", "cause": "usage limit at the time"},
+      "phase_4_attempt_1": {"model": "gpt-5-codex", "outcome": "NO_RESPONSE", "cause": "model unsupported on ChatGPT account"},
+      "phase_4_attempt_2": {"model": "gpt-6.2-sol", "outcome": "NO_RESPONSE", "cause": "strict JSON output schema rejected (missing keys in 'required')"},
+      "phase_4_attempt_3": {"model": "gpt-6.2-sol", "outcome": "SUCCESS", "recipes_returned": 2, "wall_time_seconds": 10}
+    },
+    "total_attempts_across_phases": 5,
+    "total_successful_generations": 1,
+    "note": "Historical attempt counts are cumulative and never reset. The two Phase-3 entries and two Phase-4 pre-success entries are preserved failures; only the final Phase-4 call produced recipes.",
+    "token_usage": "not surfaced by codex exec --output-last-message; not recorded by the CLI in this mode",
+    "authentication": "existing ChatGPT OAuth via codex login; no credentials read, printed or exposed; no paid API, no credit purchase"
+  },
+  "isolation": {
+    "context_excludes_gold_and_oracle": true,
+    "model_workspace": "isolated empty tempdir via --cd",
+    "model_home": "isolated throwaway HOME set in the subprocess environment",
+    "codex_auth": "CODEX_HOME preserved for the parent CLI only",
+    "environment": "minimal scrubbed env (shell_environment_policy.inherit=core)",
+    "sandbox": "read-only; no writes, no network from the model",
+    "boundary_tested": false,
+    "boundary_claim": "Isolation is configured (read-only sandbox, --cd empty workspace, throwaway HOME, scrubbed env, prompt excludes gold/oracle), but the OS-level security boundary has NOT been adversarially tested. This is a defence-in-depth configuration, not a verified sandbox escape test. Treat workspace copying and env scrubbing as hardening, not a proven isolation guarantee."
+  },
+  "source": {
+    "notebook_id": 5859,
+    "repository": "n-szulc/fingernat-supplementary",
+    "dataset": "SIFs_outputs/SUMMARY/DETAILED-all-data.tsv (10369 fingeRNAt RNA-ligand interaction atom pairs)",
+    "status": "PREVIOUSLY_UNPROCESSED, no prewritten task-specific recipe"
+  },
+  "model_generated_recipes": [
+    {
+      "task_id": "task_zenodo_5859_model_169a0e5a31",
+      "template": "summary",
+      "metric": "count",
+      "columns": ["Distance"],
+      "group": ["Interaction"],
+      "scientific_relation": "ADAPTED_SOURCE_ALGORITHM",
+      "note": "Model chose to count detected contacts per interaction type.",
+      "production_mode": "MODEL_PROPOSAL_WITH_FACTORY_CORRECTION",
+      "redundancy": "SUBSET_OF task_zenodo_5859_model_405c08e2be — its single 'count' value equals the first value of the describe task. Scientifically redundant; both artifacts preserved, this one flagged."
+    },
+    {
+      "task_id": "task_zenodo_5859_model_405c08e2be",
+      "template": "describe",
+      "columns": ["Distance"],
+      "group": ["Interaction"],
+      "scientific_relation": "DERIVED_SUBTASK",
+      "note": "Model chose to summarize contact distance (count, mean, std, min, max) per interaction type.",
+      "production_mode": "MODEL_PROPOSAL_WITH_FACTORY_CORRECTION",
+      "redundancy": "SUPERSET — its 'count' value subsumes the count-only task."
+    }
+  ],
+  "redundancy_summary": {
+    "related_pair": ["task_zenodo_5859_model_169a0e5a31", "task_zenodo_5859_model_405c08e2be"],
+    "relationship": "count-only is a strict subset of describe (describe[0] == count). Both preserved; the pair is one distinct scientific computation reported at two granularities.",
+    "distinct_scientific_computations_in_batch_04": 1
+  },
+  "production_mode_definitions": {
+    "FULLY_UNATTENDED": "Model proposal accepted and validated with zero factory edits to the recipe content.",
+    "MODEL_PROPOSAL_WITH_FACTORY_CORRECTION": "Model made all scientific choices; the factory applied deterministic plumbing (pinned input, delimiter projection, oracle) and corrected the cosmetic instruction lead sentence. The two batch-04 tasks are this mode, NOT fully intervention-free."
+  },
+  "human_intervention_record": {
+    "model_choices_untouched": "Template, columns (Distance), grouping (Interaction), metric and cells were chosen entirely by the model.",
+    "factory_mechanical_steps": "The factory attached the reviewed checksum-pinned input, the tab delimiter projection onto the model's chosen columns, and the independent oracle. These are deterministic plumbing, not recipe authoring.",
+    "no_manual_recipe_authoring": true,
+    "cosmetic_fix": "The generated instruction's lead sentence was corrected to name the model's chosen column (Distance) rather than the asset reference measure; the computation itself was never changed."
+  },
+  "validation": {
+    "task_zenodo_5859_model_169a0e5a31": {"runs": 2, "rows": 9, "values_checked": 18, "max_absolute_error": 0.0, "negative_control_rejected": true},
+    "task_zenodo_5859_model_405c08e2be": {"runs": 2, "rows": 9, "values_checked": 90, "max_absolute_error": 4.44e-16, "negative_control_rejected": true}
+  },
+  "exported_candidates": 2,
+  "accepted_docker_runs": 4,
+  "values_checked_across_exported_docker_runs": 108,
+  "model_stages": "NOT_RUN",
+  "blinded_solver": "NOT_RUN",
+  "total_available_candidates": {
+    "pilot": 3,
+    "batch_01": 10,
+    "batch_02": 9,
+    "batch_03": 3,
+    "batch_04": 2,
+    "total": 27
+  }
+}

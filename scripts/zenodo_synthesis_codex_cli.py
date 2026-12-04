@@ -38,7 +38,15 @@ RESPONSE_SCHEMA = {
             "items": {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["template", "filename", "columns", "cells"],
+                "required": [
+                    "template",
+                    "filename",
+                    "columns",
+                    "group",
+                    "cells",
+                    "metric",
+                    "scientific_relation",
+                ],
                 "properties": {
                     "template": {
                         "type": "string",
@@ -52,7 +60,7 @@ RESPONSE_SCHEMA = {
                             "integration",
                         ],
                     },
-                    "metric": {"type": "string"},
+                    "metric": {"type": ["string", "null"]},
                     "filename": {"type": "string"},
                     "columns": {"type": "array", "items": {"type": "string"}},
                     "group": {"type": "array", "items": {"type": "string"}},
@@ -91,7 +99,7 @@ Return only the structured object described by the output schema.
 """
 
 
-def build_command(context_path, schema_path, message_path, model, workdir):
+def build_command(context_path, schema_path, message_path, model, workdir, reasoning="medium"):
     prompt = INSTRUCTIONS + "\n\nCONTEXT:\n" + context_path.read_text(encoding="utf-8")
     command = [
         "codex",
@@ -101,6 +109,14 @@ def build_command(context_path, schema_path, message_path, model, workdir):
         "--skip-git-repo-check",
         "--cd",
         str(workdir),
+        "-c",
+        f'model_reasoning_effort="{reasoning}"',
+        # The model's shell inherits only a core, scrubbed environment, so it
+        # cannot see repository paths or secret-bearing variables.
+        "-c",
+        "shell_environment_policy.inherit=core",
+        "-c",
+        "shell_environment_policy.ignore_default_excludes=false",
         "--output-schema",
         str(schema_path),
         "--output-last-message",
@@ -112,24 +128,60 @@ def build_command(context_path, schema_path, message_path, model, workdir):
     return command
 
 
+def isolated_env(home):
+    """Minimal environment: preserve Codex auth location, drop everything else.
+
+    HOME points at a throwaway directory so any shell the model spawns cannot
+    read the real home (``~/.ssh``, ``~/.aws``, ``~/.codex`` beyond auth) or
+    repository content. CODEX_HOME still points at the real auth so the
+    parent CLI can authenticate without exposing credentials to the model.
+    """
+    import os
+
+    codex_home = os.environ.get("CODEX_HOME") or str(Path.home() / ".codex")
+    return {
+        "HOME": str(home),
+        "CODEX_HOME": codex_home,
+        "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
+        "TERM": os.environ.get("TERM", "dumb"),
+        "LANG": os.environ.get("LANG", "C.UTF-8"),
+    }
+
+
 def main():
     if len(sys.argv) < 2:
         print(json.dumps({"recipes": []}))
         return 0
     context_path = Path(sys.argv[1])
-    model = sys.argv[2] if len(sys.argv) > 2 else None
+    model = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else None
+    reasoning = sys.argv[3] if len(sys.argv) > 3 else "medium"
+    if reasoning not in ("minimal", "low", "medium"):
+        # Never silently escalate to an expensive reasoning mode.
+        reasoning = "medium"
     with tempfile.TemporaryDirectory() as tmp:
         schema_path = Path(tmp) / "schema.json"
         schema_path.write_text(json.dumps(RESPONSE_SCHEMA))
         message_path = Path(tmp) / "last.json"
-        # Isolated empty workspace: the model's read-only sandbox roots here,
-        # not in the repository, so it cannot read gold programs or oracles.
+        # Isolated empty workspace AND an isolated HOME: the model's read-only
+        # sandbox roots here, and its shell environment cannot reach the real
+        # home, repository gold/oracles, or secret-bearing env variables.
+        home = Path(tmp) / "home"
+        home.mkdir()
         workdir = Path(tmp) / "workspace"
         workdir.mkdir()
-        command = build_command(context_path, schema_path, message_path, model, workdir)
-        result = subprocess.run(command, capture_output=True, timeout=300, check=False, cwd=workdir)
+        command = build_command(context_path, schema_path, message_path, model, workdir, reasoning)
+        result = subprocess.run(
+            command,
+            capture_output=True,
+            timeout=600,
+            check=False,
+            cwd=workdir,
+            env=isolated_env(home),
+        )
         if result.returncode != 0 or not message_path.exists():
             # Emit nothing usable; the backend treats this as no proposal.
+            # Surface a short diagnostic on stderr without leaking the prompt.
+            sys.stderr.write((result.stderr or b"").decode("utf-8", "replace")[-800:])
             print(json.dumps({"recipes": []}))
             return 1
         # The final agent message is the structured object.

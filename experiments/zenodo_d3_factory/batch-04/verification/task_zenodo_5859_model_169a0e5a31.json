@@ -1,0 +1,74 @@
+[
+  {
+    "key": [
+      "CA"
+    ],
+    "values": [
+      904
+    ]
+  },
+  {
+    "key": [
+      "HAL"
+    ],
+    "values": [
+      6
+    ]
+  },
+  {
+    "key": [
+      "HB"
+    ],
+    "values": [
+      5063
+    ]
+  },
+  {
+    "key": [
+      "Ion-mediated"
+    ],
+    "values": [
+      214
+    ]
+  },
+  {
+    "key": [
+      "Lipophilic"
+    ],
+    "values": [
+      3609
+    ]
+  },
+  {
+    "key": [
+      "Pi_Anion"
+    ],
+    "values": [
+      28
+    ]
+  },
+  {
+    "key": [
+      "Pi_Cation"
+    ],
+    "values": [
+      97
+    ]
+  },
+  {
+    "key": [
+      "Pi_Stacking"
+    ],
+    "values": [
+      146
+    ]
+  },
+  {
+    "key": [
+      "Water-mediated"
+    ],
+    "values": [
+      302
+    ]
+  }
+]

@@ -1,0 +1,218 @@
+{
+  "authorized_datasets": [
+    {
+      "columns": [
+        "",
+        "Ligand_name",
+        "Ligand_pose",
+        "Ligand_occurrence_in_sdf",
+        "Interaction",
+        "Ligand_Atom",
+        "Ligand_X",
+        "Ligand_Y",
+        "Ligand_Z",
+        "Receptor_Residue_Name",
+        "Receptor_Number",
+        "Receptor_Chain",
+        "Receptor_Atom",
+        "Receptor_X",
+        "Receptor_Y",
+        "Receptor_Z",
+        "Distance",
+        "PDB",
+        "LigandNumber"
+      ],
+      "domain": "Structural biology",
+      "filename": "interactions.csv",
+      "group": [
+        "Interaction"
+      ],
+      "license": "Apache-2.0",
+      "load_cells": [
+        15
+      ],
+      "measure": "Ligand_X",
+      "population": "RNA-ligand interaction atom pairs detected by fingeRNAt",
+      "repository_path": "3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+      "unit": "Angstrom"
+    }
+  ],
+  "data_paths": [
+    "SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+    "data/PDBs_method_resolution.tsv"
+  ],
+  "dependency_slices": [
+    {
+      "cell": 7,
+      "operations": [
+        "count",
+        "groupby"
+      ],
+      "slice": [
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "cell": 12,
+      "operations": [
+        "barplot"
+      ],
+      "slice": [
+        2,
+        3,
+        5,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "cell": 16,
+      "operations": [
+        "count",
+        "groupby"
+      ],
+      "slice": [
+        2,
+        15,
+        16
+      ]
+    },
+    {
+      "cell": 21,
+      "operations": [
+        "count",
+        "groupby"
+      ],
+      "slice": [
+        2,
+        15,
+        18,
+        19,
+        21
+      ]
+    },
+    {
+      "cell": 29,
+      "operations": [
+        "barplot",
+        "count",
+        "describe",
+        "groupby"
+      ],
+      "slice": [
+        2,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "cell": 33,
+      "operations": [
+        "groupby"
+      ],
+      "slice": [
+        2,
+        5,
+        11,
+        15,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33
+      ]
+    },
+    {
+      "cell": 36,
+      "operations": [
+        "barplot",
+        "count",
+        "describe",
+        "groupby"
+      ],
+      "slice": [
+        2,
+        27,
+        28,
+        29,
+        36
+      ]
+    },
+    {
+      "cell": 37,
+      "operations": [
+        "groupby",
+        "savefig"
+      ],
+      "slice": [
+        2,
+        3,
+        5,
+        9,
+        10,
+        11,
+        12,
+        15,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        27,
+        28,
+        29,
+        30,
+        32,
+        36,
+        37
+      ]
+    }
+  ],
+  "headings": [
+    "# Analysis of interactions from PDB RNA-ligands dataset",
+    "## Resolution data",
+    "###  some stats",
+    "## Interaction data",
+    "### Remove non standard residues",
+    "### plot annotation defs",
+    "### Subsets of a given resolution",
+    "### One combined plot for some resolutions"
+  ],
+  "imports": [
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "seaborn"
+  ],
+  "notebook_id": 5859,
+  "notebook_sha256": "1bb79ebfdf8d2205e8cf8ed4889389ece2a788162b5b3314ab6e39e14aefec7a",
+  "output_contract": "Return a JSON object with a 'recipes' array. Each recipe must use a supported template, reference only an authorized dataset filename, and name the source cells it summarizes. Report finite numbers only.",
+  "provenance": {
+    "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+    "notebook_path": "3-1-resolution/Analysis-of-interactions.ipynb",
+    "repository_key": "n-szulc/fingernat-supplementary"
+  },
+  "static_proposals": [],
+  "supported_templates": [
+    "binary_metrics",
+    "correlation",
+    "describe",
+    "integration",
+    "paired_error",
+    "regression",
+    "summary"
+  ]
+}

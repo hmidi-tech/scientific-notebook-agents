@@ -82,3 +82,17 @@ def test_codex_adapter_schema_is_valid_and_bounded(tmp_path):
     assert command[:4] == ["codex", "exec", "--sandbox", "read-only"]
     assert "--output-schema" in command and "--output-last-message" in command
     assert "--cd" in command
+
+
+def test_codex_schema_lists_all_properties_in_required():
+    """OpenAI strict output schemas require every property key in 'required'."""
+    item = codex_adapter.RESPONSE_SCHEMA["properties"]["recipes"]["items"]
+    assert set(item["required"]) == set(item["properties"])
+
+
+def test_codex_adapter_isolated_env_preserves_only_codex_auth(tmp_path):
+    env = codex_adapter.isolated_env(tmp_path / "home")
+    assert env["HOME"] == str(tmp_path / "home")
+    assert "CODEX_HOME" in env
+    # No secret-bearing or repository variables leak through.
+    assert set(env) <= {"HOME", "CODEX_HOME", "PATH", "TERM", "LANG"}
