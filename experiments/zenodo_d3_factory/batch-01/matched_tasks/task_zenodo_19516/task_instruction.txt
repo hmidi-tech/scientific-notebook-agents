@@ -1,0 +1,5 @@
+Use benchmark/datasets/survey.csv and the three satellite files benchmark/datasets/rotation_2001.csv, rotation_2005.csv and rotation_2010.csv. Match each state label and year. The survey corn_estimate and soy_estimate and satellite crop codes 1 (corn) and 5 (soy) measure the year-prior crop area for areas subsequently planted in corn. Within each source calculate soy-prior share as soy divided by the sum of corn and soy. Discard a pair if either share cannot be calculated because an input is blank or a denominator is zero. Retain the published numerical estimates even if the survey flags them as potentially unreliable, as in the original comparison.
+
+Fit a separate ordinary least-squares line for each year with an intercept, predicting the satellite share from the survey share. Return [matched_states, slope, intercept, R2] ordered and keyed by year string.
+
+Write pred_results/rotation.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

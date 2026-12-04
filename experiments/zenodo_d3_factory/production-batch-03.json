@@ -1,0 +1,48 @@
+{
+  "evidence_type": "TESTED_REAL",
+  "batch": "batch-03",
+  "generated_by": "Kiro continuation, Production Phase 3",
+  "autosdt_reference_commit": "744a3c70a49c6e53effae65a93d2a7ad9ce923ba",
+  "d3_gym_pin": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "source_review": {
+    "sources_in_state": 126,
+    "sources_acquired": 125,
+    "distinct_notebook_contents": 123,
+    "static_subtask_signals": 304,
+    "acquisition_note": "Phase-3 acquired 27 additional diverse notebooks (2 per repository) on top of the phase-2 99-source state. One source stays BLOCKED (relative pointer) and one acquisition exceeded the byte budget."
+  },
+  "rights_eligibility": {
+    "extractor": "scripts/zenodo_factory_rights.py",
+    "content_licensed_sources_auto": 4,
+    "auto_rights_records": 9,
+    "pending_data_review": 38,
+    "no_license": 20,
+    "note": "Data rights are never inferred from a code license. Only Creative-Commons content licenses auto-cover data; MIT/BSD/Apache data files are flagged PENDING_DATA_REVIEW. The three batch-03 source notebooks under code licenses (carboxecoli MIT, fingernat Apache-2.0) were individually reviewed: carboxecoli pH/OD600 are the authors' own wet-lab measurements in their paper repo; fingernat resolutions are public RCSB PDB factual metadata. The Dempster-Winter table is CC-BY-4.0."
+  },
+  "exported_candidates": 3,
+  "distinct_candidate_notebooks": 2,
+  "accepted_docker_runs": 6,
+  "values_checked_across_exported_docker_runs": 50,
+  "new_external_model_invocations": 0,
+  "model_stages": "NOT_RUN",
+  "blinded_solver": "NOT_RUN",
+  "validation": {
+    "task_zenodo_18910_co2_ph": {"runs": 2, "rows": 2, "values_checked": 20, "max_absolute_error": 2.78e-17, "negative_control_rejected": true, "domain": "Microbial physiology", "license": "MIT (author wet-lab data)", "synthesis": "SESSION_ASSISTED"},
+    "task_zenodo_18910_co2_od600": {"runs": 2, "rows": 2, "values_checked": 20, "max_absolute_error": 5.55e-17, "negative_control_rejected": true, "domain": "Microbial physiology", "license": "MIT (author wet-lab data)", "synthesis": "SESSION_ASSISTED"},
+    "task_zenodo_5859_xray_resolution": {"runs": 2, "rows": 1, "values_checked": 10, "max_absolute_error": 0.0, "negative_control_rejected": true, "domain": "Structural biology", "license": "Apache-2.0 (public PDB metadata)", "synthesis": "SESSION_ASSISTED"}
+  },
+  "blocked": {
+    "task_zenodo_22606_bsp_mass_fractions": {
+      "status": "BLOCKED",
+      "reason": "The Dempster-Winter body segment parameter table is third-party published reference data (Dempster 1955; Winter 2009 textbook) redistributed in the CC-BY-4.0 BMC repository. The repository's CC-BY license covers the author's own content but cannot relicense the underlying textbook table; redistribution rights for the third-party values are uncertain. Validated reference exists in state but is not exported.",
+      "reference_state": "REFERENCE_VALIDATED (retained in phase2 state, not delivered)"
+    }
+  },
+  "total_available_candidates": {
+    "pilot": 3,
+    "batch_01": 10,
+    "batch_02": 9,
+    "batch_03": 3,
+    "total": 25
+  }
+}

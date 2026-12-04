@@ -1,0 +1,953 @@
+{
+  "task_zenodo_19519_auto_cbc1d734d8": {
+    "task_id": "task_zenodo_19519_auto_cbc1d734d8",
+    "notebook_id": 19519,
+    "title": "Describe of GDD_ss_2018",
+    "output": "auto_cbc1d734d8.json",
+    "recipe_sha256": "0c53fef52a107ad2e36ea695b9b944fcd97da9ef28098085fe4470dab39250d7",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/create_map/3_assembleDataFrame.ipynb",
+      "notebook_sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        10,
+        31
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/LobellLab/csdl/blob/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Wang, Di Tommaso, Deines and Lobell, Corn-Soy Data Layer, doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-exported GEE sample tables in the licensed repository, built from public USDA CDL and NASA/USGS Landsat inputs. The separate CSDL Zenodo map release is CC BY 4.0 and is not the input used here.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "mapping": {
+              "state": "state",
+              "GDD_ss_2018": "GDD_ss_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 513,
+        "sha256": "88e3d131f1ed933f91f385c4a78decb6f1bacdaca666fb041ac99d88617ccd10"
+      },
+      "gold_program.py": {
+        "bytes": 3396,
+        "sha256": "4cc1789648d9214241f325612333345f2edf65a6b782467737f24b9390c5ccca"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 2018,
+        "sha256": "c3f5cc5c0c3e4d77569d71a45a8dd4fb074b0055f7e22d89d1c34146bac545d2"
+      }
+    },
+    "synthesis": "AUTOMATIC_TEMPLATE",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climatology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "state"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19519_crop_join": {
+    "task_id": "task_zenodo_19519_crop_join",
+    "notebook_id": 19519,
+    "title": "2018 cropland filtering and spectral feature join",
+    "output": "crop_join.json",
+    "recipe_sha256": "bf20c20d847b976727f1c1b1a96914eac1dcd5bf72478afb73420dc823f815bb",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/create_map/3_assembleDataFrame.ipynb",
+      "notebook_sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        0,
+        3,
+        6,
+        8,
+        10,
+        12,
+        13,
+        15,
+        17,
+        19,
+        22,
+        27,
+        28,
+        29,
+        31
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/LobellLab/csdl/blob/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Wang, Di Tommaso, Deines and Lobell, Corn-Soy Data Layer, doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-exported GEE sample tables in the licensed repository, built from public USDA CDL and NASA/USGS Landsat inputs. The separate CSDL Zenodo map release is CC BY 4.0 and is not the input used here.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/harmonics_2terms_omega1-5_grid250pts_2018_0.csv",
+          "bytes": 503381,
+          "sha256": "7ee58de772b459a1d830135e2a9f3986fccda3b1e3a5cb7b9829e86c90503387",
+          "filename": "harmonics.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/LobellLab/csdl/blob/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Wang, Di Tommaso, Deines and Lobell, Corn-Soy Data Layer, doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-exported GEE sample tables in the licensed repository, built from public USDA CDL and NASA/USGS Landsat inputs. The separate CSDL Zenodo map release is CC BY 4.0 and is not the input used here.",
+          "source_path": "data/example_samples/harmonics_2terms_omega1-5_grid250pts_2018_0.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 30,
+    "expected_values": 90,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 858,
+        "sha256": "d6357ecb18fb310455f55199b8541a8a5159693a9f52868333c3091d07b7be5e"
+      },
+      "gold_program.py": {
+        "bytes": 1606,
+        "sha256": "e47814109b4cd71421dd0c17e2dc54da9b475a134292c42c2fcd2686d9b35ffc"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 99653,
+        "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+      },
+      "benchmark/datasets/harmonics.csv": {
+        "bytes": 503381,
+        "sha256": "7ee58de772b459a1d830135e2a9f3986fccda3b1e3a5cb7b9829e86c90503387"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "ARCHIVED_RESULT_PROJECTION",
+    "domain": "Remote sensing",
+    "oracle_method": "Direct comparison with the authors\u2019 independently archived allFeatures table (pinned SHA-256 in oracle_source); the archive is curator-only.",
+    "output_schema": {
+      "key": [
+        "uniqueID"
+      ],
+      "values": [
+        "cropland",
+        "CDL",
+        "GCVI_constant"
+      ]
+    }
+  },
+  "task_zenodo_22642_elbow_forces": {
+    "task_id": "task_zenodo_22642_elbow_forces",
+    "notebook_id": 22642,
+    "title": "Constrained force redistribution in a published elbow model",
+    "output": "elbow_forces.json",
+    "recipe_sha256": "9e1127ed50ef2cf4f7da29c3df7c62f5e766f4d20d1f60f87d6caf824f09b9f3",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/Optimization.ipynb",
+      "notebook_sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": "10.1038/s41586-019-1563-y",
+      "cells": [
+        22,
+        24,
+        26,
+        31,
+        32,
+        34,
+        36,
+        38
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/r_elbowflexors.mot",
+          "bytes": 8708,
+          "sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c",
+          "filename": "moment_arms.mot",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Duarte and Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, doi:10.5281/zenodo.4599319. Based on OpenSim arm26 by the OpenSim Development Team and Kate Holzbaur (CC BY 3.0).",
+          "rights_scope": "Author-exported model tables from the documented CC BY OpenSim arm26 model. These are published model parameters, not experimental measurements.",
+          "source_path": "data/r_elbowflexors.mot"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/f_elbowflexors.mot",
+          "bytes": 8708,
+          "sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a",
+          "filename": "force_limits.mot",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Duarte and Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, doi:10.5281/zenodo.4599319. Based on OpenSim arm26 by the OpenSim Development Team and Kate Holzbaur (CC BY 3.0).",
+          "rights_scope": "Author-exported model tables from the documented CC BY OpenSim arm26 model. These are published model parameters, not experimental measurements.",
+          "source_path": "data/f_elbowflexors.mot"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 100,
+    "expected_values": 600,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 1225,
+        "sha256": "2f1aa632fc78707ede319ed0c08a9e6f265e2316086884b8c386e6ef16d09878"
+      },
+      "gold_program.py": {
+        "bytes": 1922,
+        "sha256": "4ea5fd248527fb36225d38d8d6b9ab45cf9f7e005a5657b54912517d5190086e"
+      },
+      "benchmark/datasets/moment_arms.mot": {
+        "bytes": 8708,
+        "sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c"
+      },
+      "benchmark/datasets/force_limits.mot": {
+        "bytes": 8708,
+        "sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "ADAPTED_SOURCE_ALGORITHM",
+    "domain": "Biomechanical modeling",
+    "oracle_method": "Independent SciPy scalar root solver applied to the bounded torque balance, with feasibility checked against the source tables.",
+    "output_schema": {
+      "key": [
+        "sample_index"
+      ],
+      "values": [
+        "elbow_angle_deg",
+        "maximum_torque_nm",
+        "feasible",
+        "BIClong_n",
+        "BICshort_n",
+        "BRA_n"
+      ]
+    }
+  },
+  "task_zenodo_4253_width_tradeoffs": {
+    "task_id": "task_zenodo_4253_width_tradeoffs",
+    "notebook_id": 4253,
+    "title": "Latent width and error gaps in convective climate emulation",
+    "output": "width_tradeoffs.json",
+    "recipe_sha256": "913a9836d4cdd4ad33bd2a39f126f81ec7f7a3149cc29eda246e9220b2f19991",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/VAE_clim_clim_conv_Network_performance_LS_width_Rasp_scaling.ipynb",
+      "notebook_sha256": "a2309af22e9b694c8bdf3ef40b43e50ff38195cfb278c353f9b40393c853b5ae",
+      "commit": "8924ebb9150ccaded5c36f02efa20ca00c708133",
+      "article_doi": "10.1029/2022MS003130",
+      "cells": [
+        0,
+        2,
+        6,
+        8,
+        9,
+        11
+      ],
+      "code_license": {
+        "status": "NOTICE_ACQUIRED",
+        "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+        "sha256": "8740e84fe9b16836d768edcbdb14eaea6b93b67bcfe29fd50cf164f69a552636",
+        "archived_spdx": "mit"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/VAE_clim_clim_conv_BN2_PNAS_scaling.csv",
+          "bytes": 190,
+          "sha256": "d5ddc01e1c849c0405c15aee825b73b49221a7f00a8b67039e58579ea76ac9b9",
+          "filename": "width_2.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/VAE_clim_clim_conv_BN2_PNAS_scaling.csv",
+          "projection": {
+            "mapping": {
+              "train_mse": "train_mse",
+              "val_mse": "val_mse",
+              "test_mse": "test_mse"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/VAE_clim_clim_conv_BN4_PNAS_scaling.csv",
+          "bytes": 192,
+          "sha256": "ffc405c298de17423a448359034a22c74515a440433cfa0fa0d6f625ca0ef3a1",
+          "filename": "width_4.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/VAE_clim_clim_conv_BN4_PNAS_scaling.csv",
+          "projection": {
+            "mapping": {
+              "train_mse": "train_mse",
+              "val_mse": "val_mse",
+              "test_mse": "test_mse"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/VAE_clim_clim_conv_BN6_PNAS_scaling.csv",
+          "bytes": 191,
+          "sha256": "f9a82a1aa04b1d122e60e1f37e96fd9c6b6ccb325850ad37a0b4cec2cfe40a82",
+          "filename": "width_6.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/VAE_clim_clim_conv_BN6_PNAS_scaling.csv",
+          "projection": {
+            "mapping": {
+              "train_mse": "train_mse",
+              "val_mse": "val_mse",
+              "test_mse": "test_mse"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/VAE_clim_clim_conv_BN8_PNAS_scaling.csv",
+          "bytes": 191,
+          "sha256": "5197995ad6fd1bd44e4323811b1a649c0ef775c8ad993b0592d9395451f1eb5c",
+          "filename": "width_8.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/VAE_clim_clim_conv_BN8_PNAS_scaling.csv",
+          "projection": {
+            "mapping": {
+              "train_mse": "train_mse",
+              "val_mse": "val_mse",
+              "test_mse": "test_mse"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 4,
+    "expected_values": 16,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 632,
+        "sha256": "0edf8b1e4b0a91b8beb869806c61101cdd45b0c40f4d737a7b590206f6676d56"
+      },
+      "gold_program.py": {
+        "bytes": 1056,
+        "sha256": "40d403d03bcc472b30d6fb08fe2344117bba51f985bc5ec32005aad174eec2ea"
+      },
+      "benchmark/datasets/width_2.csv": {
+        "bytes": 89,
+        "sha256": "4ac57051a1b31ee16e8b03b71400b6c45ede734e47c4868858645db4ef19a921"
+      },
+      "benchmark/datasets/width_4.csv": {
+        "bytes": 92,
+        "sha256": "95cf798faae0764e75af7225efb4d6d3a472403a3829dc28ecf3730f5d12f1c5"
+      },
+      "benchmark/datasets/width_6.csv": {
+        "bytes": 90,
+        "sha256": "ac077b3720da2f8f7aaa13c573747f083c664e86282bc8007a275870a11a28fe"
+      },
+      "benchmark/datasets/width_8.csv": {
+        "bytes": 90,
+        "sha256": "cb688b58237772f19dd4f6de116994cd2bacff2f928dfda2aba2d649ba6ecad3"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Climate-model evaluation",
+    "oracle_method": "Independent aligned pandas split calculations on the archived normalized scores.",
+    "output_schema": {
+      "key": [
+        "latent_width"
+      ],
+      "values": [
+        "test_mse",
+        "test_train_mse_gap",
+        "test_validation_mse_gap",
+        "percent_mse_reduction"
+      ]
+    }
+  },
+  "task_zenodo_4256_climate_baselines": {
+    "task_id": "task_zenodo_4256_climate_baselines",
+    "notebook_id": 4256,
+    "title": "Signed bias and centered error in climate emulator comparisons",
+    "output": "climate_baselines.json",
+    "recipe_sha256": "a9febecb7ab2b4492c7138ee6bea3c1c97bc96ec8cdf3080e113bc21c1aa5b6f",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/VAE_clim_clim_conv_Network_performance_LS_width.ipynb",
+      "notebook_sha256": "6c11d6dcfc2240f24078cf7833f2d5a749a5ecde99fd0963338e1052f4f214d2",
+      "commit": "8924ebb9150ccaded5c36f02efa20ca00c708133",
+      "article_doi": "10.1029/2022MS003130",
+      "cells": [
+        1,
+        3,
+        7,
+        9,
+        10,
+        12
+      ],
+      "code_license": {
+        "status": "NOTICE_ACQUIRED",
+        "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+        "sha256": "8740e84fe9b16836d768edcbdb14eaea6b93b67bcfe29fd50cf164f69a552636",
+        "archived_spdx": "mit"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/AED_clim_clim_conv.csv",
+          "bytes": 182,
+          "sha256": "445170017ab19960fa44a0f15d86334e980b067437a79ad6950e25bc93e53d42",
+          "filename": "AED.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/AED_clim_clim_conv.csv",
+          "projection": {
+            "mapping": {
+              "test_mse": "test_mse",
+              "test_bias": "test_bias"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/reference_ANN.csv",
+          "bytes": 188,
+          "sha256": "be53cf2dffdf9494bb5e02e7337518f804c4d486037d4eab50815b231c909d64",
+          "filename": "ANN.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/reference_ANN.csv",
+          "projection": {
+            "mapping": {
+              "test_mse": "test_mse",
+              "test_bias": "test_bias"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/LR_clim_clim_conv.csv",
+          "bytes": 188,
+          "sha256": "7e357b3f9a35f68f88dd030d50b79cec1fd7f154144ce5514b91329f6444b158",
+          "filename": "LR.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/LR_clim_clim_conv.csv",
+          "projection": {
+            "mapping": {
+              "test_mse": "test_mse",
+              "test_bias": "test_bias"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/8924ebb9150ccaded5c36f02efa20ca00c708133/perf_analy/VAE_clim_clim_conv_BN5.csv",
+          "bytes": 184,
+          "sha256": "0f83abfd197c9788de92f8175c7d5a3fa8a4fe68f14cddcdf80fc6ec312bdfdc",
+          "filename": "VAE.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/EyringMLClimateGroup/behrens22james_SPCAM_VED/blob/8924ebb9150ccaded5c36f02efa20ca00c708133/License",
+          "attribution": "Behrens et al., doi:10.1029/2022MS003130, software archive doi:10.5281/zenodo.6925020.",
+          "rights_scope": "Author-produced aggregate model performance scores distributed alongside the public figure generation code. Raw SPCAM training data are outside this assessment and package.",
+          "source_path": "perf_analy/VAE_clim_clim_conv_BN5.csv",
+          "projection": {
+            "mapping": {
+              "test_mse": "test_mse",
+              "test_bias": "test_bias"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 4,
+    "expected_values": 16,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 706,
+        "sha256": "6c13b69e63c5fb138eb445bbc2ddf1f02dcf8672652fadc6a07a8d0d25dfe622"
+      },
+      "gold_program.py": {
+        "bytes": 1147,
+        "sha256": "d7ff20682fb553c13685c51fbcce1bc7ab9fa5c2e5b92671ac010e38a0a0b415"
+      },
+      "benchmark/datasets/AED.csv": {
+        "bytes": 59,
+        "sha256": "0131aa7e23b155f3475b50e3068dfb41caf95cdb785a1d882d8388109e77cf0e"
+      },
+      "benchmark/datasets/ANN.csv": {
+        "bytes": 62,
+        "sha256": "9a25b4211c30593eb7d6eb05da703425224122db2218c6e90b23888389c6eb4f"
+      },
+      "benchmark/datasets/LR.csv": {
+        "bytes": 62,
+        "sha256": "e7689d7c242662737ba994b35dc609a9a9cd6d9236183ff3b28942da40240afd"
+      },
+      "benchmark/datasets/VAE.csv": {
+        "bytes": 59,
+        "sha256": "fa4de55e0fa90fe1a80533be1f62d2b188177a2e2237ff31e2f1f4eabdf4030b"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Climate-model evaluation",
+    "oracle_method": "Independent pandas/NumPy error decomposition of the author-released test scores.",
+    "output_schema": {
+      "key": [
+        "model"
+      ],
+      "values": [
+        "percent_mse_reduction",
+        "rmse",
+        "signed_mean_error",
+        "centered_rmse"
+      ]
+    }
+  },
+  "task_zenodo_4678_figure_lines": {
+    "task_id": "task_zenodo_4678_figure_lines",
+    "notebook_id": 4678,
+    "title": "Generation time regression lines in birds and mammals",
+    "output": "figure_lines.json",
+    "recipe_sha256": "815ccbb705b60d68ede50d34d6142f918ca307a7078f002f4aea4de030c60368",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/figures/scripts/Figure_3.ipynb",
+      "notebook_sha256": "35391221a45cc59d55b798be8bd4672cc2a310b07f2231171789d24ad9e4fd12",
+      "commit": "37da9bdbc2c7cb839de15aadb554cf6c98128add",
+      "article_doi": "10.7554/eLife.80008",
+      "cells": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+        "sha256": "5c8c17446b6e2087524ae4667bddfb975a65e3f51999eabd84a43ecfba077ee6",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/scripts/pgls_res/Me5/Birds.model_params.tsv",
+          "bytes": 2497,
+          "sha256": "c69e60be6c1864fd1bd33b5f90be0cbe354e9ac002cd717c579c92d551a518fa",
+          "filename": "Birds_fit.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/flw88/mut_sex_bias_amniotes/blob/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+          "attribution": "de Manuel, Wu and Przeworski, eLife 11:e80008, doi:10.7554/eLife.80008.",
+          "rights_scope": "Author-derived figure observations and fit coefficients in the article-linked MIT repository. The article and its published figures are separately CC BY. No sequence data are used.",
+          "source_path": "scripts/pgls_res/Me5/Birds.model_params.tsv",
+          "projection": {
+            "mapping": {
+              "experiment": "experiment",
+              "pgls_ml_intercept": "pgls_ml_intercept",
+              "pgls_ml_slope": "pgls_ml_slope"
+            },
+            "delimiter": "\t"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/scripts/pgls_res/Me5/Birds.xy_data.tsv",
+          "bytes": 6609,
+          "sha256": "a991137011608b2263896120d390cb4a4b861edc5f1ecd60ef7d96cb30f1c8f4",
+          "filename": "Birds_observations.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/flw88/mut_sex_bias_amniotes/blob/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+          "attribution": "de Manuel, Wu and Przeworski, eLife 11:e80008, doi:10.7554/eLife.80008.",
+          "rights_scope": "Author-derived figure observations and fit coefficients in the article-linked MIT repository. The article and its published figures are separately CC BY. No sequence data are used.",
+          "source_path": "scripts/pgls_res/Me5/Birds.xy_data.tsv",
+          "projection": {
+            "mapping": {
+              "experiment": "experiment",
+              "xvar": "xvar"
+            },
+            "delimiter": "\t"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/scripts/pgls_res/Me5/Mammals.model_params.tsv",
+          "bytes": 7188,
+          "sha256": "6ef295607b5161cf064a85bc468a1eba8d2c38958f9d6e8835b090e56557766d",
+          "filename": "Mammals_fit.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/flw88/mut_sex_bias_amniotes/blob/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+          "attribution": "de Manuel, Wu and Przeworski, eLife 11:e80008, doi:10.7554/eLife.80008.",
+          "rights_scope": "Author-derived figure observations and fit coefficients in the article-linked MIT repository. The article and its published figures are separately CC BY. No sequence data are used.",
+          "source_path": "scripts/pgls_res/Me5/Mammals.model_params.tsv",
+          "projection": {
+            "mapping": {
+              "experiment": "experiment",
+              "pgls_ml_intercept": "pgls_ml_intercept",
+              "pgls_ml_slope": "pgls_ml_slope"
+            },
+            "delimiter": "\t"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/scripts/pgls_res/Me5/Mammals.xy_data.tsv",
+          "bytes": 21656,
+          "sha256": "d6d539e9170c245a5064b8f4fd6b4285c706e318a9b25fa988f59aae077d7951",
+          "filename": "Mammals_observations.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/flw88/mut_sex_bias_amniotes/blob/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+          "attribution": "de Manuel, Wu and Przeworski, eLife 11:e80008, doi:10.7554/eLife.80008.",
+          "rights_scope": "Author-derived figure observations and fit coefficients in the article-linked MIT repository. The article and its published figures are separately CC BY. No sequence data are used.",
+          "source_path": "scripts/pgls_res/Me5/Mammals.xy_data.tsv",
+          "projection": {
+            "mapping": {
+              "experiment": "experiment",
+              "xvar": "xvar"
+            },
+            "delimiter": "\t"
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 2,
+    "expected_values": 10,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 777,
+        "sha256": "4450aae51b0adf162c6309f358b8d85958fae17055968b31b68b217ede22bec6"
+      },
+      "gold_program.py": {
+        "bytes": 1190,
+        "sha256": "c21196ade9d6f1e4704de91494daa996f3d78ed4985ad6cca2df213c6bec52ec"
+      },
+      "benchmark/datasets/Birds_fit.csv": {
+        "bytes": 389,
+        "sha256": "f4c4e65926be7d504c7a6fb09af4d21ddbb449125c9a967ee0ea6bd905228a3d"
+      },
+      "benchmark/datasets/Birds_observations.csv": {
+        "bytes": 3534,
+        "sha256": "f71cac288b08a781fb43759b7e10e4dafeda5552fafb105f9eba715bdfe1580f"
+      },
+      "benchmark/datasets/Mammals_fit.csv": {
+        "bytes": 1050,
+        "sha256": "7987fb206f8d9dcd6170ef9fd4eb87623f9fdeb56e0666b27b46fa0771249c37"
+      },
+      "benchmark/datasets/Mammals_observations.csv": {
+        "bytes": 11922,
+        "sha256": "21452e3efef53b28f34202ee8a34d608f5988ae0ae43e0876316a8c64feb15e6"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "SOURCE_ALGORITHM",
+    "domain": "Comparative evolutionary statistics",
+    "oracle_method": "Independent pandas filtering and NumPy polynomial evaluation of the published figure tables.",
+    "output_schema": {
+      "key": [
+        "clade"
+      ],
+      "values": [
+        "observations",
+        "x_min",
+        "x_max",
+        "y_at_x_min",
+        "y_at_x_max"
+      ]
+    }
+  },
+  "task_zenodo_6270_iris_neighbours": {
+    "task_id": "task_zenodo_6270_iris_neighbours",
+    "notebook_id": 6270,
+    "title": "Leave-one-out local class overlap in Iris measurements",
+    "output": "iris_neighbours.json",
+    "recipe_sha256": "b32d1636e23b20c6f942fe81bf6fea912c1e78a9e1f3af1064f39d3515da77c1",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/trustscore_iris.ipynb",
+      "notebook_sha256": "e8351af8b7cf32b1d34debd393cb0c30f1ed83140426a59600fa267aa55f35dc",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        2,
+        4,
+        6,
+        14,
+        15,
+        18
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/399f1b27615aa0f4b0901e7164fe043c7f5ecf5b/sklearn/datasets/data/iris.csv",
+          "bytes": 2734,
+          "sha256": "f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449",
+          "filename": "iris.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/53/iris#License",
+          "attribution": "R. A. Fisher, Iris, UCI Machine Learning Repository, doi:10.24432/C56C76. CSV convention and explicitly corrected values follow scikit-learn.",
+          "rights_scope": "Iris flower morphometrics and class codes from the public dataset. scikit-learn package code and the Alibi notebook have separate upstream licenses.",
+          "source_path": "sklearn/datasets/data/iris.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 3,
+    "expected_values": 12,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 954,
+        "sha256": "00be961d0294df0abad0fd70afb3ced765c198467be2c91ef0c2bb79279906f0"
+      },
+      "gold_program.py": {
+        "bytes": 1769,
+        "sha256": "cde93ed277b45d92b51f831522753a402bd1b6973bcfad8cf168029f429ec9e7"
+      },
+      "benchmark/datasets/iris.csv": {
+        "bytes": 2734,
+        "sha256": "f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "ADAPTED_SOURCE_ALGORITHM",
+    "domain": "Statistical learning",
+    "oracle_method": "Independent SciPy distance matrix, partial selection and NumPy aggregations.",
+    "output_schema": {
+      "key": [
+        "species"
+      ],
+      "values": [
+        "flowers",
+        "mean_ratio",
+        "median_ratio",
+        "competing_closer_count"
+      ]
+    }
+  },
+  "task_zenodo_6277_auto_0021312da2": {
+    "task_id": "task_zenodo_6277_auto_0021312da2",
+    "notebook_id": 6277,
+    "title": "Describe of cnt",
+    "output": "auto_0021312da2.json",
+    "recipe_sha256": "9f2728a8caa25f7fbb69a44ad186382568139e3d448c203eca2764d4a3265229",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/pdp_regression_bike.ipynb",
+      "notebook_sha256": "41d40d0e00305bbafc9ba89baa6dfeaa8ebf54503cba1ee897763974133feb24",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        3,
+        12
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/christophM/interpretable-ml-book/4fd7e3d61bc16f4f1e2d5492d5ecc60e247ba063/data/bike.csv",
+          "bytes": 86325,
+          "sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc",
+          "filename": "mobility.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset#License",
+          "attribution": "Hadi Fanaee-T, UCI Bike Sharing, doi:10.24432/C5W894. Notebook loads the reformatted table accompanying Christoph Molnar\u2019s Interpretable Machine Learning.",
+          "rights_scope": "Only originating UCI fields are selected from the pinned public reformatted table.",
+          "source_path": "data/bike.csv",
+          "projection": {
+            "mapping": {
+              "season": "season",
+              "workday": "workday",
+              "cnt": "cnt"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 8,
+    "expected_values": 40,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 533,
+        "sha256": "9eea3eeb3d769bf9635d62dcc6a5891b71c698953221946ad2c6d8813fdf01ef"
+      },
+      "gold_program.py": {
+        "bytes": 3401,
+        "sha256": "b96e71828c81a7506675c83d7df1d0f0bea37e00c83efbc66b77a2bbb86e3c83"
+      },
+      "benchmark/datasets/mobility.csv": {
+        "bytes": 9839,
+        "sha256": "34dc9cc0d22dd62042197c410f560a8d41ca2f82605a6c356dfa29fe66c0d4de"
+      }
+    },
+    "synthesis": "AUTOMATIC_TEMPLATE",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Urban mobility",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "season",
+        "workday"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_6281_income_baseline": {
+    "task_id": "task_zenodo_6281_income_baseline",
+    "notebook_id": 6281,
+    "title": "Calibration and decision metrics for a Census work-hours baseline",
+    "output": "income_baseline.json",
+    "recipe_sha256": "b648f113e5d97eaab93c8f380619023c260378b74cabb693f9dd12eeb2f27f2b",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/xgboost_model_fitting_adult.ipynb",
+      "notebook_sha256": "fbcaf729ff3e354fcc9bdbbc31baded201b353e7484f47a55e4d69fcc3871858",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        4,
+        8,
+        44,
+        45
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data",
+          "bytes": 3974305,
+          "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+          "filename": "hours_income.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/2/adult#License",
+          "attribution": "Becker and Kohavi, Adult, UCI Machine Learning Repository, doi:10.24432/C5XW20.",
+          "rights_scope": "Official adult.data URL listed in the pinned Alibi loader. The export keeps only hours per week and the binary income label, in source order.",
+          "source_path": "adult.data",
+          "projection": {
+            "header": false,
+            "mapping": {
+              "hours": 12,
+              "income": 14
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 3,
+    "expected_values": 13,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 1103,
+        "sha256": "7ecb994e6dae837b1ae7aac61d780125c007341ea368b99359f1e711ad99548a"
+      },
+      "gold_program.py": {
+        "bytes": 1712,
+        "sha256": "fddaf9dd83cd5cd46163797b2a723385b30292bd47563a9176495232d8c5fffc"
+      },
+      "benchmark/datasets/hours_income.csv": {
+        "bytes": 284763,
+        "sha256": "1e078a5b6db62db74a1bd6358d900de1e5282f6f918a06d03fd36362f35d9f3b"
+      }
+    },
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Statistical learning",
+    "oracle_method": "Independent pandas binning and scikit-learn Brier loss, confusion matrix, and balanced accuracy on the authoritative UCI table.",
+    "output_schema": {
+      "key": [
+        "metric_block"
+      ],
+      "values_by_key": {
+        "brier": [
+          "test_count",
+          "tier_brier",
+          "unconditional_brier"
+        ],
+        "threshold_0.25": [
+          "tn",
+          "fp",
+          "fn",
+          "tp",
+          "balanced_accuracy"
+        ],
+        "threshold_0.35": [
+          "tn",
+          "fp",
+          "fn",
+          "tp",
+          "balanced_accuracy"
+        ]
+      }
+    }
+  }
+}

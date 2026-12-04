@@ -1,0 +1,3 @@
+Reconstruct the endpoints of the published generation-time regression lines for Birds and Mammals from the four CSVs in benchmark/datasets. Filter the observations and saved fits to experiment Generation_time_y.Alpha. The supplied xvar is already on the plotting scale. Use each clade's minimum and maximum observed xvar, and the saved pgls_ml_intercept and pgls_ml_slope to evaluate fitted y at both endpoints. The key contains the clade name. Report number of observations, minimum x, maximum x, fitted y at minimum x, fitted y at maximum x, in that order.
+
+Write pred_results/figure_lines.json as a JSON array ordered lexicographically by key. Each row must contain "key" (array of strings) and "values" (array of finite numbers in the requested order). Preserve precision.

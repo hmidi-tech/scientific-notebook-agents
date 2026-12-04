@@ -1,0 +1,427 @@
+"""Turn static notebook observations into curated, reproducible task specifications."""
+
+import fcntl
+import hashlib
+import json
+import os
+import posixpath
+import re
+import signal
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+from typing import Protocol
+
+from scripts import zenodo_factory_recipes as recipes
+
+
+class SynthesisBackend(Protocol):
+    def proposals(self, source, analysis, assets):
+        """Return recipe records for one pinned source."""
+
+
+def normalized_input(path, notebook):
+    if path.startswith("https://"):
+        return path
+    value = posixpath.normpath(posixpath.join(posixpath.dirname(notebook), path))
+    return value if not value.startswith(("../", "/")) else None
+
+
+class TemplateBackend:
+    """Use semantic column metadata only after matching actual source data lineage."""
+
+    def proposals(self, source, analysis, assets):
+        target = source.get("resolved_path", source["path"])
+        loads = defaultdict(set)
+        for cell in analysis["relevant_cells"]:
+            for path in cell["data_paths"]:
+                if key := normalized_input(path, target):
+                    loads[key].add(cell["index"])
+        proposals = []
+        for candidate in analysis["automatic_proposals"]:
+            path = normalized_input(candidate["data_path"], target)
+            if path in assets:
+                proposals.append((path, candidate))
+        exact_paths = {path for path, _ in proposals}
+        for path in sorted((loads.keys() & assets.keys()) - exact_paths):
+            metadata = assets[path]
+            if not metadata.get("measure") or not metadata.get("unit"):
+                continue
+            cells = sorted(loads[path])
+            adjacent = [
+                signal["cell"]
+                for signal in analysis["subtasks"]
+                if loads[path].intersection(signal["slice"])
+            ]
+            if not adjacent:
+                continue
+            proposals.append(
+                (
+                    path,
+                    {
+                        "template": "describe",
+                        "metric": "describe",
+                        "group": metadata.get("group", []),
+                        "columns": [metadata["measure"]],
+                        "slice": sorted({*cells, adjacent[0]}),
+                        "derived": True,
+                    },
+                )
+            )
+
+        seen = set()
+        for path, spec in proposals:
+            asset = assets[path]
+            identity = (path, spec["template"], spec["metric"], *spec["group"], *spec["columns"])
+            if identity in seen:
+                continue
+            seen.add(identity)
+            fingerprint = hashlib.sha256(repr(identity).encode()).hexdigest()[:10]
+            slug = f"auto_{fingerprint}"
+            measure = asset.get("measure", ", ".join(spec["columns"]))
+            subject = asset.get("population", "the published input observations")
+            unit = f" ({asset['unit']})" if asset.get("unit") else ""
+            yield {
+                "id": source["id"],
+                "notebook_sha256": source["sha256"],
+                "slug": slug,
+                "cells": spec["slice"],
+                "template": spec["template"],
+                "metric": spec["metric"],
+                "group": spec["group"],
+                "columns": spec["columns"],
+                "output": f"{slug}.json",
+                "question": f"Summarize {measure}{unit} for {subject}.",
+                "title": f"{spec['metric'].replace('_', ' ').capitalize()} of {measure}",
+                "inputs": [asset["asset"]],
+                "domain": asset["domain"],
+                "synthesis": "AUTOMATIC_TEMPLATE",
+                "scientific_relation": "DERIVED_SUBTASK"
+                if spec.get("derived")
+                else "SOURCE_ALGORITHM",
+                "oracle_method": (
+                    "Independent exact rational arithmetic on the numeric input table."
+                ),
+                "output_schema": {
+                    "key": spec["group"],
+                    "values": recipes.metric_names(spec),
+                },
+            }
+
+
+class SessionBackend:
+    """Accept hash-pinned adaptations authored in the current curator session."""
+
+    def __init__(self, candidates):
+        self.by_id = defaultdict(list)
+        for candidate in candidates:
+            self.by_id[candidate["id"]].append(candidate)
+
+    def proposals(self, source, analysis, assets):
+        for candidate in self.by_id[source["id"]]:
+            if candidate["notebook_sha256"] != source["sha256"]:
+                continue
+            yield {
+                **candidate,
+                "synthesis": "SESSION_ASSISTED",
+                "scientific_relation": candidate.get(
+                    "scientific_relation", "ADAPTED_SOURCE_ALGORITHM"
+                ),
+            }
+
+
+def approved_assets(records, notebook):
+    by_path = {}
+    for value in records:
+        if value["notebook_id"] != notebook:
+            continue
+        key = value["path"]
+        if key in by_path or not re.fullmatch(r"[ -~]+", key):
+            raise ValueError("Invalid or duplicate input rights record")
+        recipes.valid_input(value["asset"])
+        by_path[key] = value
+    return by_path
+
+
+# --- Unattended model-assisted synthesis -----------------------------------
+#
+# ModelBackend lets the factory propose recipes for notebooks that have no
+# hand-written recipe. It is distinct from TemplateBackend (deterministic,
+# AUTOMATIC_TEMPLATE) and SessionBackend (recipes authored in an interactive
+# curator session, SESSION_ASSISTED). Every proposal it yields is labelled
+# UNATTENDED_MODEL so downstream accounting never conflates the three.
+#
+# Safety contract, matching the creation workflow transport:
+#   * live inference only when an authorized argument-list command is
+#     configured AND a positive budget remains; otherwise cache-only;
+#   * a cache miss without authorization yields no proposal, never a
+#     fabricated one;
+#   * responses are cached by (notebook sha, context sha, backend, model)
+#     so resume reuses prior calls and never re-bills them;
+#   * the model proposes recipe fields only; the independent oracle, the
+#     Docker reference replay and valid_input still gate acceptance, so the
+#     model cannot weaken a scientific result or smuggle an unlicensed input.
+
+MODEL_RELATION = {"DERIVED_SUBTASK", "SOURCE_ALGORITHM", "ADAPTED_SOURCE_ALGORITHM"}
+MODEL_SELECTOR = re.compile(r"[A-Za-z0-9_.:/-]{1,80}")
+CONTEXT_CELL_BUDGET = 40
+
+
+def context_payload(source, analysis, assets):
+    """Deterministic, side-effect-free context handed to a synthesis model.
+
+    It carries exactly what Priority 2 requires: notebook cells and their
+    dependency slices, the scientific computation context, the authorized
+    dataset paths and schemas, and the source provenance. It never includes
+    gold programs, oracles or any evaluation artifact.
+    """
+    target = source.get("resolved_path", source["path"])
+    loads = defaultdict(set)
+    for cell in analysis["relevant_cells"]:
+        for path in cell["data_paths"]:
+            if key := normalized_input(path, target):
+                loads[key].add(cell["index"])
+    datasets = []
+    for path in sorted(loads.keys() & assets.keys()):
+        asset = assets[path]
+        datasets.append(
+            {
+                "filename": asset["asset"]["filename"],
+                "repository_path": path,
+                "measure": asset.get("measure"),
+                "unit": asset.get("unit"),
+                "group": asset.get("group", []),
+                "domain": asset.get("domain"),
+                "population": asset.get("population"),
+                "license": asset["asset"]["license"],
+                "load_cells": sorted(loads[path]),
+            }
+        )
+    return {
+        "notebook_id": source["id"],
+        "notebook_sha256": source["sha256"],
+        "provenance": {
+            "repository_key": source.get("repository_key"),
+            "commit": source.get("commit"),
+            "notebook_path": source["path"],
+        },
+        "headings": analysis["headings"],
+        "imports": analysis["imports"],
+        "data_paths": analysis["data_paths"],
+        "dependency_slices": [
+            {"cell": s["cell"], "slice": s["slice"], "operations": s["operations"]}
+            for s in analysis["subtasks"][:CONTEXT_CELL_BUDGET]
+        ],
+        "static_proposals": [
+            {"template": p["template"], "metric": p["metric"], "columns": p["columns"]}
+            for p in analysis["automatic_proposals"]
+        ],
+        "authorized_datasets": datasets,
+        "supported_templates": sorted(recipes.METRICS),
+        "output_contract": (
+            "Return a JSON object with a 'recipes' array. Each recipe must use "
+            "a supported template, reference only an authorized dataset filename, "
+            "and name the source cells it summarizes. Report finite numbers only."
+        ),
+    }
+
+
+def context_digest(payload):
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def _reserve_inference(root, task, model):
+    """Atomic single-call reservation against the configured budget ceiling."""
+    ledger_path = root / "model-budget.json"
+    with (root / ".model-budget.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {"reserved": 0}
+        if ledger["reserved"] >= root_budget(root):
+            return False
+        ledger["reserved"] += 1
+        ledger.setdefault("calls", []).append({"notebook": task, "model": model})
+        tmp = ledger_path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(ledger, indent=2))
+        os.replace(tmp, ledger_path)
+        return True
+
+
+def root_budget(root):
+    marker = root / "model-budget-ceiling"
+    return int(marker.read_text()) if marker.exists() else 0
+
+
+class ModelBackend:
+    """Unattended recipe synthesis through an authorized CLI/model backend.
+
+    Parameters
+    ----------
+    cache_dir:
+        Directory holding cached model responses, keyed by context digest.
+        Always consulted first so resume never re-bills a prior call.
+    command:
+        Optional argument-list template (no shell) for the authorized CLI.
+        ``{prompt_file}`` is substituted with a path to the context JSON.
+        When ``None`` the backend is cache-only and makes no process calls.
+    budget_dir:
+        Directory for the shared single-call reservation ledger. Required
+        for any live call; a positive ceiling must be written by the caller.
+    """
+
+    def __init__(
+        self,
+        cache_dir,
+        *,
+        command=None,
+        budget_dir=None,
+        model=None,
+        timeout=120,
+        provenance="UNATTENDED_MODEL",
+    ):
+        self.cache = Path(cache_dir)
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self.command = list(command) if command else None
+        self.budget_dir = Path(budget_dir) if budget_dir else None
+        self.model = model
+        self.timeout = timeout
+        if self.command and not self.budget_dir:
+            raise ValueError("A live synthesis command requires a budget directory")
+        if model and not MODEL_SELECTOR.fullmatch(model):
+            raise ValueError("Invalid synthesis model selector")
+        if provenance not in ("UNATTENDED_MODEL", "SYNTHETIC_BACKEND"):
+            raise ValueError("Synthesis provenance must be UNATTENDED_MODEL or SYNTHETIC_BACKEND")
+        # Only a genuine authorized provider earns UNATTENDED_MODEL. A stand-in
+        # or test CLI must be declared SYNTHETIC_BACKEND so its proposals can
+        # never be counted as real unattended model results.
+        self.provenance = provenance
+        self.stats = {"cache_hits": 0, "model_calls": 0, "cache_misses": 0, "rejected": 0}
+
+    def _cached(self, digest):
+        path = self.cache / f"{digest}.json"
+        if path.exists():
+            return json.loads(path.read_text())
+        return None
+
+    def _store(self, digest, response):
+        path = self.cache / f"{digest}.json"
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(response, indent=2, sort_keys=True))
+        os.replace(tmp, path)
+
+    def _invoke(self, payload, digest):
+        """Run the authorized CLI once, under budget and a bounded timeout."""
+        if not self.command:
+            self.stats["cache_misses"] += 1
+            return None
+        if not _reserve_inference(self.budget_dir, payload["notebook_id"], self.model or "cli"):
+            self.stats["cache_misses"] += 1
+            return None
+        prompt_file = self.cache / f"{digest}.prompt.json"
+        prompt_file.write_text(json.dumps(payload, indent=2, sort_keys=True))
+        command = [arg.replace("{prompt_file}", str(prompt_file)) for arg in self.command]
+        try:
+            process = subprocess.Popen(
+                command,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                start_new_session=True,
+                env={**os.environ, "GIT_ALLOW_PROTOCOL": ""},
+            )
+            try:
+                out, _ = process.communicate(timeout=self.timeout)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.wait()
+                return None
+        except OSError:
+            return None
+        self.stats["model_calls"] += 1
+        if process.returncode != 0:
+            return None
+        try:
+            response = json.loads(out.decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            return None
+        self._store(digest, response)
+        return response
+
+    def _finalize(self, source, analysis, record, assets):
+        """Turn one model recipe field set into a validated factory recipe.
+
+        The model chooses template and columns; we attach the reviewed,
+        checksum-pinned dataset and oracle metadata ourselves so the model
+        cannot introduce an unlicensed input or alter a numerical result.
+        """
+        template = record.get("template")
+        filename = record.get("filename")
+        if template not in recipes.METRICS:
+            raise ValueError("Model recipe used an unsupported template")
+        match = [a for a in assets.values() if a["asset"]["filename"] == filename]
+        if len(match) != 1:
+            raise ValueError("Model recipe did not name exactly one authorized dataset")
+        asset = match[0]
+        recipes.valid_input(asset["asset"])
+        columns = record.get("columns")
+        group = record.get("group", asset.get("group", []))
+        if not isinstance(columns, list) or not columns or not isinstance(group, list):
+            raise ValueError("Model recipe needs a column list and group list")
+        cells = record.get("cells")
+        count = analysis["cell_count"]
+        if (
+            not isinstance(cells, list)
+            or not cells
+            or not all(type(c) is int and 0 <= c < count for c in cells)
+        ):
+            raise ValueError("Model recipe referenced cells outside the notebook")
+        identity = (filename, template, record.get("metric", template), *group, *columns)
+        slug = "model_" + hashlib.sha256(repr(identity).encode()).hexdigest()[:10]
+        measure = asset.get("measure") or ", ".join(columns)
+        subject = asset.get("population", "the published input observations")
+        unit = f" ({asset['unit']})" if asset.get("unit") else ""
+        spec = {"template": template, "group": group, "columns": columns}
+        if template == "summary":
+            spec["metric"] = record.get("metric", "mean")
+        return {
+            "id": source["id"],
+            "notebook_sha256": source["sha256"],
+            "slug": slug,
+            "cells": sorted(set(cells)),
+            "template": template,
+            "metric": spec.get("metric", template),
+            "group": group,
+            "columns": columns,
+            "output": f"{slug}.json",
+            "question": f"Summarize {measure}{unit} for {subject}.",
+            "title": f"{template.replace('_', ' ').capitalize()} of {measure}",
+            "inputs": [asset["asset"]],
+            "domain": asset.get("domain"),
+            "synthesis": self.provenance,
+            "scientific_relation": record.get("scientific_relation", "DERIVED_SUBTASK")
+            if record.get("scientific_relation", "DERIVED_SUBTASK") in MODEL_RELATION
+            else "DERIVED_SUBTASK",
+            "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+            "output_schema": {"key": group, "values": recipes.metric_names(spec)},
+            "model": self.model,
+        }
+
+    def proposals(self, source, analysis, assets):
+        if not assets:
+            return
+        payload = context_payload(source, analysis, assets)
+        digest = context_digest(payload)
+        response = self._cached(digest)
+        if response is not None:
+            self.stats["cache_hits"] += 1
+        else:
+            response = self._invoke(payload, digest)
+        if not response:
+            return
+        for record in response.get("recipes", []):
+            try:
+                yield self._finalize(source, analysis, record, assets)
+            except (ValueError, TypeError, KeyError):
+                self.stats["rejected"] += 1
+                continue

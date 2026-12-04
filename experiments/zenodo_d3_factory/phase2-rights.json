@@ -1,0 +1,60 @@
+[
+  {
+    "notebook_id": 19519,
+    "path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+    "measure": "GDD_ss_2018",
+    "unit": "growing degree days",
+    "group": [
+      "state"
+    ],
+    "domain": "Agricultural climatology",
+    "population": "the 2018 sample sites in the Corn-Soy Data Layer weather export",
+    "asset": {
+      "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+      "bytes": 99653,
+      "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+      "filename": "weather.csv",
+      "license": "MIT",
+      "license_url": "https://github.com/LobellLab/csdl/blob/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+      "attribution": "Wang, Di Tommaso, Deines and Lobell, Corn-Soy Data Layer, doi:10.1038/s41597-020-00646-4.",
+      "rights_scope": "Author-exported GEE sample tables in the licensed repository, built from public USDA CDL and NASA/USGS Landsat inputs. The separate CSDL Zenodo map release is CC BY 4.0 and is not the input used here.",
+      "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+      "projection": {
+        "mapping": {
+          "state": "state",
+          "GDD_ss_2018": "GDD_ss_2018"
+        }
+      }
+    }
+  },
+  {
+    "notebook_id": 6277,
+    "path": "https://raw.githubusercontent.com/christophM/interpretable-ml-book/master/data/bike.csv",
+    "measure": "cnt",
+    "unit": "rental trips per day",
+    "group": [
+      "season",
+      "workday"
+    ],
+    "domain": "Urban mobility",
+    "population": "Capital Bikeshare daily observations, with workday status Y or N as coded in the source",
+    "asset": {
+      "url": "https://raw.githubusercontent.com/christophM/interpretable-ml-book/4fd7e3d61bc16f4f1e2d5492d5ecc60e247ba063/data/bike.csv",
+      "bytes": 86325,
+      "sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc",
+      "filename": "mobility.csv",
+      "license": "CC-BY-4.0",
+      "license_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset#License",
+      "attribution": "Hadi Fanaee-T, UCI Bike Sharing, doi:10.24432/C5W894. Notebook loads the reformatted table accompanying Christoph Molnar\u2019s Interpretable Machine Learning.",
+      "rights_scope": "Only originating UCI fields are selected from the pinned public reformatted table.",
+      "source_path": "data/bike.csv",
+      "projection": {
+        "mapping": {
+          "season": "season",
+          "workday": "workday",
+          "cnt": "cnt"
+        }
+      }
+    }
+  }
+]

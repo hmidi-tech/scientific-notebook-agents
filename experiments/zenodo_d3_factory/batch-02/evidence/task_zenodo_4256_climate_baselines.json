@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_4256_climate_baselines",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "60732e8b0624ca8e701e30d7d5b21a3a6b78d4726c0c01b8a9f79bf60aa84c1c",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.582375,
+      "python": "3.12.14",
+      "output_sha256": "42471353626ecc397f2ae94ae44e50f4b1e3fa31273db321a43603b208b762c7",
+      "normalized_rows_sha256": "3273a8392e22d2f74e86c4f4f015cd48395a01469994858a6d91552347c0588f",
+      "check": {
+        "passed": true,
+        "rows": 4,
+        "compared_values": 16,
+        "max_absolute_error": 2.842170943040401e-14
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.48983,
+      "python": "3.12.14",
+      "output_sha256": "42471353626ecc397f2ae94ae44e50f4b1e3fa31273db321a43603b208b762c7",
+      "normalized_rows_sha256": "3273a8392e22d2f74e86c4f4f015cd48395a01469994858a6d91552347c0588f",
+      "check": {
+        "passed": true,
+        "rows": 4,
+        "compared_values": 16,
+        "max_absolute_error": 2.842170943040401e-14
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_4256_climate_baselines,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "climate_baselines.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 4,
+    "compared_values": 16,
+    "max_absolute_error": 0.010000000000001563
+  }
+}

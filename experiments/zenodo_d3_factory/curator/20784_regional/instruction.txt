@@ -1,0 +1,3 @@
+Read benchmark/datasets/regions.csv. Strip whitespace from the RegName field. The 119 columns after scenario and name are annual ensemble-mean temperatures (°C) in order from 1981 to 2099. For each region compute the arithmetic mean of 2080–2099 inclusive under RCP2.6 and under RCP8.5, then their difference (RCP8.5 minus RCP2.6). Return [RCP2.6_mean_C, RCP8.5_mean_C, difference_C] for each region in lexicographic order of its stripped name, keyed by that name.
+
+Write pred_results/regional.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

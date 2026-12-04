@@ -1,0 +1,402 @@
+[
+  {
+    "id": 16042,
+    "score": 91,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 5,
+    "data_loading_cells": 3,
+    "imports": 6,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 22624,
+    "score": 87,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 7,
+    "data_loading_cells": 2,
+    "imports": 6,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 16041,
+    "score": 78,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 1,
+    "imports": 1,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 20778,
+    "score": 77,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 2,
+    "data_loading_cells": 2,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 6433,
+    "score": 75,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 10,
+    "data_loading_cells": 1,
+    "imports": 14,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 19515,
+    "score": 74,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 5,
+    "data_loading_cells": 3,
+    "imports": 8,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 19519,
+    "score": 74,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 2,
+    "imports": 4,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 22671,
+    "score": 74,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 1,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 4678,
+    "score": 73,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 1,
+    "imports": 8,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 20779,
+    "score": 71,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 1,
+    "imports": 3,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 20784,
+    "score": 71,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 1,
+    "imports": 3,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 3475,
+    "score": 70,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 2,
+    "imports": 8,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 6349,
+    "score": 69,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 10,
+    "data_loading_cells": 0,
+    "imports": 4,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 20775,
+    "score": 67,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 1,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 20783,
+    "score": 67,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 1,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 22606,
+    "score": 67,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 2,
+    "data_loading_cells": 5,
+    "imports": 4,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 22663,
+    "score": 66,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 3,
+    "data_loading_cells": 1,
+    "imports": 4,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 19516,
+    "score": 64,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 2,
+    "imports": 6,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 22599,
+    "score": 64,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 4,
+    "data_loading_cells": 0,
+    "imports": 4,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22659,
+    "score": 64,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 7,
+    "data_loading_cells": 0,
+    "imports": 6,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 23629,
+    "score": 63,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 2,
+    "data_loading_cells": 1,
+    "imports": 5,
+    "reviewed_recipe": false,
+    "review_reason": "Review input availability, data rights and scientific oracle"
+  },
+  {
+    "id": 23443,
+    "score": 62,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 2,
+    "data_loading_cells": 0,
+    "imports": 2,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 19518,
+    "score": 60,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 1,
+    "imports": 6,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 22673,
+    "score": 60,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 0,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 23418,
+    "score": 60,
+    "source_state": "BLOCKED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 0,
+    "reviewed_recipe": false,
+    "review_reason": "NotJSONError: Notebook does not appear to be JSON: '../content/molecular_dynamics/build_an_..."
+  },
+  {
+    "id": 1103,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 1,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 22588,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22598,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 3,
+    "data_loading_cells": 0,
+    "imports": 7,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22616,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22661,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 3,
+    "data_loading_cells": 0,
+    "imports": 7,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22662,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 1,
+    "imports": 7,
+    "reviewed_recipe": true,
+    "review_reason": null
+  },
+  {
+    "id": 22676,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 1,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 23435,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 23440,
+    "score": 59,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22634,
+    "score": 58,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 2,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 22591,
+    "score": 57,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 22638,
+    "score": 57,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 22650,
+    "score": 57,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 2,
+    "data_loading_cells": 0,
+    "imports": 7,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  },
+  {
+    "id": 22651,
+    "score": 57,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 0,
+    "data_loading_cells": 0,
+    "imports": 3,
+    "reviewed_recipe": false,
+    "review_reason": "No AST-recognized scientific computation"
+  },
+  {
+    "id": 22657,
+    "score": 55,
+    "source_state": "SOURCE_ACQUIRED",
+    "scientific_signals": 1,
+    "data_loading_cells": 0,
+    "imports": 7,
+    "reviewed_recipe": false,
+    "review_reason": "No recognized data loader; trace input provenance manually"
+  }
+]

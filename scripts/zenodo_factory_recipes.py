@@ -1,0 +1,303 @@
+"""Curator recipes and rational oracles for the Zenodo task factory."""
+
+import ast
+import csv
+import io
+import json
+import math
+import re
+from collections import defaultdict
+from fractions import Fraction
+from pathlib import Path
+from pprint import pformat
+from urllib.parse import urlsplit
+
+METRICS = {
+    "describe": "count, arithmetic mean, sample standard deviation, minimum, maximum",
+    "paired_error": "count, mean error (observed minus predicted), mean squared error, and R²",
+    "summary": "the requested scalar statistic",
+    "correlation": "Pearson's sample correlation coefficient",
+    "regression": "OLS slope, intercept and R² for the second column against the first",
+    "binary_metrics": "binary classification accuracy, using labels 0 and 1",
+    "integration": "the trapezoidal integral of the second column over the first, in file order",
+}
+LABEL = re.compile(r"[a-z][a-z0-9_]{1,40}")
+BASENAME = re.compile(r"[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,65}")
+SHA256 = re.compile(r"[a-f0-9]{64}")
+UCI_ADULT = "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data"
+
+
+def metric_names(spec):
+    if spec["template"] == "summary":
+        return [spec["metric"]]
+    return {
+        "describe": ["count", "mean", "sample_std", "minimum", "maximum"],
+        "paired_error": ["count", "mean_error", "mse", "r_squared"],
+        "correlation": ["pearson_r"],
+        "regression": ["ols_slope", "ols_intercept", "r_squared"],
+        "binary_metrics": ["accuracy"],
+        "integration": ["trapezoidal_integral"],
+    }[spec["template"]]
+
+
+def deterministic_oracle(data, spec):
+    """Compute via exact rational moments, independent of the float reference."""
+    groups = defaultdict(list)
+    for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
+        key = tuple(row[column] for column in spec["group"])
+        groups[key].append(tuple(Fraction(row[column]) for column in spec["columns"]))
+    results = []
+    for key, tuples in sorted(groups.items()):
+        size = len(tuples)
+        true = [row[0] for row in tuples]
+        total = sum(true)
+        centered_squares = sum(x**2 for x in true) - total**2 / size
+        kind = spec["template"]
+        if kind == "summary":
+            ordered = sorted(true)
+            metrics = {
+                "count": size,
+                "mean": float(total / size),
+                "sum": float(total),
+                "min": float(ordered[0]),
+                "max": float(ordered[-1]),
+                "median": float((ordered[(size - 1) // 2] + ordered[size // 2]) / 2),
+            }
+            value = (
+                math.sqrt(centered_squares / (size - 1))
+                if spec["metric"] == "std"
+                else metrics[spec["metric"]]
+            )
+            values = [value]
+        elif kind == "describe":
+            values = [
+                size,
+                float(total / size),
+                math.sqrt(centered_squares / (size - 1)),
+                float(min(true)),
+                float(max(true)),
+            ]
+        elif kind == "paired_error":
+            pred = [row[1] for row in tuples]
+            sse = sum(x * x + y * y - 2 * x * y for x, y in tuples)
+            values = [
+                size,
+                float((total - sum(pred)) / size),
+                float(sse / size),
+                float(1 - sse / centered_squares),
+            ]
+        elif kind == "binary_metrics":
+            if any(a not in (0, 1) or b not in (0, 1) for a, b in tuples):
+                raise ValueError("Expected binary labels and predictions")
+            values = [sum(int(a == b) for a, b in tuples) / size]
+        elif kind == "integration":
+            if size < 2 or any(b[0] <= a[0] for a, b in zip(tuples[:-1], tuples[1:], strict=True)):
+                raise ValueError("Expected strictly increasing coordinates")
+            trapezoids = sum(
+                (x1 - x0) * (y0 + y1)
+                for (x0, y0), (x1, y1) in zip(tuples[:-1], tuples[1:], strict=True)
+            )
+            values = [float(trapezoids / 2)]
+        else:
+            y_sum = sum(y for _, y in tuples)
+            cross = sum(x * y for x, y in tuples) - total * y_sum / size
+            y_squares = sum(y * y for _, y in tuples) - y_sum**2 / size
+            r2 = cross**2 / (centered_squares * y_squares)
+            if kind == "correlation":
+                values = [math.copysign(math.sqrt(r2), cross)]
+            else:
+                slope = cross / centered_squares
+                values = [float(slope), float((y_sum - slope * total) / size), float(r2)]
+        results.append({"key": list(key), "values": values})
+    return results
+
+
+def project_csv(data, spec):
+    rows = csv.reader(io.StringIO(data.decode("utf-8-sig")), delimiter=spec.get("delimiter", ","))
+    for _ in range(spec.get("skip_rows", 0)):
+        next(rows)
+    header = next(rows) if spec.get("header", True) else None
+    mapping = spec["mapping"]
+    indexes = [header.index(key) if isinstance(key, str) else key for key in mapping.values()]
+    target = io.StringIO(newline="")
+    writer = csv.writer(target, lineterminator="\n")
+    writer.writerow(mapping)
+    for raw in rows:
+        if not raw or len(raw) <= max(indexes):
+            continue
+        values = [raw[i].strip() for i in indexes]
+        if any(value == "" for value in values):
+            continue
+        if (
+            "select" in spec
+            and values[list(mapping).index(spec["select"][0])] not in spec["select"][1]
+        ):
+            continue
+        writer.writerow(values)
+    return target.getvalue().encode("utf-8")
+
+
+def valid_input(item):
+    url = urlsplit(item["url"])
+    pinned_github = (
+        url.scheme == "https"
+        and url.netloc == "raw.githubusercontent.com"
+        and re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[a-f0-9]{40}/.+", url.path)
+        and not url.query
+        and not url.fragment
+        and ".." not in url.path.split("/")
+    )
+    if (
+        not (pinned_github or item["url"] == UCI_ADULT)
+        or not SHA256.fullmatch(item["sha256"])
+        or not 0 < item["bytes"] <= 8_000_000
+        or not item["license"]
+        or item["license"] in {"UNKNOWN", "UNVERIFIED"}
+        or not item["license_url"].startswith("https://")
+        or not item["attribution"]
+        or not BASENAME.fullmatch(item["filename"])
+    ):
+        raise ValueError(
+            "Expected a bounded checksum-pinned input and a separate data-rights review"
+        )
+
+
+def task_identity(recipe):
+    task = f"task_zenodo_{recipe['id']}"
+    if recipe.get("slug"):
+        if not LABEL.fullmatch(recipe["slug"]):
+            raise ValueError("Invalid subtask slug")
+        task += "_" + recipe["slug"]
+    return task
+
+
+def deterministic_files(recipe, datasets):
+    template = recipe["template"]
+    filename = recipe.get("table", recipe["inputs"][0]["filename"])
+    if not BASENAME.fullmatch(filename):
+        raise ValueError("Invalid projected table filename")
+    chunks = []
+    for item in recipe["inputs"]:
+        raw = datasets[item["filename"]]
+        projection = item.get("projection")
+        chunks.append(
+            (project_csv(raw, projection) if projection else raw).splitlines(keepends=True)
+        )
+    if any(not chunk or chunk[0] != chunks[0][0] for chunk in chunks):
+        raise ValueError("Projected tables have incompatible headers")
+    data = b"".join([chunks[0][0], *(line for chunk in chunks for line in chunk[1:])])
+    spec = {key: recipe[key] for key in ("template", "group", "columns", "output")}
+    if "metric" in recipe:
+        spec["metric"] = recipe["metric"]
+    spec["filename"] = filename
+    program = Path(__file__).with_name("zenodo_factory_compute.py").read_text(encoding="utf-8")
+    parameters = pformat(spec, width=65, sort_dicts=False)
+    lines = "\n".join(f"        {line}" for line in parameters.splitlines())
+    program += f'\n\nif __name__ == "__main__":\n    run(\n{lines}\n    )\n'
+    oracle = deterministic_oracle(data, spec)
+    groups = (
+        f"Group by {', '.join(spec['group'])}."
+        if spec["group"]
+        else "Use one group with an empty key."
+    )
+    caveat = ""
+    if template == "paired_error":
+        caveat = (
+            " Use the first column as observed and the second as predicted. Compute R² as 1 "
+            "minus the error sum of squares divided by the observed total sum of squares "
+            "around its mean."
+        )
+    metrics = METRICS[template]
+    if template == "summary":
+        metrics = {"std": "sample standard deviation", "count": "row count"}.get(
+            spec["metric"], spec["metric"]
+        )
+    instruction = (
+        f"{recipe['question']} Use benchmark/datasets/{filename}. {groups} "
+        f"Use columns {', '.join(spec['columns'])}. Report {metrics} in that order."
+        f"{caveat}\n\nWrite pred_results/{spec['output']} as a JSON array ordered "
+        'lexicographically by the group key. Each row must contain "key" (an array of group '
+        'labels) and "values" (an array of the requested finite numbers). Preserve precision.\n'
+    )
+    return instruction.encode(), program.encode(), oracle, {filename: data}
+
+
+def read_reviewed_artifact(root, record):
+    if not SHA256.fullmatch(record["sha256"]):
+        raise ValueError("Reviewed artifact requires SHA-256")
+    path = (root / record["path"]).resolve(strict=True)
+    if root not in path.parents or not path.is_file() or path.stat().st_size > 65_536:
+        raise ValueError("Reviewed artifact must be a bounded regular project file")
+    import hashlib
+
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != record["sha256"]:
+        raise ValueError("Reviewed artifact changed")
+    return data
+
+
+def selected_program(source, target):
+    """Extract one reviewed function and its referenced imports and helpers."""
+    tree = ast.parse(source)
+    functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    todo = [target]
+    selected, names = set(), set()
+    while todo:
+        name = todo.pop()
+        if name in selected:
+            continue
+        selected.add(name)
+        related = {node.id for node in ast.walk(functions[name]) if isinstance(node, ast.Name)}
+        todo.extend(related & functions.keys())
+        names.update(related)
+    imports = [
+        node
+        for node in tree.body
+        if isinstance(node, (ast.Import, ast.ImportFrom))
+        and any((item.asname or item.name.split(".")[0]) in names for item in node.names)
+    ]
+    blocks = []
+    if imports:
+        blocks.append("\n".join(ast.get_source_segment(source, node) for node in imports))
+    blocks.extend(
+        ast.get_source_segment(source, node) for name, node in functions.items() if name in selected
+    )
+    return "\n\n\n".join(blocks) + "\n"
+
+
+def synthesize(root, recipe, datasets):
+    if recipe["template"] in METRICS:
+        instruction, reference, oracle, data = deterministic_files(recipe, datasets)
+    elif recipe["template"] == "reviewed_program":
+        instruction = read_reviewed_artifact(root, recipe["instruction"])
+        reference = read_reviewed_artifact(root, recipe["reference"])
+        oracle = json.loads(read_reviewed_artifact(root, recipe["oracle"]))
+        data = {
+            item["filename"]: (
+                project_csv(datasets[item["filename"]], item["projection"])
+                if "projection" in item
+                else datasets[item["filename"]]
+            )
+            for item in recipe["inputs"]
+        }
+        if function := recipe.get("function"):
+            if not LABEL.fullmatch(function):
+                raise ValueError("Invalid reviewed function")
+            reference = selected_program(reference.decode("utf-8"), function).encode()
+            reference += (
+                '\n\nif __name__ == "__main__":\n'
+                "    import json\n"
+                "    from pathlib import Path\n"
+                f'    rows = {function}(Path("benchmark/datasets"))\n'
+                f'    destination = Path("pred_results") / {recipe["output"]!r}\n'
+                "    destination.parent.mkdir(exist_ok=True)\n"
+                "    values = [dict(key=key, values=metrics) for key, metrics in rows]\n"
+                '    destination.write_text(json.dumps(values, allow_nan=False) + "\\n", '
+                'encoding="utf-8")\n'
+            ).encode()
+    else:
+        raise ValueError("Unknown synthesis template")
+    if not oracle or any(not row.get("values") for row in oracle):
+        raise ValueError("Expected a nonempty independent numerical oracle")
+    compile(reference, "gold_program.py", "exec")
+    return instruction, reference, oracle, data

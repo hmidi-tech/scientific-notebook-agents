@@ -1,0 +1,10 @@
+{
+  "time_span_s": [0.0, 13.0],
+  "time_samples": 40,
+  "frames": [0, 13, 39],
+  "angular_speed_rad_s": 0.3141592653589793,
+  "center_velocity_m_s": [0.7, 0.5],
+  "semi_axes_m": [2.0, 6.0],
+  "contour_samples": 100,
+  "point_index": 75
+}

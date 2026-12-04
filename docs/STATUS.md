@@ -57,3 +57,84 @@ The entries above preserve historical experimental states.
 - Historical rejected runs retain their original status.
 - New candidates and end-to-end results require actual
   execution and verification.
+
+## Objective 3 delivery — 4 December 2026
+
+The curator batch includes task 18879 from Omar's recovery study and tasks
+4083 and 74 from the Zenodo catalog. All three passed two isolated Docker
+reference executions. Task 4083 completed Codex task creation through
+filter, Judge and evaluator generation using four ChatGPT CLI invocations.
+The generated evaluator passed seven of eight expanded controls. The
+curator-corrected tolerance passed all eight controls in Docker. Simo's
+open-model runs and blinded solving are `NOT_RUN`.
+[Handoff and evidence](../experiments/zenodo_d3_batch/README.md)
+
+## Zenodo task factory — Batch 01
+
+The factory ranked 879 catalog records and inspected 39 acquired notebooks
+in a 40-source review batch. Ten exported candidates from eight notebooks
+passed two isolated reference replays each. New model-based D3-Gym creation
+and blinded solving remain `NOT_RUN`.
+[Factory handoff and evidence](../experiments/zenodo_d3_factory/README.md)
+
+## Zenodo task factory — Batch 02 (5 December 2026)
+
+Continuation of the interrupted Phase 2 factory run. The phase-2 state now
+holds 99 ranked/acquired sources (96 distinct notebook contents, 23
+repositories, 243 static subtask signals). Nine candidates from eight
+notebooks were exported to `batch-02`, each passing two isolated
+network-disabled Docker reference executions against an independent exact
+rational oracle with a rejected SYNTHETIC negative control (18 runs, 1604
+values checked, maximum absolute error 1.1e-13). Total available curator
+candidates: 22 (3 pilot + 10 batch-01 + 9 batch-02).
+
+The automated unattended synthesis backend
+(`scripts/zenodo_factory_synthesis.py:ModelBackend`) is implemented and
+wired into the orchestrator (`synthesize --model-synthesis`): configurable
+authorized CLI/model, budgeted via a file-locked reservation ledger, cached
+and resumable, with structured-proposal validation and failure containment.
+It is distinct from template and session synthesis and labels output
+`UNATTENDED_MODEL`. It contributed zero recipes to the delivered batch. A
+full offline demonstration (local SYNTHETIC stand-in CLI, no real provider)
+produced two model proposals that then passed two Docker executions each.
+No external model provider was invoked in this session; D3-Gym model
+creation and blinded solving remain `NOT_RUN`.
+[Batch-02 handoff](../experiments/zenodo_d3_factory/batch-02/README.md) ·
+[Measured results](ZENODO_FACTORY_MEASUREMENTS.md)
+
+## Zenodo task factory — Batch 03 (5 December 2026)
+
+Production Phase 3. The phase-2 state was extended with 27 diverse acquired
+notebooks (now 126 sources, 125 acquired, 304 static subtask signals). A new
+deterministic provenance extractor (`scripts/zenodo_factory_rights.py`)
+produced dataset-eligibility evidence without inferring data rights from any
+code license: 4 content-licensed sources auto-covered data (9 pinned rights
+records), 38 code-licensed data files were flagged for review, 20 had no
+license. Three new reference-validated candidates from two notebooks were
+exported to `batch-03` in two new scientific domains (microbial physiology,
+structural biology): 6 isolated Docker runs, 50 values checked, each with a
+rejected SYNTHETIC negative control. A prepared fourth candidate
+(`22606_bsp_mass_fractions`) was blocked at delivery because its
+Dempster-Winter table is third-party published reference data that the
+CC-BY-4.0 repository cannot relicense. Two distinct tasks (pH, OD600) came
+from one notebook. Total available curator candidates: 25 (3 pilot + 10
+batch-01 + 9 batch-02 + 3 batch-03).
+
+An authorized Codex CLI synthesis adapter
+(`scripts/zenodo_synthesis_codex_cli.py`) is implemented and wired: one
+bounded, read-only `codex exec` call per source in an isolated empty
+workspace (no gold/oracle readable), JSON-schema constrained, budgeted,
+cached and resumable. A real authorized run was attempted on a previously
+unprocessed source (notebook 5859 fingeRNAt interactions, no prewritten
+recipe): one `codex exec` call was made, but the ChatGPT account's Codex
+quota is exhausted (default model `gpt-6.2-sol`; usage limit reported), so it
+produced 0 `UNATTENDED_MODEL` candidates. Inference was stopped, state
+preserved, budget reset; the exact resume command is recorded. `ModelBackend`
+now labels stand-in runs `SYNTHETIC_BACKEND` so they can never be counted as
+genuine model results. The paired recovery experiment has three measured
+cases: two successful dependency-slice recoveries (22642, 22662) where the
+full notebook aborts on a missing dependency, and one inconclusive case
+(19519, pandas absent from the pinned image). D3-Gym model creation and
+blinded solving remain `NOT_RUN`.
+[Batch-03 handoff](../experiments/zenodo_d3_factory/batch-03/README.md) ·
+[Measured results](ZENODO_FACTORY_MEASUREMENTS.md)

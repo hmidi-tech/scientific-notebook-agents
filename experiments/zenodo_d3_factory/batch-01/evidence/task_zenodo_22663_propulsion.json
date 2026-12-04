@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_22663_propulsion",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "37ec0a2133e9d997a734d59d6e22bd6f88a774b95a8093f9909fcbec797f204c",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.626267,
+      "python": "3.12.14",
+      "output_sha256": "e0d51fb7901bfcfca282c77765aa4750463e5d31d4bbb18156d325edbca3e594",
+      "normalized_rows_sha256": "dd539a34d9287e707281d418d352e7ee2699fc7f951a9e83e50c0d2e3f7158db",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 7,
+        "max_absolute_error": 4.547473508864641e-13
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.55175,
+      "python": "3.12.14",
+      "output_sha256": "e0d51fb7901bfcfca282c77765aa4750463e5d31d4bbb18156d325edbca3e594",
+      "normalized_rows_sha256": "dd539a34d9287e707281d418d352e7ee2699fc7f951a9e83e50c0d2e3f7158db",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 7,
+        "max_absolute_error": 4.547473508864641e-13
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_22663_propulsion,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "propulsion.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 7,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "evidence_type": "TESTED_REAL",
+  "protocol_sha256": "848b25ca2cc978f4cea999376541d398556f779de3cd917a1b66a0f8221fcaaf",
+  "cases": [
+    {
+      "notebook_id": 22642,
+      "sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0",
+      "image": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+      "statement_slice": [
+        [
+          18,
+          2,
+          2
+        ],
+        [
+          22,
+          2,
+          2
+        ],
+        [
+          22,
+          3,
+          3
+        ],
+        [
+          24,
+          1,
+          1
+        ],
+        [
+          24,
+          2,
+          2
+        ]
+      ],
+      "oracle_source": {
+        "method": "NumPy elementwise product of aligned published lever-arm and force-limit matrices",
+        "upstream_assets": {
+          "data/f_elbowflexors.mot": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a",
+          "data/r_elbowflexors.mot": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c"
+        }
+      },
+      "oracle_sha256": "c3a1acbfbe3957b52c368630a5f8de3a5e00ab353a5888fc84efcfbc09a72111",
+      "full": {
+        "status": "FAILED",
+        "executed_code_units": 0,
+        "failed_cell": 5,
+        "error": "ModuleNotFoundError",
+        "missing_module": "sympy",
+        "elapsed_seconds": 0.840117,
+        "planned_code_units": 22,
+        "shell_or_magic_omissions": [
+          5,
+          10
+        ]
+      },
+      "slice": {
+        "status": "PASS",
+        "executed_code_units": 3,
+        "elapsed_seconds": 0.272177,
+        "output_sha256": "c3a1acbfbe3957b52c368630a5f8de3a5e00ab353a5888fc84efcfbc09a72111",
+        "oracle_pass": true,
+        "compared_values": 300,
+        "planned_code_units": 3,
+        "shell_or_magic_omissions": []
+      },
+      "comparable_outputs": false
+    },
+    {
+      "notebook_id": 19519,
+      "sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "image": "sha256:dcf820f89c0b7418ca062855df51acd3ed499d0d92e9b11a7c7a7527897914b2",
+      "statement_slice": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          3,
+          3
+        ],
+        [
+          3,
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          3,
+          4,
+          4
+        ],
+        [
+          6,
+          1,
+          1
+        ],
+        [
+          6,
+          2,
+          2
+        ],
+        [
+          8,
+          1,
+          1
+        ],
+        [
+          10,
+          1,
+          1
+        ],
+        [
+          10,
+          2,
+          2
+        ],
+        [
+          12,
+          1,
+          1
+        ],
+        [
+          12,
+          2,
+          5
+        ],
+        [
+          13,
+          1,
+          1
+        ],
+        [
+          15,
+          1,
+          1
+        ],
+        [
+          17,
+          1,
+          1
+        ],
+        [
+          17,
+          2,
+          2
+        ],
+        [
+          19,
+          2,
+          3
+        ],
+        [
+          19,
+          4,
+          4
+        ],
+        [
+          19,
+          5,
+          5
+        ],
+        [
+          22,
+          1,
+          1
+        ],
+        [
+          22,
+          2,
+          2
+        ],
+        [
+          22,
+          3,
+          3
+        ],
+        [
+          24,
+          1,
+          3
+        ],
+        [
+          24,
+          5,
+          5
+        ],
+        [
+          24,
+          6,
+          6
+        ],
+        [
+          27,
+          1,
+          9
+        ],
+        [
+          28,
+          2,
+          2
+        ],
+        [
+          28,
+          4,
+          4
+        ],
+        [
+          28,
+          5,
+          5
+        ],
+        [
+          29,
+          1,
+          1
+        ]
+      ],
+      "oracle_source": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/allFeatures_grid250pts_2018_0.csv",
+        "bytes": 13474,
+        "sha256": "c960620b6e08b19260ce37ed8947648487c99122da3561fd18c560c6867bcc8c",
+        "method": "Archived author table column projection"
+      },
+      "oracle_sha256": "62f83103d7097cbcd79a3b7b8d0242cae4860b35e53d141ee4a914ee44fe2145",
+      "full": {
+        "status": "FAILED",
+        "executed_code_units": 0,
+        "failed_cell": 0,
+        "error": "ModuleNotFoundError",
+        "missing_module": "pandas",
+        "elapsed_seconds": 0.309357,
+        "planned_code_units": 16,
+        "shell_or_magic_omissions": [
+          0
+        ]
+      },
+      "slice": {
+        "status": "FAILED",
+        "executed_code_units": 0,
+        "failed_cell": 0,
+        "error": "ModuleNotFoundError",
+        "missing_module": "pandas",
+        "elapsed_seconds": 0.258536,
+        "planned_code_units": 15,
+        "shell_or_magic_omissions": []
+      },
+      "comparable_outputs": false
+    }
+  ]
+}

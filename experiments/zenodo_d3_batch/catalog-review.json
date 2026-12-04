@@ -1,0 +1,82 @@
+{
+  "catalog_sha256": "53a423f33bd0f15fdfa0a5f55d0c83cb11d57d31598b904f927ab936d8e82762",
+  "catalog_records": 879,
+  "distinct_notebook_ids": 879,
+  "exploratory_license_matches": 400,
+  "distinct_normalized_repositories": 272,
+  "source_acquisition_attempt": "review01",
+  "shortlist_sources_verified": 4,
+  "review_of_non_candidates": {
+    "9251": {
+      "status": "SOURCE_ACQUIRED",
+      "candidate_state": "BLOCKED",
+      "reason": "The inspected notebook evaluates a model curve on a manually chosen parameter grid and reads no external dataset. A real-data task would require changing the workflow beyond this notebook."
+    },
+    "22508": {
+      "status": "SOURCE_ACQUIRED",
+      "candidate_state": "BLOCKED",
+      "reason": "The notebook is the When2Heat data-package landing page. Its data-reading cell renders a notation table. National time-series calculations are linked from different notebooks."
+    }
+  },
+  "historic_cases": {
+    "22652": {
+      "status": "HISTORICAL_FIXTURE",
+      "path": "../track_b_notebook_22652/d3_task",
+      "reason": "Restored three curator fixture files from the adjacent research checkout. Every file SHA-256 matched the archived Stage 1 receipt."
+    },
+    "6959": {
+      "status": "BLOCKED",
+      "reason": "Input reuse rights remain unverified."
+    }
+  },
+  "acquired_sources": {
+    "9251": {
+      "id": 9251,
+      "source_url": "https://raw.githubusercontent.com/protonzilla/Light-Potentials-in-Field/5d15c811ab0d74c09f5318abe64a53991f11eb17/Non-linear%20dependence%20of%20Phi2%20on%20NPQ%20and%20qL.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "04fde9bd395e773e2d22349065f050de8b19ed623f6f8462ebed84476acabaf8",
+      "git_blob_sha1": "71f62ba3606c32e0294ab0bc38b4059b7bf978b9",
+      "bytes": 426654,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE",
+      "license_sha256": "c659e39bddbd1f35aafdb1e766f6b27bcae8e0a759dfc09ce0d86f011572a10e",
+      "license_spdx": "MIT"
+    },
+    "4083": {
+      "id": 4083,
+      "source_url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/analysis.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "6684c985546a2dcfd3c03b8a01dcc07b72bfbcb06fa3b5887a6926dbe79b6347",
+      "git_blob_sha1": "7d31188e1ab8f5c586cb582a772807f58ee17e12",
+      "bytes": 157686,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE",
+      "license_sha256": "4ef9682f72ede67442b9fd976812c34884ce9bbc35b4eb56cb1642f6bdca299d",
+      "license_spdx": "MIT"
+    },
+    "74": {
+      "id": 74,
+      "source_url": "https://raw.githubusercontent.com/jwrth/xDBiT_toolbox/cecf03435ae8bb182e268da666ccf7d19b508624/publication/notebooks/SpatialMouse_00_costs_xdbit.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "5b7b78b1ed11d43c08993abf75ebc4c6c6d256e8bf87297029f5bfc7a8652ede",
+      "git_blob_sha1": "b1b2e3aaa680aa8649fd7af95a0b48e2ec578a7c",
+      "bytes": 97069,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE",
+      "license_sha256": "47389163c25fa1987e18f66bdc6a10421cea1016c2cf6c4347a3b1bb18b04671",
+      "license_spdx": "MIT"
+    },
+    "22508": {
+      "id": 22508,
+      "source_url": "https://raw.githubusercontent.com/oruhnau/when2heat/b2cc81e54d0c2dc4c96e2b49b4eced2e395d4ba9/main.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "c01c8f0b2d9c6d472dc909c628a461936458ac83363dc467a8c7665bd877cd92",
+      "git_blob_sha1": "59631197a7a991ac882ac7b01c4596c1a35cbefe",
+      "bytes": 14689,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE.md",
+      "license_sha256": "e8a42e843c04d5e05d90a18f136f8bbc18600ebe52649786b02f49cd4a36391c",
+      "license_spdx": "MIT"
+    }
+  }
+}
