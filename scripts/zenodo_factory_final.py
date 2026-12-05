@@ -317,7 +317,7 @@ def build(rows):
         ),
         "training_permission": {
             k: sum(1 for r in rows if r["training_permission_status"] == k)
-            for k in {r["training_permission_status"] for r in rows}
+            for k in sorted({r["training_permission_status"] for r in rows})
         },
         "evaluator_note": (
             "All FINAL_ACCEPTED tasks carry a FACTORY_DETERMINISTIC evaluator validated with "

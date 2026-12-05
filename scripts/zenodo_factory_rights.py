@@ -75,6 +75,31 @@ def resolve(notebook_path, reference):
     return resolved
 
 
+def tabular_format(blob, filename):
+    """Detect delimiter and header-skip for a cached tabular data file.
+
+    OpenSim motion/force files (``.mot``/``.frc``) carry a metadata block that
+    ends with an ``endheader`` line, followed by a tab-delimited table. Plain
+    ``.tsv`` is tab-delimited with no skip. Returns a dict with ``delimiter``
+    and ``skip_rows`` when non-default, else ``None``. Deterministic and
+    read-only; the independent oracle still gates any resulting task.
+    """
+    suffix = Path(filename).suffix.lower()
+    try:
+        with blob.open("r", encoding="utf-8-sig", newline="") as stream:
+            head = [stream.readline() for _ in range(200)]
+    except OSError:
+        return None
+    if suffix in (".mot", ".frc"):
+        for index, line in enumerate(head):
+            if line.strip().lower() == "endheader":
+                return {"delimiter": "\t", "skip_rows": index + 1}
+        return None
+    if suffix == ".tsv" or (head and "\t" in head[0] and "," not in head[0]):
+        return {"delimiter": "\t", "skip_rows": 0}
+    return None
+
+
 def fetch_cached(state, repo, commit, repo_path):
     """Fetch one pinned data file, caching by content hash under inputs/."""
     url = f"{RAW}/{repo}/{commit}/{quote(repo_path, safe='/')}"
@@ -139,6 +164,9 @@ def extract_source(source, licenses, state, *, fetch_data):
                     "attribution": f"{repo} repository at {commit[:12]}, {CONTENT_LICENSES[spdx]}.",
                     "source_path": resolved,
                 }
+                table = tabular_format(state / "inputs" / digest, filename)
+                if table:
+                    base["asset"].update(table)
             else:
                 decision = "CONTENT_LICENSE_PENDING_FETCH"
             records.append({**base, "data_rights": decision})

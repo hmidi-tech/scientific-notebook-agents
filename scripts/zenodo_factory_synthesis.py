@@ -399,12 +399,15 @@ class ModelBackend:
         # not a hand-authored recipe.
         source_input = dict(asset["asset"])
         delimiter = source_input.pop("delimiter", ",")
+        skip_rows = source_input.pop("skip_rows", 0)
         needed = list(dict.fromkeys([*group, *columns]))
-        if delimiter != ",":
+        if delimiter != "," or skip_rows:
             source_input["projection"] = {
                 "delimiter": delimiter,
                 "mapping": {name: name for name in needed},
             }
+            if skip_rows:
+                source_input["projection"]["skip_rows"] = skip_rows
         return {
             "id": source["id"],
             "notebook_sha256": source["sha256"],
@@ -433,7 +436,9 @@ class ModelBackend:
 
         Deterministic and read-only: lets the model see the real column
         schema so it can propose a genuinely new computation, without the
-        model touching any file itself.
+        model touching any file itself. Handles plain CSV/TSV and OpenSim
+        motion/force files (``.mot``/``.frc``), whose column header follows a
+        metadata block terminated by an ``endheader`` line.
         """
         if not self.inputs_dir:
             return {}
@@ -443,15 +448,40 @@ class ModelBackend:
             blob = self.inputs_dir / meta["sha256"]
             if not blob.exists():
                 continue
-            delimiter = meta.get("delimiter", ",")
             try:
-                with blob.open("r", encoding="utf-8-sig", newline="") as stream:
-                    header = stream.readline()
-                reader = csv.reader([header], delimiter=delimiter)
-                schemas[meta["filename"]] = next(reader, [])
+                header, delimiter = self._header_row(blob, meta)
             except (OSError, ValueError):
                 continue
+            if header:
+                reader = csv.reader([header], delimiter=delimiter)
+                columns = [name.strip() for name in next(reader, []) if name.strip()]
+                if columns:
+                    schemas[meta["filename"]] = columns
         return schemas
+
+    @staticmethod
+    def _header_row(blob, meta):
+        """Return (header_line, delimiter) for one dataset, format-aware."""
+        suffix = Path(meta["filename"]).suffix.lower()
+        declared = meta.get("delimiter")
+        with blob.open("r", encoding="utf-8-sig", newline="") as stream:
+            if suffix in (".mot", ".frc"):
+                # OpenSim: skip the metadata block up to and including
+                # 'endheader', then the next non-empty line is the header.
+                for _ in range(200):
+                    line = stream.readline()
+                    if not line or line.strip().lower() == "endheader":
+                        break
+                header = stream.readline()
+                while header and not header.strip():
+                    header = stream.readline()
+                return header, declared or "\t"
+            header = stream.readline()
+            if declared:
+                return header, declared
+            if suffix == ".tsv" or "\t" in header:
+                return header, "\t"
+            return header, ","
 
     def proposals(self, source, analysis, assets):
         if not assets:
