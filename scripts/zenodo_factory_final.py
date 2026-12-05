@@ -45,30 +45,49 @@ sys.path.insert(0, str(ROOT))
 from scripts import zenodo_d3_batch as batch  # noqa: E402
 from scripts import zenodo_task_factory as factory  # noqa: E402
 
-PACKAGES = {
-    "pilot": ROOT / "experiments/zenodo_d3_batch",
-    "batch-01": ROOT / "experiments/zenodo_d3_factory/batch-01",
-    "batch-02": ROOT / "experiments/zenodo_d3_factory/batch-02",
-    "batch-03": ROOT / "experiments/zenodo_d3_factory/batch-03",
-    "batch-04": ROOT / "experiments/zenodo_d3_factory/batch-04",
-}
+FACTORY_DIR = ROOT / "experiments/zenodo_d3_factory"
+PILOT_DIR = ROOT / "experiments/zenodo_d3_batch"
 
-SOLVER_RUNS = {
-    "pilot": ROOT / "experiments/runs/solver_stageH_pilot",
-    "batch-01": ROOT / "experiments/runs/solver_stageH_batch01",
-    "batch-02": ROOT / "experiments/runs/solver_stageH_batch02",
-    "batch-03": ROOT / "experiments/runs/solver_stageH_batch03",
-    "batch-04": ROOT / "experiments/runs/solver_stageH_batch04",
-}
 
-# Stage G deterministic evaluator validation runs (8 controls per task).
-EVALUATOR_RUNS = {
-    "pilot": ROOT / "experiments/runs/evaluator_stageG_pilot",
-    "batch-01": ROOT / "experiments/runs/evaluator_stageG_batch-01",
-    "batch-02": ROOT / "experiments/runs/evaluator_stageG_batch-02",
-    "batch-03": ROOT / "experiments/runs/evaluator_stageG_batch-03",
-    "batch-04": ROOT / "experiments/runs/evaluator_stageG_batch-04",
-}
+def discover_packages():
+    """Auto-discover delivery packages: the pilot plus every batch-* dir.
+
+    A directory counts as a package when it has a candidates.json. New batches
+    are picked up automatically, so no hardcoded path edit is needed when
+    production emits batch-05, batch-06, and so on.
+    """
+    packages = {}
+    if (PILOT_DIR / "candidates.json").is_file():
+        packages["pilot"] = PILOT_DIR
+    for child in sorted(FACTORY_DIR.glob("batch-*")):
+        if child.is_dir() and (child / "candidates.json").is_file():
+            packages[child.name] = child
+    return packages
+
+
+def solver_run_dir(batch_name):
+    """Convention for a package's Stage H run directory."""
+    suffix = "pilot" if batch_name == "pilot" else batch_name.replace("-", "")
+    return ROOT / "experiments/runs" / f"solver_stageH_{suffix}"
+
+
+def evaluator_run_dir(batch_name):
+    """Convention for a package's Stage G run directory.
+
+    Historical batch-04 used the non-hyphen 'batch04' suffix for its solver
+    run but the hyphen form for its evaluator run; we try both and use
+    whichever has a summary.
+    """
+    suffixes = {"pilot"} if batch_name == "pilot" else {batch_name, batch_name.replace("-", "")}
+    for suffix in suffixes:
+        candidate = ROOT / "experiments/runs" / f"evaluator_stageG_{suffix}"
+        if (candidate / "evaluator-summary.json").is_file():
+            return candidate
+    return ROOT / "experiments/runs" / f"evaluator_stageG_{batch_name}"
+
+
+PACKAGES = discover_packages()
+
 
 # Upstream D3-Gym model-generated evaluator-controls receipts (distinct artifact).
 UPSTREAM_EVALUATOR_RECEIPTS = {
@@ -119,7 +138,7 @@ def dataset_hashes(config):
 def evaluator_status(batch_name, task_id):
     """Stage G status from the deterministic evaluator run; note upstream too."""
     status = {"state": "NOT_RUN", "kind": None}
-    run = EVALUATOR_RUNS.get(batch_name)
+    run = evaluator_run_dir(batch_name)
     if run:
         summary_path = run / "evaluator-summary.json"
         if summary_path.is_file():
@@ -146,9 +165,7 @@ def evaluator_status(batch_name, task_id):
 
 
 def solver_status(batch_name, task_id):
-    run = SOLVER_RUNS.get(batch_name)
-    if not run:
-        return {"state": "NOT_RUN"}
+    run = solver_run_dir(batch_name)
     record = run / task_id / "solver-state.json"
     if not record.is_file():
         return {"state": "NOT_RUN"}
@@ -191,6 +208,7 @@ def collect():
                     "oracle_fingerprint": oracle_fingerprint(oracle),
                     "group_keys": group_keys(oracle),
                     "value_width": max((len(row["values"]) for row in oracle), default=0),
+                    "value_multiset": value_multiset(oracle),
                     "semantic_fingerprint": semantic_fingerprint(
                         instruction, config.get("output_schema")
                     ),
@@ -207,6 +225,40 @@ def collect():
 
 def group_keys(oracle):
     return tuple(sorted(tuple(row["key"]) for row in oracle))
+
+
+def value_multiset(oracle):
+    """Per-key sorted rounded value lists, for true subset testing.
+
+    Returned as a JSON-serializable list of [key_list, sorted_values] so it can
+    live in the ledger row without tuple-key serialization problems.
+    """
+    return [[list(row["key"]), sorted(round(float(v), 9) for v in row["values"])] for row in oracle]
+
+
+def _as_map(multiset):
+    return {tuple(key): values for key, values in multiset}
+
+
+def is_value_subset(narrow, wide):
+    """True when every key in ``narrow`` has a value multiset contained in
+    the corresponding key of ``wide`` (same keys, narrower values a sub-multiset).
+
+    This is the genuine count-is-subset-of-describe relationship. It is NOT
+    satisfied by, e.g., a correlation vs a describe on the same columns, whose
+    single correlation value is not among the describe statistics.
+    """
+    narrow, wide = _as_map(narrow), _as_map(wide)
+    if narrow.keys() != wide.keys():
+        return False
+    for key, narrow_values in narrow.items():
+        available = list(wide[key])
+        for value in narrow_values:
+            match = next((i for i, w in enumerate(available) if abs(w - value) <= 1e-9), None)
+            if match is None:
+                return False
+            available.pop(match)
+    return True
 
 
 def deduplicate(rows):
@@ -233,8 +285,10 @@ def deduplicate(rows):
             json.dumps(key, separators=(",", ":")).encode()
         ).hexdigest()[:16]
 
-    # Subset collapse: same notebook + datasets + group keys, different value
-    # width. The narrower one (fewer values per row) is a strict subset.
+    # Subset collapse: a narrower computation whose per-key values are a true
+    # sub-multiset of a wider one on the same notebook, datasets and group keys
+    # (e.g. count is a strict subset of describe). Correlation/regression on the
+    # same columns are NOT collapsed, since their values are not describe stats.
     by_shape = {}
     for row in rows:
         if not row["dedup"]["unique"]:
@@ -247,7 +301,9 @@ def deduplicate(rows):
         members.sort(key=lambda r: r["value_width"], reverse=True)
         representative = members[0]
         for row in members[1:]:
-            if row["value_width"] < representative["value_width"]:
+            if row["value_width"] < representative["value_width"] and is_value_subset(
+                row["value_multiset"], representative["value_multiset"]
+            ):
                 row["dedup"] = {
                     "unique": False,
                     "representative": representative["task_id"],
@@ -283,6 +339,9 @@ def build(rows):
     for row in rows:
         row["status"] = assign_status(row)
         row["training_permission_status"] = training_status(row)
+        # value_multiset was only needed for subset dedup; drop it from the
+        # emitted ledger (the full values already live in verification/*.json).
+        row.pop("value_multiset", None)
     status_counts = {}
     for row in rows:
         status_counts[row["status"]] = status_counts.get(row["status"], 0) + 1

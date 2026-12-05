@@ -27,16 +27,18 @@ committed evidence.
    e.g. `vas_int_r.mot` -> `['time', 'knee_angle_r', 'vas_int_r']`. 366 tests
    still pass.
 
-4. **Bounded Codex model synthesis** (real calls, fresh cache) on the newly
-   schema-corrected rights-cleared sources. The model made sound judgments
-   and **declined to propose** on the available data:
-   - `mim2mesh.tsv` is a MeSH-by-MeSH similarity matrix (columns are disease
-     IDs), not a tidy table to group and summarize.
-   - `vas_int_r.mot` is a single muscle-activation time series with no
-     grouping column.
-   - `all.frc` is a headerless whitespace numeric matrix (no column names).
-   The model did not fabricate a recipe. This is correct behavior, recorded
-   as 0 valid recipes, not forced into a task.
+4. **Attempted model synthesis — ACCOUNTING CORRECTION (6 December 2026).**
+   The earlier `--model-command` was `python scripts/zenodo_synthesis_codex_cli.py`
+   with **no `{prompt_file}` placeholder**. The backend substitutes that token
+   with the context path; without it the adapter received zero arguments, hit
+   its `len(sys.argv) < 2` guard, printed `{"recipes": []}` and exited 0
+   **without ever launching `codex exec`**. So the previous "model_calls"
+   were adapter subprocesses that short-circuited: **no Codex provider
+   inference occurred and no synthesis tokens were spent.** The earlier claim
+   that "the model made sound judgments and declined" is unsupported and is
+   retracted. The sub-second timings reflected the short-circuit, not
+   inference. The correct command uses the placeholder, e.g.
+   `--model-command python scripts/zenodo_synthesis_codex_cli.py {prompt_file}`.
 
 ## Honest result
 
@@ -46,6 +48,29 @@ committed evidence.
   motion/force/TSV tables for any future rights-cleared corpus that contains
   tidy, groupable data. It added no accepted tasks here only because the CC
   data available tonight is matrices/time-series/headerless dumps.
+
+## Session continuation (6 December 2026): first new accepted task
+
+After the accounting correction above, the `{prompt_file}` placeholder was
+supplied and real Codex synthesis was run on notebook 22604 (musculoskeletal
+modeling, CC-BY-4.0). With the corrected `.mot` schema the model proposed two
+grounded computations beyond groupby/describe: a correlation and a describe of
+knee angle vs. vastus intermedius muscle moment arm. Both passed reference
+validation and the 8-control deterministic evaluator. The blinded independent
+solver then accepted the correlation task and rejected the describe task
+(ambiguous multi-column instruction, WRONG_ANSWER):
+
+- Unique FINAL_ACCEPTED: 26 -> 27. The new accepted task is the biomechanics
+  correlation (`task_zenodo_22604_model_e0e6ccf2d5`, batch-05).
+- The describe task is held at EVALUATOR_VALIDATED, not inflated.
+- The acceptance ledger now auto-discovers any `batch-*` package
+  (`zenodo_factory_final.py`), so new batches need no hardcoded-path edit.
+- The dedup subset rule was tightened: it only collapses a task whose per-key
+  oracle values are a true sub-multiset of a wider task (count within
+  describe), so correlation/regression on the same columns are not merged.
+
+Measured real inference this continuation: 1 synthesis call (2 recipes) and
+3 blinded solve calls (10.3k/9.8k/16.2k tokens, 24-30 s each).
 
 ## The binding blocker, quantified
 
