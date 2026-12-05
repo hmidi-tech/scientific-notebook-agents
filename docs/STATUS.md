@@ -161,3 +161,38 @@ projection, independent oracle). Total available curator candidates: 27
 creation and blinded solving remain `NOT_RUN`.
 [Batch-04 handoff](../experiments/zenodo_d3_factory/batch-04/README.md) ·
 [Measured results](ZENODO_FACTORY_MEASUREMENTS.md)
+
+## Stages G, H, I closed on the 27 candidates (5 December 2026)
+
+The three downstream gates that were `NOT_RUN` are now closed for the existing
+corpus, with real evidence and no weakened criterion.
+[Full report](PRODUCTION_STAGE_GHI_20261205.md) ·
+[Ledger](../reports/final-acceptance.json)
+
+- **Stage H, independent blinded solver** (Antonio's December 4 requirement):
+  new `scripts/zenodo_factory_solver.py` runs a fresh isolated Codex session
+  (scrubbed env, throwaway HOME, `--sandbox workspace-write`, network off)
+  that sees only `task_instruction.txt` and `benchmark/datasets/`. A sentinel
+  decoy probe confirms the workspace leaks no gold/credential and no path
+  escapes it. The solver program runs in the same network-disabled, read-only,
+  cap-dropped Docker sandbox and its output is checked against the independent
+  oracle. **27/27 tasks solved on the first attempt; isolation verified for
+  all.** ~413,838 Codex tokens over 26 recorded calls, mean 31.3 s/solve,
+  model `gpt-6.2-sol`, medium reasoning, individual subscription (sequential).
+- **Stage G, validated evaluator**: new
+  `scripts/zenodo_factory_evaluator.py` emits a strict `FACTORY_DETERMINISTIC`
+  `eval_script.py` per task from the output schema and verified gold output,
+  validated with the existing 8-control harness in Docker. **All 27 pass all
+  8 controls.** This is distinct from the upstream D3-Gym model-generated
+  evaluator, which only `task_zenodo_4083` has; the pinned D3-Gym model
+  workflow for the other 26 remains `NOT_RUN`.
+- **Stage I, dedup and acceptance**: new `scripts/zenodo_factory_final.py`
+  aggregates all gates and deduplicates at three levels, collapsing the
+  count-only task into its describe superset. Result: **26 unique
+  FINAL_ACCEPTED scientific tasks across 21 distinct notebooks** (27
+  candidates, 1 strict-subset duplicate). 25 eligible-pending-review for
+  training, 2 model-synthesized pending institutional permission. No dataset
+  published, no training launched.
+- **Unified entry point**: `scripts/scientific_task_pipeline.py`
+  (`status` / `evaluate` / `solve`) chains these stages resumably. The full
+  test suite stays green (366 passed, 59 skipped).
