@@ -357,6 +357,7 @@ def _args(state_root, run_dir, **over):
         target=1,
         acquire=0,
         execute=True,
+        repair=False,
         provider="swissai",
         model=None,
         synthesis_budget=3,
@@ -510,3 +511,310 @@ def test_integration_zero_proposals_reports_reasons_and_no_proposals(tmp_path, m
     assert report["status"] == "NO_PROPOSALS"
     reasons = report["phases"]["2_synthesize_empty"]["rejection_reasons"]
     assert reasons["900"] == "No supported computation with approved data provenance"
+
+
+# --- P0: independent synthesis and solve budgets ----------------------------
+
+
+def test_solve_budget_zero_runs_synthesis_but_skips_stage_h(tmp_path, monkeypatch):
+    """Mission P0: --solve-budget 0 must perform synthesis/reference/export but
+    never launch Stage H, and must not raise. Synthesis runs, the solver module
+    is never invoked, and the run completes."""
+    state_root, _ = _integration_state(tmp_path, monkeypatch)
+    run_dir = tmp_path / ".local" / "pytest" / "prod_zero_solve"
+    solver_invoked = {"count": 0}
+
+    def fake_python(module, *extra):
+        argv = [str(module), *(str(a) for a in extra)]
+        if module.endswith("zenodo_factory_solver.py"):
+            solver_invoked["count"] += 1
+            return 0, "", ""
+        if module.endswith("zenodo_task_factory.py") and "synthesize" in argv:
+            output = extra[extra.index("--output") + 1]
+            Path(output).write_text(
+                json.dumps(
+                    [{"id": 900, "slug": "gdd_describe", "template": "describe"}]
+                )
+            )
+            return 0, json.dumps({"proposals": 1, "sources_examined": 1}), ""
+        if module.endswith("zenodo_task_factory.py") and "batch" in argv:
+            tdir = state_root / "tasks" / "task_zenodo_900_gdd_describe"
+            tdir.mkdir(parents=True, exist_ok=True)
+            (tdir / "state.json").write_text(
+                json.dumps({"state": "REFERENCE_VALIDATED", "notebook_id": 900})
+            )
+            return 0, json.dumps({"state": "REFERENCE_VALIDATED"}), ""
+        return 0, "", ""
+
+    monkeypatch.setattr(prod, "_python", fake_python)
+    rc = prod.produce(_args(state_root, run_dir, synthesis_budget=3, solve_budget=0))
+    assert rc == 0
+    # Synthesis ran; Stage H solver was never launched.
+    assert solver_invoked["count"] == 0
+    report = json.loads((run_dir / "production-report.json").read_text())
+    assert report["phases"]["2_synthesize"]["summary"]
+    assert report["phases"]["6_solve"]["skipped"] == "SOLVE_BUDGET_ZERO"
+
+
+def test_main_accepts_solve_budget_zero(monkeypatch):
+    """The CLI must not reject --solve-budget 0 (it was previously rejected)."""
+    captured = {}
+
+    def fake_produce(args):
+        captured["solve_budget"] = args.solve_budget
+        captured["synthesis_budget"] = args.synthesis_budget
+        return 0
+
+    monkeypatch.setattr(prod, "produce", fake_produce)
+    monkeypatch.setattr(
+        prod.sys,
+        "argv",
+        [
+            "zenodo_production.py",
+            "--output",
+            "experiments/runs/x",
+            "--batch",
+            "batch-x",
+            "--execute",
+            "--synthesis-budget",
+            "5",
+            "--solve-budget",
+            "0",
+        ],
+    )
+    assert prod.main() == 0
+    assert captured["solve_budget"] == 0
+    assert captured["synthesis_budget"] == 5
+
+
+# --- P1: pre-solve deduplication reuses the Stage I implementation ----------
+
+
+def _pkg(tmp_path, name, candidates, oracles, instructions):
+    """Build a minimal delivery package the dedup functions can read."""
+    pkg = tmp_path / "experiments/zenodo_d3_factory" / name
+    for sub in ("evidence", "verification", "matched_tasks"):
+        (pkg / sub).mkdir(parents=True, exist_ok=True)
+    (pkg / "candidates.json").write_text(json.dumps(candidates))
+    for tid, oracle in oracles.items():
+        (pkg / "verification" / f"{tid}.json").write_text(json.dumps(oracle))
+        td = pkg / "matched_tasks" / tid
+        td.mkdir(parents=True, exist_ok=True)
+        (td / "task_instruction.txt").write_text(instructions[tid])
+    return pkg
+
+
+def test_prededup_excludes_existing_duplicate_from_solver(tmp_path, monkeypatch):
+    """Mission P1/P5: a candidate identical to an already-delivered task is
+    flagged a duplicate and excluded from the solve set, so it can never reach
+    the solver. Reuses zenodo_factory_final fingerprints."""
+    oracle = [{"key": [], "values": [3.0, 2.0, 1.0]}]
+    config = {
+        "task_id": "task_zenodo_42_new",
+        "notebook_id": 42,
+        "source": {"notebook_sha256": "a" * 64},
+        "files": {"benchmark/datasets/x.csv": {"sha256": "d" * 64}},
+        "output_schema": {"key": [], "values": ["mean", "std", "min"]},
+    }
+    existing_config = dict(config, task_id="task_zenodo_42_old")
+    instr = "Describe column v. Use benchmark/datasets/x.csv. Report mean std min."
+
+    # Make load_candidate return our config/oracle/instruction directly.
+    def fake_load(package, task_id):
+        cfg = existing_config if "old" in task_id else config
+        src = package / "matched_tasks" / task_id
+        src.mkdir(parents=True, exist_ok=True)
+        (src / "task_instruction.txt").write_text(instr)
+        return dict(cfg, task_id=task_id), oracle, src
+
+    monkeypatch.setattr(prod.final, "load_candidate", fake_load)
+
+    existing_pkg = tmp_path / "exist"
+    (existing_pkg / "evidence").mkdir(parents=True)
+    (existing_pkg / "candidates.json").write_text(json.dumps({"task_zenodo_42_old": {}}))
+    new_pkg = tmp_path / "newp"
+    (new_pkg / "evidence").mkdir(parents=True)
+    (new_pkg / "candidates.json").write_text(json.dumps({"task_zenodo_42_new": {}}))
+
+    monkeypatch.setattr(prod.final, "PACKAGES", {"exist": existing_pkg, "newp": new_pkg})
+
+    report = prod.prededup(new_pkg, tmp_path)
+    assert report["duplicate_count"] == 1
+    assert report["solve_task_ids"] == []
+    assert report["duplicates"][0]["kind"] == "DUPLICATE_OF_EXISTING"
+    assert report["duplicates"][0]["representative"] == "task_zenodo_42_old"
+
+
+def test_prededup_keeps_genuinely_new_candidate(tmp_path, monkeypatch):
+    """A candidate with a distinct computation is NOT a duplicate and reaches
+    the solve set."""
+    instr_a = "Describe v. Use benchmark/datasets/x.csv. Report mean std min."
+    instr_b = "Correlate a and b. Use benchmark/datasets/y.csv. Report pearson."
+
+    def fake_load(package, task_id):
+        src = package / "matched_tasks" / task_id
+        src.mkdir(parents=True, exist_ok=True)
+        if "old" in task_id:
+            cfg = {
+                "source": {"notebook_sha256": "a" * 64},
+                "files": {"benchmark/datasets/x.csv": {"sha256": "d" * 64}},
+                "output_schema": {"values": ["mean"]},
+            }
+            oracle = [{"key": [], "values": [3.0]}]
+            (src / "task_instruction.txt").write_text(instr_a)
+        else:
+            cfg = {
+                "source": {"notebook_sha256": "b" * 64},
+                "files": {"benchmark/datasets/y.csv": {"sha256": "e" * 64}},
+                "output_schema": {"values": ["pearson"]},
+            }
+            oracle = [{"key": [], "values": [0.9]}]
+            (src / "task_instruction.txt").write_text(instr_b)
+        return dict(cfg, task_id=task_id), oracle, src
+
+    monkeypatch.setattr(prod.final, "load_candidate", fake_load)
+    existing_pkg = tmp_path / "exist"
+    (existing_pkg / "evidence").mkdir(parents=True)
+    (existing_pkg / "candidates.json").write_text(json.dumps({"task_zenodo_42_old": {}}))
+    new_pkg = tmp_path / "newp"
+    (new_pkg / "evidence").mkdir(parents=True)
+    (new_pkg / "candidates.json").write_text(json.dumps({"task_zenodo_43_new": {}}))
+    monkeypatch.setattr(prod.final, "PACKAGES", {"exist": existing_pkg, "newp": new_pkg})
+
+    report = prod.prededup(new_pkg, tmp_path)
+    assert report["duplicate_count"] == 0
+    assert report["solve_task_ids"] == ["task_zenodo_43_new"]
+
+
+def test_prededup_collapses_value_subset_within_batch(tmp_path, monkeypatch):
+    """Mission P1: two siblings in the SAME batch where one (count) is a value
+    subset of the other (describe) must not both reach the solver; the narrower
+    one is a duplicate of the wider one."""
+    instr = "Describe v. Use benchmark/datasets/x.csv. Report count mean std min max."
+
+    def fake_load(package, task_id):
+        src = package / "matched_tasks" / task_id
+        src.mkdir(parents=True, exist_ok=True)
+        (src / "task_instruction.txt").write_text(instr + (" " + task_id))
+        if "wide" in task_id:
+            oracle = [{"key": [], "values": [10.0, 5.0, 2.0, 1.0, 9.0]}]  # describe (5)
+            schema = {"values": ["count", "mean", "std", "min", "max"]}
+        else:
+            oracle = [{"key": [], "values": [10.0]}]  # count only (subset)
+            schema = {"values": ["count"]}
+        cfg = {
+            "source": {"notebook_sha256": "a" * 64},
+            "files": {"benchmark/datasets/x.csv": {"sha256": "d" * 64}},
+            "output_schema": schema,
+        }
+        return dict(cfg, task_id=task_id), oracle, src
+
+    monkeypatch.setattr(prod.final, "load_candidate", fake_load)
+    new_pkg = tmp_path / "newp"
+    (new_pkg / "evidence").mkdir(parents=True)
+    (new_pkg / "candidates.json").write_text(
+        json.dumps({"task_zenodo_7_wide": {}, "task_zenodo_7_narrow": {}})
+    )
+    monkeypatch.setattr(prod.final, "PACKAGES", {"newp": new_pkg})
+
+    report = prod.prededup(new_pkg, tmp_path)
+    assert report["duplicate_count"] == 1
+    assert report["solve_task_ids"] == ["task_zenodo_7_wide"]
+    dup = report["duplicates"][0]
+    assert dup["kind"] == "VALUE_SUBSET_IN_BATCH"
+    assert dup["task_id"] == "task_zenodo_7_narrow"
+    assert dup["representative"] == "task_zenodo_7_wide"
+
+
+# --- P3: persisted blocked-proposal ledger, no endless replay ---------------
+
+
+def test_classify_blocked_schema_keyerror_is_permanent():
+    cat, disp = prod.classify_blocked("KeyError: 'growth_phase'")
+    assert disp == "PERMANENT"
+    cat, disp = prod.classify_blocked(
+        "ValueError: Template 'summary' summarizes exactly 1 column(s); got 4: ['a','b','c','d']"
+    )
+    assert disp == "PERMANENT"
+    cat, disp = prod.classify_blocked("ValueError: Invalid literal for Fraction: 'HB'")
+    assert disp == "PERMANENT"
+
+
+def test_classify_blocked_cache_miss_is_recoverable():
+    cat, disp = prod.classify_blocked("ValueError: cached-only: asset not present")
+    assert disp == "RECOVERABLE"
+    assert cat == "CACHE_MISS"
+
+
+def test_classify_blocked_rights_and_unknown_are_recoverable():
+    """Rights-unresolved and unrecognized reasons must stay retryable, never
+    permanently suppressed (fail-open on the non-structural default)."""
+    _, disp = prod.classify_blocked("ValueError: Input rights not cleared for this file")
+    assert disp == "RECOVERABLE"
+    _, disp = prod.classify_blocked("Some brand new transient infrastructure hiccup")
+    assert disp == "RECOVERABLE"
+
+
+def test_blocked_ledger_persists_and_filters_permanent(tmp_path):
+    """Mission P3: a permanently blocked proposal is recorded and, on the next
+    run, filtered out before reference so it is never replayed."""
+    state_root = tmp_path / "data" / "raw" / "zenodo-task-factory"
+    (state_root / "tasks" / "task_zenodo_5_bad").mkdir(parents=True)
+    (state_root / "tasks" / "task_zenodo_5_bad" / "state.json").write_text(
+        json.dumps(
+            {
+                "task_id": "task_zenodo_5_bad",
+                "state": "BLOCKED",
+                "recipe_sha256": "deadbeef",
+                "reason": "KeyError: 'nonexistent_col'",
+            }
+        )
+    )
+    recipe = {"id": 5, "slug": "bad", "template": "describe", "columns": ["nonexistent_col"]}
+    # recipe_key must match the stored recipe_sha256 for the filter to fire, so
+    # compute it from the recipe and use it as the stored sha.
+    key = prod.factory.recipe_key(recipe)
+    (state_root / "tasks" / "task_zenodo_5_bad" / "state.json").write_text(
+        json.dumps(
+            {
+                "task_id": "task_zenodo_5_bad",
+                "state": "BLOCKED",
+                "recipe_sha256": key,
+                "reason": "KeyError: 'nonexistent_col'",
+            }
+        )
+    )
+
+    ledger, newly = prod.record_blocked_proposals(state_root, [recipe])
+    assert newly == 1
+    assert ledger[key]["disposition"] == "PERMANENT"
+    # Persisted to disk.
+    assert prod._blocked_ledger_path(state_root).is_file()
+
+    # On the next run, the permanent proposal is dropped before reference.
+    kept, dropped = prod.filter_known_permanent([recipe], ledger, allow_repair=True)
+    assert kept == []
+    assert dropped and dropped[0]["task_id"] == "task_zenodo_5_bad"
+
+
+def test_blocked_ledger_clears_when_proposal_later_validates(tmp_path):
+    """A recipe that previously blocked but now validates is removed from the
+    ledger (recoverable repair path), not kept as blocked forever."""
+    state_root = tmp_path / "data" / "raw" / "zenodo-task-factory"
+    tdir = state_root / "tasks" / "task_zenodo_6_ok"
+    tdir.mkdir(parents=True)
+    recipe = {"id": 6, "slug": "ok", "template": "describe", "columns": ["v"]}
+    key = prod.factory.recipe_key(recipe)
+    # Pre-seed a stale blocked ledger entry.
+    prod._blocked_ledger_path(state_root).parent.mkdir(parents=True, exist_ok=True)
+    prod._blocked_ledger_path(state_root).write_text(
+        json.dumps({key: {"task_id": "task_zenodo_6_ok", "disposition": "RECOVERABLE"}})
+    )
+    (tdir / "state.json").write_text(
+        json.dumps(
+            {"task_id": "task_zenodo_6_ok", "state": "REFERENCE_VALIDATED", "recipe_sha256": key}
+        )
+    )
+    ledger, newly = prod.record_blocked_proposals(state_root, [recipe])
+    assert key not in ledger
+    assert newly == 0

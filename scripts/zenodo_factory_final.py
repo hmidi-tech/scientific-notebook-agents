@@ -195,10 +195,7 @@ def collect():
                 continue
             config, oracle, source = load_candidate(package, task_id)
             instruction = (source / "task_instruction.txt").read_text(encoding="utf-8")
-            src = config.get("source", {})
-            notebook_sha = (
-                src.get("notebook_sha256") or src.get("source_sha256") or src.get("git_blob_sha1")
-            )
+            sig = candidate_signature(config, oracle, instruction)
             evaluator = evaluator_status(batch_name, task_id)
             solver = solver_status(batch_name, task_id)
             rows.append(
@@ -206,19 +203,17 @@ def collect():
                     "task_id": task_id,
                     "batch": batch_name,
                     "notebook_id": config.get("notebook_id"),
-                    "notebook_sha256": notebook_sha,
+                    "notebook_sha256": sig["notebook_sha256"],
                     "domain": config.get("domain"),
                     "synthesis": config.get("synthesis", "TEMPLATE_OR_SESSION"),
-                    "dataset_hashes": dataset_hashes(config),
-                    "oracle_fingerprint": oracle_fingerprint(oracle),
-                    "group_keys": group_keys(oracle),
-                    "value_width": max((len(row["values"]) for row in oracle), default=0),
-                    "value_multiset": value_multiset(oracle),
-                    "semantic_fingerprint": semantic_fingerprint(
-                        instruction, config.get("output_schema")
-                    ),
+                    "dataset_hashes": sig["dataset_hashes"],
+                    "oracle_fingerprint": sig["oracle_fingerprint"],
+                    "group_keys": sig["group_keys"],
+                    "value_width": sig["value_width"],
+                    "value_multiset": sig["value_multiset"],
+                    "semantic_fingerprint": sig["semantic_fingerprint"],
                     "gates": {
-                        "provenance": "PASS" if notebook_sha else "MISSING",
+                        "provenance": "PASS" if sig["notebook_sha256"] else "MISSING",
                         "reference": "PASS",  # package membership already implies this
                         "evaluator": evaluator,
                         "solver": solver,
@@ -391,6 +386,55 @@ def build(rows):
         ),
     }
     return {"summary": summary, "tasks": rows}
+
+
+def candidate_signature(config, oracle, instruction):
+    """Reusable fingerprints for one candidate, shared by Stage I and the
+    pre-solve dedup (mission P1). Returns the same keys ``collect`` embeds, so
+    the production pre-solve dedup reuses this authoritative implementation
+    rather than a weaker second algorithm."""
+    src = config.get("source", {})
+    notebook_sha = (
+        src.get("notebook_sha256") or src.get("source_sha256") or src.get("git_blob_sha1")
+    )
+    return {
+        "notebook_sha256": notebook_sha,
+        "dataset_hashes": dataset_hashes(config),
+        "oracle_fingerprint": oracle_fingerprint(oracle),
+        "group_keys": group_keys(oracle),
+        "value_width": max((len(row["values"]) for row in oracle), default=0),
+        "value_multiset": value_multiset(oracle),
+        "semantic_fingerprint": semantic_fingerprint(instruction, config.get("output_schema")),
+    }
+
+
+def package_signatures(exclude_batch=None):
+    """Signatures for every already-delivered package candidate.
+
+    Used by the production pre-solve dedup to compare new candidates against
+    all existing packages (the 91 accepted tasks and every other delivered
+    candidate) before Stage H. ``exclude_batch`` drops the package currently
+    under production so a batch is never compared against itself here (the
+    in-batch comparison is handled separately by the caller).
+    """
+    signatures = []
+    for batch_name, package in PACKAGES.items():
+        if exclude_batch and batch_name == exclude_batch:
+            continue
+        candidates = json.loads((package / "candidates.json").read_text())
+        for task_id in sorted(candidates):
+            if (package / "evidence" / f"{task_id}.INVALIDATED.json").is_file():
+                continue
+            try:
+                config, oracle, source = load_candidate(package, task_id)
+                instruction = (source / "task_instruction.txt").read_text(encoding="utf-8")
+            except (KeyError, ValueError, OSError):
+                continue
+            sig = candidate_signature(config, oracle, instruction)
+            sig["task_id"] = task_id
+            sig["batch"] = batch_name
+            signatures.append(sig)
+    return signatures
 
 
 def main():

@@ -431,6 +431,7 @@ def run_cli(args):
         t
         for t in sorted(candidates)
         if (not args.task or args.task == t)
+        and (not args.only or t in set(args.only))
         and (not args.id or candidates[t].get("notebook_id") in args.id)
     ]
     if not selected:
@@ -466,6 +467,11 @@ def main():
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--task")
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        help="Restrict solving to these exact task IDs (e.g. unique, non-duplicate candidates)",
+    )
     parser.add_argument("--id", type=int, nargs="+")
     parser.add_argument("--execute", action="store_true", help="Spend real Codex quota")
     parser.add_argument("--budget", type=int, default=0, help="Max solver CLI calls this run")

@@ -224,6 +224,65 @@ def test_context_payload_excludes_gold_and_names_datasets(tmp_path):
     assert payload["provenance"]["commit"] == "b" * 40
 
 
+def _schema_backend(tmp_path, response, header):
+    """A fake CLI backend whose inputs cache holds a real header row, so the
+    schema-aware column validation in _finalize is exercised (mission P4)."""
+    cache = tmp_path / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    (cache / "model-budget-ceiling").write_text("4")
+    inputs = tmp_path / "inputs"
+    inputs.mkdir(parents=True, exist_ok=True)
+    (inputs / ("d" * 64)).write_bytes(header)
+    return synthesis.ModelBackend(
+        cache,
+        command=_echo_command(tmp_path, response),
+        budget_dir=cache,
+        model="demo-model",
+        inputs_dir=inputs,
+    )
+
+
+def test_finalize_rejects_columns_absent_from_real_schema(tmp_path):
+    """Mission P4: a model recipe naming a column the real file does not have
+    is rejected at synthesis (cheap), not later with a Docker KeyError."""
+    response = {
+        "recipes": [
+            {
+                "template": "describe",
+                "filename": "observations.csv",
+                "columns": ["growth_phase"],  # not in the header
+                "group": [],
+                "cells": [2],
+                "scientific_relation": "DERIVED_SUBTASK",
+            }
+        ]
+    }
+    backend = _schema_backend(tmp_path, response, b"station,temperature\nA,1.0\n")
+    produced = list(backend.proposals(_notebook_source(), _analysis(), _assets()))
+    assert produced == []
+    assert backend.stats["rejected"] == 1
+
+
+def test_finalize_accepts_columns_present_in_real_schema(tmp_path):
+    """A recipe whose column exists in the real header is still accepted."""
+    response = {
+        "recipes": [
+            {
+                "template": "describe",
+                "filename": "observations.csv",
+                "columns": ["temperature"],  # present in the header
+                "group": ["station"],
+                "cells": [2],
+                "scientific_relation": "DERIVED_SUBTASK",
+            }
+        ]
+    }
+    backend = _schema_backend(tmp_path, response, b"station,temperature\nA,1.0\n")
+    produced = list(backend.proposals(_notebook_source(), _analysis(), _assets()))
+    assert len(produced) == 1
+    assert produced[0]["columns"] == ["temperature"]
+
+
 # A real Swiss AI run emitted recipes with synonym field names
 # (dataset/source_cells/group_by) rather than the canonical filename/cells/
 # group. The model's science is identical; only the field names differ, and

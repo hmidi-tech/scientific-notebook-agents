@@ -464,12 +464,20 @@ class ModelBackend:
         self._store(digest, response)
         return response
 
-    def _finalize(self, source, analysis, record, assets):
+    def _finalize(self, source, analysis, record, assets, schemas=None):
         """Turn one model recipe field set into a validated factory recipe.
 
         The model chooses template and columns; we attach the reviewed,
         checksum-pinned dataset and oracle metadata ourselves so the model
         cannot introduce an unlicensed input or alter a numerical result.
+
+        When the real dataset header is known (``schemas``), the proposed
+        columns and group keys are checked against it here, at synthesis time.
+        A recipe naming a column that does not exist in the actual file is
+        rejected cheaply as ``rejected`` instead of surviving into
+        proposals.json and failing later with a Docker ``KeyError`` (mission
+        P4: validate schemas and columns before execution). This never changes
+        the model's scientific intent; it only refuses an unrunnable recipe.
         """
         record = _normalize_model_record(record)
         template = record.get("template")
@@ -485,6 +493,18 @@ class ModelBackend:
         group = record.get("group", asset.get("group", []))
         if not isinstance(columns, list) or not columns or not isinstance(group, list):
             raise ValueError("Model recipe needs a column list and group list")
+        # Validate column arity for the template before anything else, so a
+        # multi-column describe/summary is refused at synthesis, not downstream.
+        recipes.require_column_arity({"template": template, "columns": columns})
+        # Validate the proposed columns and group keys against the real header.
+        known = (schemas or {}).get(filename)
+        if known:
+            header = set(known)
+            missing = [c for c in [*columns, *group] if c not in header]
+            if missing:
+                raise ValueError(
+                    f"Model recipe names column(s) absent from {filename}: {missing}"
+                )
         cells = record.get("cells")
         count = analysis["cell_count"]
         if (
@@ -587,7 +607,8 @@ class ModelBackend:
     def proposals(self, source, analysis, assets):
         if not assets:
             return
-        payload = context_payload(source, analysis, assets, self._schemas(assets))
+        schemas = self._schemas(assets)
+        payload = context_payload(source, analysis, assets, schemas)
         digest = context_digest(payload)
         response = self._cached(digest)
         if response is not None:
@@ -598,7 +619,7 @@ class ModelBackend:
             return
         for record in response.get("recipes", []):
             try:
-                yield self._finalize(source, analysis, record, assets)
+                yield self._finalize(source, analysis, record, assets, schemas)
             except (ValueError, TypeError, KeyError):
                 self.stats["rejected"] += 1
                 continue
