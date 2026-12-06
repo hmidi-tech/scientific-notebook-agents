@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_18910_mp02b_o2_describe",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "13861e33b31cc796f25e1a3f551e3c66c917162cc2bd86634dadf9fadf384989",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.557971,
+      "python": "3.12.14",
+      "output_sha256": "bbb62d5aeacd4622f9087ebebf65d3bb1f489ea158da499ab19f081fa49ddbfc",
+      "normalized_rows_sha256": "839a98532f70da33369fd34b22a2eabee454d05335aab2e7abfc9a0583c39305",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 3.552713678800501e-15
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.576472,
+      "python": "3.12.14",
+      "output_sha256": "bbb62d5aeacd4622f9087ebebf65d3bb1f489ea158da499ab19f081fa49ddbfc",
+      "normalized_rows_sha256": "839a98532f70da33369fd34b22a2eabee454d05335aab2e7abfc9a0583c39305",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 3.552713678800501e-15
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_18910_mp02b_o2_describe,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp02b_o2_describe.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 5,
+    "max_absolute_error": 0.009999999999990905
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "task_zenodo_18910_corr_od600_ph": {
+    "task_id": "task_zenodo_18910_corr_od600_ph",
+    "notebook_id": 18910,
+    "title": "Correlation of OD600 and pH",
+    "output": "corr_od600_ph.json",
+    "recipe_sha256": "f7d0d6df2ea6b3585760d8ac733c11ac7758714cc3ffa88646e809e905a51a84",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/data/fig4/082420_endpoint_pH_measurement.csv",
+          "bytes": 2286,
+          "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+          "filename": "endpoint_ph.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated endpoint pH/OD600 measurements (figure 4 source data).",
+          "rights_scope": "Author-generated endpoint measurements in the authors' own MIT-licensed paper repository.",
+          "source_path": "data/fig4/082420_endpoint_pH_measurement.csv",
+          "projection": {
+            "mapping": {
+              "OD600": "OD600",
+              "pH": "pH"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 527,
+        "sha256": "43e087330e1287bb245dbe8a31a1cfa964ebddadd184934336944bd133b39e1c"
+      },
+      "gold_program.py": {
+        "bytes": 3363,
+        "sha256": "f865005b4da2361661ed13cef977475b7c724092b7b781daf977c81ca1d993a2"
+      },
+      "benchmark/datasets/endpoint_ph.csv": {
+        "bytes": 339,
+        "sha256": "9ee706e8592e41feb82863c0e28e8d5f586d769e54327628571d564994d5efb8"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_18910_od600_by_strain_condition": {
+    "task_id": "task_zenodo_18910_od600_by_strain_condition",
+    "notebook_id": 18910,
+    "title": "Describe of OD600 by strain and condition",
+    "output": "od600_by_strain_condition.json",
+    "recipe_sha256": "a8fcb615a033c767b740ed9f90eb7b9acbe5334e6043a7039c95df5db31e1c15",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/data/fig4/082420_endpoint_pH_measurement.csv",
+          "bytes": 2286,
+          "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+          "filename": "endpoint_ph.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated endpoint pH/OD600 measurements (figure 4 source data).",
+          "rights_scope": "Author-generated endpoint measurements in the authors' own MIT-licensed paper repository.",
+          "source_path": "data/fig4/082420_endpoint_pH_measurement.csv",
+          "projection": {
+            "mapping": {
+              "short_name": "short_name",
+              "condition": "condition",
+              "OD600": "OD600"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 6,
+    "expected_values": 30,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 709,
+        "sha256": "d39361c67ff9868ac310b6efaa1443f2a34bb332cb59a77eb7cf52e5e7ff06b7"
+      },
+      "gold_program.py": {
+        "bytes": 3422,
+        "sha256": "d8d672dcdf148c1aa46509c9979238d7e932441063374eba26d7ee7f7c089ddd"
+      },
+      "benchmark/datasets/endpoint_ph.csv": {
+        "bytes": 1108,
+        "sha256": "a420cb9936473e139a14cadfe94ef0950903e1a2cb12717b53ca888e19597f88"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "short_name",
+        "condition"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18910_ph_by_strain_condition": {
+    "task_id": "task_zenodo_18910_ph_by_strain_condition",
+    "notebook_id": 18910,
+    "title": "Describe of pH by strain and condition",
+    "output": "ph_by_strain_condition.json",
+    "recipe_sha256": "7005c395a9b628064297827a1391a8474c70c94f8f4d7eb227142778f253f22a",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/data/fig4/082420_endpoint_pH_measurement.csv",
+          "bytes": 2286,
+          "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+          "filename": "endpoint_ph.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated endpoint pH/OD600 measurements (figure 4 source data).",
+          "rights_scope": "Author-generated endpoint measurements in the authors' own MIT-licensed paper repository.",
+          "source_path": "data/fig4/082420_endpoint_pH_measurement.csv",
+          "projection": {
+            "mapping": {
+              "short_name": "short_name",
+              "condition": "condition",
+              "pH": "pH"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 6,
+    "expected_values": 30,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 691,
+        "sha256": "478c4a9805d693a12b458a681fe89f0cc5e5eb0f7dca546d5294c64b352ee66b"
+      },
+      "gold_program.py": {
+        "bytes": 3416,
+        "sha256": "2a5bf523c55502d82515f8db99ab29d1b1a71fd878d5a6b535e956abaa08e771"
+      },
+      "benchmark/datasets/endpoint_ph.csv": {
+        "bytes": 1081,
+        "sha256": "d962c4393ebdb66ac77f9199ab023265a4c2b350920a8bea1f7d4d7475d1bfce"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "short_name",
+        "condition"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5861_corr_ligandx_receptorx": {
+    "task_id": "task_zenodo_5861_corr_ligandx_receptorx",
+    "notebook_id": 5861,
+    "title": "Correlation of Ligand_X and Receptor_X",
+    "output": "corr_ligandx_receptorx.json",
+    "recipe_sha256": "be392acff340a627d976cfe8f200736137211d8120fe1ff31ab125a9a2b5e409",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_ligands_interactions_stats/Pipeline.ipynb",
+      "notebook_sha256": "c88486f4f75e98e9f4fccfa52518eb531d8d4b6dfcf4f6506970ae13748ff7b4",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "bytes": 925655,
+          "sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087",
+          "filename": "interactions.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); author-generated interaction table over public PDB structures.",
+          "rights_scope": "Author-generated fingeRNAt interaction table (Apache-2.0 supplementary repository) over public PDB structures.",
+          "source_path": "SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Ligand_X": "Ligand_X",
+              "Receptor_X": "Receptor_X"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 561,
+        "sha256": "e7b780b56ac071fa6406231f7ebd904184265f9d74879eb9432360003f234b6a"
+      },
+      "gold_program.py": {
+        "bytes": 3384,
+        "sha256": "54f877f10a7998e5196abf19f5014df2ff8083c27407e79b01bc8f7ad7bd475e"
+      },
+      "benchmark/datasets/interactions.csv": {
+        "bytes": 144491,
+        "sha256": "44520b3a19ff251ba16d9591c034a9f6e47dce585625ffe6c63cae422ac61590"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_5861_ligandx_by_interaction": {
+    "task_id": "task_zenodo_5861_ligandx_by_interaction",
+    "notebook_id": 5861,
+    "title": "Describe of Ligand_X by Interaction",
+    "output": "ligandx_by_interaction.json",
+    "recipe_sha256": "bb777885101f4b0a02b20e70435837934aa764cf21029db729f5b46e5f021556",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_ligands_interactions_stats/Pipeline.ipynb",
+      "notebook_sha256": "c88486f4f75e98e9f4fccfa52518eb531d8d4b6dfcf4f6506970ae13748ff7b4",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "bytes": 925655,
+          "sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087",
+          "filename": "interactions.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); author-generated interaction table over public PDB structures.",
+          "rights_scope": "Author-generated fingeRNAt interaction table (Apache-2.0 supplementary repository) over public PDB structures.",
+          "source_path": "SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Interaction": "Interaction",
+              "Ligand_X": "Ligand_X"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 9,
+    "expected_values": 45,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 656,
+        "sha256": "80c2be661c8b11c87e04e4e9837f35d279ab03abd156f91582f390889d14bcf6"
+      },
+      "gold_program.py": {
+        "bytes": 3411,
+        "sha256": "f816871678acaefe8e7bb46f7b071c8efcde2bb2c234d46d399f28c6cf23ceba"
+      },
+      "benchmark/datasets/interactions.csv": {
+        "bytes": 140184,
+        "sha256": "acf0d1ef3b59c3f474aab05c30fef2ed448b137b01654f6cf03238f839a8be2e"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "Interaction"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_6277_corr_temp_cnt": {
+    "task_id": "task_zenodo_6277_corr_temp_cnt",
+    "notebook_id": 6277,
+    "title": "Correlation of temp and cnt",
+    "output": "corr_temp_cnt.json",
+    "recipe_sha256": "f717af53bc5afb79a794998133a3b0b5e524d82ac6f11bd75eefeaf49de32e36",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/pdp_regression_bike.ipynb",
+      "notebook_sha256": "41d40d0e00305bbafc9ba89baa6dfeaa8ebf54503cba1ee897763974133feb24",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        3,
+        12
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/christophM/interpretable-ml-book/4fd7e3d61bc16f4f1e2d5492d5ecc60e247ba063/data/bike.csv",
+          "bytes": 86325,
+          "sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc",
+          "filename": "mobility.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset#License",
+          "attribution": "Hadi Fanaee-T, UCI Bike Sharing, doi:10.24432/C5W894; reformatted table from Molnar's Interpretable ML book.",
+          "rights_scope": "Only originating UCI fields are selected from the pinned public reformatted table.",
+          "source_path": "data/bike.csv",
+          "projection": {
+            "mapping": {
+              "temp": "temp",
+              "cnt": "cnt"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 523,
+        "sha256": "7cdceb52ddbdba17194fe81404e840b70cbf2e991e1f0748668c303349c08ac1"
+      },
+      "gold_program.py": {
+        "bytes": 3360,
+        "sha256": "2a943ea75dc420a0a3c3a55b706fca5327f62d8541f52c9f68ee8f08f0b7d772"
+      },
+      "benchmark/datasets/mobility.csv": {
+        "bytes": 10184,
+        "sha256": "8c5a7f02bc3e10131c190a0575c639aa0da84a82e600ad994ad3267f69cad751"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Urban mobility",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_6277_hum_by_season": {
+    "task_id": "task_zenodo_6277_hum_by_season",
+    "notebook_id": 6277,
+    "title": "Describe of hum by season",
+    "output": "hum_by_season.json",
+    "recipe_sha256": "658f139803b8c5e43465697ac53e51248c95772525333947bba89f19b4ab1aad",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/pdp_regression_bike.ipynb",
+      "notebook_sha256": "41d40d0e00305bbafc9ba89baa6dfeaa8ebf54503cba1ee897763974133feb24",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        3,
+        12
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/christophM/interpretable-ml-book/4fd7e3d61bc16f4f1e2d5492d5ecc60e247ba063/data/bike.csv",
+          "bytes": 86325,
+          "sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc",
+          "filename": "mobility.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset#License",
+          "attribution": "Hadi Fanaee-T, UCI Bike Sharing, doi:10.24432/C5W894; reformatted table from Molnar's Interpretable ML book.",
+          "rights_scope": "Only originating UCI fields are selected from the pinned public reformatted table.",
+          "source_path": "data/bike.csv",
+          "projection": {
+            "mapping": {
+              "season": "season",
+              "hum": "hum"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 4,
+    "expected_values": 20,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 601,
+        "sha256": "a25cde3c3c5468e81c6795734cd4992519ad310ccd45761531f007d13b4e109c"
+      },
+      "gold_program.py": {
+        "bytes": 3388,
+        "sha256": "120da0e64066712bb6fb8bca246f283c055662b238b3e072d24d6fa8b49870a3"
+      },
+      "benchmark/datasets/mobility.csv": {
+        "bytes": 10082,
+        "sha256": "4ebe0a236df1f513c00ab84adfc66df2de53bfa74273f3fd8f292771cf366b7d"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Urban mobility",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "season"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_6277_regression_temp_cnt": {
+    "task_id": "task_zenodo_6277_regression_temp_cnt",
+    "notebook_id": 6277,
+    "title": "OLS regression of cnt on temp",
+    "output": "regression_temp_cnt.json",
+    "recipe_sha256": "6e773abf80006f1453c2c8b022e187e919e4b6b5876532840ad0973d1f0ec0be",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/pdp_regression_bike.ipynb",
+      "notebook_sha256": "41d40d0e00305bbafc9ba89baa6dfeaa8ebf54503cba1ee897763974133feb24",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        3,
+        12
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/christophM/interpretable-ml-book/4fd7e3d61bc16f4f1e2d5492d5ecc60e247ba063/data/bike.csv",
+          "bytes": 86325,
+          "sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc",
+          "filename": "mobility.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset#License",
+          "attribution": "Hadi Fanaee-T, UCI Bike Sharing, doi:10.24432/C5W894; reformatted table from Molnar's Interpretable ML book.",
+          "rights_scope": "Only originating UCI fields are selected from the pinned public reformatted table.",
+          "source_path": "data/bike.csv",
+          "projection": {
+            "mapping": {
+              "temp": "temp",
+              "cnt": "cnt"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 569,
+        "sha256": "5434e961d50183c4fa9b9691e0c39f6188a17a5fad8fbc36d71242667fc6db7e"
+      },
+      "gold_program.py": {
+        "bytes": 3365,
+        "sha256": "d0595c6f2f3784ae2296c978a7108582020ac354a9f8bd877dab2f5c63c1a731"
+      },
+      "benchmark/datasets/mobility.csv": {
+        "bytes": 10184,
+        "sha256": "8c5a7f02bc3e10131c190a0575c639aa0da84a82e600ad994ad3267f69cad751"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Urban mobility",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_19519_aridity_by_state": {
+    "task_id": "task_zenodo_19519_aridity_by_state",
+    "notebook_id": 19519,
+    "title": "Describe of aridity_2018 by state",
+    "output": "aridity_by_state.json",
+    "recipe_sha256": "7995e556538c54475509d3586ef7442c18e5d7a871c4405869a64e6b24335cc4",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/create_map/3_assembleDataFrame.ipynb",
+      "notebook_sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        10,
+        31
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Deines/Lobell csdl (MIT); author-generated harmonic and weather feature tables.",
+          "rights_scope": "Author-generated feature tables in the authors' own MIT-licensed repository.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "mapping": {
+              "state": "state",
+              "aridity_2018": "aridity_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 622,
+        "sha256": "e1ef68a009c3c307ba4d3bfe167723d0956564e91225422e722cab4237d47b9e"
+      },
+      "gold_program.py": {
+        "bytes": 3398,
+        "sha256": "415f6f49c7ad0e0805557446f7a9dc5600ff9809af04f0364596ab3fc9b0b5bf"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 5551,
+        "sha256": "0330a12e59f092a8341e8ca8340d2c794b34166680943d8c9f63ee46d61d01ca"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climate",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "state"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19519_corr_tmaxjul_gdd": {
+    "task_id": "task_zenodo_19519_corr_tmaxjul_gdd",
+    "notebook_id": 19519,
+    "title": "Correlation of tmax_jul_2018 and GDD_ss_2018",
+    "output": "corr_tmaxjul_gdd.json",
+    "recipe_sha256": "c398700318abff31ad74bc9b71754086d0cdf089bc57eae44a3c4555b292f8f9",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/create_map/3_assembleDataFrame.ipynb",
+      "notebook_sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        10,
+        31
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Deines/Lobell csdl (MIT); author-generated harmonic and weather feature tables.",
+          "rights_scope": "Author-generated feature tables in the authors' own MIT-licensed repository.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "mapping": {
+              "tmax_jul_2018": "tmax_jul_2018",
+              "GDD_ss_2018": "GDD_ss_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 552,
+        "sha256": "94a7b92993fbd16763c78a9d79b3bc77ed1d0c5eff3db3e72a623c49d3fa68a9"
+      },
+      "gold_program.py": {
+        "bytes": 3379,
+        "sha256": "69054eb58ed92bf6473231d42361b4de13991d964e0d1f4517ba9483937bb25c"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 6026,
+        "sha256": "03927af5692a1832a02e8a5422bddf085318cd87eec2275713313823c643b678"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climate",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_19519_regression_lat_tmaxjul": {
+    "task_id": "task_zenodo_19519_regression_lat_tmaxjul",
+    "notebook_id": 19519,
+    "title": "OLS regression of tmax_jul_2018 on lat",
+    "output": "regression_lat_tmaxjul.json",
+    "recipe_sha256": "8d826d52300fb82bf7a1abca09768e3ebde3b0bd265c55f1fa30eb3b9ef3e9af",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/create_map/3_assembleDataFrame.ipynb",
+      "notebook_sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        10,
+        31
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Deines/Lobell csdl (MIT); author-generated harmonic and weather feature tables.",
+          "rights_scope": "Author-generated feature tables in the authors' own MIT-licensed repository.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "mapping": {
+              "lat": "lat",
+              "tmax_jul_2018": "tmax_jul_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 538,
+        "sha256": "9b23d8d824e743e6d52fc2782c2a005aa972fe81452bd2d606f7fae253f54400"
+      },
+      "gold_program.py": {
+        "bytes": 3376,
+        "sha256": "62644622b6cae3a4d181cb4ce13c16ff59e7a6ce1971d19308667895b0f8bfde"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 9341,
+        "sha256": "b1a233569cfcca22d5191680b06578ca41388e6eefe1297ced0c710649ff7c82"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climate",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_4678_corr_birds_xy": {
+    "task_id": "task_zenodo_4678_corr_birds_xy",
+    "notebook_id": 4678,
+    "title": "Correlation of xvar and yvar (birds)",
+    "output": "corr_birds_xy.json",
+    "recipe_sha256": "10bb9a64d4d73cf1a25865b9fddd276b00f9fb27270366cbca2022d829280f70",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/figures/scripts/Figure_3.ipynb",
+      "notebook_sha256": "35391221a45cc59d55b798be8bd4672cc2a310b07f2231171789d24ad9e4fd12",
+      "commit": "37da9bdbc2c7cb839de15aadb554cf6c98128add",
+      "article_doi": "10.7554/eLife.80008",
+      "cells": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+        "sha256": "5c8c17446b6e2087524ae4667bddfb975a65e3f51999eabd84a43ecfba077ee6",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/scripts/pgls_res/Me5/Birds.xy_data.tsv",
+          "bytes": 6609,
+          "sha256": "a991137011608b2263896120d390cb4a4b861edc5f1ecd60ef7d96cb30f1c8f4",
+          "filename": "Birds_observations.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/flw88/mut_sex_bias_amniotes/blob/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+          "attribution": "de Manuel, Wu and Przeworski, eLife 11:e80008, doi:10.7554/eLife.80008.",
+          "rights_scope": "Author-derived figure observations and fit coefficients in the article-linked MIT repository. The article and its published figures are separately CC BY. No sequence data are used.",
+          "source_path": "scripts/pgls_res/Me5/Birds.xy_data.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "xvar": "xvar",
+              "yvar": "yvar"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 564,
+        "sha256": "620fb4a73bb4a8340455f4cb2a183f24a077671a77d01522ccbd9b363cb6af34"
+      },
+      "gold_program.py": {
+        "bytes": 3371,
+        "sha256": "e07b417f9476b6a8704a2e987669806a95586b2ef79ecd860b4049c43da2de04"
+      },
+      "benchmark/datasets/Birds_observations.csv": {
+        "bytes": 2594,
+        "sha256": "a391e1fc8cfa59dc2edf4501a9d9960f62674f3cab1936a05b3267b3d03a650a"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Evolutionary genomics",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_4678_regression_birds_xy": {
+    "task_id": "task_zenodo_4678_regression_birds_xy",
+    "notebook_id": 4678,
+    "title": "OLS regression of yvar on xvar (birds)",
+    "output": "regression_birds_xy.json",
+    "recipe_sha256": "c29569442689998fdc99f4cb6df73f3a5359563abf9aca25e303dd52a4de31ea",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/figures/scripts/Figure_3.ipynb",
+      "notebook_sha256": "35391221a45cc59d55b798be8bd4672cc2a310b07f2231171789d24ad9e4fd12",
+      "commit": "37da9bdbc2c7cb839de15aadb554cf6c98128add",
+      "article_doi": "10.7554/eLife.80008",
+      "cells": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+        "sha256": "5c8c17446b6e2087524ae4667bddfb975a65e3f51999eabd84a43ecfba077ee6",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/scripts/pgls_res/Me5/Birds.xy_data.tsv",
+          "bytes": 6609,
+          "sha256": "a991137011608b2263896120d390cb4a4b861edc5f1ecd60ef7d96cb30f1c8f4",
+          "filename": "Birds_observations.csv",
+          "license": "MIT",
+          "license_url": "https://github.com/flw88/mut_sex_bias_amniotes/blob/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+          "attribution": "de Manuel, Wu and Przeworski, eLife 11:e80008, doi:10.7554/eLife.80008.",
+          "rights_scope": "Author-derived figure observations and fit coefficients in the article-linked MIT repository. The article and its published figures are separately CC BY. No sequence data are used.",
+          "source_path": "scripts/pgls_res/Me5/Birds.xy_data.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "xvar": "xvar",
+              "yvar": "yvar"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 575,
+        "sha256": "bec0ee06a6d96d743218c66a97bba3d62a94594173962554be802c541fa2e938"
+      },
+      "gold_program.py": {
+        "bytes": 3376,
+        "sha256": "63f6f4f4773d166603e2fadeb92e71bb47e11ea28cf3258c3c5f6c9af9620b18"
+      },
+      "benchmark/datasets/Birds_observations.csv": {
+        "bytes": 2594,
+        "sha256": "a391e1fc8cfa59dc2edf4501a9d9960f62674f3cab1936a05b3267b3d03a650a"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Evolutionary genomics",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_6270_corr_sepal_len_width": {
+    "task_id": "task_zenodo_6270_corr_sepal_len_width",
+    "notebook_id": 6270,
+    "title": "Correlation of sepal length and width (iris)",
+    "output": "corr_sepal_len_width.json",
+    "recipe_sha256": "255d705159eae0bdb4e1dbe0f91f6fe9972f6e28a2f89d7a15681414d11fc0b9",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/examples/trustscore_iris.ipynb",
+      "notebook_sha256": "e8351af8b7cf32b1d34debd393cb0c30f1ed83140426a59600fa267aa55f35dc",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "article_doi": "10.1016/j.patter.2022.100493",
+      "cells": [
+        2,
+        4,
+        6
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/scikit-learn/scikit-learn/399f1b27615aa0f4b0901e7164fe043c7f5ecf5b/sklearn/datasets/data/iris.csv",
+          "bytes": 2734,
+          "sha256": "f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449",
+          "filename": "iris.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://archive.ics.uci.edu/dataset/53/iris#License",
+          "attribution": "R. A. Fisher, Iris, UCI Machine Learning Repository, doi:10.24432/C56C76. CSV convention and explicitly corrected values follow scikit-learn.",
+          "rights_scope": "Iris flower morphometrics and class codes from the public dataset. scikit-learn package code and the Alibi notebook have separate upstream licenses.",
+          "source_path": "sklearn/datasets/data/iris.csv",
+          "projection": {
+            "mapping": {
+              "c0": 0,
+              "c1": 1
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 522,
+        "sha256": "7a5d98811451c5a8ea7b0e1e939d4775b8b84e8ad572815b305b0797f083399a"
+      },
+      "gold_program.py": {
+        "bytes": 3360,
+        "sha256": "1a38987a1b12a271f60319c4ccb24de2a1702403971c0f51bf2aa15eb0316720"
+      },
+      "benchmark/datasets/iris.csv": {
+        "bytes": 1206,
+        "sha256": "a7bccef2d7f3a2db525b9092a7adb4449dc6af939d245b6c69218b75561eb383"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Pattern recognition",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "task_zenodo_19673_model_1374bf77b5": {
+    "task_id": "task_zenodo_19673_model_1374bf77b5",
+    "notebook_id": 19673,
+    "attempts": 1,
+    "recipe_sha256": "89317c3a5e2766d5249a8e1ee1ac66f33b386a4ae10eb0d6b7f0984c25c821b8",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_19673_model_1374bf77b5.json",
+    "elapsed_seconds": 1.097446,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "f5a317cad59da96ddece9a22ab03d2f28ae578c93719b1038cca860febf28f35"
+  }
+}

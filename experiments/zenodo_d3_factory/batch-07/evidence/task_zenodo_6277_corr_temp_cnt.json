@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_6277_corr_temp_cnt",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "d3fcde02614107fe251d38bee4536d7043c8d103b74f1ea6ed8139a1a379cebc",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.51652,
+      "python": "3.12.14",
+      "output_sha256": "7c90791756a8c9968ebc2cf80be343c46b2f3d9a99e073978b5dc84907c7f98a",
+      "normalized_rows_sha256": "561af9df3f1f0c622f07a95570f4dd453e1f8c3ee2a8cfc2d0d028d38ef126d9",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 0.0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.52076,
+      "python": "3.12.14",
+      "output_sha256": "7c90791756a8c9968ebc2cf80be343c46b2f3d9a99e073978b5dc84907c7f98a",
+      "normalized_rows_sha256": "561af9df3f1f0c622f07a95570f4dd453e1f8c3ee2a8cfc2d0d028d38ef126d9",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 0.0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_6277_corr_temp_cnt,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "corr_temp_cnt.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 1,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

@@ -1,0 +1,3 @@
+Summarize the first-year ensemble-mean regional mean-temperature anomaly by RCP scenario across the 50 Ontario regions. Use benchmark/datasets/regions.csv. Group by RCPs. Use columns Data_  1. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column Data_  1; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp03_region_warming_by_rcp.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

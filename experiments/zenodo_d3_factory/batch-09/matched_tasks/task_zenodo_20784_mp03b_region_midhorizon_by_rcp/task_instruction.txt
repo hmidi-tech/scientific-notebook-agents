@@ -1,0 +1,3 @@
+Summarize a mid-horizon ensemble-mean regional mean-temperature anomaly by RCP scenario across the 50 Ontario regions. Use benchmark/datasets/regions.csv. Group by RCPs. Use columns Data_ 60. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column Data_ 60; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp03b_region_midhorizon_by_rcp.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

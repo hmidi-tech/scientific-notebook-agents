@@ -1,0 +1,72 @@
+{
+  "task_zenodo_19673_model_1374bf77b5": {
+    "task_id": "task_zenodo_19673_model_1374bf77b5",
+    "notebook_id": 19673,
+    "title": "Summary of vol",
+    "output": "model_1374bf77b5.json",
+    "recipe_sha256": "89317c3a5e2766d5249a8e1ee1ac66f33b386a4ae10eb0d6b7f0984c25c821b8",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/RIFGEN/NTF2_docking_benchmark_analysis.ipynb",
+      "notebook_sha256": "55f9958d42b419b88df5c2cb72301a99a512eb5aace09fa5dbf6b70ada294d06",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        4
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/RIFGEN/native_pocket_volume.csv",
+          "bytes": 1204,
+          "sha256": "3f66de64a56b576a04afb8fa798f17e9cdd65e7fdf853c9e6b5a18308d1f98e9",
+          "filename": "native_vol.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-generated protein-pocket geometry descriptors, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-generated pocket-geometry descriptor table in the authors' own MIT-licensed repository.",
+          "source_path": "ligandInSilicoDockingTest/RIFGEN/native_pocket_volume.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "vol": "vol"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 402,
+        "sha256": "dd6dc56654b2e6b71c95ab0cf0a9d1c6809c4e3b100da98df156f01fe167de0e"
+      },
+      "gold_program.py": {
+        "bytes": 3380,
+        "sha256": "89f96e4ee077f955da9fb0221eabe1e875e100a03da5d33ca3369242e9efe872"
+      },
+      "benchmark/datasets/native_vol.csv": {
+        "bytes": 673,
+        "sha256": "dfa4d41310f1ba1d7dd4a8b48a529e5a2902541ea13be1410976799717d9f704"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "mean"
+      ]
+    }
+  }
+}

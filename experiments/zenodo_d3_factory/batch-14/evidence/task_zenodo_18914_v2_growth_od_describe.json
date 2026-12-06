@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_18914_v2_growth_od_describe",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "a197c2e166d71d3345d575d928cf016e0e8920ff8e475695e4f248721a1a041f",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.939403,
+      "python": "3.12.14",
+      "output_sha256": "6e7111fc933f5736ddc7dc7446a6e13765a397f7f01846c5a620df791ad632c5",
+      "normalized_rows_sha256": "72c23bf13006e38a6f19442c5b4170931234e510a0a5d4cceae249186521ea3a",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.968288,
+      "python": "3.12.14",
+      "output_sha256": "6e7111fc933f5736ddc7dc7446a6e13765a397f7f01846c5a620df791ad632c5",
+      "normalized_rows_sha256": "72c23bf13006e38a6f19442c5b4170931234e510a0a5d4cceae249186521ea3a",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_18914_v2_growth_od_describe,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "v2_growth_od_describe.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 5,
+    "max_absolute_error": 0.009999999999990905
+  }
+}

@@ -1,0 +1,3 @@
+Fit an OLS regression of the response (yvar) on the predictor (xvar) for the bird species observations in the amniote mutation-sex-bias study. Use benchmark/datasets/Birds_observations.csv. Use one group with an empty key. Use columns xvar, yvar. Report OLS slope, intercept and R² for the second column against the first in that order.
+
+Write pred_results/regression_birds_xy.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

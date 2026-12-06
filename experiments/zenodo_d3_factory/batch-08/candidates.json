@@ -1,0 +1,1625 @@
+{
+  "task_zenodo_18910_mp02_od600_regression_ph": {
+    "task_id": "task_zenodo_18910_mp02_od600_regression_ph",
+    "notebook_id": 18910,
+    "title": "OLS of pH on OD600",
+    "output": "mp02_od600_regression_ph.json",
+    "recipe_sha256": "3f8cc78cf09284bf3636673a3788a05e6b1ab0ca07c90c5128ab631f06fe83ba",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+          "bytes": 2286,
+          "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+          "filename": "endpoint.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated endpoint pH/OD600 measurements, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated endpoint measurements in the authors' own MIT-licensed paper repository.",
+          "source_path": "notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "OD600": "OD600",
+              "pH": "pH"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 526,
+        "sha256": "3c59256d8749411151a5a39d56d5df2ade75848ec3a29c570310399e3d09232a"
+      },
+      "gold_program.py": {
+        "bytes": 3370,
+        "sha256": "81746b00c178e5c0e4cee82c5c021afa71cb4a3627159e7b95a096027b328eb7"
+      },
+      "benchmark/datasets/endpoint.csv": {
+        "bytes": 339,
+        "sha256": "9ee706e8592e41feb82863c0e28e8d5f586d769e54327628571d564994d5efb8"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_19515_mp02_corn_estimate_describe": {
+    "task_id": "task_zenodo_19515_mp02_corn_estimate_describe",
+    "notebook_id": 19515,
+    "title": "Describe of corn_estimate",
+    "output": "mp02_corn_estimate_describe.json",
+    "recipe_sha256": "c8da9b91f792e2ae5e4b20ea9e524eb1b9658e4087d43ce0c821b78d6b2e9cb2",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        7,
+        11
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/arms_rotation/ARMS_priorCrop.csv",
+          "bytes": 1642,
+          "sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58",
+          "filename": "arms.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Lobell Lab csdl (MIT); author-computed crop-rotation / yield tables, Sci Data 2020 doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-computed crop statistics table in the authors' own MIT-licensed repository.",
+          "source_path": "data/arms_rotation/ARMS_priorCrop.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "corn_estimate": "corn_estimate"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 644,
+        "sha256": "62c80922b010fc784dd12b5ecd4b5487553063a9711d2ce688236786a9d1b4db"
+      },
+      "gold_program.py": {
+        "bytes": 3400,
+        "sha256": "23caedc3f9e9c7f1e3281f1d08990c4764c340ca94c03de1aa9ce5a83681f3f9"
+      },
+      "benchmark/datasets/arms.csv": {
+        "bytes": 287,
+        "sha256": "872359c6e103d6e2a9b695fed518f19dda8cc361c491b4ce76a1fd559cc40756"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural remote sensing",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19515_mp02_corn_soy_correlation": {
+    "task_id": "task_zenodo_19515_mp02_corn_soy_correlation",
+    "notebook_id": 19515,
+    "title": "Correlation of corn and soy estimates",
+    "output": "mp02_corn_soy_correlation.json",
+    "recipe_sha256": "fbfe83ae501bae8eab39fd2d50fb188246100644f494265dc249206491214506",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        7,
+        11
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/arms_rotation/ARMS_priorCrop.csv",
+          "bytes": 1642,
+          "sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58",
+          "filename": "arms.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Lobell Lab csdl (MIT); author-computed crop-rotation / yield tables, Sci Data 2020 doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-computed crop statistics table in the authors' own MIT-licensed repository.",
+          "source_path": "data/arms_rotation/ARMS_priorCrop.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "corn_estimate": "corn_estimate",
+              "soy_estimate": "soy_estimate"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 496,
+        "sha256": "24f83ccbdd816bdae0f52ccbffcbab83263acbd7e002a6ca20745b34d1adec50"
+      },
+      "gold_program.py": {
+        "bytes": 3386,
+        "sha256": "d2a872ec2c370681c9a02f0da08db9b5da2a72747ff7ff1fe0db97e5f102b77d"
+      },
+      "benchmark/datasets/arms.csv": {
+        "bytes": 589,
+        "sha256": "da129d61a1f1d5e6f289368320e242657e8a87793d13d4cae2471c0571e9fff7"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural remote sensing",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_19515_mp02_tmaxjul_gdd_correlation": {
+    "task_id": "task_zenodo_19515_mp02_tmaxjul_gdd_correlation",
+    "notebook_id": 19515,
+    "title": "Correlation of tmax_jul and GDD",
+    "output": "mp02_tmaxjul_gdd_correlation.json",
+    "recipe_sha256": "e2ddf9a8f1155c3ab5ae65ba6a81ff9171f9cec84eacfcb89024fefcac784459",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        7,
+        11
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Lobell Lab csdl (MIT); author-computed crop-rotation / yield tables, Sci Data 2020 doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-computed crop statistics table in the authors' own MIT-licensed repository.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "tmax_jul_2018": "tmax_jul_2018",
+              "GDD_ss_2018": "GDD_ss_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 519,
+        "sha256": "58fe7e84da3ed8405f79b3f4a6832863fae2af102d91155cb4544287177dd427"
+      },
+      "gold_program.py": {
+        "bytes": 3391,
+        "sha256": "38899423e6d1e93659ff1af051876f3fd12e075e50c3801cec6d6742c2a319d3"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 6026,
+        "sha256": "03927af5692a1832a02e8a5422bddf085318cd87eec2275713313823c643b678"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climate",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_19515_mp02_aridity_describe": {
+    "task_id": "task_zenodo_19515_mp02_aridity_describe",
+    "notebook_id": 19515,
+    "title": "Describe of aridity_2018 by state",
+    "output": "mp02_aridity_describe.json",
+    "recipe_sha256": "6f69fc50de07167cb1ef6f97bb7fbb51260628aa1b1b79923521d6ffc2fbde05",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        7,
+        11
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Lobell Lab csdl (MIT); author-computed crop-rotation / yield tables, Sci Data 2020 doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-computed crop statistics table in the authors' own MIT-licensed repository.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "state": "state",
+              "aridity_2018": "aridity_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 609,
+        "sha256": "7d46cac2931f0d239d64205bf376168569a10510a512605fca0d1de339a96bbb"
+      },
+      "gold_program.py": {
+        "bytes": 3403,
+        "sha256": "27f8221471948d7a10b00ccfb8a993ae9d2f07071495bc6faa7d2e0e82075247"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 5551,
+        "sha256": "0330a12e59f092a8341e8ca8340d2c794b34166680943d8c9f63ee46d61d01ca"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climate",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "state"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19515_mp02_latitude_tmaxjul_regression": {
+    "task_id": "task_zenodo_19515_mp02_latitude_tmaxjul_regression",
+    "notebook_id": 19515,
+    "title": "OLS of tmax_jul on latitude",
+    "output": "mp02_latitude_tmaxjul_regression.json",
+    "recipe_sha256": "fa3d56963274f672362503fa98004f02da260a7cf837775abbcbb513c571a8fa",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        7,
+        11
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "bytes": 99653,
+          "sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639",
+          "filename": "weather.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+          "attribution": "Lobell Lab csdl (MIT); author-computed crop-rotation / yield tables, Sci Data 2020 doi:10.1038/s41597-020-00646-4.",
+          "rights_scope": "Author-computed crop statistics table in the authors' own MIT-licensed repository.",
+          "source_path": "data/example_samples/weatherVars_grid250pts_2018_0.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "lat": "lat",
+              "tmax_jul_2018": "tmax_jul_2018"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 540,
+        "sha256": "c348f5f108636f37269e219a17b96caa53aecb4471fdf25097c5821b96b432e2"
+      },
+      "gold_program.py": {
+        "bytes": 3386,
+        "sha256": "455db6245c7235dde1718dfd2292f60ea2455374d6cac7860a7e0ceb497f8e00"
+      },
+      "benchmark/datasets/weather.csv": {
+        "bytes": 9341,
+        "sha256": "b1a233569cfcca22d5191680b06578ca41388e6eefe1297ced0c710649ff7c82"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Agricultural climate",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_19673_mp02_mw_describe": {
+    "task_id": "task_zenodo_19673_mp02_mw_describe",
+    "notebook_id": 19673,
+    "title": "Describe of ligand MW",
+    "output": "mp02_mw_describe.json",
+    "recipe_sha256": "4dec71d89be2984024d51bf4d70b59c6dad04c50648d3cc32d003fbb11f145e5",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/RIFGEN/NTF2_docking_benchmark_analysis.ipynb",
+      "notebook_sha256": "55f9958d42b419b88df5c2cb72301a99a512eb5aace09fa5dbf6b70ada294d06",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        16,
+        18
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/50_clust_ligand_feat.csv",
+          "bytes": 29083,
+          "sha256": "e670de732a7e6cace5d2eaf724fe2200e92b7f48cb2b8cadb9cfcd6c9918cb29",
+          "filename": "ligand_feat.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-generated ligand descriptor table, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-generated molecular-descriptor table in the authors' own MIT-licensed repository.",
+          "source_path": "ligandInSilicoDockingTest/50_clust_ligand_feat.csv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "MW": "MW"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 613,
+        "sha256": "783e4f736d6a292986b1e152f13ef66d7b3a891a97800c7e7577aff197277b9d"
+      },
+      "gold_program.py": {
+        "bytes": 3385,
+        "sha256": "0abc325c5f693d238eef5bc40ea83bb9cd1e7f321b661a1375b0bf61385226cc"
+      },
+      "benchmark/datasets/ligand_feat.csv": {
+        "bytes": 875,
+        "sha256": "525c0409dcace142c7ee1773f8b06750031794344c8f24919e0602f45c83c21c"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19673_mp02_mw_logp_correlation": {
+    "task_id": "task_zenodo_19673_mp02_mw_logp_correlation",
+    "notebook_id": 19673,
+    "title": "Correlation of MW and logP",
+    "output": "mp02_mw_logp_correlation.json",
+    "recipe_sha256": "6f52493b18f323e30380f985c8c2e64f4a60167e08abb923c0ace46f97486875",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/RIFGEN/NTF2_docking_benchmark_analysis.ipynb",
+      "notebook_sha256": "55f9958d42b419b88df5c2cb72301a99a512eb5aace09fa5dbf6b70ada294d06",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        16,
+        18
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/50_clust_ligand_feat.csv",
+          "bytes": 29083,
+          "sha256": "e670de732a7e6cace5d2eaf724fe2200e92b7f48cb2b8cadb9cfcd6c9918cb29",
+          "filename": "ligand_feat.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-generated ligand descriptor table, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-generated molecular-descriptor table in the authors' own MIT-licensed repository.",
+          "source_path": "ligandInSilicoDockingTest/50_clust_ligand_feat.csv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "MW": "MW",
+              "logp": "logp"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 511,
+        "sha256": "66ed5673174bceb50e359d92465bf328083ebc5e6c458705b97d698529b5e7d9"
+      },
+      "gold_program.py": {
+        "bytes": 3373,
+        "sha256": "2ecd0c8ff33b6ccdbe013edab48942ce077427f2ecb3127165b34b692f364aa4"
+      },
+      "benchmark/datasets/ligand_feat.csv": {
+        "bytes": 1817,
+        "sha256": "d855e582795a3e3264a992114bb96127ea9b862cbf84aa187d5dacf8f89683ba"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_19673_mp02_logp_describe": {
+    "task_id": "task_zenodo_19673_mp02_logp_describe",
+    "notebook_id": 19673,
+    "title": "Describe of ligand logP",
+    "output": "mp02_logp_describe.json",
+    "recipe_sha256": "e21615eae2c7363b8d7549085868bd86351038975cea2c21fdf521bb5db6eefb",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/RIFGEN/NTF2_docking_benchmark_analysis.ipynb",
+      "notebook_sha256": "55f9958d42b419b88df5c2cb72301a99a512eb5aace09fa5dbf6b70ada294d06",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        16,
+        18
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ligandInSilicoDockingTest/50_clust_ligand_feat.csv",
+          "bytes": 29083,
+          "sha256": "e670de732a7e6cace5d2eaf724fe2200e92b7f48cb2b8cadb9cfcd6c9918cb29",
+          "filename": "ligand_feat.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-generated ligand descriptor table, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-generated molecular-descriptor table in the authors' own MIT-licensed repository.",
+          "source_path": "ligandInSilicoDockingTest/50_clust_ligand_feat.csv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "logp": "logp"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 616,
+        "sha256": "f5d643964da7edc5aaf00edb6559c9e3d40bf7e58dfd51008cddaf184d963d76"
+      },
+      "gold_program.py": {
+        "bytes": 3389,
+        "sha256": "f3e719a4c03c6a7280bf0be80804a12864cb6f7b97bc1b193ae2ad7dea58073b"
+      },
+      "benchmark/datasets/ligand_feat.csv": {
+        "bytes": 942,
+        "sha256": "a9a4d549a2ec52ebbcf19fe35aff97d0a616e2eceac30254e34eb0bda1588a94"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_21_mp02_age_describe": {
+    "task_id": "task_zenodo_21_mp02_age_describe",
+    "notebook_id": 21,
+    "title": "Describe of age by sex",
+    "output": "mp02_age_describe.json",
+    "recipe_sha256": "4758a89010a7d098f82bb5b4e3f58f2d3a1e375b71eb99cf4d0d80b3fc509cb8",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/notebooks/1-Table-Baseline-Characteristics.ipynb",
+      "notebook_sha256": "59b9d4a2a49cfef7018257737e9ed9b518d5830d32747efd00c64f03c0331c9f",
+      "commit": "b5a54dffd741642ae44f3919f267e3754340eb6c",
+      "article_doi": "10.1016/j.csbj.2023.03.003",
+      "cells": [
+        4,
+        8
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/LICENSE",
+        "sha256": "8d9693f2bba1b921404b8b657f685048db39db688caee48425a092999dc86495",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/notebooks/simulated_ican_clinical_data.csv",
+          "bytes": 258774,
+          "sha256": "eb0da82f57ab4da2ec05287509956b62a92eb61e31df485c1291d537dc4646e6",
+          "filename": "ican.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/LICENSE",
+          "attribution": "ICAN-aneurysms/RIA-predict (MIT); explicitly *simulated* clinical cohort shipped by the authors, CSBJ 2023 doi:10.1016/j.csbj.2023.03.003.",
+          "rights_scope": "Author-shipped *simulated* (not real-patient) clinical table in the authors' own MIT-licensed repository; no personal data.",
+          "source_path": "notebooks/simulated_ican_clinical_data.csv",
+          "projection": {
+            "delimiter": "#",
+            "mapping": {
+              "sex": "sex",
+              "age": "age"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 2,
+    "expected_values": 10,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 582,
+        "sha256": "15025f8afe331a313c7bb5479468203dc45b740c9c5e425a8d2ca6efdab7fb85"
+      },
+      "gold_program.py": {
+        "bytes": 3385,
+        "sha256": "e5cf068ffc126d8317251e20d39054aca27a9f43bef95465e66fae2939159e75"
+      },
+      "benchmark/datasets/ican.csv": {
+        "bytes": 12533,
+        "sha256": "715159dd03075cd18441a44f653c137971e7337cd8f86f45c9938a5c4fb7260f"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Clinical data science",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "sex"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_21_mp02_age_bmi_correlation": {
+    "task_id": "task_zenodo_21_mp02_age_bmi_correlation",
+    "notebook_id": 21,
+    "title": "Correlation of age and BMI",
+    "output": "mp02_age_bmi_correlation.json",
+    "recipe_sha256": "33ada38ca23675dd702047d2048f04f14416628f83485941665649d3db3cf7d2",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/notebooks/1-Table-Baseline-Characteristics.ipynb",
+      "notebook_sha256": "59b9d4a2a49cfef7018257737e9ed9b518d5830d32747efd00c64f03c0331c9f",
+      "commit": "b5a54dffd741642ae44f3919f267e3754340eb6c",
+      "article_doi": "10.1016/j.csbj.2023.03.003",
+      "cells": [
+        4,
+        8
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/LICENSE",
+        "sha256": "8d9693f2bba1b921404b8b657f685048db39db688caee48425a092999dc86495",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/notebooks/simulated_ican_clinical_data.csv",
+          "bytes": 258774,
+          "sha256": "eb0da82f57ab4da2ec05287509956b62a92eb61e31df485c1291d537dc4646e6",
+          "filename": "ican.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/LICENSE",
+          "attribution": "ICAN-aneurysms/RIA-predict (MIT); explicitly *simulated* clinical cohort shipped by the authors, CSBJ 2023 doi:10.1016/j.csbj.2023.03.003.",
+          "rights_scope": "Author-shipped *simulated* (not real-patient) clinical table in the authors' own MIT-licensed repository; no personal data.",
+          "source_path": "notebooks/simulated_ican_clinical_data.csv",
+          "projection": {
+            "delimiter": "#",
+            "mapping": {
+              "age": "age",
+              "bmi": "bmi"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 473,
+        "sha256": "106723b3221b01034501480179c9c92159aaa66ab3fdef852eba762399e4a4d7"
+      },
+      "gold_program.py": {
+        "bytes": 3366,
+        "sha256": "ca798a3446a739ce56192e10375bb0f504dbea394ba92a038eaf37fc55862205"
+      },
+      "benchmark/datasets/ican.csv": {
+        "bytes": 15038,
+        "sha256": "5c8e447bba626a9c0f792a23e7c6496ef360690a50be70b27ebfd26780f2833b"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Clinical data science",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_21_mp02_bmi_describe": {
+    "task_id": "task_zenodo_21_mp02_bmi_describe",
+    "notebook_id": 21,
+    "title": "Describe of BMI",
+    "output": "mp02_bmi_describe.json",
+    "recipe_sha256": "2eff5c3046ebd15877d1d5a5cdc1eb2c86ac077b2ff5d6ec291d1629cdde7b97",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/notebooks/1-Table-Baseline-Characteristics.ipynb",
+      "notebook_sha256": "59b9d4a2a49cfef7018257737e9ed9b518d5830d32747efd00c64f03c0331c9f",
+      "commit": "b5a54dffd741642ae44f3919f267e3754340eb6c",
+      "article_doi": "10.1016/j.csbj.2023.03.003",
+      "cells": [
+        4,
+        8
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/LICENSE",
+        "sha256": "8d9693f2bba1b921404b8b657f685048db39db688caee48425a092999dc86495",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/notebooks/simulated_ican_clinical_data.csv",
+          "bytes": 258774,
+          "sha256": "eb0da82f57ab4da2ec05287509956b62a92eb61e31df485c1291d537dc4646e6",
+          "filename": "ican.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/ICAN-aneurysms/RIA-predict/b5a54dffd741642ae44f3919f267e3754340eb6c/LICENSE",
+          "attribution": "ICAN-aneurysms/RIA-predict (MIT); explicitly *simulated* clinical cohort shipped by the authors, CSBJ 2023 doi:10.1016/j.csbj.2023.03.003.",
+          "rights_scope": "Author-shipped *simulated* (not real-patient) clinical table in the authors' own MIT-licensed repository; no personal data.",
+          "source_path": "notebooks/simulated_ican_clinical_data.csv",
+          "projection": {
+            "delimiter": "#",
+            "mapping": {
+              "bmi": "bmi"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 598,
+        "sha256": "aa596198e9834a098c7339c89fe7c832b212758f88696c995ca43cbcbff2f808"
+      },
+      "gold_program.py": {
+        "bytes": 3380,
+        "sha256": "378b58946538451c2fe501aa8a8c851e52bc614717126bbf8ac0e777589af982"
+      },
+      "benchmark/datasets/ican.csv": {
+        "bytes": 7519,
+        "sha256": "e3333ebcc559b525d5fc57a5fac444c2a0fbe610325116fc15f06a7c193a606f"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Clinical data science",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5861_mp02_rmsd_describe": {
+    "task_id": "task_zenodo_5861_mp02_rmsd_describe",
+    "notebook_id": 5861,
+    "title": "Describe of docking RMSD",
+    "output": "mp02_rmsd_describe.json",
+    "recipe_sha256": "99f6d33e954b9bfc162e3ea93cc821cee9ceafc73bd00a6ab276097d6c3ac422",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_ligands_interactions_stats/Pipeline.ipynb",
+      "notebook_sha256": "c88486f4f75e98e9f4fccfa52518eb531d8d4b6dfcf4f6506970ae13748ff7b4",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_sim.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); author-generated docking RMSD/similarity table over public RNA-puzzle structures.",
+          "rights_scope": "Author-generated docking metrics table in the authors' own Apache-2.0 supplementary repository over public structures.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "RMSD Ligand": "RMSD Ligand"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 623,
+        "sha256": "d10318e4d754f48bbeb4f21aa3d248eb3651c31e226aa29eb0324b90479ad4ea"
+      },
+      "gold_program.py": {
+        "bytes": 3393,
+        "sha256": "f1a1f38fdfa171b23621e4a15c894dbadf7ceb1baa8ea457a9ccff048836464e"
+      },
+      "benchmark/datasets/rmsd_sim.csv": {
+        "bytes": 2364,
+        "sha256": "56d5bdfc4ab9f4e5c1415285784c9ca94619ead329812a8a7c6cb101278f6cab"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5861_mp02_tanimoto_tversky_correlation": {
+    "task_id": "task_zenodo_5861_mp02_tanimoto_tversky_correlation",
+    "notebook_id": 5861,
+    "title": "Correlation of Tanimoto and Tversky similarity",
+    "output": "mp02_tanimoto_tversky_correlation.json",
+    "recipe_sha256": "349a2c41a83dd8a5a96b7857fded3eeb4d9d24a9e64de4de264d94176e4254d9",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_ligands_interactions_stats/Pipeline.ipynb",
+      "notebook_sha256": "c88486f4f75e98e9f4fccfa52518eb531d8d4b6dfcf4f6506970ae13748ff7b4",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_sim.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); author-generated docking RMSD/similarity table over public RNA-puzzle structures.",
+          "rights_scope": "Author-generated docking metrics table in the authors' own Apache-2.0 supplementary repository over public structures.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Tanimoto": "Tanimoto",
+              "Tversky": "Tversky"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 519,
+        "sha256": "c7534544046fcaeae006212a0beb09c764d1782c8dbd491e2ffea83ab4294244"
+      },
+      "gold_program.py": {
+        "bytes": 3388,
+        "sha256": "506fb08ce036b3547261cdc09f423a662edc5130c152994f7cede6cf4870b47b"
+      },
+      "benchmark/datasets/rmsd_sim.csv": {
+        "bytes": 5560,
+        "sha256": "ca9bdfe5e44fdafedeb6fe40d5e14d8b2870220492379b472f238dbc49517b9f"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_5861_mp02_rmsd_cosine_correlation": {
+    "task_id": "task_zenodo_5861_mp02_rmsd_cosine_correlation",
+    "notebook_id": 5861,
+    "title": "Correlation of RMSD and cosine similarity",
+    "output": "mp02_rmsd_cosine_correlation.json",
+    "recipe_sha256": "9fc38e04ff55f4d695c48196708549f3873a1fd12fd6cbb876c54e8578671296",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_ligands_interactions_stats/Pipeline.ipynb",
+      "notebook_sha256": "c88486f4f75e98e9f4fccfa52518eb531d8d4b6dfcf4f6506970ae13748ff7b4",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_sim.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); author-generated docking RMSD/similarity table over public RNA-puzzle structures.",
+          "rights_scope": "Author-generated docking metrics table in the authors' own Apache-2.0 supplementary repository over public structures.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "RMSD Ligand": "RMSD Ligand",
+              "Cosine similarity": "Cosine similarity"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 538,
+        "sha256": "8bd34db4275a8e39913a4c207fa286019d28aaa76a39764ce14a3386237039bb"
+      },
+      "gold_program.py": {
+        "bytes": 3396,
+        "sha256": "bcf079ba53834cb9df75b6352dd5b476e9abca158d3c1bfbc1c919e958f14c94"
+      },
+      "benchmark/datasets/rmsd_sim.csv": {
+        "bytes": 5155,
+        "sha256": "134d5bc5dee2aad3e336709a34a90a394dee477e95ae0710c00640f205387aed"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_2827_mp02b_total_reads_describe": {
+    "task_id": "task_zenodo_2827_mp02b_total_reads_describe",
+    "notebook_id": 2827,
+    "title": "Describe of total reads",
+    "output": "mp02b_total_reads_describe.json",
+    "recipe_sha256": "e66b22e3db08c0a959627f8493fd3583cf907e08aaa88ad18c33994f153113a6",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/3_quality_control/expression_QC_part1.ipynb",
+      "notebook_sha256": "daf0774a04eef5daabd2fcce0a48f6dbe05c0065802831fb74d4ef2af987f4e7",
+      "commit": "f15878d5ffeae3f8d28a048dffe676f3703eeed0",
+      "article_doi": "10.1128/msystems.00467-22",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/LICENSE",
+        "sha256": "36f067ba704eb9a2957733930737f27ba5513bde063e0acf974a15d93cc48435",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/data/raw_data/multiqc_stats.tsv",
+          "bytes": 297209,
+          "sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94",
+          "filename": "multiqc.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/LICENSE",
+          "attribution": "Sastry et al., modulome-workflow (MIT); author-generated multiqc read-count QC summary, Nat Commun 2019 doi:10.1038/s41467-019-13483-w.",
+          "rights_scope": "Author-generated sequencing QC summary in the authors' own MIT-licensed repository.",
+          "source_path": "data/raw_data/multiqc_stats.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Total": "Total"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 628,
+        "sha256": "a4292c093910d38ee31597a203bab50eb0de906ba395efc1c5ae4e7e5f2e2ec4"
+      },
+      "gold_program.py": {
+        "bytes": 3394,
+        "sha256": "c9f77742e266599909537a7b7b8b24df7b618cc6f3aadddcd3d0a79b763a645c"
+      },
+      "benchmark/datasets/multiqc.csv": {
+        "bytes": 6040,
+        "sha256": "4396a88f96e58b864d1511c9d2527d4203a3bc7b7c2ee15e3140d67e0ec20767"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Genomics QC",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_2827_mp02b_total_assigned_correlation": {
+    "task_id": "task_zenodo_2827_mp02b_total_assigned_correlation",
+    "notebook_id": 2827,
+    "title": "Correlation of total and assigned reads",
+    "output": "mp02b_total_assigned_correlation.json",
+    "recipe_sha256": "e5c2d7655825a08424d300ed1aa6848bc399ae67d952d27698c90d4e9a571c18",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/3_quality_control/expression_QC_part1.ipynb",
+      "notebook_sha256": "daf0774a04eef5daabd2fcce0a48f6dbe05c0065802831fb74d4ef2af987f4e7",
+      "commit": "f15878d5ffeae3f8d28a048dffe676f3703eeed0",
+      "article_doi": "10.1128/msystems.00467-22",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/LICENSE",
+        "sha256": "36f067ba704eb9a2957733930737f27ba5513bde063e0acf974a15d93cc48435",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/data/raw_data/multiqc_stats.tsv",
+          "bytes": 297209,
+          "sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94",
+          "filename": "multiqc.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/LICENSE",
+          "attribution": "Sastry et al., modulome-workflow (MIT); author-generated multiqc read-count QC summary, Nat Commun 2019 doi:10.1038/s41467-019-13483-w.",
+          "rights_scope": "Author-generated sequencing QC summary in the authors' own MIT-licensed repository.",
+          "source_path": "data/raw_data/multiqc_stats.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Total": "Total",
+              "Assigned": "Assigned"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 502,
+        "sha256": "7d9693f9dc97a0544ca2ecae7596694f3968c5478d47c91c82e644bb9b9e5bec"
+      },
+      "gold_program.py": {
+        "bytes": 3384,
+        "sha256": "e449b499fff528d38dfdbbe005a24563f952a7f987f48f48256e5055b3bed57e"
+      },
+      "benchmark/datasets/multiqc.csv": {
+        "bytes": 11280,
+        "sha256": "122e9e6d72f7f6e92fac17e95e05d88923bd0b953c8d6b520146b0aa432ffae8"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Genomics QC",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_2827_mp02b_total_assigned_regression": {
+    "task_id": "task_zenodo_2827_mp02b_total_assigned_regression",
+    "notebook_id": 2827,
+    "title": "OLS of assigned on total reads",
+    "output": "mp02b_total_assigned_regression.json",
+    "recipe_sha256": "3a8f366ab09083f93f3e8593dd8432665294ccdf9b6e5fd362fb189b8d8ec58f",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/3_quality_control/expression_QC_part1.ipynb",
+      "notebook_sha256": "daf0774a04eef5daabd2fcce0a48f6dbe05c0065802831fb74d4ef2af987f4e7",
+      "commit": "f15878d5ffeae3f8d28a048dffe676f3703eeed0",
+      "article_doi": "10.1128/msystems.00467-22",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/LICENSE",
+        "sha256": "36f067ba704eb9a2957733930737f27ba5513bde063e0acf974a15d93cc48435",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/data/raw_data/multiqc_stats.tsv",
+          "bytes": 297209,
+          "sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94",
+          "filename": "multiqc.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/avsastry/modulome-workflow/f15878d5ffeae3f8d28a048dffe676f3703eeed0/LICENSE",
+          "attribution": "Sastry et al., modulome-workflow (MIT); author-generated multiqc read-count QC summary, Nat Commun 2019 doi:10.1038/s41467-019-13483-w.",
+          "rights_scope": "Author-generated sequencing QC summary in the authors' own MIT-licensed repository.",
+          "source_path": "data/raw_data/multiqc_stats.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Total": "Total",
+              "Assigned": "Assigned"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 536,
+        "sha256": "6c67c17a29b9cbb3c2a937d6ca4f19058d74299ba31b0b34c21f6c08ff82a23b"
+      },
+      "gold_program.py": {
+        "bytes": 3382,
+        "sha256": "b6b16b9db3485f88e3e1b05a54e5f87c0ffe6be0a7cdf14a5704953f71739769"
+      },
+      "benchmark/datasets/multiqc.csv": {
+        "bytes": 11280,
+        "sha256": "122e9e6d72f7f6e92fac17e95e05d88923bd0b953c8d6b520146b0aa432ffae8"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Genomics QC",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_18910_mp02b_co2_over_time_integration": {
+    "task_id": "task_zenodo_18910_mp02b_co2_over_time_integration",
+    "notebook_id": 18910,
+    "title": "Trapezoidal integral of CO2% over time",
+    "output": "mp02b_co2_over_time_integration.json",
+    "recipe_sha256": "d30826cc12e38ee0cdd41ead66ca4106cf6f49ec7551426c50f7f2437d1d96c3",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+          "bytes": 130034,
+          "sha256": "b60f6c098656a2c65088c211730fa6c713525f8733ab2f0409900a8e32607548",
+          "filename": "resp.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated respirometry time series, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated instrument time series in the authors' own MIT-licensed repository.",
+          "source_path": "notebooks/data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "time_s": "time_s",
+              "CO2 %": "CO2 %"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 552,
+        "sha256": "0aa018162c976f1f0b5e97b0ce11c97c580297db3a192dc021e5b2d3316f8f71"
+      },
+      "gold_program.py": {
+        "bytes": 3378,
+        "sha256": "b063d62075bff9be7b29c97bbda2850a2a0f499892767daa68e0d073e27c1feb"
+      },
+      "benchmark/datasets/resp.csv": {
+        "bytes": 2750,
+        "sha256": "9b6e5d117331b23d0378248d0f4d06d75afa7bdbe3a9448977ab7b8c4ac6b84f"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "trapezoidal_integral"
+      ]
+    }
+  },
+  "task_zenodo_18910_mp02b_co2_o2_correlation": {
+    "task_id": "task_zenodo_18910_mp02b_co2_o2_correlation",
+    "notebook_id": 18910,
+    "title": "Correlation of CO2% and O2%",
+    "output": "mp02b_co2_o2_correlation.json",
+    "recipe_sha256": "c54f76dc958a5be4880782fea2b55cb39c5de9f9ccba4870ba4135649c80cac0",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+          "bytes": 130034,
+          "sha256": "b60f6c098656a2c65088c211730fa6c713525f8733ab2f0409900a8e32607548",
+          "filename": "resp.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated respirometry time series, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated instrument time series in the authors' own MIT-licensed repository.",
+          "source_path": "notebooks/data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "CO2 %": "CO2 %",
+              "O2 %": "O2 %"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 487,
+        "sha256": "ec88ecdeb14e96ce469af5e6e6e76fc8fd6246626db3e955db2848380b7e748a"
+      },
+      "gold_program.py": {
+        "bytes": 3369,
+        "sha256": "68479e386b005a80312129c14df6996202f3229aa36c170f45a69f78955b3136"
+      },
+      "benchmark/datasets/resp.csv": {
+        "bytes": 1703,
+        "sha256": "48c94f2598462b4c7228f3f609b9eea6e216b421a936876408418de96e33bd84"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_18910_mp02b_o2_describe": {
+    "task_id": "task_zenodo_18910_mp02b_o2_describe",
+    "notebook_id": 18910,
+    "title": "Describe of O2%",
+    "output": "mp02b_o2_describe.json",
+    "recipe_sha256": "b278d9cb0752395803f3584e2e78d71527963e6c13c14d8a1cbd948c8a1ae79b",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+          "bytes": 130034,
+          "sha256": "b60f6c098656a2c65088c211730fa6c713525f8733ab2f0409900a8e32607548",
+          "filename": "resp.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated respirometry time series, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated instrument time series in the authors' own MIT-licensed repository.",
+          "source_path": "notebooks/data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "O2 %": "O2 %"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 606,
+        "sha256": "a7e6777c06d15f9a1aa95c03fb12f3edb66b988954c938c6e061f3743835c45d"
+      },
+      "gold_program.py": {
+        "bytes": 3381,
+        "sha256": "8cc51ed0626676e0bf302dcaa0dd7e338a8c5f9118f72895c1f44380c79b3023"
+      },
+      "benchmark/datasets/resp.csv": {
+        "bytes": 945,
+        "sha256": "505d0b68b153c63e723f1988cfaeb69e5253837e3168298ed210cb3e2515e840"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_20779_mp02b_rcp26_rcp85_correlation": {
+    "task_id": "task_zenodo_20779_mp02b_rcp26_rcp85_correlation",
+    "notebook_id": 20779,
+    "title": "Correlation of RCP2.6 and RCP8.5 2050s projections",
+    "output": "mp02b_rcp26_rcp85_correlation.json",
+    "recipe_sha256": "d30745451d407a0a57e97727efd18affa0b1a44a0c4cf51da38501ac4356114a",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/pythonCode/Extract-data_data_Future_EnsembleMean_Municipalities.ipynb",
+      "notebook_sha256": "56f0deeba44fc4e5f9524fc943995b8e96180b5932af0c1189a02c1217e65891",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "article_doi": "10.1038/s41597-020-0489-4",
+      "cells": [
+        0,
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/data/data/Future/EnsembleMean/Province/ProvincialSummary.csv",
+          "bytes": 2155,
+          "sha256": "14402f254429d2c247d41ecf524cb6436fbeffae3be8043e877b87f72eff53ea",
+          "filename": "prov.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+          "attribution": "LAMPSYORKU Ontario Climate Data Portal (MIT); author-processed ensemble-mean climate projection summary.",
+          "rights_scope": "Author-processed climate projection summary in the authors' own MIT-licensed repository.",
+          "source_path": "data/data/Future/EnsembleMean/Province/ProvincialSummary.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "RCP26_2050s": "RCP26_2050s",
+              "RCP85_2050s": "RCP85_2050s"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 534,
+        "sha256": "417fd8c7bac1156c8bd0ddea9642c016ffba4e6fcfe16f59edc11aed09f5d0db"
+      },
+      "gold_program.py": {
+        "bytes": 3387,
+        "sha256": "fffabd8401a231a297155b52155a7fe215ff979eee2f97673ab0f69c617a5e0c"
+      },
+      "benchmark/datasets/prov.csv": {
+        "bytes": 397,
+        "sha256": "1b5f021419f8f5be51eea8fab86d9ab0bbf03b743de78a8c24a76728041a3bea"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Climate projection",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  }
+}

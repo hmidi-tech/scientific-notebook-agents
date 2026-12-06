@@ -1,0 +1,68 @@
+{
+  "task_zenodo_18913_rich_e674d77f030150d4": {
+    "task_id": "task_zenodo_18913_rich_e674d77f030150d4",
+    "notebook_id": 18913,
+    "title": "Inferred cytosolic 12C fraction by sample",
+    "output": "rich_e674d77f030150d4.json",
+    "recipe_sha256": "a50ef7598f25edd1324e0eaa34861f90e5441769ab07f7574d8dda634ad81762",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/00_LCMS_calcs.ipynb",
+      "notebook_sha256": "37e1b69bbc15c46d6cce6a08c12452d438384fe87c5914daa02c8b294ab785d2",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        2,
+        3,
+        4
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "bytes": 2089,
+          "sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c",
+          "filename": "table_8cbc9d0c613b.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated LC-MS amino-acid 13C-fraction export, eLife 2020 doi:10.7554/eLife.59882.",
+          "source_path": "notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 6,
+    "expected_values": 6,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 848,
+        "sha256": "5cfd07ea835f62893d49fc258784c8d35e7c548cccbceb0d15dcaad2f8da8e3f"
+      },
+      "gold_program.py": {
+        "bytes": 2206,
+        "sha256": "6aa0ccfa554a2d7522eb3682394b29c304231991420e8567884ad62367010f84"
+      },
+      "benchmark/datasets/table_8cbc9d0c613b.csv": {
+        "bytes": 2089,
+        "sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "oracle_method": "Independent Decimal arithmetic (60 digit precision) vs fixed standard-library float reference on identical packaged data; source fidelity requires review.",
+    "output_schema": {
+      "key": [
+        "sample_name"
+      ],
+      "values": [
+        "mean_f12c_cyto"
+      ]
+    }
+  }
+}

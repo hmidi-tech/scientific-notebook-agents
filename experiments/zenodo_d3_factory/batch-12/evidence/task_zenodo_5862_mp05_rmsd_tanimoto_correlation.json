@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_correlation",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "fff81b536953440dde985542fd7a70da7739bad03b074431a37aa7c95903759f",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.853603,
+      "python": "3.12.14",
+      "output_sha256": "ce674a004e3ba072e7e4a1b87444c8ab9ac0b29eb3e96c22bc2106b732d33f74",
+      "normalized_rows_sha256": "f8232d0d5ff8857f3e9225701fa55681dfdbd0a377720f3d0bdb423175018782",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 1.1102230246251565e-16
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.605269,
+      "python": "3.12.14",
+      "output_sha256": "ce674a004e3ba072e7e4a1b87444c8ab9ac0b29eb3e96c22bc2106b732d33f74",
+      "normalized_rows_sha256": "f8232d0d5ff8857f3e9225701fa55681dfdbd0a377720f3d0bdb423175018782",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_5862_mp05_rmsd_tanimoto_correlation,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp05_rmsd_tanimoto_correlation.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 1,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

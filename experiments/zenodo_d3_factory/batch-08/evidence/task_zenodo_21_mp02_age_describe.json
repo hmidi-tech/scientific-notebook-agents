@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_21_mp02_age_describe",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "df6a2305e092c559a1dac415e2f045f14738cfa2d3dd67b4d3cdc9629be96744",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.586017,
+      "python": "3.12.14",
+      "output_sha256": "a4a807b6b1e366fd0f17e564a6fa5aba9f7f163fd332235d5035634932defc93",
+      "normalized_rows_sha256": "9c47b438d441bdba9277ff1937cc5e926b7e3ea3b5c9633b4e37d264d2222ddd",
+      "check": {
+        "passed": true,
+        "rows": 2,
+        "compared_values": 10,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.593316,
+      "python": "3.12.14",
+      "output_sha256": "a4a807b6b1e366fd0f17e564a6fa5aba9f7f163fd332235d5035634932defc93",
+      "normalized_rows_sha256": "9c47b438d441bdba9277ff1937cc5e926b7e3ea3b5c9633b4e37d264d2222ddd",
+      "check": {
+        "passed": true,
+        "rows": 2,
+        "compared_values": 10,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_21_mp02_age_describe,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp02_age_describe.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 2,
+    "compared_values": 10,
+    "max_absolute_error": 0.009999999999990905
+  }
+}

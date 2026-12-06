@@ -1,0 +1,644 @@
+{
+  "task_zenodo_11264_v2_mlst_replicate_runtime_correlation": {
+    "task_id": "task_zenodo_11264_v2_mlst_replicate_runtime_correlation",
+    "notebook_id": 11264,
+    "title": "Correlation of MLST benchmark replicate runtimes",
+    "output": "v2_mlst_replicate_runtime_correlation.json",
+    "recipe_sha256": "7f8f9806dcf0b78d116925b4ebf52bfacdc303340b26e3857c68cd1f0daa0049",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/Speedtest.ipynb",
+      "notebook_sha256": "db638678a3bbde516f2430cafe062238e9f2f00426a00c99f02e4215c84cf2aa",
+      "commit": "3cb65123f696bc1da3a612dcfb6b6adc4c082246",
+      "article_doi": "10.1177/11779322211059238",
+      "cells": [
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/LICENSE",
+        "sha256": "fd861170c41d323bfdf1294aa862bd5ea79c4f8dc7e05efbc24405f5295a158f",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/speedtest.csv",
+          "bytes": 3651,
+          "sha256": "2cc682e66027299e27a4d4845a5c210d914452e02cfc855992bbcdce53b660c5",
+          "filename": "speedtest.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/LICENSE",
+          "attribution": "Andree et al., FastMLST-Concordance (MIT); author-generated benchmark of MLST tools -- wall-clock runtimes of PubMLST/CGE/mlst/MLSTar/FastMLST on three bacterial species.",
+          "rights_scope": "Author-generated tool-benchmark runtimes in the authors' own MIT-licensed repository (the authors' own timing of software they wrote), not third-party experimental data. Format previously blocked (transposed matrix with multi-row headers), now readable via the generalized transpose adapter.",
+          "source_path": "speedtest.csv",
+          "projection": {
+            "format": "transpose",
+            "label_column": 0,
+            "rows": [
+              {
+                "label": "R1",
+                "name": "R1"
+              },
+              {
+                "label": "R2",
+                "name": "R2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 624,
+        "sha256": "11732166967468fdc261c4ced7a409b8c13b5f7e47dcf252b220a5a52d71c519"
+      },
+      "gold_program.py": {
+        "bytes": 3382,
+        "sha256": "675ececc4336289711b9cbf4bf17726cd7c68c6bf9e1e26fcb73e7ae643a516b"
+      },
+      "benchmark/datasets/speedtest.csv": {
+        "bytes": 1034,
+        "sha256": "f672cdcefad16dee7b72cb649d6460607fdc3579a1d4c7a57818d993be9818cc"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial genomics",
+    "oracle_method": "Independent exact rational arithmetic on the transpose-adapted benchmark table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_11264_v2_mlst_runtime_describe": {
+    "task_id": "task_zenodo_11264_v2_mlst_runtime_describe",
+    "notebook_id": 11264,
+    "title": "Describe of MLST benchmark replicate-1 runtime",
+    "output": "v2_mlst_runtime_describe.json",
+    "recipe_sha256": "61b4b75794ba6a5fc1cfcf671d687b840a1228d276f704495d91ec6a1be63f6f",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/Speedtest.ipynb",
+      "notebook_sha256": "db638678a3bbde516f2430cafe062238e9f2f00426a00c99f02e4215c84cf2aa",
+      "commit": "3cb65123f696bc1da3a612dcfb6b6adc4c082246",
+      "article_doi": "10.1177/11779322211059238",
+      "cells": [
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/LICENSE",
+        "sha256": "fd861170c41d323bfdf1294aa862bd5ea79c4f8dc7e05efbc24405f5295a158f",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/speedtest.csv",
+          "bytes": 3651,
+          "sha256": "2cc682e66027299e27a4d4845a5c210d914452e02cfc855992bbcdce53b660c5",
+          "filename": "speedtest.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/EnzoAndree/FastMLST-Concordance/3cb65123f696bc1da3a612dcfb6b6adc4c082246/LICENSE",
+          "attribution": "Andree et al., FastMLST-Concordance (MIT); author-generated benchmark of MLST tools -- wall-clock runtimes of PubMLST/CGE/mlst/MLSTar/FastMLST on three bacterial species.",
+          "rights_scope": "Author-generated tool-benchmark runtimes in the authors' own MIT-licensed repository (the authors' own timing of software they wrote), not third-party experimental data. Format previously blocked (transposed matrix with multi-row headers), now readable via the generalized transpose adapter.",
+          "source_path": "speedtest.csv",
+          "projection": {
+            "format": "transpose",
+            "label_column": 0,
+            "rows": [
+              {
+                "label": "R1",
+                "name": "R1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 727,
+        "sha256": "4c75908dce16b6f9625dedf51c8e86c3d6dd156148628d3f569514e20a060197"
+      },
+      "gold_program.py": {
+        "bytes": 3391,
+        "sha256": "fdfda01c58f71e5f9d1a399ae09d4cb1602c7e81bd265b3a70329dc9124700af"
+      },
+      "benchmark/datasets/speedtest.csv": {
+        "bytes": 514,
+        "sha256": "0c1bbf0219df7d0a810f28499c6c5edf93a9844c9fd9f8d5ce943db4c9048730"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial genomics",
+    "oracle_method": "Independent exact rational arithmetic on the transpose-adapted benchmark table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18914_v2_growth_od_describe": {
+    "task_id": "task_zenodo_18914_v2_growth_od_describe",
+    "notebook_id": 18914,
+    "title": "Describe of CAfree:pCCM growth-curve OD",
+    "output": "v2_growth_od_describe.json",
+    "recipe_sha256": "9a54c4148bbb854791dbf39125e3f15568d3943ff206841bd092f185f5c55a60",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%201S2%20pCCM%20complements%20CAfree.ipynb",
+      "notebook_sha256": "00a8e26c7747127977e40edc13685b336b2b06dd4895f1a562462075c3d07dbc",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/101618_CAfree_pCCM_complementation.csv",
+          "bytes": 561838,
+          "sha256": "42e44d0e3595a7c3a48449aae308f558be9ac3807ea04659934c9d2a9101cbf7",
+          "filename": "growth_curves.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated plate-reader growth curves, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated experimental measurement in the authors' own MIT-licensed repository; same author-generated-experiment precedent as the already-accepted carboxecoli LC-MS tasks (notebook 18913). Format previously blocked (XLSX / duplicated headers), now readable via the generalized input adapter.",
+          "source_path": "notebooks/data/sup_figs/101618_CAfree_pCCM_complementation.csv",
+          "projection": {
+            "format": "positional",
+            "header_rows": 1,
+            "columns": [
+              {
+                "index": 6,
+                "name": "pCCM_od"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 774,
+        "sha256": "d6274c971cc0182bdb3edeaa30577dbc19845772c921598e23e9e3332bb39162"
+      },
+      "gold_program.py": {
+        "bytes": 3397,
+        "sha256": "61e7f4eac4293349277fffe888725631970feb35d5117258f5fce693c634db98"
+      },
+      "benchmark/datasets/growth_curves.csv": {
+        "bytes": 5817,
+        "sha256": "f6cfa0c82a5204b19c182ac52899d256c94c5445b13834a715536eba4d4b2ccc"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the positionally-adapted growth table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18914_v2_growth_time_od_correlation": {
+    "task_id": "task_zenodo_18914_v2_growth_time_od_correlation",
+    "notebook_id": 18914,
+    "title": "Correlation of time and CAfree:pCCM OD",
+    "output": "v2_growth_time_od_correlation.json",
+    "recipe_sha256": "9e68f76d8de92d3b4bd69da2f82acb65969723b834fc2bc77d09a60952606489",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%201S2%20pCCM%20complements%20CAfree.ipynb",
+      "notebook_sha256": "00a8e26c7747127977e40edc13685b336b2b06dd4895f1a562462075c3d07dbc",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/101618_CAfree_pCCM_complementation.csv",
+          "bytes": 561838,
+          "sha256": "42e44d0e3595a7c3a48449aae308f558be9ac3807ea04659934c9d2a9101cbf7",
+          "filename": "growth_curves.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated plate-reader growth curves, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated experimental measurement in the authors' own MIT-licensed repository; same author-generated-experiment precedent as the already-accepted carboxecoli LC-MS tasks (notebook 18913). Format previously blocked (XLSX / duplicated headers), now readable via the generalized input adapter.",
+          "source_path": "notebooks/data/sup_figs/101618_CAfree_pCCM_complementation.csv",
+          "projection": {
+            "format": "positional",
+            "header_rows": 1,
+            "columns": [
+              {
+                "index": 1,
+                "name": "time_s"
+              },
+              {
+                "index": 6,
+                "name": "pCCM_od"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 634,
+        "sha256": "bbbf1b33d11c0f947e93c861846de015ffbc5b2fcbcb0628d2b65201174c14e9"
+      },
+      "gold_program.py": {
+        "bytes": 3387,
+        "sha256": "3715c69c84178782cf7fa0bfa134650b80bdc5780077b0185dea43ac55a717a5"
+      },
+      "benchmark/datasets/growth_curves.csv": {
+        "bytes": 8185,
+        "sha256": "ecf0cdbc5f2654ff21e11258a2c3a1eae16d1b249cc26b5371e44a453817da0f"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "FIGURE_QUANTITY",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the positionally-adapted growth table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_18923_v2_colony_cfu_by_condition": {
+    "task_id": "task_zenodo_18923_v2_colony_cfu_by_condition",
+    "notebook_id": 18923,
+    "title": "Colony CFU/OD/mL by growth condition",
+    "output": "v2_colony_cfu_by_condition.json",
+    "recipe_sha256": "08addc850a55eea7a8c88b27479ec7127e1186a2053eebab3ea27f325759dffa",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%202S5%20anaerobic%20growth%20heatmap.ipynb",
+      "notebook_sha256": "9c92e9e92a5459a594ff6f3cf78794fd9b5da7d8ebe329511bd0f2e9a7c30b82",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/031819_CCMB1_anaerobic_colony_counts.xlsx",
+          "bytes": 16368,
+          "sha256": "6a5560f9cef5b915a72c386df8d591d2d474ebd3b6e3f78b0e93789e79d00669",
+          "filename": "anaerobic_colony_counts.xlsx",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated anaerobic colony-count spreadsheet, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated experimental measurement in the authors' own MIT-licensed repository; same author-generated-experiment precedent as the already-accepted carboxecoli LC-MS tasks (notebook 18913). Format previously blocked (XLSX / duplicated headers), now readable via the generalized input adapter.",
+          "source_path": "notebooks/data/sup_figs/031819_CCMB1_anaerobic_colony_counts.xlsx",
+          "projection": {
+            "format": "xlsx",
+            "sheet": "Sheet1",
+            "header_rows": 1,
+            "columns": [
+              {
+                "index": 6,
+                "name": "cond"
+              },
+              {
+                "index": 10,
+                "name": "CFU_od_ml"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 6,
+    "expected_values": 30,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 794,
+        "sha256": "835cccfcc475a043dec765a441d8020c99700a0750b79e3b32b71989e793882c"
+      },
+      "gold_program.py": {
+        "bytes": 3421,
+        "sha256": "31d625afff020c0e5ac6ee5db50f45c8e9ae5dc462dac03de721e41519d715f9"
+      },
+      "benchmark/datasets/anaerobic_colony_counts.xlsx": {
+        "bytes": 2165,
+        "sha256": "fbb1a3929dbd928443a12623c98a09cbba23bd3c639a6aea9beccf950d983b06"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "FIGURE_QUANTITY",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the XLSX-adapted colony table, grouped by condition.",
+    "output_schema": {
+      "key": [
+        "cond"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18923_v2_colony_cfu_by_strain": {
+    "task_id": "task_zenodo_18923_v2_colony_cfu_by_strain",
+    "notebook_id": 18923,
+    "title": "Colony CFU/OD/mL by strain",
+    "output": "v2_colony_cfu_by_strain.json",
+    "recipe_sha256": "7c4a78cfc39418f07821955b82b7dd9c0396b77f2ffde95ec3efc3dd7d9413ae",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%202S5%20anaerobic%20growth%20heatmap.ipynb",
+      "notebook_sha256": "9c92e9e92a5459a594ff6f3cf78794fd9b5da7d8ebe329511bd0f2e9a7c30b82",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1,
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/sup_figs/031819_CCMB1_anaerobic_colony_counts.xlsx",
+          "bytes": 16368,
+          "sha256": "6a5560f9cef5b915a72c386df8d591d2d474ebd3b6e3f78b0e93789e79d00669",
+          "filename": "anaerobic_colony_counts.xlsx",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated anaerobic colony-count spreadsheet, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated experimental measurement in the authors' own MIT-licensed repository; same author-generated-experiment precedent as the already-accepted carboxecoli LC-MS tasks (notebook 18913). Format previously blocked (XLSX / duplicated headers), now readable via the generalized input adapter.",
+          "source_path": "notebooks/data/sup_figs/031819_CCMB1_anaerobic_colony_counts.xlsx",
+          "projection": {
+            "format": "xlsx",
+            "sheet": "Sheet1",
+            "header_rows": 1,
+            "columns": [
+              {
+                "index": 1,
+                "name": "short_name"
+              },
+              {
+                "index": 10,
+                "name": "CFU_od_ml"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 4,
+    "expected_values": 20,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 699,
+        "sha256": "ded875730cdc4ebf2844dc126d0a56c4e747ad74f5d5bd1732dea229f43d0587"
+      },
+      "gold_program.py": {
+        "bytes": 3424,
+        "sha256": "27a68cfa20be555627dcdaa2fd4800df9122535ab6116a11f961f69ea8d529f6"
+      },
+      "benchmark/datasets/anaerobic_colony_counts.xlsx": {
+        "bytes": 2083,
+        "sha256": "1c9da436f3d3c00a69084b0dbd8fe75c4114c4d12467f1989598b3565d27ddb4"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the XLSX-adapted colony table, grouped by strain.",
+    "output_schema": {
+      "key": [
+        "short_name"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19661_v2_design_stability_describe": {
+    "task_id": "task_zenodo_19661_v2_design_stability_describe",
+    "notebook_id": 19661,
+    "title": "Describe of chip1 design stability_score",
+    "output": "v2_design_stability_describe.json",
+    "recipe_sha256": "6419dd9eebf9598328204764850350350802d968cea942019aab3e43937354c4",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/Exp1_SeqProfile/Sequence_features_expanded.ipynb",
+      "notebook_sha256": "0d3bf9b09db0d84fa3909aa7eb1ae0719c5621c088a56e049dcb1b668f758d86",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/chip1_clean_features2.csv",
+          "bytes": 6924810,
+          "sha256": "3eaf9e997f5b99559ad1a6a05da9759d088558cbb1191115c8ee2fba44a8e328",
+          "filename": "chip1_clean_features2.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed Rosetta design features and protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-computed design-feature table in the authors' own MIT-licensed repository; same author-generated precedent as the accepted NTF2 stability task (notebook 19676). Format previously blocked (numeric-indexed / blank leading header), now readable positionally via the generalized adapter.",
+          "source_path": "ProteaseAnalysisExp1/chip1_clean_features2.csv",
+          "projection": {
+            "format": "positional",
+            "header_rows": 1,
+            "columns": [
+              {
+                "index": 261,
+                "name": "stability_score"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 790,
+        "sha256": "b79d7e23d3b5cf22bb93077c20dd47d78b0d4a6fc4afb8e9e4a4f4336801c181"
+      },
+      "gold_program.py": {
+        "bytes": 3420,
+        "sha256": "addac786cfa9b3e2328539792d39cd78a6f613d3ec2d923f5330ea5f7209aa5b"
+      },
+      "benchmark/datasets/chip1_clean_features2.csv": {
+        "bytes": 53002,
+        "sha256": "8e6919ed9cadc407455720a7f4e1ec21b5fc5d013bfe75a2c409178e8ce4a476"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "De novo protein design",
+    "oracle_method": "Independent exact rational arithmetic on the positionally-adapted feature table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_19661_v2_total_vs_stability_correlation": {
+    "task_id": "task_zenodo_19661_v2_total_vs_stability_correlation",
+    "notebook_id": 19661,
+    "title": "Correlation of Rosetta total_score and stability_score",
+    "output": "v2_total_vs_stability_correlation.json",
+    "recipe_sha256": "2a6b1cfa2dc3da5a8d2092f94d00c648f6ac256ca1a4a8efde61fd24b12642ed",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/Exp1_SeqProfile/Sequence_features_expanded.ipynb",
+      "notebook_sha256": "0d3bf9b09db0d84fa3909aa7eb1ae0719c5621c088a56e049dcb1b668f758d86",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/chip1_clean_features2.csv",
+          "bytes": 6924810,
+          "sha256": "3eaf9e997f5b99559ad1a6a05da9759d088558cbb1191115c8ee2fba44a8e328",
+          "filename": "chip1_clean_features2.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed Rosetta design features and protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-computed design-feature table in the authors' own MIT-licensed repository; same author-generated precedent as the accepted NTF2 stability task (notebook 19676). Format previously blocked (numeric-indexed / blank leading header), now readable positionally via the generalized adapter.",
+          "source_path": "ProteaseAnalysisExp1/chip1_clean_features2.csv",
+          "projection": {
+            "format": "positional",
+            "header_rows": 1,
+            "columns": [
+              {
+                "index": 1,
+                "name": "total_score"
+              },
+              {
+                "index": 261,
+                "name": "stability_score"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 629,
+        "sha256": "4485dd7644c163ad1581240a4ee3e45d34a737a216c2d615a086389f49cf08cc"
+      },
+      "gold_program.py": {
+        "bytes": 3412,
+        "sha256": "b0516fcae0ad364b8a72d8c81ae4e860efbb35ab28933050764b66dad27abcda"
+      },
+      "benchmark/datasets/chip1_clean_features2.csv": {
+        "bytes": 85889,
+        "sha256": "c4392df331b9e999edf3fdda5b4b29bbd2197903079466327a775b4973389f02"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "De novo protein design",
+    "oracle_method": "Independent exact rational arithmetic on the positionally-adapted feature table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  }
+}
