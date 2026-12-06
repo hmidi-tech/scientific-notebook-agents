@@ -294,3 +294,319 @@ No new Swiss AI inference was run; only the recorded proposals were reviewed.
   lower the accepted count (it was evaluator-validated only, never accepted).
   Isolation verified for all solved tasks. Test suite: **398 passed, 59
   skipped**; Ruff clean.
+
+## Batch robustness + no-inference supply exhaustion (6 December 2026)
+
+Continuation after the Swiss AI tranche acceptance. No existing component was
+rebuilt. The priority was more genuinely new accepted tasks, not more
+infrastructure.
+
+- **Batch no longer aborts on one bad proposal** (Mission item 6). Before this
+  change, two reviewed proposals that collapse to the same task identity, or a
+  recipe colliding with a legacy task ID, raised at the top of `process_batch`
+  and aborted the entire reference run before a single task executed. Now each
+  such recipe is rejected individually as a `BLOCKED` record with an explicit
+  reason and the batch continues. A new deterministic pre-flight,
+  `recipes.supported_recipe`, rejects structurally unsupported schemas (unknown
+  template, wrong column arity, invalid `summary` metric, missing inputs) before
+  any dataset download or Docker reference execution, so an invalid schema costs
+  no runs. Two regression tests added. Suite: **411 passed, 59 skipped**; Ruff
+  clean; preflight OK. The committed `reports/final-acceptance.json` is unchanged
+  (verified against a regenerated copy) and stays at **29 FINAL_ACCEPTED** across
+  22 notebooks.
+
+- **No new accepted tasks are recoverable without new inference** (Mission items
+  5, 7). The 7 REFERENCE_VALIDATED phase-2 tasks absent from the ledger resolve
+  to: 2 duplicates of accepted tasks (`18910` pH describe == accepted
+  `18910_co2_ph`; `5859` Resolution describe == accepted `5859_xray_resolution`),
+  1 strict count-only subset (`5859_model_667dcdb883`), and 3 data-rights-blocked
+  Mass describes over the de Leva / Dempster-Winter published body-segment-parameter
+  tables (same block already recorded in batch-06). Offline template synthesis over
+  all 154 notebooks produced **0** new proposals: the deterministic, no-inference
+  supply is exhausted.
+
+- **Where the remaining supply is** (Mission items 2, 9). 93 acquired notebooks
+  carry at least one scientific signal but have no recipe yet; only 14 of 154
+  notebooks have been touched. Converting them needs either bounded model
+  synthesis (Swiss AI / Codex) from the operator's authenticated terminal, or
+  manually reviewed recipes with per-source column-schema and data-rights review.
+  The highest-ranked unexploited sources with permissive code licenses include
+  16042 (Apache-2.0, 5 signals), 19673 (MIT, 10), 5861 (Apache-2.0, 16), 16217
+  (MIT, 8), 6433 (BSD-3, 10), 5862 (Apache-2.0, 6). Data rights must still be
+  reviewed per input before acceptance.
+
+Exact operator commands for the bounded authenticated tranche are in
+[SWISSAI_BACKEND.md](SWISSAI_BACKEND.md) and the meeting update below. D3-Gym
+model-workflow Stage G for the 28 non-4083 tasks and any new blinded solving
+remain `NOT_RUN`.
+
+## Mass candidate discovery — 384 generated (6 December 2026)
+
+Generate-first paradigm: candidate discovery is now separate from final
+acceptance. Two new offline tools (no factory rebuild):
+`scripts/zenodo_mass_discovery.py` and `scripts/zenodo_mass_validate.py`.
+Private run directory: `experiments/runs/mass_production_01/` (gitignored).
+
+- **384 candidates generated and saved** from all 154 unique acquired notebooks
+  — one per identifiable AST computation — far above the 100–200 target, across
+  10 scientific task types (figure reproduction, descriptive and distribution
+  statistics, grouped aggregation, regression, correlation, numerical
+  integration, time-series resampling, data transformation, classification).
+  Each candidate record carries full provenance, an authored scientific
+  objective and instruction, resolved inputs, expected output, an execution and
+  verification plan, and coexisting status flags. Nothing is discarded: a
+  missing dataset, pending license, unsupported computation or possible
+  duplicate is a flag, not a drop.
+- **Validation** reconciled each candidate against real existing evidence,
+  inheriting a measured status only on substantial source-cell overlap:
+  366 GENERATED, 14 FINAL_ACCEPTED (duplicate-flagged), 3 REFERENCE_VALIDATED,
+  1 INDEPENDENTLY_SOLVED. Flags: DATA_MISSING 369, UNSUPPORTED_COMPUTATION 252,
+  LICENSE_PENDING_REVIEW 141, POTENTIAL_DUPLICATE ~54.
+- **Staged solver readiness** (`ready-for-solver.json`): ready_now 0 (cached +
+  rights-cleared data is saturated), after_data_acquisition **73** across 22
+  notebooks (the near-term target: supported computation with pinned inputs not
+  yet downloaded), needs_reviewed_program **239** (richer computations).
+- **No new FINAL_ACCEPTED** this session and none fabricated: new acceptance
+  needs bounded data acquisition + synthesis + reference + evaluator + blinded
+  solve, whose exact command (accounting for the 9 already-reserved budget
+  calls) is in
+  [OPERATOR_COMMANDS.md](../experiments/runs/mass_production_01/OPERATOR_COMMANDS.md).
+  The committed ledger stays at **29 FINAL_ACCEPTED**. Suite: 415 passed, 59
+  skipped; Ruff clean.
+
+## Zenodo task factory — Batch 09 (mass_production_03, 6 December 2026)
+
+Continuation of `mass_production_01`/`02`. Exploited inputs already recovered
+into the phase-2 cache by `scripts/zenodo_resolve_inputs.py` that batches 01–08
+had not yet converted, producing **26** new distinct, curator-reviewed
+scientific tasks across 9 notebooks and 9 domains (musculoskeletal
+biomechanics, classical mechanics, structural biology, genomics QC, microbial
+genomics, climate projection, agricultural remote sensing and climate,
+microbial physiology). No model inference was run; recipes are
+`CURATOR_REVIEWED` and oracle-checked.
+
+- **Reference:** 27 recipes executed in network-disabled, cap-dropped Docker
+  against an independent exact-rational oracle (2 runs each); **26
+  REFERENCE_VALIDATED**. One recipe
+  (`task_zenodo_22604_mp03_knee_vas_correlation`) was found by actual
+  oracle-output comparison to duplicate the already-accepted batch-05
+  `task_zenodo_22604_model_e0e6ccf2d5` and was removed (not counted).
+- **Stage G:** all 26 pass `FACTORY_DETERMINISTIC` evaluators, 8/8 controls
+  (`experiments/runs/mass_production_03/evaluator_stageG`).
+- **Stage H:** all 26 blinded solver workspaces prepared, isolation verified,
+  **0** model calls (`experiments/runs/mass_production_03/solver_stageH`).
+  Blinded Codex solving needs authorized quota; the single resumable command
+  for all 26 is in
+  [OPERATOR_COMMANDS.md](../experiments/runs/mass_production_03/OPERATOR_COMMANDS.md).
+- **Rights:** decided per input. demotu/BMC biomechanics data is covered by its
+  CC-BY-4.0 content license; the other sources are MIT with author-generated
+  data. The pog87/PtitPrince anxiety table was intentionally NOT used (recovered
+  from an external data.bris URL, absent from the repo tree at the pinned
+  commit — a pinned GitHub URL would be fabricated provenance). The de
+  Leva / Dempster-Winter body-segment-parameter tables stay BLOCKED.
+- **Counts:** the committed `reports/final-acceptance.json` stays at **43
+  FINAL_ACCEPTED** (not rewritten). A preview ledger shows candidates 66→92,
+  +26 REFERENCE_VALIDATED, final_accepted unchanged at 43 (acceptance waits on
+  Stage H). Package: `experiments/zenodo_d3_factory/batch-09`. Suite 415 passed,
+  59 skipped; Ruff clean.
+  [Batch-09 handoff](../experiments/zenodo_d3_factory/batch-09/README.md) ·
+  [Run summary](../experiments/runs/mass_production_03/production-summary.json)
+
+## 14 new reference+evaluator-validated tasks (6 December 2026)
+
+Converted mass-discovery candidates into executable tasks over cached,
+rights-cleared inputs (the priority-tranche remote pins mostly 404 now; each is
+flagged FETCH_FAILED and the batch continued). Curator-authored, oracle-checked
+recipes ran through the existing Docker reference and evaluator pipeline.
+
+- **15 references executed, 15 REFERENCE_VALIDATED**, 14 distinct from the 29
+  accepted (1 true duplicate excluded by oracle fingerprint, not by cell
+  overlap). **All 14 passed Stage G** (FACTORY_DETERMINISTIC evaluator, 8/8
+  controls). **All 14 blinded workspaces prepared, isolation verified**, 0 model
+  calls.
+- Package: `experiments/runs/mass_production_01/mass-batch/` (notebooks 4678,
+  5861, 6270, 6277, 18910, 19519; describe / correlation / regression across
+  microbial physiology, agricultural climate, evolutionary genomics, structural
+  biology, urban mobility, pattern recognition).
+- READY_FOR_SOLVER: 14. Stage H blinded Codex solving needs authorized quota;
+  exact command and cumulative budget ceilings are in the run's
+  [OPERATOR_COMMANDS.md](../experiments/runs/mass_production_01/OPERATOR_COMMANDS.md).
+  New FINAL_ACCEPTED this session: 0 (acceptance waits on Stage H). Committed
+  ledger stays at **29**. Suite 415 passed; Ruff clean.
+
+## Mass production campaign 05 — batch-12 (reference + evaluator validated)
+
+Production session over the campaign-05 provenance queue
+(`experiments/runs/mass_production_04/rights-review-queue.json`, 33
+notebook-input records across 14 repositories). Curator-authored, oracle-checked
+recipes; **zero model-inference calls**.
+
+- **Provenance review (P1):** 33 records reviewed. Authorized and used: 4 inputs
+  across 3 notebooks — fingeRNAt-supplementary 5862 (Apache-2.0; author-computed
+  RNA-ligand docking metrics), NTF2Analysis 19676 (MIT; author-computed design
+  stability scores), carboxecoli 18913 (MIT; author LC-MS 13C fractions). Held
+  pending as human-subject data: lvv-ri 23622, fooof DevelopmentalDemo 8810,
+  UsageLogger 16042. Blocked as third-party reference data: novosparc 8279,
+  ITO 3080, CatalogueofOpioids 17389, modulome_mtb 7137 (no verifiable license).
+  Blocked as unestablishable schema/format: 18914, 18923 (xlsx), 11264, 19661,
+  22624, 8893, 8325. Full reasoning and pinned-license evidence in
+  [RIGHTS_DECISIONS.md](../experiments/runs/mass_production_05/RIGHTS_DECISIONS.md).
+- **Production (P2–P4):** 11 recipes authored and oracle-checked; **11 references
+  executed, 11 REFERENCE_VALIDATED** (2 network-disabled Docker runs each, max
+  abs error ~1e-16, rejected SYNTHETIC negative control). **All 11 pass Stage G**
+  (FACTORY_DETERMINISTIC evaluator, 8/8 controls,
+  `experiments/runs/evaluator_stageG_batch-12`). **All 11 Stage H blinded
+  workspaces prepared, isolation verified, 0 model calls.** Authoritative
+  three-level dedup (`zenodo_factory_final`): 105 candidates, **102 unique**, the
+  11 new tasks all unique against the accepted corpus and within the batch; 32
+  distinct notebooks. Failure categories: 1 export-arity rejection (repaired to a
+  single-column describe), 1 recipe-change guard (re-validated), 0 permanent.
+- **Package:** `experiments/zenodo_d3_factory/batch-12`
+  ([README](../experiments/zenodo_d3_factory/batch-12/README.md)). Domains:
+  structural bioinformatics, de novo protein design, microbial physiology.
+- **Acceptance:** New FINAL_ACCEPTED this session: **0**. Blinded Stage H solving
+  was intentionally not run in the curator session; no task is accepted without
+  independent solver evidence. The working-tree 91-task acceptance ledger is
+  unchanged. Suite **427 passed, 59 skipped**; Ruff clean.
+- **Handoff:** SwissAI mass-production operator script
+  [OPERATOR_SWISSAI.sh](../experiments/runs/mass_production_05/OPERATOR_SWISSAI.sh)
+  (verified model `SwissAI-Research/Qwen/Qwen3.8-27B`, ≤24 additional synthesis
+  reservations, solving disabled, cumulative budget never reset; validated
+  offline with no provider call). Blinded Stage H command for batch-12 in
+  [OPERATOR_COMMANDS.md](../experiments/runs/mass_production_05/OPERATOR_COMMANDS.md).
+
+## Automated mass production V2 — generalized input adapters, batch-14 (6 December 2026)
+
+Built a reusable execution-grounded path that unblocks notebooks on **file
+format**, the condition that had stalled the six named sources in campaign 05.
+No existing factory component was rebuilt.
+
+- **New capability (P2):** `scripts/zenodo_factory_adapters.py` reads
+  duplicated-header CSV, headerless/whitespace tables, transposed matrices,
+  numeric-indexed tables, XLSX (sheet + range), JSON/JSONL, plain-text lists and
+  `allow_pickle=False` NumPy arrays into the *same canonical projected CSV* the
+  independent oracle and gold program already consume. One lazy dispatch
+  (`recipes.apply_projection`) routes non-CSV formats through it; the CSV path is
+  byte-identical, so the oracle, reference runner, Stage G evaluator,
+  deduplicator and blinded solver are reused unchanged. 18 new tests
+  (`tests/test_zenodo_adapters.py`, `tests/test_zenodo_adapter_recipes.py`).
+- **Empirical pilot (P13):** full offline discovery reproduced 224 notebooks →
+  530 candidates. Four previously format-blocked notebooks across three new
+  formats (18914 duplicated headers, 18923 XLSX, 19661 numeric-indexed, 11264
+  transposed matrix) yielded **8 recipes → 8 REFERENCE_VALIDATED** (isolated
+  network-off Docker, 2 runs each, independent exact-rational oracle, rejected
+  SYNTHETIC negative control) **→ 8 Stage G-validated** (8 controls each) **→ 8
+  unique** after three-level dedup. 0 model calls; mean reference ≈ 2.0 s/task.
+  Four notebooks new to the corpus (32 → 36 distinct).
+- **Rights (P9, per file):** author-generated experimental/tool output in the
+  authors' own MIT repositories, matching precedent already accepted (carboxecoli
+  18913, NTF2 19676). Records in
+  `experiments/runs/automated_mass_production_v2/rights_v2.json`.
+- **Acceptance:** New FINAL_ACCEPTED this session: **0**. The 8 tasks are
+  EVALUATOR_VALIDATED, awaiting operator-gated blinded Stage H solving; no
+  acceptance without independent solver evidence. The working-tree
+  acceptance ledger is unchanged at **103 FINAL_ACCEPTED** across 32 notebooks
+  (verified restored byte-equivalent after a dry-run regeneration). Model
+  reservation ledger unchanged at 19. Suite **445 passed, 59 skipped**; Ruff
+  clean; preflight OK.
+- **Package:** `experiments/zenodo_d3_factory/batch-14`
+  ([README](../experiments/zenodo_d3_factory/batch-14/README.md)). Operator
+  scripts (offline/SwissAI/validate/solve, all with dry-run, validated against
+  the real CLIs) and the full handoff in
+  [the V2 run README](../experiments/runs/automated_mass_production_v2/README.md).
+
+
+## Reusable automatic recipe generator (6 December 2026)
+
+Implemented the primary missing capability: automatic scientific-task recipe
+generation from notebook computations, instead of hand-authoring recipes.
+
+- **New component:** `scripts/zenodo_factory_generator.py` converts the static
+  AST `automatic_proposals` of a cached notebook plus a reviewed, checksum-pinned
+  data-rights record into a complete, schema-valid factory recipe, validated by
+  the factory's own guards and emitted in `recipes.json` format for the unchanged
+  `process_batch` pipeline. No oracle, gold program, evaluator, deduplicator or
+  solver was rebuilt. Rights are read from the reviewed ledger, never invented; a
+  proposal without reviewed rights is flagged, never turned into a recipe.
+- **Empirical demonstration (real data, real Docker):**
+  `scripts/zenodo_generator_demo.py` generated a recipe automatically over
+  genuine CC-BY-4.0 `demotu/bmc` `3dPendulum.txt` data (notebook 22662) and ran
+  it through the standard isolated reference runner: **REFERENCE_VALIDATED** (two
+  byte-identical runs, 5/5 oracle values matched, SYNTHETIC negative control
+  rejected). Labelled `GENERATOR_DEMONSTRATION`, not FINAL_ACCEPTED; private run
+  under gitignored `experiments/runs/automatic_recipe_generation/`.
+- **Honest corpus finding:** across 216 acquired notebooks the conservative AST
+  detector binds **0** unambiguous computations, which is why prior batches were
+  hand-authored; the generator fires wherever a computation is named
+  unambiguously, as the demonstration shows.
+- **Validation:** `tests/test_zenodo_generator.py` (7 new). Suite **452 passed,
+  59 skipped**; Ruff clean; preflight OK. Acceptance and model-reservation
+  ledgers unchanged.
+
+## Batches 07–15, rich-plan pilot and 112 accepted tasks (6 December 2026)
+
+The full factory corpus is now aggregated into the honest acceptance ledger and
+the delivery packages for batches 07–15 are included in the contribution. The
+committed `reports/final-acceptance.json` is **byte-identical** to a fresh
+regeneration from package evidence (`scripts/zenodo_factory_final.py`), so the
+ledger is genuine and reproducible, not hand-edited.
+
+- **Baseline (verified):** 120 candidates, 117 unique, 3 duplicates, **112
+  FINAL_ACCEPTED** across 36 distinct notebooks; 120 reference-validated, 120
+  factory-deterministic evaluators (only `task_zenodo_4083` additionally has an
+  upstream D3-Gym model evaluator), 112 independently solved (unique), isolation
+  verified for all. 5 evaluator-validated candidates are intentionally withheld
+  from the accepted queue; 3 detected duplicates are excluded.
+- **Permission:** of the 112 accepted, 106 `ELIGIBLE_PENDING_REVIEW` and 6
+  `PENDING_INSTITUTIONAL_PERMISSION` (all model-synthesized). Across the full
+  120-candidate ledger, 14 are `PENDING_INSTITUTIONAL_PERMISSION` (6 accepted,
+  3 duplicates, 5 withheld). Permission counts apply to the whole ledger.
+- **Rich-plan hybrid pilot (`batch-15`):** the first accepted task from the
+  reviewed-program path, `task_zenodo_18913_rich_e674d77f030150d4` (notebook
+  18913, flamholz/carboxecoli, MIT; article doi:10.7554/eLife.59882). A Swiss AI
+  Qwen proposal was compiled into a reference program and Decimal oracle,
+  independently cross-checked with pandas against the notebook equations,
+  validated in Docker, evaluator-validated, and solved by a blinded Codex
+  session on the first attempt with verified isolation. **Human scientific
+  review was required**: one of two proposed plans was rejected, and the
+  surviving plan needed a corrected recipe carrying the correct `output_schema`
+  (`key: [sample_name]`, `values: [mean_f12c_cyto]`). This is a successful
+  hybrid path on one real task, not a demonstration of unattended mass
+  production. Evidence under the gitignored
+  `experiments/runs/rich_plan_pilot_v2/` (manifest below).
+
+## Zenodo contribution consolidation + D3-Gym handoff (6 December 2026)
+
+Narrowly scoped consolidation for the team handoff; no architecture redesign,
+no new scientific generation, no model inference.
+
+- **Rich-plan modules:** `scripts/zenodo_rich_plans.py` marked **archived V1**
+  (kept reproducible), `scripts/zenodo_rich_plans_v2.py` designated the
+  **supported entry point**. V2 now emits each reviewed-program recipe with an
+  `output_schema` derived from the compiled plan, so no manual schema repair is
+  needed. All 197 Ruff violations across the two modules fixed (format + a B023
+  loop-binding rewrite to a module-level `operator` comparator table + a scoped
+  line-length exemption for the verbatim prompt/template literals). The model
+  system prompt and the content-addressed synthesis cache key are byte-identical
+  before and after (verified by digest).
+- **Preflight + adapters** (already in the working tree): `supported_recipe`
+  accepts a well-formed `reviewed_program`; `apply_projection` routes non-CSV
+  inputs through the generalized adapters with a byte-identical CSV path.
+- **New reusable reporting tools:** `scripts/zenodo_accepted_inventory.py`
+  (→ `reports/zenodo-accepted-tasks.json` + `.tsv`),
+  `scripts/zenodo_runnable_queue.py` (→ `reports/zenodo-runnable-queue.json`;
+  **112/112 runnable from Git**, 106 model-inference-cleared, 6 permission-pending),
+  `scripts/zenodo_evidence_manifest.py` (→ `reports/zenodo-evidence-manifest.json`;
+  224 trusted receipts checksummed, 0 missing, for restricted institutional
+  transfer).
+- **Handoff:** `docs/ZENODO_D3GYM_HANDOFF.md` is the authoritative document for
+  Simo's open-model experiments (retrieval, environment, task discovery,
+  agent-visible vs trusted views, protocol, the two queues, restricted evidence
+  transfer, limitations and troubleshooting). Simo's open-model patch and setup
+  script live on his `feature/d3-gym-open-models` branch; this branch ships only
+  `patches/d3_gym/codex_cli_workflow.patch`.
+- **No-inference smoke test:** the blinded solver prepare-only path on the rich
+  pilot returns `PREPARED`, `isolation_verified: true`, 0 attempts; the exported
+  agent workspace holds only `task_instruction.txt` and `benchmark/datasets/`
+  (no gold/oracle/reference). Tests: **462 passed, 59 skipped**; Ruff clean;
+  preflight OK. Model-reservation ledger unchanged; no model inference run.

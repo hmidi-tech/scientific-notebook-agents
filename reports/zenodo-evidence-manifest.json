@@ -1,0 +1,2056 @@
+{
+  "generated_from": "reports/final-acceptance.json",
+  "gitignored_root": "experiments/runs/",
+  "accepted_task_count": 112,
+  "receipts_present": 224,
+  "receipts_missing": 0,
+  "run_roots": [
+    "evaluator_stageG_batch-01",
+    "evaluator_stageG_batch-02",
+    "evaluator_stageG_batch-03",
+    "evaluator_stageG_batch-04",
+    "evaluator_stageG_batch-05",
+    "evaluator_stageG_batch-06",
+    "evaluator_stageG_batch-12",
+    "evaluator_stageG_batch-13",
+    "evaluator_stageG_batch-14",
+    "evaluator_stageG_batch-15",
+    "evaluator_stageG_pilot",
+    "mass_production_01",
+    "mass_production_02",
+    "mass_production_03",
+    "solver_stageH_batch01",
+    "solver_stageH_batch02",
+    "solver_stageH_batch03",
+    "solver_stageH_batch04",
+    "solver_stageH_batch05",
+    "solver_stageH_batch06",
+    "solver_stageH_batch07",
+    "solver_stageH_batch08",
+    "solver_stageH_batch09",
+    "solver_stageH_batch12",
+    "solver_stageH_batch13",
+    "solver_stageH_batch14",
+    "solver_stageH_batch15",
+    "solver_stageH_pilot"
+  ],
+  "note": "These receipts are trusted RESEARCH evidence (Stage G evaluator controls, Stage H blinded-solver state and isolation proofs). They are NOT agent-visible and are NOT committed to Git (experiments/runs/ is gitignored and includes full solver workspaces). Transfer them to collaborators only through an approved institutional mechanism, then verify each SHA-256 below. See docs/ZENODO_D3GYM_HANDOFF.md, section 'Trusted evaluation evidence (restricted transfer)'.",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_19515",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_19515-90gm9zen/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "36691a91ccee624454f6ec46f41fa287771bb0197ceac53749c8afb5411999d8"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_19515/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1490,
+          "sha256": "fcac6c754039f5bef7f19a76dde65090da3f21e97b8cde7edb8f741554147da3"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19516",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_19516-i2zmy_bk/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "2661275849458a4934ce5b3d581b84e6940bc8672219528d38b38e627b176ce8"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_19516/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1592,
+          "sha256": "6e07552efeac3ea7d8c682f602095d6b927d14bb065de5f80ad8e034d49a3fda"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19518",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_19518-fbhgmd95/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "a703c14f737522db7d20efa8f253ec5e15a500897eddc6ec187c8e3c38fb5df9"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_19518/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1463,
+          "sha256": "5f463bcfbf9c3efd62b3fa6f96fcfac794dfbf7f3316393b5fbde8ab44480076"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_20779",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_20779-k_2ur41e/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "6751f87b1bbff38a69535acdf9dd3922db4b232dda65addfdffaf4872c0529cd"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_20779/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1593,
+          "sha256": "28e2d3657ca1157747c5286af0d5db0dd7caf3f24b65600f527a79d56246a791"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_20784",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_20784-urxn1nl3/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "7da080358768086f53b72ba5c13e3fde2cd05db2e9b53b40afc649cc6f2855ac"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_20784/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1455,
+          "sha256": "8dd2611f3ab5521107be2433bc927368d85c4d499d05db174de4d41ab2c6c7df"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22606",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_22606-1w8zshmv/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "fb8cc73c61924dcda19983aad35180e447aad2fdf51eecd608b62bb128dc43a2"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_22606/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1514,
+          "sha256": "7310ea954f840e166c6a10135c9c5de12a4cc7121dd863365e44ccd0a5b998ea"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22606_inertia",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_22606_inertia-vy6s4n6z/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1345,
+          "sha256": "599893172ccfeeaa119ca7fa3fc5eccf0de4df06c2c4b7784902e65435b4e91e"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_22606_inertia/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1463,
+          "sha256": "5daeaf9960a18e6db8d222a42938a8cebc36c4a6eb361ae99d75389957b72c00"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22662",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_22662-u0imaao6/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "2e0fcef2d17c95d6e49e039e91a9c9b32f520a4c898f3bf80145751d18b93f1d"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_22662/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1456,
+          "sha256": "0c29eb37649fd653f87e540d43a889f76033930ef1e94ba894d60f42fefd8839"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22663_flight",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_22663_flight-w33ypfq5/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1342,
+          "sha256": "e219b742fb2e54e5e048759b79941e8caff9c54ebe20baa0ff0ed0253e8c09c6"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_22663_flight/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1467,
+          "sha256": "5f6b2a1afaf544d4eae8dabc3935501b7bf6d1eb18ec04a245f5b10193e144a0"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22663_propulsion",
+      "batch": "batch-01",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-01/task_zenodo_22663_propulsion-j_7a71qo/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1346,
+          "sha256": "79f969650a8a405d1f470e0d73071b3d5fd4c3267482ee25ca49560f6aafd135"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch01/task_zenodo_22663_propulsion/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1471,
+          "sha256": "33d55e7e7ecc265844e25f8b7a14e884c144f40befcfeb4c5183fca038a6225b"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_auto_cbc1d734d8",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_19519_auto_cbc1d734d8-nfm3snwh/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1351,
+          "sha256": "409ebf68cec0d87d56691cb0aa3561e4ad076c923ba200ec03d77bd0d2b93ff1"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_19519_auto_cbc1d734d8/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1448,
+          "sha256": "0df9e31d2e62d774b81358c182a3616cf246328c6eb45d025d3bae8f7849e03c"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_crop_join",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_19519_crop_join-bt92i8_v/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1347,
+          "sha256": "c58cfe51b3c471627bd60da5be185d1cbc2ffe7b8074cd9817a8778b409205cf"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_19519_crop_join/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1507,
+          "sha256": "e65cce983a64dcd65518bb9a6d6a3434aa67c02b049d840e7a71a50b979258e8"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22642_elbow_forces",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_22642_elbow_forces-z815nvvj/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1350,
+          "sha256": "69589870afc800243906f2adde30da34dcc4a3bcbc84192068c4893b061c2083"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_22642_elbow_forces/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1520,
+          "sha256": "07d3dc57769cd32ed8dbc72212e695b71799486da042d5670f0c1b24e60168f8"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_4253_width_tradeoffs",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_4253_width_tradeoffs-d3z9uosj/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "20c1d807d7efdab148b3b9c59e89f73151767fd8c09204e6e6aee617195b39a8"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_4253_width_tradeoffs/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1589,
+          "sha256": "37b8979a8713b3e67905a1838a262e64c9b5b07a2c0686d49fb0d65d20647ea7"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_4256_climate_baselines",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_4256_climate_baselines-vuhrhwvb/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1354,
+          "sha256": "12011e398c423f5acbc17b3bc9833847e406cdd8e1cdd6078f7c8dfba7bda96a"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_4256_climate_baselines/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1574,
+          "sha256": "08feafe44e9ecc9ca8ce8c209b59d7fd33ba51b2c1b29258f4162318bf4294af"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_4678_figure_lines",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_4678_figure_lines-89ws1jrp/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1349,
+          "sha256": "dcbdb61025775ab2677831e4435423b0137a91be274862cf19ac94758350d732"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_4678_figure_lines/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1596,
+          "sha256": "cfb23ca31b9d3ab18effe7914d26d636b964bd24c7e061250a0b49a38af4ab2a"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6270_iris_neighbours",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_6270_iris_neighbours-zh04qg5e/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "0015a27d595f11dbf47185c7b357a5d98dcdec13f6332549def9891400f723a7"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_6270_iris_neighbours/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1466,
+          "sha256": "c5deec1eec320fa9f0abd7c1256f853583b25c7d6f047842961e65dffe798fec"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6277_auto_0021312da2",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_6277_auto_0021312da2-9angtton/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "07927c01c65c8c3d3cc42facef9afd5358e0bb576c616df0ba159411f2c1629c"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_6277_auto_0021312da2/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1471,
+          "sha256": "f75e3e2989215c2c38015f7107f02ff52b01c6abd98385a58307e5e631a8c05f"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6281_income_baseline",
+      "batch": "batch-02",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-02/task_zenodo_6281_income_baseline-pabqkcsw/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "78fc940cc1b05e675d88fce2aa14374cb2335016807a5606737e9704b46b2635"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch02/task_zenodo_6281_income_baseline/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1475,
+          "sha256": "ab1dab47efbc6e4da716006230fa9acdb351f6cce86df8dff7b35f9417793d99"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_co2_od600",
+      "batch": "batch-03",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-03/task_zenodo_18910_co2_od600-c80p5i9e/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1347,
+          "sha256": "f6441cc37dd978de0448084d3532bd84b0a3a45718099413e098a859daec0808"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch03/task_zenodo_18910_co2_od600/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1468,
+          "sha256": "26eb67e3b29a96be90d0b45a40a130267c9db99187edec0a53ab26bf2d3e2dcd"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_co2_ph",
+      "batch": "batch-03",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-03/task_zenodo_18910_co2_ph-kdoii7dr/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1344,
+          "sha256": "ece8fcbff09c9b3672a180aa1100d56a9edda53fb3e9f2d3a9ff1f586cf59d92"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch03/task_zenodo_18910_co2_ph/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1466,
+          "sha256": "5a36b3212364f5122ffeca06cf7e4c41d4245bb56646b7497c743a016aa52f3e"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5859_xray_resolution",
+      "batch": "batch-03",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-03/task_zenodo_5859_xray_resolution-o7ithkqg/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1350,
+          "sha256": "9b47e5d127405f82b92a1f086be33e16c8d9bd06a31b7a1460a01abc57186ddc"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch03/task_zenodo_5859_xray_resolution/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1455,
+          "sha256": "ae77da20c25d139bd2776b24182f36b3d8cde57a86f46a34bb891d96bacd1fe0"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5859_model_405c08e2be",
+      "batch": "batch-04",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-04/task_zenodo_5859_model_405c08e2be-dh2goml0/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1353,
+          "sha256": "56bb6c61ca2363464c12ee7e82b384e9d4190897db3593363a32ff014138f8c2"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch04/task_zenodo_5859_model_405c08e2be/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1475,
+          "sha256": "48c95915d5284b231851593f03a0849b494e8571dd415319d247b069785badb9"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22604_model_e0e6ccf2d5",
+      "batch": "batch-05",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-05/task_zenodo_22604_model_e0e6ccf2d5-smepvbsg/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "dc4baca591089c17b5170b3c86ff341140d879fce9985abd4e05d2b0c23521b8"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch05/task_zenodo_22604_model_e0e6ccf2d5/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1472,
+          "sha256": "83af1d7823bc190d7f70fe110d69b673ffb36d653fa1ad487ac164b679515541"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22642_model_192c0d5c94",
+      "batch": "batch-06",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-06/task_zenodo_22642_model_192c0d5c94-f7i19gn5/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "272da37853dcdb1abb52ac9d7915603d02325e2e5e8f0a0d620a4d0c4b846b98"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch06/task_zenodo_22642_model_192c0d5c94/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1459,
+          "sha256": "e408cffa5356297b96a08875569e5df81030c0556321f60c26e1b0c07a9d6bf2"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22642_model_af4ab3e6d9",
+      "batch": "batch-06",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-06/task_zenodo_22642_model_af4ab3e6d9-lz1603ju/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "a3e3416df1d7688740b19bb6e8407e1d2c0362d24668bb3ae4a9358c3951e8ab"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch06/task_zenodo_22642_model_af4ab3e6d9/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1458,
+          "sha256": "939666bbeb45c700db6f6c6040968050769b76a1926e47a3b31578888f71e231"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_corr_od600_ph",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_18910_corr_od600_ph-br5nx82p/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1349,
+          "sha256": "ee3e7af4a8dac6336507cf492f6cc770f2ca45a3bc1539e4e2daaa63715dfef1"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_18910_corr_od600_ph/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1480,
+          "sha256": "171cee196700764130e8046aef1882bf174153d6820364b7b82e5057b181ae90"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_od600_by_strain_condition",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_18910_od600_by_strain_condition-l662sshp/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1363,
+          "sha256": "df1eca952663bf003b5be1c94d71448ff56b8486ae8fb7028341aac5fa9cde9b"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_18910_od600_by_strain_condition/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1492,
+          "sha256": "13991d400e1f8f81efdc83f62e0c298b47ad853d7bcbdfea473ed548c9a89f69"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_ph_by_strain_condition",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_18910_ph_by_strain_condition-opx3ts3n/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "825ad5ed0c9943f264abd0ff3622f974be73e2116a799ee23cee3647534aedea"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_18910_ph_by_strain_condition/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1488,
+          "sha256": "3aa5a548dacf5f97db70567b8d52888d1016a402227d2ee7a5cb9a3833d421e7"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_aridity_by_state",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_19519_aridity_by_state-z98axa6q/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "8680ecceba13dd9a1a092dcc633c4521660ea9fe1cd3b6d2382733d6d646e1cc"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_19519_aridity_by_state/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1458,
+          "sha256": "bcf0148237e91bc373e9bf47d0c77750eea2ad20d15d504636ddbd7b4cb86160"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_corr_tmaxjul_gdd",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_19519_corr_tmaxjul_gdd-_v1o9ay9/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "f43e680c25786a9ba6ba68035f7514a5110cb7210e6b05e88146de5bf7b79ed0"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_19519_corr_tmaxjul_gdd/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1478,
+          "sha256": "040ea8b72e2e4c629d8f2225c0662ea88f420b320c87e4e5e1e67a4a6ea3c9f7"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_regression_lat_tmaxjul",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_19519_regression_lat_tmaxjul-pil2bjzj/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1358,
+          "sha256": "0c3c6be8aa8d29505552c827743d1f910720212a093945d8de66e33e57334535"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_19519_regression_lat_tmaxjul/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1485,
+          "sha256": "a7527fb7b1c1fe69eea3b42a3c5e169296242dd2cbe150d5c06641b03d598c72"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_4678_corr_birds_xy",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_4678_corr_birds_xy-o0gxk86m/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1348,
+          "sha256": "41df02c0bcbe9b0f173a80bc8e6105aed4b334a8c800bbc5519b51cd6a85f007"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_4678_corr_birds_xy/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1485,
+          "sha256": "6000e1727341725c34927f4e7aa1d91fa16bbf94ca3d604e0a04d3aaf24ecdee"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_4678_regression_birds_xy",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_4678_regression_birds_xy-kr4_undh/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1354,
+          "sha256": "7d0edb8214841343f8de40fdc43b1c9ccc5a59e14e07f1d5fc26ae34a35b5fa3"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_4678_regression_birds_xy/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1491,
+          "sha256": "710c4c2b19e06b537baa6e7d8f896f921619110f9a3af5792160bbbd8f93523f"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5861_corr_ligandx_receptorx",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_5861_corr_ligandx_receptorx-q7w48fsa/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1357,
+          "sha256": "51fc19d9103b65b2ede1cf0ba33ee9ff36848888d72314ced4dd632884220526"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_5861_corr_ligandx_receptorx/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1489,
+          "sha256": "a5fe16c6c0cdcb582068bd86e48a8832cc944441211e276fc75b30bc4dfcee63"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5861_ligandx_by_interaction",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_5861_ligandx_by_interaction-g9c3j0xw/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1359,
+          "sha256": "c2d3c1088f60095569a7fbabf685625e46875928bd51a3da55b910edbe34348b"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_5861_ligandx_by_interaction/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1490,
+          "sha256": "4cbfd38ed5e0585031927240cae95b62abb80d6aa1883f78c7a4af7b796bc7ac"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6270_corr_sepal_len_width",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_6270_corr_sepal_len_width-q7b7jsue/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1355,
+          "sha256": "d463f908827d72ba6cc45382aa23050225f5f740e61e8a1436766ee222e939c6"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_6270_corr_sepal_len_width/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1479,
+          "sha256": "001516bfc0fae7a3b115799a47ee4bea9f909ab7879c9eaec06f881d12ee99ca"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6277_corr_temp_cnt",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_6277_corr_temp_cnt-ehj74pm1/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1348,
+          "sha256": "dda7a5f1c182260593f367fd13e12e0a5dab6ffac15dc208f09e4219ea86464c"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_6277_corr_temp_cnt/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1476,
+          "sha256": "f8d013a0341ad17ef93539bdce4d0bcd1c20b46f6d8525b7f15b3ea2220a2335"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6277_hum_by_season",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_6277_hum_by_season-rxjv_0sb/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1350,
+          "sha256": "44b94938ae8a697981ca1cdb86abfe3128b1b01e06808c3bf52045d8aae7ee4e"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_6277_hum_by_season/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1455,
+          "sha256": "9374b10e1ec80d211d97b872a2fcb0ace8247bd7f367609827ca26ffd4fef1cf"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6277_regression_temp_cnt",
+      "batch": "batch-07",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_01/evaluator_stageG/task_zenodo_6277_regression_temp_cnt-t8m5pkhb/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1354,
+          "sha256": "1c51b313a15dac9abd42104a5ab649046f76e0e3d665b57a4e94310068d20091"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch07/task_zenodo_6277_regression_temp_cnt/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1481,
+          "sha256": "9b102be30a73d051543746540d4af13381eb0073b9fc389004690e3077b86e89"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02_od600_regression_ph",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_18910_mp02_od600_regression_ph-m9_g49y2/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "9a048c78193a681964c6d3d4ebe12f608437e6da5f971c7a5c12179d8eb083d1"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_18910_mp02_od600_regression_ph/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1479,
+          "sha256": "d972955a58669e5b17a12202e0fef3ef31f3ade94473eb02de1756bc1c03fd74"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02b_co2_o2_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_18910_mp02b_co2_o2_correlation-n0jnmxy8/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "8a91b873e8304f63ce3c5e70c4c4289f5dc460dbd1a3f668d127b45a4ddbe6a4"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_18910_mp02b_co2_o2_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1476,
+          "sha256": "b7d1279df54394b0d7df12898a626abe8325f945b03a807bfc72d53ecbfb4da4"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02b_co2_over_time_integration",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_18910_mp02b_co2_over_time_integration-zocw19n7/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1367,
+          "sha256": "e8448f7afe7685ad11d8213475dbfeb49238defcdf1fe2efbf5411f548beb755"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_18910_mp02b_co2_over_time_integration/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1464,
+          "sha256": "0b0a76546416a69e8fd0a139cbd27489c1860b7723d6e2bb081e29b18e795b2d"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02b_o2_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_18910_mp02b_o2_describe-8enmipgx/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1353,
+          "sha256": "b4503c73a586ae3683f78ca9474538a3d47af1fdc615d3980f2fcd543c0fa562"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_18910_mp02b_o2_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1469,
+          "sha256": "46338e41fd42bcd6e4462f56108d279a6c791574c4cf4cab585078c50efac384"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_aridity_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19515_mp02_aridity_describe-0afy5vz_/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1357,
+          "sha256": "15a168b6ab3c99bb551d3ec5cf05a8ed44e7a1219680f738092a1072d73db423"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19515_mp02_aridity_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1455,
+          "sha256": "87ac5bb8770979f1a501138aa0b9d73a7b7cbb9512cf3c540d8e82a8f1ac98fb"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_corn_estimate_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19515_mp02_corn_estimate_describe-x7wvagkx/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1363,
+          "sha256": "1824b011bb5c6c72701f2552f07933782b83a226be0d4d23965c9eed99a15ca4"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19515_mp02_corn_estimate_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1458,
+          "sha256": "6c3ca078c6e3d04411ed81358d224ea55efa68dec0f4923f30da47586d4b9a87"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_corn_soy_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19515_mp02_corn_soy_correlation-zc7sulom/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1361,
+          "sha256": "6be0d001698c11d5d8256c3966a5f4bc1a44b509e2eba46ddac8f22ab8090712"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19515_mp02_corn_soy_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1457,
+          "sha256": "28d382eb94c3b5ed98b121ea5c44da0adac995f289ae4aa3c37b00a17c68723c"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_latitude_tmaxjul_regression",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19515_mp02_latitude_tmaxjul_regression-qw0lgauo/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1368,
+          "sha256": "eaf3732c3db03d09ec7828c9a06b353bd71656ee5ab70afac6b90754a8bc67f5"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19515_mp02_latitude_tmaxjul_regression/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1486,
+          "sha256": "41f83fd60a1c6e2288832db8fd36df210d10681a6093fb4b13a7ef192bea532a"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_tmaxjul_gdd_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19515_mp02_tmaxjul_gdd_correlation-51jg63wt/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "fdc7572e8dc14f644af09c9a0c68c002b6c7f1d3c0cbbe58d963da1e5c6c9975"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19515_mp02_tmaxjul_gdd_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1482,
+          "sha256": "7fa97b20514f91b809c071cb1137a16b0a71e5f850861280214ae570fdeb8b8b"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp02_logp_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19673_mp02_logp_describe-s089rd9a/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1354,
+          "sha256": "7304a1154d0bd9421f8df3ba1825807144033e7935836aabe2af51568ca24702"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19673_mp02_logp_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1476,
+          "sha256": "ebf3c3fbce519525fac035a562a1a89360ffdaa6bd33db6c6b89871b5f703c2a"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp02_mw_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19673_mp02_mw_describe-lc07u2y7/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "3b23c8dae897dc7e82cc4098d128b3558d8ccbae647e40c5be2ac508fd02aa07"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19673_mp02_mw_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1454,
+          "sha256": "3bedd58d6d4b9d08b464eac5e92e080ebbbc8e9f8396a44a4b3440e70bdd6bb5"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp02_mw_logp_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_19673_mp02_mw_logp_correlation-2ouuphns/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "a3832742d9c8848c34bdc8e98cb39c31fa278f624d969f39cb7e558c0a2ceda8"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_19673_mp02_mw_logp_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1464,
+          "sha256": "1c24dbcdb3857c91279b610fecd796ff119f420b6c598cfdeb8577405e2202b7"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_20779_mp02b_rcp26_rcp85_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_20779_mp02b_rcp26_rcp85_correlation-l7wcam_x/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1365,
+          "sha256": "1985add2621e5eb095d8cf4ae20607de1b6ee14610d7681655f067a5ea0e59aa"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_20779_mp02b_rcp26_rcp85_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1481,
+          "sha256": "e2a829199b20253109c719d3dcff5f5d7dbb044b8b98e0b7cbb06ce838381040"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_21_mp02_age_bmi_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_21_mp02_age_bmi_correlation-ajofh4_8/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1357,
+          "sha256": "836fda7c9e058e105ac1a150ab2c8df424fe1b4e91837d264aac629c29388103"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_21_mp02_age_bmi_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1472,
+          "sha256": "ccbe86e7029ee9713ece2394be52f0a71f1b36205f0cfa26e8ceee10099db962"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_21_mp02_age_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_21_mp02_age_describe-lhifsoq8/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1352,
+          "sha256": "7ae45dbc607d12b7e99e05b29e8e0589178c3cadcde499f1239cd17ba858f3e7"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_21_mp02_age_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1446,
+          "sha256": "d25337684a0a4f7e2f68bf44ac056eb5a653f07d98dcfa4f17672858f7a8fddf"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_21_mp02_bmi_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_21_mp02_bmi_describe-n1mrnrio/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1350,
+          "sha256": "4b37ce2fd9b0d594bc2f8b80568e356ca06aef39534b7184d86fc619b6c83a75"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_21_mp02_bmi_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1444,
+          "sha256": "4f8eaa1ff79f9011b6c0be2eeafc66ebe742a7444889f9edc0094a5c06bd1737"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_2827_mp02b_total_assigned_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_2827_mp02b_total_assigned_correlation-2wpuec5u/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1367,
+          "sha256": "68b195717e99bcc24b8cc4f9f41411d880339434e56272ec55248b8dc34f229a"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_2827_mp02b_total_assigned_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1485,
+          "sha256": "63bd2b80dbf2e8b8862aa23a5210c866f7c16f98af841f5c4cbc18d2908d559b"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_2827_mp02b_total_assigned_regression",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_2827_mp02b_total_assigned_regression-px482iu1/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1366,
+          "sha256": "17164816276f9fb55f428832922f9c5de9a9b458ce2f12d889c715f5f061fb83"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_2827_mp02b_total_assigned_regression/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1465,
+          "sha256": "bc9b7f23adf55034d8a8d0b69eaa05d67325c832e7a179af890ccf52827fa922"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_2827_mp02b_total_reads_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_2827_mp02b_total_reads_describe-t5galid9/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1361,
+          "sha256": "6554add437ec56e7094a689418cf2fc3ce7acf53dec91814e070e6a69ca3be3c"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_2827_mp02b_total_reads_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1478,
+          "sha256": "bcc936c19b404760b139c9ef0a6030f2d246a8722e4a39260b1768375c9de2c5"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5861_mp02_rmsd_cosine_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_5861_mp02_rmsd_cosine_correlation-td0f8zbb/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1363,
+          "sha256": "e78adab97c173d289212cdae4c6cc571a05e6e244a18e8a56250338aeaed3db1"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_5861_mp02_rmsd_cosine_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1464,
+          "sha256": "62f36fea93e4dc84d9e41521f2be9365e3c7e3d3039b039e183e753b2e1f86d7"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5861_mp02_rmsd_describe",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_5861_mp02_rmsd_describe-tm0w2d19/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1353,
+          "sha256": "7f5fb3423dede54d2d8dbef0841c847c4f56df496b9850cd0c4637c5ee3165ee"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_5861_mp02_rmsd_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1452,
+          "sha256": "9491ec931787d31dc3316bcc062bad3e953caaf72d8d8d33131ed7623a0eb09c"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5861_mp02_tanimoto_tversky_correlation",
+      "batch": "batch-08",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_02/evaluator_stageG/task_zenodo_5861_mp02_tanimoto_tversky_correlation-vqvjeabk/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1368,
+          "sha256": "359fc89d78f0bc4f0a5a454f88f09c466364a3bb6843344befb5549ad5b55bd9"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch08/task_zenodo_5861_mp02_tanimoto_tversky_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1468,
+          "sha256": "3422c9d611e3090b55d0c46b33b7ca20d6db65a5ffb86127ff9d176169615624"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18912_mp03_ambient_co2_o2_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_18912_mp03_ambient_co2_o2_correlation-ldgb3z_8/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1367,
+          "sha256": "5b648ed0365a9955c48d1d8517c816299a8a63cb5f1c3219d66b17bf60713cc5"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_18912_mp03_ambient_co2_o2_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1490,
+          "sha256": "a513a352576083dc2cc069a49a371dd8ba5e910b7d1343bd82187029a8741c39"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18912_mp03_ambient_o2_over_time_integration",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_18912_mp03_ambient_o2_over_time_integration-8qko3oxn/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1373,
+          "sha256": "f50f161c6035e22fc1419b1da4bd9b7d8e42640fc0e8e7bfa37a22905d8e1ec4"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_18912_mp03_ambient_o2_over_time_integration/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1495,
+          "sha256": "0d13b091a1f6de56a0dcb80b7e92b0939a77875b23a37ef404e22a82de2826d3"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03_blue_constant_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19519_mp03_blue_constant_describe-tk0gc7xe/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1363,
+          "sha256": "7711d2b3c1b6d1bd984431ae55f3509e98d723c92833eb6d31c5a44758967cd4"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19519_mp03_blue_constant_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1462,
+          "sha256": "5d16777bb7456b35980d9c3ad3db360b0681bc943ec829fb66aaee6dae043dca"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03_evi_gcvi_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19519_mp03_evi_gcvi_correlation-0kdn6bo4/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1361,
+          "sha256": "b77e9d9f0d052917406e0f4b44e7bd754cd53cdc579b5504a7cd7337ac44560d"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19519_mp03_evi_gcvi_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1463,
+          "sha256": "5be69daa194190848febf4bfbf48a93687cd0c5d6e8c0304290e995a1e92edfb"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_deficit_aridity_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19519_mp03b_deficit_aridity_correlation-ypwhd6ex/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "ef0fa06fe1d673da480645b6a8d5f19e44bc04f86f160f074d29a3a2cb0aad67"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19519_mp03b_deficit_aridity_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1488,
+          "sha256": "9781cd9b0fc2e607c81c950dc192d772d4abdf6c3dbf0eda09482dc07a8ae1bc"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_growseason_precip_gdd_regression",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19519_mp03b_growseason_precip_gdd_regression-9kap22ab/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1374,
+          "sha256": "0f4707ca6e30aeb2d4d1b3df99fd9eac0f505c632cbe63bb3ceb3adedf159f99"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19519_mp03b_growseason_precip_gdd_regression/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1492,
+          "sha256": "6b22566f65ac06c4919f29df1bde8a38dc420c8a4b86f86c16a99f178b981fef"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_ppt_july_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19519_mp03b_ppt_july_describe-1q6gtuvr/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1359,
+          "sha256": "5cfc3df56af3d088d60e7fd828863b83ff954a358174ccccb1815301d38bc51b"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19519_mp03b_ppt_july_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1456,
+          "sha256": "84def5aabb1e963080420c5422faf0c23459e7b684c3b121a82be9626958074a"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_ppt_june_august_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19519_mp03b_ppt_june_august_correlation-qf4jqfs6/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "f8ea145e7dd7360c281f401ae1966dc53c7f571f32b54d44deeb7366be5278ac"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19519_mp03b_ppt_june_august_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1469,
+          "sha256": "39b149d652cd21ff251bf7c50cf2a1e00211fbb7075a53f378fe499d5af1ac57"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_native_pocket_volume_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19673_mp03_native_pocket_volume_describe-d2jbtyj0/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1370,
+          "sha256": "93ac202de2edee4aefdb0af1d3aa8ce00e22d780128f3db16514a9bd0f1d0f25"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19673_mp03_native_pocket_volume_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1470,
+          "sha256": "af5827db1f5072d19ec62731161d2d37cf760149e40ae765a10c3d3e3cb1a320"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_pocket_sa_volume_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19673_mp03_pocket_sa_volume_correlation-s6r96e25/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "56bc839c4dd60e898909b0a2907e7dabc03103c98ceb190bc250ef5087f57c0a"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19673_mp03_pocket_sa_volume_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1488,
+          "sha256": "e796ea6b0b0ef5a01bd0fa8235c92bf3e558e1b218559bca18208ab772453d6e"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_pocket_sa_volume_regression",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19673_mp03_pocket_sa_volume_regression-2kv5jwjx/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1368,
+          "sha256": "4011693d43264e4b265db6263d0f1dc651750181d9635404e10812bc2509bd1c"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19673_mp03_pocket_sa_volume_regression/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1487,
+          "sha256": "2420996921f97ff0e17c89c60252716fd7fb5c747cf37e8ea0725bbf2ccffb1b"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_pocket_volume_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_19673_mp03_pocket_volume_describe-w74i1c1z/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1363,
+          "sha256": "621a963e153d12e88b35ee51528f05d147d2350a3150191e76a5aeacfb775862"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_19673_mp03_pocket_volume_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1461,
+          "sha256": "07b77ee006e89756845eb4b05753cebf35af607c388e4207687c44db334a4516"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_20784_mp03_region_early_late_regression",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_20784_mp03_region_early_late_regression-cqmney5a/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "febef282146cba89214af55b268db0e5582494c5a9bad875a9cfb7fbf8e56c05"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_20784_mp03_region_early_late_regression/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1488,
+          "sha256": "c2c0fe0c57fab19c65972366000605dafd27dc1142cf762060ef9771cca1ea59"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_20784_mp03_region_warming_by_rcp",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_20784_mp03_region_warming_by_rcp-qzar1b_j/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "294e07eea25cc9608f10a2d1bab6a68b4265281d98f0823208e5923cf5061bca"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_20784_mp03_region_warming_by_rcp/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1460,
+          "sha256": "19b822bd482cd945c8b9292c572822114e2603baf0dc190e463a3b21f37b9b6c"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_20784_mp03b_region_midhorizon_by_rcp",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_20784_mp03b_region_midhorizon_by_rcp-do1i6ss1/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1368,
+          "sha256": "00ceb8b5ab126760359fd4fbf582cf0a9c903ac3ec2e55f8439d2a8332529d8f"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_20784_mp03b_region_midhorizon_by_rcp/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1465,
+          "sha256": "3881cfdfb4ae019645ed0dc15f9ba037744b3c40dd5a00799dff717dab4c9feb"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_biclong_bra_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22604_mp03_biclong_bra_correlation-soiv00dt/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "531b6e144ef818ee7310deac7770c99e27712d97b7bb1924bd6b0891cb543615"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22604_mp03_biclong_bra_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1470,
+          "sha256": "34245c9894127a9a0c46c98565f26672f2bdf15b78594de57633c5840f1a6099"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_bicshort_force_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22604_mp03_bicshort_force_describe-li_vglu5/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "ce6220cb41b08ec627ff6912dfc8d0d2acfe6610522ae2df3df3698c82e2be91"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22604_mp03_bicshort_force_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1469,
+          "sha256": "9c71182e2c03b09dede344c3a31d8cef1ebdc10ddcb7506bc004a7c1b7ee762c"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_bra_force_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22604_mp03_bra_force_describe-twcdpl_n/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1359,
+          "sha256": "b18983a527b14af9e64def0cc842443566b601147dedd7e4427c5653c136f875"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22604_mp03_bra_force_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1464,
+          "sha256": "22ec36cea9fe89c4d9e6a288d76b14411610e2cd4cc7308f7b6cdf293a6b26bb"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_time_vas_integration",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22604_mp03_time_vas_integration-m_jkqurn/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1361,
+          "sha256": "43aa44a31413f57d270c9f1dc681ffe4321e53ec6201318cbec0ff84e38dc863"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22604_mp03_time_vas_integration/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1463,
+          "sha256": "59ee87be5627f6f11c5997b5407e024b2b211e8a9da8da050b4642298c6221f2"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_vas_force_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22604_mp03_vas_force_describe-3gr674h6/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1359,
+          "sha256": "2f39066a39aa455a90a3e3eae2a6063de7b842b7427670b85df7aa94cf59a3f4"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22604_mp03_vas_force_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1479,
+          "sha256": "c58cbd66fd7c9e4d5bb9bac006968008c78bdb889e0e83c784e62b6427bcfdf8"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22662_mp03_pendulum_m2x_m3x_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22662_mp03_pendulum_m2x_m3x_correlation-_xfddvg0/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "5899638f998a0eade1fdf93b101cb3f93974519ceeb34a1454276cc8478ea455"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22662_mp03_pendulum_m2x_m3x_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1470,
+          "sha256": "fc0c4ec95d978ac8b5342b8f6282a0ae73bde57fa7d0fbfb87ac3313c588146c"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_22662_mp03_pendulum_m3z_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_22662_mp03_pendulum_m3z_describe-54lgtlsj/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1362,
+          "sha256": "f150a84aa9ce595bd6bd75480bd9105e8a85857524c4621e05dcc5faf2491e1e"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_22662_mp03_pendulum_m3z_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1461,
+          "sha256": "9154850ee06e57956f8fa968908400c6477a9041a50c2381e493b099827610a7"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_2826_mp03b_growth_temperature_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_2826_mp03b_growth_temperature_describe-qp4oo0hc/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1368,
+          "sha256": "1420c590ca620f62c73f813aca48c2eca798b517f29b354297fc59738dda3a3f"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_2826_mp03b_growth_temperature_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1466,
+          "sha256": "5e0ee347e2a7bad9f3c8f5ff37cf0cf3f4a05c102bb883dc72d888d28fced7ef"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_2827_mp03_percent_assigned_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_2827_mp03_percent_assigned_describe-la342leo/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1365,
+          "sha256": "6e1dd9d9e1772edef3805bdb4ac653d114e99158f49c1ed2d8b551b304d0eb24"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_2827_mp03_percent_assigned_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1463,
+          "sha256": "6bf6523d8b2900ae114c966a17e6b682086d7ab08d7666245052ba3999b305cb"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_2827_mp03_processed_aligned_correlation",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_2827_mp03_processed_aligned_correlation-4omdl_dk/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "7000bf240d37ca51389f3e88fd2d69e01c6d1a8adbda49aebc65a5b54691875b"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_2827_mp03_processed_aligned_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1486,
+          "sha256": "57e6ad564dd0564caacb4baa884559f99673f6073f39688a9469ee53e7602fee"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_6990_mp03_insert_size_describe",
+      "batch": "batch-09",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/mass_production_03/evaluator_stageG/task_zenodo_6990_mp03_insert_size_describe-4ug02wfc/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "71ff79000f8425499a7af96e0e1bafdcb16a4c77740625316486182a7b50ff0a"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch09/task_zenodo_6990_mp03_insert_size_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1459,
+          "sha256": "cef9fe94fec56d6622856ddb6c01d095566c0bfa4cf1bbb59d5b3cd6394a1996"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18913_mp05_arg_f13c_describe",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_18913_mp05_arg_f13c_describe-asmk2q2q/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1358,
+          "sha256": "d1c5b5874f8dd62e83852edeeb2f2b7a6150253a4f38c4b9944e49633fb0969a"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_18913_mp05_arg_f13c_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1479,
+          "sha256": "bac720a874827961086e40ed4f4945d1ef404bb0032554c2662142eb06cb4fe1"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18913_mp05_arg_glu_correlation",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_18913_mp05_arg_glu_correlation-ef4sj5mu/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "f54e3dcfba54f9e45c92771e7d5e447e887859643cc0965cea7ace276b6e09b1"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_18913_mp05_arg_glu_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1480,
+          "sha256": "7549b28993c847cfc3186c170a5332faffec5da6fe3bff98385c7b93b8ee264b"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18913_mp05_f13c_by_condition",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_18913_mp05_f13c_by_condition-gbxr9iza/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "b0acfc5732033302ab681847a5b698dbb9edd0344167a1e65ac5f1214818c059"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_18913_mp05_f13c_by_condition/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1479,
+          "sha256": "b0a293ec47d2a1874401c88e1e5cad9ad6369dd2529c2c0041c3cb89bad46d9a"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19676_mp05_design_stability_describe",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_19676_mp05_design_stability_describe-v81xp7wf/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1366,
+          "sha256": "8a88b33403f53b2b7f0c6172ee74c6d3cd9eef83f5c5fea16ed64a46eeb15f97"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_19676_mp05_design_stability_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1502,
+          "sha256": "1ae35231bcbe6719eb10ea96b34396f6d6e642300145ddb71839844f06a58583"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_cosine_tversky_correlation",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_cosine_tversky_correlation-zz4xp_ef/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1366,
+          "sha256": "c6a5f3faf8f466f5f0da860c5e9cf8557a69945df3490aea609bd8edad616e79"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_cosine_tversky_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1502,
+          "sha256": "75a1908d26521298d964c396be0e0a0d76fe7da275b4448198a95f5e56675770"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_di_inf_correlation",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_di_inf_correlation-7_0njce0/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1358,
+          "sha256": "08858dd999cfad9bbaca8fa79974c760dfad3be287ddf9322e340d214046b100"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_di_inf_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1469,
+          "sha256": "18045df4d97fe92fe930e63641294fe6e86264563441deac0c09cc9a9e91faa2"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_pose_ligand_rmsd_describe",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_pose_ligand_rmsd_describe-5xjjvhbt/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1365,
+          "sha256": "e9122a494301fa6c3dd51f54f40e1239d0fbb17671a9b6eb388ab1d1b80dbaad"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_pose_ligand_rmsd_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1480,
+          "sha256": "28e41e70a949d46d8cff85491ff738ac656f0123ffde38d51cf757702c067f05"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_correlation",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_rmsd_tanimoto_correlation-rphekoaj/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1365,
+          "sha256": "d7ec8e8d027f2ad5a3d1455101d002285f36ecc3fcb7dcf4b7d8c1a2a991647a"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_rmsd_tanimoto_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1501,
+          "sha256": "6a785b67197391ff7780d20efaa3a3c9ce83d8c43e285826c0134d61ae9c5a29"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_regression",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_rmsd_tanimoto_regression-0r1cl_5u/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "540a3eabe3d59fc9b1b73ea4ff6a46e7e27dbc1b478bab7ca42dfd2de16fb1c4"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_rmsd_tanimoto_regression/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1481,
+          "sha256": "ba74349940961014cb9f925efa9cd8e6f125cff9f8c9cad99543885d17e4aa22"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_rna_rmsd_describe",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_rna_rmsd_describe-k3qzjhru/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1357,
+          "sha256": "878f7374af3237b6e01e74ac0fa1b79cdc5d1c81ced47de254ede41355b8f470"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_rna_rmsd_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1466,
+          "sha256": "1c8df048a9b0da713c5d4dd23d0eb1dc56269b1fd1bf460339476474d12d52b8"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_tanimoto_describe",
+      "batch": "batch-12",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-12/task_zenodo_5862_mp05_tanimoto_describe-22hrvfv5/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1357,
+          "sha256": "0453edc43af416cf80f3117c40f3eaa8515d8cd056dd17b63a1f0136b5986083"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch12/task_zenodo_5862_mp05_tanimoto_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1472,
+          "sha256": "6aadf7ce85d7373ab44f31f2b9224c2411538159b67295fbaa97956097bbc705"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_5862_model_b65e8b62e4",
+      "batch": "batch-13",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-13/task_zenodo_5862_model_b65e8b62e4-fcg6ia3i/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1351,
+          "sha256": "9349a6824cf27cece9688e3fae267cda896303b70682cf1fb59984bd9fc86878"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch13/task_zenodo_5862_model_b65e8b62e4/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1462,
+          "sha256": "49e9e195c7ff17bc46ba012950104885f3b2955bb9807a678c0d916fb46041c0"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_11264_v2_mlst_replicate_runtime_correlation",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_11264_v2_mlst_replicate_runtime_correlation-jr6mf8fe/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1373,
+          "sha256": "9b55eceda75042aba205175452eb2136bc98a744a3813280c6360c7c2a80c47f"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_11264_v2_mlst_replicate_runtime_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1494,
+          "sha256": "ba157bb536f8a5c99e42e7c1e1d184bd4c668a6e05ec0f9e4e5d46b45a51aeba"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_11264_v2_mlst_runtime_describe",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_11264_v2_mlst_runtime_describe-9g8kkw27/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1360,
+          "sha256": "291e988301982dd42beef1b3b5844ca9044f7f5ac1f255cd46e37509cbb63a46"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_11264_v2_mlst_runtime_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1459,
+          "sha256": "d39a923dec8446064debd98559fd41cc11ea3ca81101569e2be93452ab5a1c37"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18914_v2_growth_od_describe",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_18914_v2_growth_od_describe-pnj4fcg0/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1357,
+          "sha256": "4c04f177a72d2b8db0366f8c95aea70e25bf3fd0f4c50f3bd49d48cee6090bed"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_18914_v2_growth_od_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1461,
+          "sha256": "c62cda34bfab4e0c2af3a88fed3f5dee664b37a97e67e99ef2adcc7f41d0205a"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18914_v2_growth_time_od_correlation",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_18914_v2_growth_time_od_correlation-flyae4w_/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1365,
+          "sha256": "03baf62b33ff35514b68517858519056af13fe1f724d957fa179e5618adbfdd3"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_18914_v2_growth_time_od_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1490,
+          "sha256": "898cdedc04a7b15186174d4b08e962a1154825b779bedaef88405da5b4795ada"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18923_v2_colony_cfu_by_condition",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_18923_v2_colony_cfu_by_condition-n5tf9lt4/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "07a8c7581ec2671fa44c581fb4574d5ec2e1e281f21c912d0dd7c4cb11a6e959"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_18923_v2_colony_cfu_by_condition/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1478,
+          "sha256": "e247b8ff95f9f78c94d703c74966f64903b48a4d8b279ae3d393c04492dfd4ad"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18923_v2_colony_cfu_by_strain",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_18923_v2_colony_cfu_by_strain-x82h8x9m/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1361,
+          "sha256": "285f180c8262d40cebef0df624c12bd4e71d82fbed1ba1f636e2e32d6f5b99e8"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_18923_v2_colony_cfu_by_strain/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1475,
+          "sha256": "57b611de243a350b879bfe0167a358f13e353af13decb098051f2bdbec6b9c2b"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19661_v2_design_stability_describe",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_19661_v2_design_stability_describe-_lsuobv9/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1364,
+          "sha256": "e0f22ba93aaf109c1d7aedc9217e27bd932ea674083cd761edd81af7ff0025cb"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_19661_v2_design_stability_describe/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1476,
+          "sha256": "99e032b3bcf21fd7ebc00240d2830452fb2d473c436880c3c331daa3512ce716"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_19661_v2_total_vs_stability_correlation",
+      "batch": "batch-14",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-14/task_zenodo_19661_v2_total_vs_stability_correlation-a704jtfl/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1369,
+          "sha256": "b041bfc323dd5f9c44e190e899b045cb6b85aa9665e5f98fee908f3e07205eae"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch14/task_zenodo_19661_v2_total_vs_stability_correlation/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1482,
+          "sha256": "34212e50e6d3ab40902d2c855ef9f9b2e25461f7d922f7c911cbe60d3c34e2a2"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18913_rich_e674d77f030150d4",
+      "batch": "batch-15",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_batch-15/task_zenodo_18913_rich_e674d77f030150d4-prcf2_e6/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1359,
+          "sha256": "6ea15d8d12fc19590500df2bca94ff09d8935b539737ca0590c88e2e0528e744"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_batch15/task_zenodo_18913_rich_e674d77f030150d4/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1486,
+          "sha256": "851e1c4441e7bceca65a8c7c5a4ef70bfac751f4ab757709d4e4fc6a87c3438f"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_18879",
+      "batch": "pilot",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_pilot/task_zenodo_18879-7d20d6hb/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1337,
+          "sha256": "226d928065235daa2810c3e7085fce0ee0173284af2038480ceec0bd8a17d528"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_pilot/task_zenodo_18879/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1484,
+          "sha256": "0841b62a29d1fb0653abf67810c69912cf7aef67bbe69c4844e75b40060d6a47"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_4083",
+      "batch": "pilot",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_pilot/task_zenodo_4083-zqizrtza/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1336,
+          "sha256": "c04de19c7cbeba402a056f4efcb70b7d7aaeff2cce66abcd691c23bea0ede708"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_pilot/task_zenodo_4083/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1456,
+          "sha256": "86c516bd419fafaf9f805d3ea820c919f1245ba12aec0941a6a75e9ebbc740a0"
+        }
+      }
+    },
+    {
+      "task_id": "task_zenodo_74",
+      "batch": "pilot",
+      "receipts": {
+        "evaluator_controls": {
+          "path": "experiments/runs/evaluator_stageG_pilot/task_zenodo_74-f2ckzo5m/controls/evaluator-controls.json",
+          "status": "PRESENT",
+          "bytes": 1334,
+          "sha256": "de05bed2ac716011aef4a761aeb274d500139abcbf2e870dc31af5a08c1b7617"
+        },
+        "solver_state": {
+          "path": "experiments/runs/solver_stageH_pilot/task_zenodo_74/solver-state.json",
+          "status": "PRESENT",
+          "bytes": 1432,
+          "sha256": "8e129f2b0d6a02536473d43a7330369327d0a35b6db36b96cd0055180ebd8655"
+        }
+      }
+    }
+  ]
+}

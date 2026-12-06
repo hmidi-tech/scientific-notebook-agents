@@ -41,7 +41,9 @@ calls. The reproducer saves fresh receipts under `reports/local-runs/`.
 | `data/raw/` and `experiments/runs/` | Ignored curator inputs and private raw run artifacts |
 
 Read the [architecture](docs/ARCHITECTURE.md), [methodology](docs/METHODOLOGY.md),
-[status](docs/STATUS.md) and [contribution guide](CONTRIBUTING.md).
+[status](docs/STATUS.md) and [contribution guide](CONTRIBUTING.md). For the
+Zenodo scientific task factory and its D3-Gym open-model handoff, see the
+[Zenodo D3-Gym handoff](docs/ZENODO_D3GYM_HANDOFF.md).
 
 ## Results and limitations
 

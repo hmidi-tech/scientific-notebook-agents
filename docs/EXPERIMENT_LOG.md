@@ -677,3 +677,292 @@ Stage 4 (`Planner`, `Coder`) and the 12 isolated Docker evaluator controls
 remained `NOT_RUN` (`0` Docker start attempts), and temporary `auth.json` was
 cleaned up. `creation_01`, `creation_02`, Stage 1, and Stage 2 artifacts are
 preserved.
+
+## 2026-12-06 — Batch robustness fix and exhaustion audit of the no-inference supply
+
+Goal: maximize genuinely new, reference-validated scientific tasks from the
+156-source phase-2 state without new model inference, and remove the batch
+fragility that let one invalid proposal abort a whole reference run.
+
+Observed baseline (`zenodo_task_factory.py --state
+data/raw/zenodo-task-factory-phase2 status`): 157 sources (156 SOURCE_ACQUIRED,
+1 BLOCKED), 154 unique contents, 387 subtask signals, 25 REFERENCE_VALIDATED
+tasks, 11 BLOCKED tasks, 9 inference invocations. `reports/final-acceptance.json`
+reports 29 FINAL_ACCEPTED across 22 notebooks; regenerating Stage I
+(`zenodo_factory_final.py`) reproduced 29 unchanged.
+
+Unexploited-supply audit of the 7 REFERENCE_VALIDATED phase-2 tasks absent from
+the ledger, decided with no new inference:
+- `task_zenodo_18910_auto_9da5b32938` (pH describe): oracle identical to the
+  already-accepted `task_zenodo_18910_co2_ph` — DUPLICATE.
+- `task_zenodo_5859_model_03ce044468` (Resolution describe): values identical to
+  accepted `task_zenodo_5859_xray_resolution` (grouping vs select only) —
+  DUPLICATE. `task_zenodo_5859_model_667dcdb883` is count-only, a strict subset.
+- `task_zenodo_22606_model_{2e75a3ae19,d1d9c7c099,f961a2bbe3}` (Mass describe over
+  de Leva / Dempster-Winter body-segment-parameter tables): third-party published
+  reference data; same data-rights block already recorded for the three batch-06
+  BSP describes. RIGHTS_BLOCKED, not accepted.
+Result: 0 genuinely new accepted tasks recoverable from the existing
+reference-validated set. The 11 BLOCKED tasks are either correctly-rejected
+multi-column summary/describe (ambiguous single scalar over N columns) or genuine
+schema mismatches (`KeyError: 'Interaction'/'Method'`, `Fraction: 'HB'`, headerless
+`22624` matrix); recovering any would require inventing a schema or new inference,
+both disallowed.
+
+Offline template synthesis over the full state
+(`synthesize --rights production-rights.json`, no `--execute-models`) examined
+all 154 notebooks and produced 0 new proposals: the deterministic, no-inference
+supply is exhausted. 93 acquired notebooks carry >=1 scientific signal but have no
+recipe yet; converting them needs model synthesis (Swiss AI / Codex, operator's
+authenticated terminal) or manual reviewed recipes with per-source schema and
+data-rights review.
+
+Code change (the concrete deliverable): `process_batch` in
+`scripts/zenodo_task_factory.py` no longer raises on a duplicate task identity or
+a legacy-ID collision; each offending recipe is rejected individually as a
+`BLOCKED` record with a reason and the batch continues. New
+`recipes.supported_recipe(recipe)` pre-flight rejects structurally unsupported
+schemas (unknown template, wrong column arity, bad `summary` metric, missing
+inputs) before any dataset download or Docker reference execution. Two regression
+tests added (`test_supported_recipe_accepts_and_rejects_structural_shapes`,
+`test_process_batch_rejects_bad_recipes_per_item_without_aborting`). Suite: 411
+passed, 59 skipped; Ruff clean; preflight OK. The committed acceptance ledger was
+not modified (verified against a `/tmp` regeneration). No model provider was
+contacted; no gold/oracle exposed; no dataset published.
+
+## 2026-12-06 — Mass candidate discovery: 384 generated under generate-first paradigm
+
+Goal: generate 100–200 new scientific task candidates from the acquired
+notebooks, separating candidate discovery from final acceptance. New tooling,
+no factory rebuild: `scripts/zenodo_mass_discovery.py` (discovery + flagging)
+and `scripts/zenodo_mass_validate.py` (reconciliation against existing
+reference/evaluator/solver/ledger evidence). Both are offline — no network, no
+Docker, no model inference — so an interrupted run loses at most one candidate.
+
+Discovery inspected all 154 unique acquired notebooks and emitted one candidate
+per identifiable computation from the already-extracted AST subtask graph: **384
+candidates generated and saved** (candidate directory + instruction + JSON each
+in `experiments/runs/mass_production_01/`). Each carries full provenance
+(notebook id/sha, repo, commit, DOI, source cell indices, a real source
+excerpt), a scientific objective and task instruction authored from the detected
+operations and section headings, resolved input paths (pinned URLs + checksums
+where cached), an expected-output schema, an execution/verification plan, and
+coexisting status flags. Scientific diversity across 10 task types:
+figure_reproduction 217, descriptive_statistic 43, grouped_aggregation 34,
+regression 27, distribution_summary 22, data_transformation 21,
+numerical_integration 9, correlation 8, time_series_resampling 2,
+classification 1.
+
+Validation reconciled each candidate against real existing evidence (the
+phase-2 task states and `reports/final-acceptance.json`), inheriting a measured
+status only on a substantial (>=0.5) source-cell overlap. Statuses: GENERATED
+366, FINAL_ACCEPTED 14 (map onto accepted tasks; flagged POTENTIAL_DUPLICATE),
+REFERENCE_VALIDATED 3, INDEPENDENTLY_SOLVED 1. Flag counts: DATA_MISSING 369,
+UNSUPPORTED_COMPUTATION 252 (figures/transforms/model training outside the
+deterministic templates), LICENSE_PENDING_REVIEW 141, POTENTIAL_DUPLICATE ~54.
+
+Staged solver readiness (`ready-for-solver.json`): **ready_now 0** (the
+cached + rights-cleared data is saturated — every supported computation over
+on-disk data is already an accepted task), **after_data_acquisition 73**
+(supported computation with pinned inputs not yet downloaded; across 22
+notebooks, becomes reference-validatable after bounded data acquisition + schema
+synthesis), **needs_reviewed_program 239** (richer computations needing a
+reviewed reference program). Novel permissively-licensed notebooks leading the
+after-data tranche: 5861 (Apache-2.0, 13), 2826 (MIT, 6), 16217 (MIT, 6),
+6990 (MIT, 5), 21/5862/16042/19673 (3 each).
+
+The model-synthesis budget ledger already holds **9 reserved calls**; the exact
+bounded operator command (data acquire + Swiss AI/Codex synthesis +
+reference + evaluator + blinded solve, cumulative budgets) is recorded in
+`experiments/runs/mass_production_01/OPERATOR_COMMANDS.md`. No external inference
+was launched; the committed acceptance ledger stays at 29 FINAL_ACCEPTED. Three
+regression tests added. Suite: 415 passed, 59 skipped; Ruff clean.
+
+## 2026-12-06 — 14 new reference+evaluator-validated tasks from mass-production candidates
+
+Converting the 384 mass-discovery candidates into executable tasks. Real Docker
+execution, not an audit. New helper `scripts/zenodo_mass_acquire.py` (bounded
+pinned-input acquisition, per-file flag on failure). An isolated factory state
+under `experiments/runs/mass_production_01/factory_state/` kept this work out of
+the phase-2 state.
+
+Data availability: the priority-tranche remote pins largely 404 now (repos/
+commits no longer public at those SHAs; a known-good control URL still fetched,
+so the network is fine). The executable supply is therefore the already-cached,
+rights-cleared inputs from prior batches (70 input blobs; 26 mapped to task
+manifests across 12 notebooks). Every 404 is recorded as FETCH_FAILED per file.
+
+Over those cached inputs I authored and oracle-checked curator recipes
+(`CURATOR_REVIEWED`, build_recipes.py / build_recipes2.py), each reproducing a
+computation the source notebook actually performs: 15 recipes passed the
+independent rational oracle; 3 were rejected before execution (single-row group
+-> sample-std division by zero; unnamed-index CSV header), never forced. The 15
+ran through the existing `batch` Docker reference pipeline: **15 REFERENCE_
+VALIDATED** (two network-disabled runs each, identical output hashes, negative
+control rejected). Checked by oracle fingerprint against the 29 accepted: **14
+distinct, 1 true duplicate** (`task_zenodo_5861_distance_by_interaction`,
+excluded). Per instruction, no status was inherited from cell overlap; each
+task has its own reference evidence.
+
+The 14 distinct tasks were exported to
+`experiments/runs/mass_production_01/mass-batch/` and all **passed Stage G**
+(`zenodo_factory_evaluator.py`): a FACTORY_DETERMINISTIC evaluator each, 8/8
+controls in Docker. All 14 blinded solver workspaces were prepared
+(`zenodo_factory_solver.py`, no `--execute`) with **isolation verified** (no
+gold/oracle leak, no path escape) — 0 model calls.
+
+New tasks (notebook, template, domain):
+- 18910 corr OD600~pH; OD600 & pH describe by (strain, condition) — microbial physiology
+- 19519 aridity describe by state; corr tmax_jul~GDD; OLS tmax_jul~lat — agricultural climate
+- 4678 corr & OLS xvar~yvar — evolutionary genomics (PGLS inputs)
+- 5861 Ligand_X describe by Interaction; corr Ligand_X~Receptor_X — structural biology
+- 6277 corr & OLS temp~cnt; hum describe by season — urban mobility
+- 6270 corr sepal length~width — pattern recognition
+
+Results are scientifically sensible (OD600~pH r=-0.70; bonded Ligand_X~Receptor_X
+r=0.9995; temp~cnt r=0.63; iris sepal length~width r=-0.12). Stage H blinded
+solving needs authorized Codex quota; exact command and cumulative budget
+ceilings (synthesis ledger 9 reserved + 0 added this session; prior solver runs
+33 reserved; new run budget 14) are in the run's OPERATOR_COMMANDS.md.
+Committed acceptance ledger unchanged at 29. Suite 415 passed, 59 skipped; Ruff
+clean. No data published, no secrets, nothing fabricated.
+
+## 2026-12-06 — mass production campaign 05 (batch-12)
+
+Production over the 33-record campaign-05 provenance queue; CURATOR_REVIEWED
+recipes, 0 model-inference calls. Provenance reviewed per input from pinned
+repository licenses and data nature (RIGHTS_DECISIONS.md): authorized 4 inputs
+across 3 notebooks (fingeRNAt 5862 Apache-2.0, NTF2Analysis 19676 MIT,
+carboxecoli 18913 MIT — all author-generated computational/experimental output);
+held 3 notebooks as human-subject (23622, 8810, 16042); blocked third-party
+reference (8279, 3080, 17389, 7137) and unestablishable schema/format (18914,
+18923 xlsx, 11264, 19661, 22624, 8893, 8325).
+
+11 recipes authored and oracle-checked; 11 REFERENCE_VALIDATED (2 network-off
+Docker runs each, max abs error ~1e-16, SYNTHETIC negative control rejected);
+11 Stage G passed (FACTORY_DETERMINISTIC, 8/8 controls); 11 Stage H workspaces
+prepared with isolation verified, 0 model calls. Authoritative three-level dedup
+(zenodo_factory_final): 105 candidates, 102 unique, all 11 new tasks unique,
+32 distinct notebooks. Failures: 1 export-arity rejection (repaired to a
+single-column describe), 1 recipe-change guard (re-validated); 0 permanent.
+
+Tasks (notebook, computation, domain):
+- 5862 describe ligand RMSD / Tanimoto; corr RMSD~Tanimoto (r=-0.77); OLS
+  Tanimoto~RMSD (R²=0.59); corr cosine~Tversky (r=0.99); describe RNA RMSD;
+  corr DI~INF (r=-0.80) — structural bioinformatics (RNA-ligand docking)
+- 19676 describe design stability score (3729 designs) — de novo protein design
+- 18913 describe arg 13C fraction; corr arg~glu (r=0.48); glu 13C by bioreactor
+  condition (grouped) — microbial physiology (13C labeling)
+
+New FINAL_ACCEPTED this session: 0 (blinded Stage H intentionally not run in the
+curator session). Committed acceptance ledger restored and unchanged at 94
+candidates / 91 accepted; synthesis budget ledger unchanged at reserved=16.
+SwissAI operator handoff (OPERATOR_SWISSAI.sh, model
+SwissAI-Research/Qwen/Qwen3.8-27B, ≤24 reservations, solving disabled) validated
+offline with no provider call. Suite 427 passed, 59 skipped; Ruff clean. No data
+published, no secrets, nothing fabricated.
+
+## AUTO-GEN-001 — reusable automatic recipe generator (6 December)
+
+Implemented the missing automatic recipe generator
+(`scripts/zenodo_factory_generator.py`): the deterministic step between
+discovery and execution. It reads a cached phase-2 source, re-derives the static
+AST `automatic_proposals` (`zenodo_factory_analysis.proposal`: template, metric,
+group key and measured columns, all read from the notebook AST), binds each
+proposal to the authoritative reviewed data-rights record
+(`production-rights.json`, whose `asset` carries the pinned raw-GitHub URL,
+verified SHA-256, byte size, SPDX license, license URL and attribution), and
+assembles a complete, schema-valid factory recipe (deterministic id/slug/title/
+question/output, reviewed cells, notebook SHA-256, template parameters, a
+projection `mapping` from a clean canonical column name to the real header). It
+validates every recipe with the factory's own `supported_recipe` /
+`require_column_arity` guards before emitting, and emits a plain
+`recipes.json`-format list the existing `process_batch` consumes unchanged. No
+oracle, gold program, evaluator, deduplicator or solver was rebuilt.
+
+Anti-fabrication: a proposal whose input has no reviewed rights record is
+retained as a `FLAGGED_RIGHTS_PENDING`/`FLAGGED_DATA_NOT_CACHED` audit record,
+never a recipe and never dropped. Licenses are read from the reviewed ledger,
+never invented.
+
+Honest empirical finding on the real corpus
+(`python -m scripts.zenodo_factory_generator`): 216 notebooks inspected, **0
+bindable AST proposals**, 8 reviewed notebooks skipped. The conservative detector
+binds only unambiguous `df['col'].stat()` forms; the real notebooks compute via
+`np.loadtxt`/`np.mean`/chained `groupby`, whose measured column cannot be named
+without guessing (forbidden). This is exactly why every prior batch recipe was
+hand-authored.
+
+End-to-end demonstration (`scripts/zenodo_generator_demo.py`): over genuine,
+rights-cleared CC-BY-4.0 published data (`demotu/bmc` `3dPendulum.txt`, notebook
+22662, already acquired and reviewed; sha256 bd36a645…), a small
+`GENERATOR_DEMONSTRATION`-labelled driver notebook computes a column describe in
+the detector's supported form. The generator produced the recipe automatically
+(`gen_describe_m1_y_m_e6972df896`); the unchanged factory pipeline synthesized
+the gold program and independent rational oracle and executed it in the standard
+isolated Docker runner (`python@sha256:1aaa65…`, `--network=none`, `--read-only`,
+`--cap-drop=ALL`, 128m, 1 cpu). Result: **REFERENCE_VALIDATED** — two runs exit 0
+and byte-identical, 5/5 values matched the oracle (count/mean/sample-std/min/max
+of the real `m1_Y (m)` column), SYNTHETIC negative control rejected. Runtimes
+~1.1 s and ~0.9 s. The task is a labelled generator demonstration, not a
+FINAL_ACCEPTED scientific task; the run lives in the gitignored
+`experiments/runs/automatic_recipe_generation/`.
+
+Tests: `tests/test_zenodo_generator.py` (7 new) cover valid describe/summary
+generation, synthesize+oracle agreement, rights-missing flagging (no
+fabrication), reviewed-notebook skipping, slug dedup and the output-path guard.
+Full suite **452 passed, 59 skipped**; Ruff clean; preflight OK. No model
+inference, no new dependency, no network beyond the pinned input already cached.
+Committed acceptance ledger unchanged; model reservation ledger unchanged at 19.
+
+## CONSOLIDATION-001 — Zenodo contribution + D3-Gym handoff (6 December)
+
+Aggregated the full factory corpus (batches 07–15 added to the delivery) into
+the honest acceptance ledger and prepared the team handoff. The committed
+`reports/final-acceptance.json` regenerates byte-identically from package
+evidence via `scripts/zenodo_factory_final.py` (sha256
+893feb893e169a88972848619c30c84ff6473d8b9108d01054bfeee1cd170bb6), confirming it
+is genuine, not hand-edited.
+
+Baseline (verified): 120 candidates, 117 unique, 3 duplicates, 112
+FINAL_ACCEPTED across 36 distinct notebooks; 120 reference-validated; 120
+factory-deterministic evaluators (only task_zenodo_4083 also has an upstream
+D3-Gym model evaluator); 112 independently solved (unique); isolation verified
+for all; 5 evaluator-validated withheld; 3 duplicates excluded. Permission among
+accepted: 106 ELIGIBLE_PENDING_REVIEW, 6 PENDING_INSTITUTIONAL_PERMISSION (all
+model-synthesized). Across the full 120-ledger: 14 PENDING (6 accepted, 3
+duplicates, 5 withheld).
+
+Rich-plan hybrid pilot (batch-15): task_zenodo_18913_rich_e674d77f030150d4
+(notebook 18913, flamholz/carboxecoli MIT, doi:10.7554/eLife.59882). Swiss AI
+Qwen proposal → reference + Decimal oracle → pandas cross-check vs notebook
+equations → Docker reference → evaluator-validated → blinded Codex first-attempt
+solve, isolation verified. Human scientific review required: one of two plans
+rejected; the surviving plan used a corrected recipe carrying output_schema
+key=[sample_name], values=[mean_f12c_cyto]. One accepted scientific task, not
+unattended mass production; both reference attempts are not counted as separate
+tasks.
+
+Consolidation (no inference, no architecture change): zenodo_rich_plans.py
+archived as V1; zenodo_rich_plans_v2.py designated supported entry point and now
+auto-emits output_schema from the compiled plan (plan group → key, metric names
+→ values). 197 Ruff violations across the two rich-plan modules fixed: ruff
+format, a B023 loop-binding rewrite to a module-level operator comparator table,
+and a scoped per-file E501 exemption for the verbatim model prompt and
+gold-program/instruction template literals (part of the content-addressed cache
+key and emitted reference; must not be wrapped). SYSTEM-prompt and cache-key
+digests verified byte-identical before/after (v2 SYSTEM
+ec4649b41c20275e60b7f3e7be5c0a76a47e7359465d03d4cdf395d6e483daf1).
+
+New tooling: zenodo_accepted_inventory.py (112-task JSON + TSV),
+zenodo_runnable_queue.py (112/112 runnable from Git; 106 model-inference-cleared,
+6 permission-pending), zenodo_evidence_manifest.py (224 trusted receipts
+checksummed, 0 missing, 28 run roots, for restricted institutional transfer).
+Regression tests: test_zenodo_reviewed_program.py (reviewed_program preflight +
+output-schema), test_zenodo_accepted_inventory.py (inventory/queue invariants).
+
+No-inference D3-Gym smoke test: blinded solver prepare-only on the rich pilot →
+PREPARED, isolation_verified true, 0 attempts; exported agent workspace holds
+only task_instruction.txt and benchmark/datasets/ (no gold/oracle/reference).
+Handoff doc: docs/ZENODO_D3GYM_HANDOFF.md. Suite 462 passed, 59 skipped; Ruff
+clean; preflight OK. No model inference; model-reservation ledger unchanged.
