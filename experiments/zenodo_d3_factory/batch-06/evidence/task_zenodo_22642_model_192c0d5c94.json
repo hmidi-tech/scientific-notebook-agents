@@ -1,9 +1,9 @@
 {
-  "task_id": "task_zenodo_22604_model_53ec7a5710",
+  "task_id": "task_zenodo_22642_model_192c0d5c94",
   "stage": 2,
   "mode": "STANDALONE_REFERENCE",
   "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
-  "manifest_sha256": "27798e045a841003e95415708868a958660435b960be8a1171d206e2c7215f4e",
+  "manifest_sha256": "1a60679aaf9aaef47a3dddda8635fea909a672d4d1b7c0b22c83693131f461ee",
   "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
   "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
   "absolute_tolerance": 1e-12,
@@ -13,28 +13,28 @@
   "runs": [
     {
       "exit_code": 0,
-      "elapsed_seconds": 0.629565,
+      "elapsed_seconds": 0.654913,
       "python": "3.12.14",
-      "output_sha256": "18cc4828d5e4ab64c4134235cf121bef626d8182a085d67ed5a85c7766f48795",
-      "normalized_rows_sha256": "bd005ec7234b5d898616ce71076fd1642c0d511078282f86ded8a67f17572155",
+      "output_sha256": "3380f6090752c4113b5698b04cfcf1bf973cc2f74995fe81a3c7e225285820bf",
+      "normalized_rows_sha256": "46ca1a09c55b5d666c4d190f6aa3a8cfaeba12220def2ca505d7b719970704af",
       "check": {
         "passed": true,
         "rows": 1,
-        "compared_values": 5,
-        "max_absolute_error": 0
+        "compared_values": 1,
+        "max_absolute_error": 0.0
       }
     },
     {
       "exit_code": 0,
-      "elapsed_seconds": 0.545764,
+      "elapsed_seconds": 0.606009,
       "python": "3.12.14",
-      "output_sha256": "18cc4828d5e4ab64c4134235cf121bef626d8182a085d67ed5a85c7766f48795",
-      "normalized_rows_sha256": "bd005ec7234b5d898616ce71076fd1642c0d511078282f86ded8a67f17572155",
+      "output_sha256": "3380f6090752c4113b5698b04cfcf1bf973cc2f74995fe81a3c7e225285820bf",
+      "normalized_rows_sha256": "46ca1a09c55b5d666c4d190f6aa3a8cfaeba12220def2ca505d7b719970704af",
       "check": {
         "passed": true,
         "rows": 1,
-        "compared_values": 5,
-        "max_absolute_error": 0
+        "compared_values": 1,
+        "max_absolute_error": 0.0
       }
     }
   ],
@@ -54,7 +54,7 @@
     "--cpus=1",
     "--memory=128m",
     "--mount",
-    "type=bind,src=<run>/reference_input/task_zenodo_22604_model_53ec7a5710,dst=/task,readonly",
+    "type=bind,src=<run>/reference_input/task_zenodo_22642_model_192c0d5c94,dst=/task,readonly",
     "--tmpfs",
     "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
     "--workdir",
@@ -64,13 +64,13 @@
     "-I",
     "-c",
     "<CONTAINER_RUNNER>",
-    "model_53ec7a5710.json"
+    "model_192c0d5c94.json"
   ],
   "negative_control": {
     "evidence_type": "SYNTHETIC",
     "passed": false,
     "rows": 1,
-    "compared_values": 5,
-    "max_absolute_error": 0.010000000000005116
+    "compared_values": 1,
+    "max_absolute_error": 0.010000000000000009
   }
 }

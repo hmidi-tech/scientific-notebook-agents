@@ -381,8 +381,30 @@ def summarize(root):
         ),
         "task_states": dict(Counter(item["state"] for item in validation)),
         "conversion_attempts": sum(item.get("attempts", 0) for item in validation),
-        "inference_invocations": 0,
+        "inference_invocations": model_inference_invocations(root),
     }
+
+
+def model_inference_invocations(root):
+    """Count reserved live synthesis calls from the budget ledger.
+
+    The reservation ledger is the single source of truth for how many live
+    provider/CLI calls the factory made (one entry per reserved call). Reading
+    it keeps the summary honest instead of hardcoding zero when real inference
+    occurred; it returns 0 only when no ledger exists.
+    """
+    ledger = root / "model-synthesis-cache" / "model-budget.json"
+    if not ledger.exists():
+        return 0
+    try:
+        data = json.loads(ledger.read_text())
+    except (ValueError, OSError):
+        return 0
+    calls = data.get("calls")
+    if isinstance(calls, list):
+        return len(calls)
+    reserved = data.get("reserved")
+    return reserved if isinstance(reserved, int) else 0
 
 
 def select(queue, ids, limit, root, retry):
@@ -435,6 +457,69 @@ def recipe_key(value):
     return batch.sha(json.dumps(value, sort_keys=True, separators=(",", ":")).encode())
 
 
+# Output schemas whose measured statistics describe exactly one column. A
+# manifest with one of these schemas but more than one projected (non-group)
+# column is a stale describe/summary recipe from before the column-arity guard
+# (recipes.require_column_arity) existed, e.g. the invalidated two-column
+# task_zenodo_22604_model_53ec7a5710. Such manifests must never be exported.
+SINGLE_COLUMN_VALUE_SETS = (
+    {"count", "mean", "sample_std", "minimum", "maximum"},  # describe
+    {"mean"},
+    {"std"},
+    {"count"},
+    {"sum"},
+    {"min"},
+    {"max"},
+    {"median"},
+)
+
+
+def projected_value_columns(config):
+    """Measured (non-group) columns a manifest's projection actually consumes.
+
+    The export manifest does not store the raw recipe ``columns``/``template``,
+    but each input records a projection ``mapping``; the measured columns are
+    the mapped targets that are not part of the output-schema group key.
+    """
+    key_columns = set(config.get("output_schema", {}).get("key", []))
+    measured = set()
+    for item in config.get("source", {}).get("data", []):
+        mapping = (item.get("projection") or {}).get("mapping")
+        targets = set(mapping.values()) if mapping else set()
+        measured |= targets - key_columns
+    return measured
+
+
+def export_consistency(config):
+    """Re-validate a stored manifest against current recipe rules at export time.
+
+    Reference validation happened when the task was first prepared, possibly
+    under older rules. The export step is the last gate before a task leaves
+    for a delivery package, so it must re-check the invariants that acceptance
+    depends on rather than trusting a stale ``REFERENCE_VALIDATED`` flag:
+
+      * a describe/summary output schema must describe exactly one measured
+        column (closes the batch-05/22604 two-column describe ambiguity);
+      * the output schema must be present and nonempty.
+
+    Returns ``None`` when consistent, or a short reason string when the
+    manifest must be rejected. It never mutates anything.
+    """
+    schema = config.get("output_schema")
+    if not schema or not schema.get("values"):
+        return "manifest has no output schema"
+    values = set(schema["values"])
+    if any(values == allowed for allowed in SINGLE_COLUMN_VALUE_SETS):
+        measured = projected_value_columns(config)
+        if len(measured) > 1:
+            return (
+                "describe/summary schema over "
+                f"{len(measured)} projected columns {sorted(measured)}; "
+                "single-column arity rule rejects it"
+            )
+    return None
+
+
 def prepare_task(root, source, recipe, payload, *, cached_only=False, repaired_program=None):
     task_id = recipes.task_identity(recipe)
     raw = (root / "notebooks" / f"{source['sha256']}.ipynb").read_bytes()
@@ -483,6 +568,11 @@ def prepare_task(root, source, recipe, payload, *, cached_only=False, repaired_p
             "cells": recipe["cells"],
             "code_license": source["code_license"],
             "data": recipe["inputs"],
+            **{
+                field: source[field]
+                for field in ("repository_doi", "provenance_correction")
+                if source.get(field)
+            },
         },
         "atol": batch.ATOL,
         "rtol": batch.RTOL,
@@ -660,20 +750,37 @@ def propose_recipes(root, args):
     if getattr(args, "model_synthesis", False):
         cache_dir = root / "model-synthesis-cache"
         command = None
+        transport = None
+        provider = getattr(args, "backend_provider", "cli")
         if args.execute_models:
-            if not args.model_command or not 1 <= args.inference_budget <= 200:
-                raise ValueError(
-                    "Live model synthesis needs an authorized --model-command and a "
-                    "1–200 call budget"
+            if not 1 <= args.inference_budget <= 200:
+                raise ValueError("Live model synthesis needs a 1–200 call budget")
+            if provider == "swissai":
+                # HTTP transport to the Swiss AI research platform. The key is
+                # read from the environment inside the client at call time; it
+                # is never passed here, logged, or cached.
+                from scripts import zenodo_swissai_backend as swissai
+
+                config = swissai.SwissAIConfig(
+                    model=args.model or swissai.VERIFIED_MODEL,
+                    enable_thinking=args.swissai_thinking,
+                    max_tokens=args.model_max_tokens,
+                    timeout=args.model_timeout,
                 )
-            command = args.model_command
+                transport = swissai.make_transport(config)
+            else:
+                if not args.model_command:
+                    raise ValueError("Live CLI synthesis needs an authorized --model-command")
+                command = args.model_command
             budget_marker = cache_dir / "model-budget-ceiling"
             budget_marker.parent.mkdir(parents=True, exist_ok=True)
             budget_marker.write_text(str(args.inference_budget))
+        live = command or transport
         model_backend = synthesis.ModelBackend(
             cache_dir,
             command=command,
-            budget_dir=cache_dir if command else None,
+            transport=transport,
+            budget_dir=cache_dir if live else None,
             model=args.model,
             timeout=args.model_timeout,
             provenance="SYNTHETIC_BACKEND" if args.synthetic_backend else "UNATTENDED_MODEL",
@@ -732,12 +839,46 @@ def export(root, args):
     selection = []
     for state in sorted((root / "tasks").glob("*/state.json")):
         result = read(state)
-        if (
+        if not (
             result["state"] == "REFERENCE_VALIDATED"
             and (not args.id or result["notebook_id"] in args.id)
             and (not args.task or result["task_id"] == args.task)
         ):
-            selection.append((state.parent, result))
+            continue
+        task_dir = state.parent
+        # An operator-recorded invalidation sentinel overrides a stale
+        # REFERENCE_VALIDATED flag. The evidence stays on disk; it is never
+        # exported or reused as a receipt.
+        if (task_dir / "INVALIDATED.json").exists():
+            print(
+                json.dumps(
+                    {
+                        "task_id": result["task_id"],
+                        "export": "SKIPPED_INVALIDATED",
+                        "reason": read(task_dir / "INVALIDATED.json").get(
+                            "reason", "task marked invalidated"
+                        ),
+                    }
+                )
+            )
+            continue
+        # Re-validate the stored manifest against current recipe rules. A task
+        # validated under older rules (e.g. a two-column describe from before
+        # the arity guard) is refused here rather than silently re-exported.
+        manifest = read(task_dir / "manifest.json")
+        reason = export_consistency(manifest)
+        if reason is not None:
+            print(
+                json.dumps(
+                    {
+                        "task_id": result["task_id"],
+                        "export": "SKIPPED_INCONSISTENT",
+                        "reason": reason,
+                    }
+                )
+            )
+            continue
+        selection.append((task_dir, result))
     if not selection or (args.action == "creation-plan" and len(selection) != 1):
         raise ValueError("Select validated tasks for export, or one validated task for creation")
     incremental = args.incremental and args.action == "export"
@@ -965,6 +1106,24 @@ def cli():
         help="Label model proposals SYNTHETIC_BACKEND (stand-in CLI, not a real provider).",
     )
     parser.add_argument("--model-command", nargs="+")
+    parser.add_argument(
+        "--backend-provider",
+        choices=("cli", "swissai"),
+        default="cli",
+        help="Live synthesis transport: argument-list CLI (default) or Swiss AI HTTP.",
+    )
+    parser.add_argument(
+        "--swissai-thinking",
+        action="store_true",
+        help="Enable server-side thinking (default off; thinking returns null content).",
+    )
+    parser.add_argument(
+        "--model-max-tokens",
+        type=int,
+        default=2048,
+        choices=range(64, 8193),
+        metavar="64–8192",
+    )
     parser.add_argument("--reviewed-evaluators", type=Path)
     args = parser.parse_args()
     if (

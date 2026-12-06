@@ -40,8 +40,45 @@ def metric_names(spec):
     }[spec["template"]]
 
 
+# How many value columns each template actually consumes. ``describe`` and
+# ``summary`` reduce a single column to scalar moments; the paired templates
+# read exactly the first two columns (observed/predicted, x/y, label/pred).
+# Enforcing this closes the batch-05 ambiguity where a ``describe`` recipe
+# named two columns but the oracle silently summarized only the first.
+COLUMN_ARITY = {
+    "describe": 1,
+    "summary": 1,
+    "paired_error": 2,
+    "correlation": 2,
+    "regression": 2,
+    "binary_metrics": 2,
+    "integration": 2,
+}
+
+
+def require_column_arity(spec):
+    """Reject recipes whose column count does not match the template.
+
+    This guarantees the instruction text, the independent oracle and the
+    gold program all operate on exactly the columns a reader would expect:
+    one measured column for ``describe``/``summary``, an ordered pair for the
+    relational templates. Extra columns are never silently dropped.
+    """
+    template = spec["template"]
+    arity = COLUMN_ARITY.get(template)
+    if arity is None:
+        raise ValueError(f"Unknown template {template!r}")
+    columns = spec.get("columns") or []
+    if len(columns) != arity:
+        raise ValueError(
+            f"Template {template!r} summarizes exactly {arity} column(s); "
+            f"got {len(columns)}: {columns}"
+        )
+
+
 def deterministic_oracle(data, spec):
     """Compute via exact rational moments, independent of the float reference."""
+    require_column_arity(spec)
     groups = defaultdict(list)
     for row in csv.DictReader(io.StringIO(data.decode("utf-8"))):
         key = tuple(row[column] for column in spec["group"])
@@ -206,6 +243,13 @@ def deterministic_files(recipe, datasets):
             " Use the first column as observed and the second as predicted. Compute R² as 1 "
             "minus the error sum of squares divided by the observed total sum of squares "
             "around its mean."
+        )
+    elif template == "describe":
+        # The five statistics describe exactly one column; be explicit so a
+        # blinded solver cannot misread the output width or column intent.
+        caveat = (
+            f" These five statistics describe the single column {spec['columns'][0]}; "
+            "emit exactly five values per group row in the stated order."
         )
     metrics = METRICS[template]
     if template == "summary":

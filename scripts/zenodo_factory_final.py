@@ -188,6 +188,11 @@ def collect():
     for batch_name, package in PACKAGES.items():
         candidates = json.loads((package / "candidates.json").read_text())
         for task_id in sorted(candidates):
+            # Never count a task whose package carries an invalidation record.
+            # The evidence stays on disk as an audit trail; the task is excluded
+            # from every count and from the unique/accepted totals.
+            if (package / "evidence" / f"{task_id}.INVALIDATED.json").is_file():
+                continue
             config, oracle, source = load_candidate(package, task_id)
             instruction = (source / "task_instruction.txt").read_text(encoding="utf-8")
             src = config.get("source", {})

@@ -1,27 +1,26 @@
 {
   "summary": {
-    "candidates_total": 29,
-    "unique_after_dedup": 28,
+    "candidates_total": 30,
+    "unique_after_dedup": 29,
     "duplicates": 1,
     "distinct_notebooks_all": 22,
     "distinct_notebooks_unique": 22,
-    "reference_validated": 29,
-    "independently_solved_unique": 27,
-    "evaluator_validated": 29,
+    "reference_validated": 30,
+    "independently_solved_unique": 29,
+    "evaluator_validated": 30,
     "evaluator_kinds": {
-      "factory_deterministic": 29,
+      "factory_deterministic": 30,
       "upstream_d3gym": 1
     },
-    "final_accepted": 27,
+    "final_accepted": 29,
     "status_counts": {
-      "FINAL_ACCEPTED": 27,
-      "DEDUPLICATED_DUPLICATE": 1,
-      "EVALUATOR_VALIDATED": 1
+      "FINAL_ACCEPTED": 29,
+      "DEDUPLICATED_DUPLICATE": 1
     },
     "isolation_verified_all": true,
     "training_permission": {
       "ELIGIBLE_PENDING_REVIEW": 25,
-      "PENDING_INSTITUTIONAL_PERMISSION": 4
+      "PENDING_INSTITUTIONAL_PERMISSION": 5
     },
     "evaluator_note": "All FINAL_ACCEPTED tasks carry a FACTORY_DETERMINISTIC evaluator validated with 8 isolated controls. Only task_zenodo_4083 additionally has an upstream D3-Gym model-generated evaluator. Stage G via the pinned D3-Gym model workflow for the other tasks remains NOT_RUN (needs upstream clone + Codex quota)."
   },
@@ -2177,49 +2176,6 @@
       "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION"
     },
     {
-      "task_id": "task_zenodo_22604_model_53ec7a5710",
-      "batch": "batch-05",
-      "notebook_id": 22604,
-      "notebook_sha256": "93ffc77d8cfa2a29ff364d56b834ef096e93cf49c4cd2861ef02ec741d426ae6",
-      "domain": null,
-      "synthesis": "UNATTENDED_MODEL",
-      "dataset_hashes": [
-        "3b37d2ee6f45be4e23a4012d3741bf0de20591f0a4084bf7679c6c865dd89947"
-      ],
-      "oracle_fingerprint": "30700a3505bce44b97437f124c9c74791386ece39ad179b535ef37a4d1ce58f0",
-      "group_keys": [
-        []
-      ],
-      "value_width": 5,
-      "semantic_fingerprint": "49863d547ce9013c4865e8fd6b3ee40d8fa08c5b85ab50b6744a73fef888c5fb",
-      "gates": {
-        "provenance": "PASS",
-        "reference": "PASS",
-        "evaluator": {
-          "state": "PASS",
-          "kind": "FACTORY_DETERMINISTIC",
-          "controls": 8,
-          "receipt": "experiments/runs/evaluator_stageG_batch-05/task_zenodo_22604_model_53ec7a5710-236tz2k5/controls/evaluator-controls.json"
-        },
-        "solver": {
-          "state": "SOLVE_FAILED",
-          "attempts": 2,
-          "isolation_verified": true,
-          "tokens_used": 9808,
-          "solve_seconds": 25.163,
-          "solver_sha256": "66fca9ea2ebd362852bbb9654420813e9d26c2d2cfdf10a3d1d3c8fa2fa415a3",
-          "receipt": "experiments/runs/solver_stageH_batch05/task_zenodo_22604_model_53ec7a5710/solver-state.json"
-        }
-      },
-      "dedup": {
-        "unique": true,
-        "representative": "task_zenodo_22604_model_53ec7a5710"
-      },
-      "dedup_group": "a42ede04270dfbcc",
-      "status": "EVALUATOR_VALIDATED",
-      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION"
-    },
-    {
       "task_id": "task_zenodo_22604_model_e0e6ccf2d5",
       "batch": "batch-05",
       "notebook_id": 22604,
@@ -2242,15 +2198,15 @@
           "state": "PASS",
           "kind": "FACTORY_DETERMINISTIC",
           "controls": 8,
-          "receipt": "experiments/runs/evaluator_stageG_batch-05/task_zenodo_22604_model_e0e6ccf2d5-w0vp5vhb/controls/evaluator-controls.json"
+          "receipt": "experiments/runs/evaluator_stageG_batch-05/task_zenodo_22604_model_e0e6ccf2d5-smepvbsg/controls/evaluator-controls.json"
         },
         "solver": {
           "state": "SOLVED",
           "attempts": 1,
           "isolation_verified": true,
-          "tokens_used": 16163,
-          "solve_seconds": 29.611,
-          "solver_sha256": "c3c81436da46ea88821a2040fc581e83c5ab5f22680a0fe7b1169e21ba3b81b0",
+          "tokens_used": 13031,
+          "solve_seconds": 20.753,
+          "solver_sha256": "2ff2e94e8217c5a65f668ce1608a6f0d86dcd34fea9df768ac3e1726e1038d4b",
           "receipt": "experiments/runs/solver_stageH_batch05/task_zenodo_22604_model_e0e6ccf2d5/solver-state.json"
         }
       },
@@ -2259,6 +2215,92 @@
         "representative": "task_zenodo_22604_model_e0e6ccf2d5"
       },
       "dedup_group": "118c84135102c5ad",
+      "status": "FINAL_ACCEPTED",
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION"
+    },
+    {
+      "task_id": "task_zenodo_22642_model_192c0d5c94",
+      "batch": "batch-06",
+      "notebook_id": 22642,
+      "notebook_sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0",
+      "domain": null,
+      "synthesis": "UNATTENDED_MODEL",
+      "dataset_hashes": [
+        "309289411f795ecab9c51beae75886f37b0e6693ccbec4e8ef89999e656bc818"
+      ],
+      "oracle_fingerprint": "082d87999e3ccb60b4607603dcf11da6b9173523a0e151a12e745a2cdb1eb79b",
+      "group_keys": [
+        []
+      ],
+      "value_width": 1,
+      "semantic_fingerprint": "957deaa838eb15da5be48171592e64da5f209fe20ce445d26d1e34cc24f300ba",
+      "gates": {
+        "provenance": "PASS",
+        "reference": "PASS",
+        "evaluator": {
+          "state": "PASS",
+          "kind": "FACTORY_DETERMINISTIC",
+          "controls": 8,
+          "receipt": "experiments/runs/evaluator_stageG_batch-06/task_zenodo_22642_model_192c0d5c94-f7i19gn5/controls/evaluator-controls.json"
+        },
+        "solver": {
+          "state": "SOLVED",
+          "attempts": 1,
+          "isolation_verified": true,
+          "tokens_used": 12084,
+          "solve_seconds": 24.137,
+          "solver_sha256": "33b32262ce6276e78da0356eaaa16b5723e23bdb96b7f2349e3cbbee13b4cd3b",
+          "receipt": "experiments/runs/solver_stageH_batch06/task_zenodo_22642_model_192c0d5c94/solver-state.json"
+        }
+      },
+      "dedup": {
+        "unique": true,
+        "representative": "task_zenodo_22642_model_192c0d5c94"
+      },
+      "dedup_group": "c000e47246914c78",
+      "status": "FINAL_ACCEPTED",
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION"
+    },
+    {
+      "task_id": "task_zenodo_22642_model_af4ab3e6d9",
+      "batch": "batch-06",
+      "notebook_id": 22642,
+      "notebook_sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0",
+      "domain": null,
+      "synthesis": "UNATTENDED_MODEL",
+      "dataset_hashes": [
+        "b4f0c5a59dfb240b01e335ffd3861335c5e509e75bb6dd14a63fce07b7d8728e"
+      ],
+      "oracle_fingerprint": "52c78e6cd939fc4ebcd3e8488f0cde3e015b8d47c90c11f13e7c7a2f20d26ac4",
+      "group_keys": [
+        []
+      ],
+      "value_width": 1,
+      "semantic_fingerprint": "33bb4dc508b5c68661d187cdfbe960956c604c2bcc63b7e07e634daeaf40a81b",
+      "gates": {
+        "provenance": "PASS",
+        "reference": "PASS",
+        "evaluator": {
+          "state": "PASS",
+          "kind": "FACTORY_DETERMINISTIC",
+          "controls": 8,
+          "receipt": "experiments/runs/evaluator_stageG_batch-06/task_zenodo_22642_model_af4ab3e6d9-lz1603ju/controls/evaluator-controls.json"
+        },
+        "solver": {
+          "state": "SOLVED",
+          "attempts": 1,
+          "isolation_verified": true,
+          "tokens_used": 9932,
+          "solve_seconds": 25.283,
+          "solver_sha256": "09f32af8e02e14f0098eb196ee480d1b935d9d06f21e7904081b9ea63a004ff2",
+          "receipt": "experiments/runs/solver_stageH_batch06/task_zenodo_22642_model_af4ab3e6d9/solver-state.json"
+        }
+      },
+      "dedup": {
+        "unique": true,
+        "representative": "task_zenodo_22642_model_af4ab3e6d9"
+      },
+      "dedup_group": "f3105b4492dfdb2d",
       "status": "FINAL_ACCEPTED",
       "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION"
     }

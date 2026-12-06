@@ -28,6 +28,32 @@ def normalized_input(path, notebook):
     return value if not value.startswith(("../", "/")) else None
 
 
+def packaged_input(asset, group, columns):
+    """Return the reviewed input record with a delimiter projection when needed.
+
+    The reviewed asset may carry a non-comma ``delimiter`` (and optional
+    ``skip_rows``) that the downstream oracle and gold program do not read
+    directly: they consume comma-delimited data. When the asset is not plain
+    CSV, attach a deterministic projection onto exactly the group and value
+    columns the recipe uses, so ``deterministic_files`` rewrites the raw table
+    to the expected schema before the oracle runs. This is mechanical
+    plumbing (the declared delimiter plus the recipe's own column choice); it
+    never alters which columns are summarized or any numeric value.
+    """
+    record = dict(asset)
+    delimiter = record.pop("delimiter", ",")
+    skip_rows = record.pop("skip_rows", 0)
+    needed = list(dict.fromkeys([*group, *columns]))
+    if delimiter != "," or skip_rows:
+        record["projection"] = {
+            "delimiter": delimiter,
+            "mapping": {name: name for name in needed},
+        }
+        if skip_rows:
+            record["projection"]["skip_rows"] = skip_rows
+    return record
+
+
 class TemplateBackend:
     """Use semantic column metadata only after matching actual source data lineage."""
 
@@ -94,7 +120,7 @@ class TemplateBackend:
                 "output": f"{slug}.json",
                 "question": f"Summarize {measure}{unit} for {subject}.",
                 "title": f"{spec['metric'].replace('_', ' ').capitalize()} of {measure}",
-                "inputs": [asset["asset"]],
+                "inputs": [packaged_input(asset["asset"], spec["group"], spec["columns"])],
                 "domain": asset["domain"],
                 "synthesis": "AUTOMATIC_TEMPLATE",
                 "scientific_relation": "DERIVED_SUBTASK"
@@ -256,6 +282,47 @@ def root_budget(root):
     return int(marker.read_text()) if marker.exists() else 0
 
 
+# Field-name synonyms a synthesis model may emit for the recipe schema. The
+# model chooses the science (template, columns, grouping, source cells); it
+# should not be rejected for naming a field ``dataset`` instead of
+# ``filename`` or ``group_by`` instead of ``group``. Normalizing here keeps
+# the model's scientific choices intact while _finalize validates them, and
+# every downstream gate (valid_input, the independent oracle, the Docker
+# reference replay) still applies unchanged.
+_RECIPE_FIELD_ALIASES = {
+    "dataset": "filename",
+    "file": "filename",
+    "source_cells": "cells",
+    "cell_indices": "cells",
+    "group_by": "group",
+    "groupby": "group",
+    "column": "columns",
+}
+
+
+def _normalize_model_record(record):
+    """Return a copy of one model recipe with canonical field names.
+
+    Only renames keys the model commonly varies and coerces a scalar group
+    key into a single-element list. It never invents a template, column,
+    dataset or cell the model did not provide, so it cannot fabricate science.
+    """
+    if not isinstance(record, dict):
+        return record
+    normalized = {}
+    for key, value in record.items():
+        canonical = _RECIPE_FIELD_ALIASES.get(key, key)
+        # Keep an explicit canonical field if the model also sent the alias.
+        normalized.setdefault(canonical, value)
+    group = normalized.get("group")
+    if isinstance(group, str):
+        normalized["group"] = [group] if group else []
+    columns = normalized.get("columns")
+    if isinstance(columns, str):
+        normalized["columns"] = [columns]
+    return normalized
+
+
 class ModelBackend:
     """Unattended recipe synthesis through an authorized CLI/model backend.
 
@@ -268,6 +335,12 @@ class ModelBackend:
         Optional argument-list template (no shell) for the authorized CLI.
         ``{prompt_file}`` is substituted with a path to the context JSON.
         When ``None`` the backend is cache-only and makes no process calls.
+    transport:
+        Optional callable ``payload -> parsed_dict | None`` for a non-CLI
+        provider (e.g. the Swiss AI HTTP adapter). Exactly one of ``command``
+        or ``transport`` may be live at a time. Both route through the same
+        cache, budget ledger and validation, and both require a budget
+        directory so no live call escapes the single-call reservation.
     budget_dir:
         Directory for the shared single-call reservation ledger. Required
         for any live call; a positive ceiling must be written by the caller.
@@ -278,6 +351,7 @@ class ModelBackend:
         cache_dir,
         *,
         command=None,
+        transport=None,
         budget_dir=None,
         model=None,
         timeout=120,
@@ -287,12 +361,15 @@ class ModelBackend:
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
         self.command = list(command) if command else None
+        self.transport = transport
+        if self.command and self.transport:
+            raise ValueError("Use either a CLI command or an HTTP transport, not both")
         self.budget_dir = Path(budget_dir) if budget_dir else None
         self.model = model
         self.timeout = timeout
         self.inputs_dir = Path(inputs_dir) if inputs_dir else None
-        if self.command and not self.budget_dir:
-            raise ValueError("A live synthesis command requires a budget directory")
+        if (self.command or self.transport) and not self.budget_dir:
+            raise ValueError("A live synthesis backend requires a budget directory")
         if model and not MODEL_SELECTOR.fullmatch(model):
             raise ValueError("Invalid synthesis model selector")
         if provenance not in ("UNATTENDED_MODEL", "SYNTHETIC_BACKEND"):
@@ -301,7 +378,13 @@ class ModelBackend:
         # or test CLI must be declared SYNTHETIC_BACKEND so its proposals can
         # never be counted as real unattended model results.
         self.provenance = provenance
-        self.stats = {"cache_hits": 0, "model_calls": 0, "cache_misses": 0, "rejected": 0}
+        self.stats = {
+            "cache_hits": 0,
+            "model_calls": 0,
+            "cache_misses": 0,
+            "rejected": 0,
+            "last_outcome": None,
+        }
 
     def _cached(self, digest):
         path = self.cache / f"{digest}.json"
@@ -316,13 +399,41 @@ class ModelBackend:
         os.replace(tmp, path)
 
     def _invoke(self, payload, digest):
-        """Run the authorized CLI once, under budget and a bounded timeout."""
-        if not self.command:
+        """Run the authorized backend once, under budget and bounded time.
+
+        Routes either to the HTTP transport or the argument-list CLI. Both
+        reserve exactly one budgeted call before contacting a provider and
+        store a successful parsed response in the content-addressed cache.
+        """
+        if not self.command and not self.transport:
             self.stats["cache_misses"] += 1
             return None
         if not _reserve_inference(self.budget_dir, payload["notebook_id"], self.model or "cli"):
             self.stats["cache_misses"] += 1
             return None
+        if self.transport:
+            return self._invoke_transport(payload, digest)
+        return self._invoke_cli(payload, digest)
+
+    def _invoke_transport(self, payload, digest):
+        """One HTTP (or other callable) provider call via the transport."""
+        try:
+            response = self.transport(payload)
+        except Exception:  # noqa: BLE001 - a transport bug must not fake science
+            return None
+        self.stats["model_calls"] += 1
+        if not response:
+            # Record the transport's typed reason when it exposes one, so an
+            # infrastructure failure is never silently an empty proposal.
+            outcome = getattr(self.transport, "last_outcome", None)
+            if outcome is not None:
+                self.stats["last_outcome"] = getattr(outcome, "kind", str(outcome))
+            return None
+        self._store(digest, response)
+        return response
+
+    def _invoke_cli(self, payload, digest):
+        """Run the authorized CLI once, under a bounded timeout."""
         prompt_file = self.cache / f"{digest}.prompt.json"
         prompt_file.write_text(json.dumps(payload, indent=2, sort_keys=True))
         command = [arg.replace("{prompt_file}", str(prompt_file)) for arg in self.command]
@@ -360,6 +471,7 @@ class ModelBackend:
         checksum-pinned dataset and oracle metadata ourselves so the model
         cannot introduce an unlicensed input or alter a numerical result.
         """
+        record = _normalize_model_record(record)
         template = record.get("template")
         filename = record.get("filename")
         if template not in recipes.METRICS:
@@ -392,22 +504,11 @@ class ModelBackend:
         spec = {"template": template, "group": group, "columns": columns}
         if template == "summary":
             spec["metric"] = record.get("metric", "mean")
-        # Build the input record from the reviewed asset. When the asset is not
-        # comma-delimited, attach a deterministic projection onto the exact
-        # columns the model named, using the asset's declared delimiter. This
-        # is mechanical plumbing (delimiter + the model's own column choice),
-        # not a hand-authored recipe.
-        source_input = dict(asset["asset"])
-        delimiter = source_input.pop("delimiter", ",")
-        skip_rows = source_input.pop("skip_rows", 0)
-        needed = list(dict.fromkeys([*group, *columns]))
-        if delimiter != "," or skip_rows:
-            source_input["projection"] = {
-                "delimiter": delimiter,
-                "mapping": {name: name for name in needed},
-            }
-            if skip_rows:
-                source_input["projection"]["skip_rows"] = skip_rows
+        # Build the input record from the reviewed asset, attaching a
+        # delimiter projection onto the model's own columns when the asset is
+        # not plain CSV. This is mechanical plumbing, not a hand-authored
+        # recipe, and it never changes which columns are summarized.
+        source_input = packaged_input(asset["asset"], group, columns)
         return {
             "id": source["id"],
             "notebook_sha256": source["sha256"],

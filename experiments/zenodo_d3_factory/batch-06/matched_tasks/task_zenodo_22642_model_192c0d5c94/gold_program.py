@@ -105,10 +105,10 @@ def run(spec):
 
 if __name__ == "__main__":
     run(
-        {'template': 'describe',
+        {'template': 'correlation',
          'group': [],
-         'columns': ['knee_angle_r', 'vas_int_r'],
-         'output': 'model_53ec7a5710.json',
-         'metric': 'describe',
-         'filename': 'vas_int_r.mot'}
+         'columns': ['r_elbow_flex', 'BIClong'],
+         'output': 'model_192c0d5c94.json',
+         'metric': 'correlation',
+         'filename': 'f_elbowflexors.mot'}
     )

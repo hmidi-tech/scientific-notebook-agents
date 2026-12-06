@@ -222,3 +222,80 @@ def test_context_payload_excludes_gold_and_names_datasets(tmp_path):
     assert payload["authorized_datasets"][0]["filename"] == "observations.csv"
     assert "oracle" not in json.dumps(payload).lower()
     assert payload["provenance"]["commit"] == "b" * 40
+
+
+# A real Swiss AI run emitted recipes with synonym field names
+# (dataset/source_cells/group_by) rather than the canonical filename/cells/
+# group. The model's science is identical; only the field names differ, and
+# the backend must accept it instead of rejecting all proposals.
+SYNONYM = {
+    "recipes": [
+        {
+            "template": "describe",
+            "dataset": "observations.csv",
+            "columns": ["temperature"],
+            "group_by": "station",
+            "source_cells": [2, 4],
+            "scientific_relation": "DERIVED_SUBTASK",
+        }
+    ]
+}
+
+
+def test_model_record_synonyms_are_accepted(tmp_path):
+    command = _echo_command(tmp_path, SYNONYM)
+    cache = tmp_path / "cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    (cache / "model-budget-ceiling").write_text("4")
+    backend = synthesis.ModelBackend(
+        cache, command=command, budget_dir=cache, model="demo-model"
+    )
+    produced = list(backend.proposals(_notebook_source(), _analysis(), _assets()))
+    assert backend.stats["rejected"] == 0
+    assert len(produced) == 1
+    recipe = produced[0]
+    assert recipe["template"] == "describe"
+    assert recipe["columns"] == ["temperature"]
+    assert recipe["group"] == ["station"]
+    assert recipe["cells"] == [2, 4]
+    assert recipe["inputs"][0]["filename"] == "observations.csv"
+
+
+def test_normalize_model_record_coerces_scalar_group():
+    record = synthesis._normalize_model_record(
+        {"dataset": "d.csv", "group_by": "Method", "source_cells": [1], "column": "Resolution"}
+    )
+    assert record["filename"] == "d.csv"
+    assert record["group"] == ["Method"]
+    assert record["cells"] == [1]
+    assert record["columns"] == ["Resolution"]
+
+
+def test_normalize_model_record_prefers_canonical_over_alias():
+    record = synthesis._normalize_model_record(
+        {"filename": "canon.csv", "dataset": "alias.csv"}
+    )
+    assert record["filename"] == "canon.csv"
+
+
+def test_packaged_input_projects_tab_delimited_asset():
+    asset = {
+        "url": "https://raw.githubusercontent.com/o/r/" + "c" * 40 + "/d.tsv",
+        "bytes": 10,
+        "sha256": "d" * 64,
+        "filename": "d.csv",
+        "license": "MIT",
+        "license_url": "https://example.org/LICENSE",
+        "attribution": "x",
+        "delimiter": "\t",
+    }
+    record = synthesis.packaged_input(asset, ["Method"], ["Resolution"])
+    assert "delimiter" not in record
+    assert record["projection"]["delimiter"] == "\t"
+    assert set(record["projection"]["mapping"]) == {"Method", "Resolution"}
+
+
+def test_packaged_input_leaves_plain_csv_unprojected():
+    asset = {"filename": "d.csv"}
+    record = synthesis.packaged_input(asset, [], ["x"])
+    assert "projection" not in record

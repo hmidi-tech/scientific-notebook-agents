@@ -1,0 +1,148 @@
+{
+  "task_zenodo_22642_model_192c0d5c94": {
+    "task_id": "task_zenodo_22642_model_192c0d5c94",
+    "notebook_id": 22642,
+    "title": "Correlation of r_elbow_flex, BIClong",
+    "output": "model_192c0d5c94.json",
+    "recipe_sha256": "58a7a491efb2f3540f9571db03b07b76cbc8b912f5fa6c3ad3198fac285b7d1a",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/Optimization.ipynb",
+      "notebook_sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": null,
+      "cells": [
+        22
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/f_elbowflexors.mot",
+          "bytes": 8708,
+          "sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a",
+          "filename": "f_elbowflexors.mot",
+          "license": "CC-BY-4.0",
+          "license_url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE",
+          "attribution": "demotu/bmc repository at dfe65e265287, CC-BY-4.0.",
+          "source_path": "data/f_elbowflexors.mot",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "r_elbow_flex": "r_elbow_flex",
+              "BIClong": "BIClong"
+            },
+            "skip_rows": 6
+          }
+        }
+      ],
+      "repository_doi": "10.5281/zenodo.4599319",
+      "provenance_correction": "2026-12-06: catalog article_doi 10.1038/s41586-019-1563-y was wrong for the demotu/BMC biomechanics teaching repository (no companion research article). Verified against the repository README at commit dfe65e2652874c735cd917144cfb3f20f1bdb70a. Repository citation DOI 10.5281/zenodo.4599319 (Duarte & Watanabe). Content CC BY 4.0; code MIT."
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 478,
+        "sha256": "4b83a7f92c505981a4057662528e2f86b7d671bbd76af29d03fafb9964ba9f64"
+      },
+      "gold_program.py": {
+        "bytes": 3415,
+        "sha256": "a311d1d23d84cf1fbd8e3f8ae338bd021276a0b2c06423b06b59aaf1c47d75c3"
+      },
+      "benchmark/datasets/f_elbowflexors.mot": {
+        "bytes": 2536,
+        "sha256": "309289411f795ecab9c51beae75886f37b0e6693ccbec4e8ef89999e656bc818"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_22642_model_af4ab3e6d9": {
+    "task_id": "task_zenodo_22642_model_af4ab3e6d9",
+    "notebook_id": 22642,
+    "title": "Correlation of r_elbow_flex, BIClong",
+    "output": "model_af4ab3e6d9.json",
+    "recipe_sha256": "26eef07e70f00d7b26f384a2f4b07cb70a4f1f862e430fd1499b66197de304dc",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/Optimization.ipynb",
+      "notebook_sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": null,
+      "cells": [
+        22
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/r_elbowflexors.mot",
+          "bytes": 8708,
+          "sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c",
+          "filename": "r_elbowflexors.mot",
+          "license": "CC-BY-4.0",
+          "license_url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE",
+          "attribution": "demotu/bmc repository at dfe65e265287, CC-BY-4.0.",
+          "source_path": "data/r_elbowflexors.mot",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "r_elbow_flex": "r_elbow_flex",
+              "BIClong": "BIClong"
+            },
+            "skip_rows": 6
+          }
+        }
+      ],
+      "repository_doi": "10.5281/zenodo.4599319",
+      "provenance_correction": "2026-12-06: catalog article_doi 10.1038/s41586-019-1563-y was wrong for the demotu/BMC biomechanics teaching repository (no companion research article). Verified against the repository README at commit dfe65e2652874c735cd917144cfb3f20f1bdb70a. Repository citation DOI 10.5281/zenodo.4599319 (Duarte & Watanabe). Content CC BY 4.0; code MIT."
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 478,
+        "sha256": "afbb8346a98c0986a19c3d20d638f2a9c359c05d0cefc930745818f66a1aeece"
+      },
+      "gold_program.py": {
+        "bytes": 3415,
+        "sha256": "f943b85cbd93ac849e1e782e4d38d788e03e2834664baca1cd6cb73a69007746"
+      },
+      "benchmark/datasets/r_elbowflexors.mot": {
+        "bytes": 2336,
+        "sha256": "b4f0c5a59dfb240b01e335ffd3861335c5e509e75bb6dd14a63fce07b7d8728e"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  }
+}

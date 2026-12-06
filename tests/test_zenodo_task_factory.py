@@ -96,3 +96,78 @@ def test_one_row_export_supplies_a_key_negative_control():
     cases = {name: expected for name, _, expected in controls(manifest, oracle, oracle)}
     assert len(cases) == 8
     assert cases["SYNTHETIC_wrong_key"] is False
+
+
+def test_model_inference_invocations_reads_ledger(tmp_path):
+    assert factory.model_inference_invocations(tmp_path) == 0
+    cache = tmp_path / "model-synthesis-cache"
+    cache.mkdir()
+    (cache / "model-budget.json").write_text(
+        json.dumps(
+            {
+                "reserved": 2,
+                "calls": [
+                    {"notebook": 5859, "model": "m"},
+                    {"notebook": 1, "model": "m"},
+                ],
+            }
+        )
+    )
+    assert factory.model_inference_invocations(tmp_path) == 2
+    # Falls back to the reserved count when no explicit call list is present.
+    (cache / "model-budget.json").write_text(json.dumps({"reserved": 3}))
+    assert factory.model_inference_invocations(tmp_path) == 3
+
+
+def _manifest(output_values, mappings, key=None):
+    return {
+        "output_schema": {"key": key or [], "values": output_values},
+        "source": {
+            "data": [{"projection": {"mapping": mapping}} for mapping in mappings]
+        },
+    }
+
+
+def test_export_consistency_rejects_two_column_describe():
+    # The stale task_zenodo_22604_model_53ec7a5710 shape: a describe schema whose
+    # projection maps two measured columns. The export gate must refuse it.
+    manifest = _manifest(
+        ["count", "mean", "sample_std", "minimum", "maximum"],
+        [{"knee_angle_r": "knee_angle_r", "vas_int_r": "vas_int_r"}],
+    )
+    reason = factory.export_consistency(manifest)
+    assert reason is not None
+    assert "single-column arity" in reason
+
+
+def test_export_consistency_accepts_one_column_describe():
+    manifest = _manifest(
+        ["count", "mean", "sample_std", "minimum", "maximum"],
+        [{"Mass": "Mass"}],
+    )
+    assert factory.export_consistency(manifest) is None
+
+
+def test_export_consistency_accepts_grouped_single_column_mean():
+    # A grouped summary (key=Segment) over one measured column stays valid: the
+    # group label is not a measured column.
+    manifest = _manifest(
+        ["mean"],
+        [{"Segment": "Segment", "Mass": "Mass"}],
+        key=["Segment"],
+    )
+    assert factory.export_consistency(manifest) is None
+
+
+def test_export_consistency_ignores_relational_schemas():
+    # A correlation schema (pearson_r) legitimately consumes two columns.
+    manifest = _manifest(
+        ["pearson_r"],
+        [{"r_elbow_flex": "r_elbow_flex", "BIClong": "BIClong"}],
+    )
+    assert factory.export_consistency(manifest) is None
+
+
+def test_export_consistency_requires_a_schema():
+    assert factory.export_consistency({"output_schema": {"key": [], "values": []}}) is not None
+    assert factory.export_consistency({}) is not None

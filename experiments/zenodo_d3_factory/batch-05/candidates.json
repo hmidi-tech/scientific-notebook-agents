@@ -1,93 +1,16 @@
 {
-  "task_zenodo_22604_model_53ec7a5710": {
-    "task_id": "task_zenodo_22604_model_53ec7a5710",
-    "notebook_id": 22604,
-    "title": "Describe of knee_angle_r, vas_int_r",
-    "output": "model_53ec7a5710.json",
-    "recipe_sha256": "050e5f7481f9673364844ef2ff2b0740fdfbaa8aa38db8c002210d23e2f060fd",
-    "source": {
-      "origin": "CATALOG",
-      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/MusculoskeletaModelingSimulation.ipynb",
-      "notebook_sha256": "93ffc77d8cfa2a29ff364d56b834ef096e93cf49c4cd2861ef02ec741d426ae6",
-      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
-      "article_doi": "10.1038/s41586-019-1563-y",
-      "cells": [
-        21,
-        23,
-        24
-      ],
-      "code_license": {
-        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
-        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
-        "archived_spdx": "cc-by-4.0",
-        "status": "NOTICE_ACQUIRED"
-      },
-      "data": [
-        {
-          "url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/vas_int_r.mot",
-          "bytes": 5190,
-          "sha256": "16b54b3495b175d2e7723f81f4663f7aa9b2377b374bf7220156f4c77c79ebe0",
-          "filename": "vas_int_r.mot",
-          "license": "CC-BY-4.0",
-          "license_url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE",
-          "attribution": "demotu/bmc repository at dfe65e265287, CC-BY-4.0.",
-          "source_path": "data/vas_int_r.mot",
-          "projection": {
-            "delimiter": "\t",
-            "mapping": {
-              "knee_angle_r": "knee_angle_r",
-              "vas_int_r": "vas_int_r"
-            },
-            "skip_rows": 6
-          }
-        }
-      ]
-    },
-    "atol": 1e-12,
-    "rtol": 1e-10,
-    "expected_rows": 1,
-    "expected_values": 5,
-    "files": {
-      "task_instruction.txt": {
-        "bytes": 504,
-        "sha256": "11495248c7093aeeb4d142ba265efa7b76618ea4547c232d141b65fdf529d5e6"
-      },
-      "gold_program.py": {
-        "bytes": 3406,
-        "sha256": "cb2a3b44373c03f5f6dd3c9430f5b6d137654889c6f35b791ebd6bca1641ced4"
-      },
-      "benchmark/datasets/vas_int_r.mot": {
-        "bytes": 2416,
-        "sha256": "3b37d2ee6f45be4e23a4012d3741bf0de20591f0a4084bf7679c6c865dd89947"
-      }
-    },
-    "synthesis": "UNATTENDED_MODEL",
-    "scientific_relation": "DERIVED_SUBTASK",
-    "domain": null,
-    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
-    "output_schema": {
-      "key": [],
-      "values": [
-        "count",
-        "mean",
-        "sample_std",
-        "minimum",
-        "maximum"
-      ]
-    }
-  },
   "task_zenodo_22604_model_e0e6ccf2d5": {
     "task_id": "task_zenodo_22604_model_e0e6ccf2d5",
     "notebook_id": 22604,
     "title": "Correlation of knee_angle_r, vas_int_r",
     "output": "model_e0e6ccf2d5.json",
-    "recipe_sha256": "c9200f50fb47eed96a8a1a960ec64f7323202dee433d5aa756a462c5a1f5310c",
+    "recipe_sha256": "a7b1c69381bd770f11fc42d66c0bc2bca32b5990cc3bb762810704b33c352975",
     "source": {
       "origin": "CATALOG",
       "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/MusculoskeletaModelingSimulation.ipynb",
       "notebook_sha256": "93ffc77d8cfa2a29ff364d56b834ef096e93cf49c4cd2861ef02ec741d426ae6",
       "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
-      "article_doi": "10.1038/s41586-019-1563-y",
+      "article_doi": null,
       "cells": [
         21,
         23,
@@ -118,7 +41,9 @@
             "skip_rows": 6
           }
         }
-      ]
+      ],
+      "repository_doi": "10.5281/zenodo.4599319",
+      "provenance_correction": "2026-12-06: catalog article_doi 10.1038/s41586-019-1563-y was wrong for the demotu/BMC biomechanics teaching repository (no companion research article). Verified against the repository README at commit dfe65e2652874c735cd917144cfb3f20f1bdb70a. Repository citation DOI 10.5281/zenodo.4599319 (Duarte & Watanabe). Content CC BY 4.0; code MIT."
     },
     "atol": 1e-12,
     "rtol": 1e-10,

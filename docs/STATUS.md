@@ -196,3 +196,101 @@ corpus, with real evidence and no weakened criterion.
 - **Unified entry point**: `scripts/scientific_task_pipeline.py`
   (`status` / `evaluate` / `solve`) chains these stages resumably. The full
   test suite stays green (366 passed, 59 skipped).
+
+## Swiss AI experimental backend + batch-05 describe repair (6 December 2026)
+
+Continuation from checkpoint `a1e5a10`. No existing component was rebuilt.
+
+- **Swiss AI inference backend** (`scripts/zenodo_swissai_backend.py`): a
+  minimal OpenAI-compatible adapter for the EPFL/CSCS Swiss AI Research
+  Platform, plugged into the existing `ModelBackend` as a pluggable HTTP
+  *transport* (the CLI path is unchanged; the two are mutually exclusive).
+  Configurable model/base-URL, environment-only auth
+  (`SWISSAI_RESEARCH_API_KEY`), thinking on/off via
+  `chat_template_kwargs`, configurable token budget and timeout, structured
+  JSON validation, request/token accounting, content-addressed cache,
+  bounded single-call budget ledger, resume. Every attempt resolves to one
+  typed outcome (OK / MISSING_CREDENTIALS / MISSING_ARGUMENT /
+  TRANSPORT_FAILURE / HTTP_ERROR / INVALID_JSON / EMPTY_COMPLETION /
+  TOKEN_BUDGET_EXHAUSTED / DEPENDENCY_MISSING); an infrastructure failure is
+  never converted into an empty scientific proposal. Implemented and tested
+  **offline** with a mocked `requests.post` (16 new tests); the key is
+  intentionally unavailable in this session and is never printed, cached,
+  logged, or committed. Verified model `SwissAI-Research/Qwen/Qwen3.8-27B`;
+  five other listed models are selectable via `--model`. Wired into the
+  orchestrator as `synthesize --backend-provider swissai`. Treated as an
+  **experimental backend**; Codex stays the official solver until Antonio
+  approves otherwise. No real provider was contacted here. [Backend
+  doc](SWISSAI_BACKEND.md)
+- **batch-05 describe ambiguity repaired**:
+  `recipes.require_column_arity` now rejects a `describe`/`summary` recipe
+  with other than one column (and the relational templates with other than
+  two), and the `describe` instruction states the single measured column and
+  the exact five-value output width. The ambiguous
+  `task_zenodo_22604_model_53ec7a5710` evidence is invalidated
+  (`.INVALIDATED.json`); it was `EVALUATOR_VALIDATED`, never accepted. A fresh
+  independent candidate `task_zenodo_22604_knee_angle_describe` (one column,
+  explicit structure) is REFERENCE_VALIDATED by two network-disabled Docker
+  runs against the independent exact-rational oracle (10 values checked,
+  byte-identical reruns, rejected SYNTHETIC negative control). Its blinded
+  re-solve (Stage H) and evaluator (Stage G) are NOT_RUN.
+  [Batch-05 repair](../experiments/zenodo_d3_factory/batch-05/README.md)
+- **Counts (unchanged acceptance)**: FINAL_ACCEPTED stays **27 unique** tasks
+  across 22 notebooks; the describe repair does not change the accepted count
+  (the ambiguous task was never accepted; the corrected candidate is
+  reference-only). 29 reference-validated candidates + 1 new corrected
+  reference-validated describe. Test suite: **387 passed, 59 skipped**; Ruff
+  clean.
+- **Remaining blockers**: real Swiss AI inference and the bounded production
+  tranche need the operator's authenticated terminal (exact commands recorded
+  in `SWISSAI_BACKEND.md`); the corrected describe candidate's Stage G/H and a
+  broad new synthesis tranche need rights-eligible sources in the phase-2
+  state (most fresh catalog sources are code-licensed only, review-required).
+
+## Swiss AI tranche acceptance + stale-export repair (6 December 2026)
+
+Converted the genuinely new candidates from
+`experiments/runs/swissai_20261206T001256Z/` (Swiss AI
+`SwissAI-Research/Qwen/Qwen3.8-27B`, `UNATTENDED_MODEL`) into accepted tasks.
+No new Swiss AI inference was run; only the recorded proposals were reviewed.
+[Batch-06 handoff](../experiments/zenodo_d3_factory/batch-06/README.md)
+
+- **Two newly accepted tasks** (`batch-06`): `task_zenodo_22642_model_192c0d5c94`
+  and `task_zenodo_22642_model_af4ab3e6d9` — Pearson correlation of
+  `r_elbow_flex` vs `BIClong` on `f_elbowflexors.mot` and `r_elbowflexors.mot`.
+  Data rights: author-exported OpenSim arm26 model tables in the CC BY 4.0 BMC
+  repository (Duarte & Watanabe, doi:10.5281/zenodo.4599319; arm26 CC BY 3.0),
+  verified against the notebook source (cells 21–26) — published model
+  parameters, not third-party experimental data. Each passed two network-off
+  Docker reference runs, Stage G `FACTORY_DETERMINISTIC` evaluator 8/8 controls
+  (`experiments/runs/evaluator_stageG_batch-06`), and Stage H fresh blinded
+  Codex solve with verified isolation and SOLVED Docker verification
+  (`experiments/runs/solver_stageH_batch06`; account-default model, medium
+  reasoning; ~15.0k and ~17.2k tokens). Distinct from each other and from the
+  pre-existing `task_zenodo_22642_elbow_forces`.
+- **Three blocked on data rights** (`22606` describe of `Mass` over
+  `BSP_DempsterWinter.txt`, `BSPfemale_ZdeLeva.txt`, `BSPmale_ZdeLeva.txt`):
+  canonical published body-segment-parameter tables (Dempster/Winter; de Leva
+  1996 from Zatsiorsky–Seluyanov). Reference-valid but third-party; the CC-BY-4.0
+  repo cannot relicense them. Same precedent as `22606_bsp_mass_fractions`.
+- **Seven rejected proposals**: six multi-column `summary`/`describe` recipes
+  (ambiguous single-metric over 4–10 columns; rejected by the column-arity rule
+  at preparation, NOT mechanically split to inflate counts) and one headerless
+  matrix (`22624`, `all.frc` has no header; schema not establishable from
+  source, left BLOCKED).
+- **Stale-export bug fixed**: the invalidated two-column describe
+  `task_zenodo_22604_model_53ec7a5710` had been exported into the committed
+  `batch-05` despite its recipe conflict (its blinded re-solve actually failed
+  WRONG_ANSWER). It is now invalidated in factory state, removed from the
+  `batch-05` package (its reusable receipt deleted, the `.INVALIDATED.json`
+  audit record preserved), and blocked by two new guards:
+  `zenodo_task_factory.export_consistency` re-validates column arity at export
+  time and skips any `INVALIDATED.json`-marked task; `zenodo_factory_final`
+  skips any package task carrying an `.INVALIDATED.json` evidence record. The
+  valid correlation `task_zenodo_22604_model_e0e6ccf2d5` stays accepted.
+- **Counts**: `reports/final-acceptance.json` now reports **29 FINAL_ACCEPTED**
+  across 22 notebooks (30 candidates, 1 duplicate), up from 27 — a net of
+  **+2 newly accepted tasks**. Removing the invalidated 22604 describe did not
+  lower the accepted count (it was evaluator-validated only, never accepted).
+  Isolation verified for all solved tasks. Test suite: **398 passed, 59
+  skipped**; Ruff clean.
