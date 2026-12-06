@@ -112,7 +112,67 @@ within the 8 MB/file budget); it contacts no model and spends no Codex quota.
 Afterwards the inventory (phase 0) reports the updated eligible-source set; run
 the offline rehearsal below to print it.
 
-## Exact operator command (authenticated terminal)
+## Integration fix — gate rights now reach synthesis (checkpoint 5080ed5 regression)
+
+`production_pilot_01` failed silently: the gate selected three VERIFIED
+notebooks (4253, 4256, 5859) but synthesis examined them and produced
+`proposals: 0, model_calls: 0`, yet the run reported `COMPLETE`. Root cause:
+the orchestrator passed the stale `production-rights.json` (which held only six
+`CONTENT_LICENSE_PENDING_FETCH` BSP/pendulum records for 22606/22662) to the
+synthesis `--rights` argument, so `approved_assets` returned `[]` for every
+selected notebook and every backend yielded nothing. Gate and synthesis used
+two different rights sources of truth.
+
+Fix (orchestrator only, no stage rewrite):
+
+- The gate now serializes the exact verified file-level rights records it
+  validated for the selected sources into `<run>/synthesis-rights.json`
+  (identical asset bytes, sha256 checksums, filenames, notebook-relative
+  source paths and projection schemas), and phase 2 consumes that file. Gate
+  and synthesis share one source of truth.
+- Rights-blocked files are explicitly excluded: only `VERIFIED`
+  committed/delivered records with cached bytes and freshly
+  `CONTENT_LICENSE_COVERS_DATA` cached assets are selected;
+  `CONTENT_LICENSE_PENDING_FETCH` (the BSP tables also mis-listed in
+  `acquire_only_01/inventory.json`) can never reach synthesis.
+- A selected source that yields zero proposals is reported as `NO_PROPOSALS`
+  (not `COMPLETE`) with an explicit per-source `rejection_reasons` map read
+  from the factory's `synthesis-decisions.json`.
+- Regression coverage: `tests/test_zenodo_production.py` adds two mocked-provider
+  integration tests — one proving an eligible verified source triggers synthesis
+  and progresses through reference validation and export, the other proving a
+  zero-proposal run returns `NO_PROPOSALS` with the recorded reason.
+
+## Exact fresh-pilot command, 3 synthesis calls and 3 independent solves
+
+Run from the authenticated operator terminal (`ml26` active, Docker running,
+Codex logged in, `SWISSAI_RESEARCH_API_KEY` exported). This writes a NEW run
+directory and a NEW batch, so it preserves `production_pilot_01`, the existing
+receipts, budgets and all 29 accepted tasks:
+
+```bash
+SWISSAI_RESEARCH_API_KEY=…  python scripts/scientific_task_pipeline.py produce \
+  --state data/raw/zenodo-task-factory \
+  --output experiments/runs/production_pilot_02 \
+  --batch batch-07 \
+  --target 3 \
+  --execute \
+  --provider swissai \
+  --synthesis-budget 3 \
+  --solve-budget 3 \
+  --attempts 2 --max-attempts 1 \
+  --workers 2 --execution-seconds 40 \
+  --reasoning medium
+```
+
+`--synthesis-budget 3` caps synthesis at 3 provider calls and `--solve-budget 3`
+caps blinded solving at 3 independent solves; both are hard ceilings enforced by
+the file-locked reservation ledgers. Eligible sources require their asset bytes
+to be cached; prepend `--acquire N` only to fetch fresh CC-licensed sources
+first (a bounded network step), which is a new acquisition and is out of scope
+for a pure re-run.
+
+
 
 Prerequisites: `ml26` active, Docker running, Codex logged in (`codex login
 status`), and for Swiss AI synthesis `SWISSAI_RESEARCH_API_KEY` exported (read

@@ -104,6 +104,25 @@ VERIFIED_RIGHTS_FILES = (
     "experiments/zenodo_d3_factory/production-five-rights.json",
 )
 
+# Third-party published body-segment-parameter tables (Dempster/Winter; de Leva
+# 1996 from Zatsiorsky-Seluyanov) distributed in the CC-BY-4.0 demotu/BMC repo.
+# The repository cannot relicense them, so they are permanently rights-blocked
+# (see docs/STATUS.md). Some were mis-listed as eligible in a stale
+# acquire_only_01/inventory.json. Exclude them by filename so they can never be
+# recognized as verified-eligible or reach synthesis, even if a future record
+# or batch candidate mistakenly references them. The author-derived
+# dempster.tsv / female.tsv / male.tsv tables are NOT on this list and stay
+# eligible on their own verified records.
+RIGHTS_BLOCKED_FILENAMES = frozenset(
+    {
+        "BSP_DempsterWinter.txt",
+        "BSPfemale_ZdeLeva.txt",
+        "BSPmale_ZdeLeva.txt",
+        "BSPlandmarks_Dempster.txt",
+        "BSPlandmarks_ZdeLeva.txt",
+    }
+)
+
 
 def verified_rights_index(state_root):
     """(notebook_id, filename) -> verified rights record, from committed sources.
@@ -119,29 +138,54 @@ def verified_rights_index(state_root):
 
     index = {}
 
-    def consider(nid, asset, scope=None):
+    def consider(nid, asset, record):
         if not isinstance(asset, dict):
             return
         sha = asset.get("sha256")
         filename = asset.get("filename")
         if not sha or not filename:
             return
+        if filename in RIGHTS_BLOCKED_FILENAMES:
+            return  # third-party published table; never eligible
         if not (state_root / "inputs" / sha).exists():
             return
         try:
             recipes.valid_input(asset)
         except (ValueError, KeyError, TypeError):
             return
-        index[(nid, filename)] = {"asset": asset, "rights_scope": scope, "verified": True}
+        # Keep the full original record (top-level measure/unit/group/path and
+        # the reviewed asset) so the gate can hand synthesis the SAME verified
+        # record it validated here: identical asset bytes, checksum, filename
+        # and notebook-relative source path, with its scientific schema intact.
+        synthesis_record = {
+            key: value for key, value in record.items() if key not in {"asset", "notebook_id"}
+        }
+        synthesis_record["notebook_id"] = nid
+        synthesis_record["asset"] = asset
+        # ``approved_assets`` keys on the top-level ``path``; synthesis matches
+        # it against the notebook-relative data paths found in the notebook, so
+        # use the reviewed source path, falling back to the filename.
+        synthesis_record.setdefault("path", asset.get("source_path") or filename)
+        synthesis_record["verified"] = True
+        index[(nid, filename)] = {
+            "asset": asset,
+            "rights_scope": record.get("rights_scope"),
+            "verified": True,
+            "synthesis_record": synthesis_record,
+        }
 
     for rel in VERIFIED_RIGHTS_FILES:
         for rec in _load(ROOT / rel) or []:
-            consider(rec.get("notebook_id"), rec.get("asset"), rec.get("rights_scope"))
+            consider(rec.get("notebook_id"), rec.get("asset"), rec)
     for cj in glob.glob(str(ROOT / "experiments/zenodo_d3_factory/batch-*/candidates.json")):
         for cfg in (_load(cj) or {}).values():
             nid = cfg.get("notebook_id")
             for data in cfg.get("source", {}).get("data", []):
-                consider(nid, data, data.get("rights_scope"))
+                consider(
+                    nid,
+                    data,
+                    {"notebook_id": nid, "asset": data, "rights_scope": data.get("rights_scope")},
+                )
     return index
 
 
@@ -210,7 +254,7 @@ def inventory(state_root, run_dir):
     verified = verified_rights_index(state_root)
     eligible_files = {}  # notebook_id -> set(filename)
     verified_eligible = set()
-    for (nid, filename) in verified:
+    for nid, filename in verified:
         eligible_files.setdefault(nid, set()).add(filename)
         verified_eligible.add(nid)
 
@@ -221,6 +265,8 @@ def inventory(state_root, run_dir):
         status = rec.get("data_rights")
         asset = rec.get("asset") or {}
         if status == "CONTENT_LICENSE_COVERS_DATA" and asset.get("sha256"):
+            if asset.get("filename") in RIGHTS_BLOCKED_FILENAMES:
+                continue  # third-party published table; never eligible
             if (state_root / "inputs" / asset["sha256"]).exists():
                 eligible_files.setdefault(nid, set()).add(asset.get("filename"))
                 fresh_eligible.add(nid)
@@ -247,8 +293,7 @@ def inventory(state_root, run_dir):
             nid = row.get("notebook_id")
             accepted_count[nid] = accepted_count.get(nid, 0) + 1
     candidate_pool = sorted(
-        n for n in promising
-        if n not in accepted or signals(n) > accepted_count.get(n, 0)
+        n for n in promising if n not in accepted or signals(n) > accepted_count.get(n, 0)
     )
     exploited_fully = sorted(
         n for n in eligible if n in accepted and signals(n) <= accepted_count.get(n, 0)
@@ -305,15 +350,33 @@ def gate(state_root, inventory_report, target, run_dir):
         verified_by_nb.setdefault(nid, []).append(rec)
     fresh_by_nb = {}
     for rec in _load(state_root / "production-rights.json") or []:
-        if rec.get("data_rights") == "CONTENT_LICENSE_COVERS_DATA" and rec.get("asset"):
-            fresh_by_nb.setdefault(rec["notebook_id"], []).append(rec)
+        # Only an actually cached content-license grant is a usable rights
+        # record here. CONTENT_LICENSE_PENDING_FETCH (e.g. the third-party BSP
+        # tables in 22606/22662) and any other status are explicitly excluded,
+        # so a rights-blocked file can never reach synthesis.
+        if rec.get("data_rights") != "CONTENT_LICENSE_COVERS_DATA":
+            continue
+        asset = rec.get("asset") or {}
+        sha = asset.get("sha256")
+        if not sha or not (state_root / "inputs" / sha).exists():
+            continue
+        if asset.get("filename") in RIGHTS_BLOCKED_FILENAMES:
+            continue  # third-party published table; never eligible
+        fresh_by_nb.setdefault(rec["notebook_id"], []).append(rec)
 
     candidates = inventory_report["pilot_pool"]["candidate_pool_for_new_work"]
     decisions, selected = [], []
+    # The exact rights records the selected sources will be synthesized from.
+    # Writing them here, from the records this gate validated, guarantees gate
+    # and synthesis share one source of truth: same asset bytes, checksums,
+    # filenames, notebook-relative paths and scientific schema.
+    selected_rights = []
     for nid in candidates:
         decision = {"notebook_id": nid}
         try:
-            records = verified_by_nb.get(nid, []) + fresh_by_nb.get(nid, [])
+            verified_records = [rec["synthesis_record"] for rec in verified_by_nb.get(nid, [])]
+            fresh_records = fresh_by_nb.get(nid, [])
+            records = verified_records + fresh_records
             if not records:
                 raise ValueError("no verified or cached content-licensed asset")
             for rec in records:
@@ -323,6 +386,7 @@ def gate(state_root, inventory_report, target, run_dir):
                 "VERIFIED" if nid in verified_by_nb else "FRESH_CONTENT_LICENSE"
             )
             selected.append(nid)
+            selected_rights.extend(records)
         except (ValueError, KeyError, TypeError) as exc:
             decision["state"] = "REJECTED_PREINFERENCE"
             decision["reason"] = f"{type(exc).__name__}: {exc}"
@@ -330,10 +394,16 @@ def gate(state_root, inventory_report, target, run_dir):
         if len(selected) >= target:
             break
 
+    # Persist the selected rights records so phase 2 consumes exactly these.
+    rights_out = run_dir / "synthesis-rights.json"
+    rights_out.write_text(json.dumps(selected_rights, indent=2) + "\n")
+
     report = {
         "target": target,
         "selected_count": len(selected),
         "selected_notebooks": selected,
+        "synthesis_rights_path": str(rights_out),
+        "synthesis_rights_records": len(selected_rights),
         "decisions": decisions,
         "shortage": max(0, target - len(selected)),
     }
@@ -342,6 +412,27 @@ def gate(state_root, inventory_report, target, run_dir):
 
 
 # --- orchestration ----------------------------------------------------------
+
+
+def _synthesis_rejection_reasons(state_root, selected_ids):
+    """Explicit per-source reason why synthesis produced no proposal.
+
+    Reads the factory's synthesis-decisions.json (written by ``synthesize``),
+    so an empty synthesis reports the real cause per selected notebook (e.g.
+    "No supported computation with approved data provenance", a cache miss
+    without authorization, or a notebook cache-hash mismatch) instead of a
+    silent zero.
+    """
+    decisions = _load(state_root / "synthesis-decisions.json") or []
+    by_id = {d.get("id"): d for d in decisions if isinstance(d, dict)}
+    reasons = {}
+    for nid in selected_ids:
+        d = by_id.get(nid)
+        if d is None:
+            reasons[str(nid)] = "source not examined by synthesis"
+        else:
+            reasons[str(nid)] = d.get("reason") or f"state={d.get('state')}"
+    return reasons
 
 
 def _counts_from_ledger(ledger):
@@ -395,16 +486,32 @@ def produce(args):
     # operator opts into; it performs no inference.
     if args.acquire:
         acode, aout, aerr = _python(
-            "zenodo_task_factory.py", "acquire",
-            "--state", state_root, "--limit", args.acquire,
-            "--download-workers", args.workers,
+            "zenodo_task_factory.py",
+            "acquire",
+            "--state",
+            state_root,
+            "--limit",
+            args.acquire,
+            "--download-workers",
+            args.workers,
         )
         rcode, rout, rerr = _python(
-            "zenodo_factory_rights.py", "--state", state_root,
-            "--output", state_root / "production-rights.json", "--fetch-data",
+            "zenodo_factory_rights.py",
+            "--state",
+            state_root,
+            "--output",
+            state_root / "production-rights.json",
+            "--fetch-data",
         )
-        checkpoint("-1_acquire", {"acquire": aout.strip(), "rights_fetch": rout.strip(),
-                                  "acquire_exit": acode, "rights_exit": rcode})
+        checkpoint(
+            "-1_acquire",
+            {
+                "acquire": aout.strip(),
+                "rights_fetch": rout.strip(),
+                "acquire_exit": acode,
+                "rights_exit": rcode,
+            },
+        )
 
     # Phase 0 — inventory (always).
     inv = inventory(state_root, run_dir)
@@ -435,34 +542,72 @@ def produce(args):
     if args.execute and selected_ids:
         if not 1 <= args.synthesis_budget <= 200:
             raise ValueError("Synthesis needs a 1..200 call budget under --execute")
-        rights_path = state_root / "production-rights.json"
+        # Use the SAME verified rights records the gate selected and persisted,
+        # not the raw production-rights.json. This is the integration contract:
+        # synthesis sees exactly the assets (paths, checksums, schema) that
+        # inventory/gate recognized as verified file-level eligible. Using the
+        # stale production-rights.json here made approved_assets empty for every
+        # selected source, so synthesis produced 0 proposals with 0 model calls.
+        rights_path = Path(gated["synthesis_rights_path"])
         code, out, err = _python(
             "zenodo_task_factory.py",
             "synthesize",
-            "--state", state_root,
-            "--rights", rights_path,
-            "--model-synthesis", "--execute-models",
-            "--inference-budget", args.synthesis_budget,
-            "--backend-provider", args.provider,
+            "--state",
+            state_root,
+            "--rights",
+            rights_path,
+            "--model-synthesis",
+            "--execute-models",
+            "--inference-budget",
+            args.synthesis_budget,
+            "--backend-provider",
+            args.provider,
             *(["--model", args.model] if args.model else []),
-            "--id", *selected_ids,
-            "--output", proposals,
+            "--id",
+            *selected_ids,
+            "--output",
+            proposals,
         )
         checkpoint("2_synthesize", {"exit": code, "summary": out.strip(), "stderr": err[-400:]})
         if code != 0:
             return _finish(run_dir, pstate, started, "SYNTHESIS_FAILED")
+        # Distinguish a genuinely productive synthesis from an empty one. When
+        # selected, rights-cleared sources yield zero proposals, surface the
+        # explicit per-source rejection reasons instead of silently finishing
+        # COMPLETE with nothing produced.
+        produced = _load(proposals) or []
+        if not produced:
+            reasons = _synthesis_rejection_reasons(state_root, selected_ids)
+            checkpoint(
+                "2_synthesize_empty",
+                {
+                    "selected_notebooks": selected_ids,
+                    "proposals": 0,
+                    "rejection_reasons": reasons,
+                },
+            )
+            return _finish(run_dir, pstate, started, "NO_PROPOSALS")
     elif proposals.exists():
         checkpoint("2_synthesize", {"reused_cached_proposals": True})
 
     # Phase 3 — reference validation (Docker; free). Failures recorded, skipped.
     if proposals.exists() and selected_ids:
         code, out, err = _python(
-            "zenodo_task_factory.py", "batch",
-            "--state", state_root, "--recipes", proposals,
-            "--id", *selected_ids, "--cached-only",
-            "--attempts", args.attempts,
-            "--execution-seconds", args.execution_seconds,
-            "--execution-workers", args.workers,
+            "zenodo_task_factory.py",
+            "batch",
+            "--state",
+            state_root,
+            "--recipes",
+            proposals,
+            "--id",
+            *selected_ids,
+            "--cached-only",
+            "--attempts",
+            args.attempts,
+            "--execution-seconds",
+            args.execution_seconds,
+            "--execution-workers",
+            args.workers,
         )
         per_task = []
         for line in out.splitlines():
@@ -477,21 +622,33 @@ def produce(args):
 
         # Phase 4 — export every REFERENCE_VALIDATED candidate (guards apply).
         exported, skipped = [], []
-        for recipe in (_load(proposals) or []):
+        for recipe in _load(proposals) or []:
             task_id = recipes.task_identity(recipe)
             st = _load(state_root / "tasks" / task_id / "state.json")
             if not st or st.get("state") != "REFERENCE_VALIDATED":
                 skipped.append((task_id, st.get("state") if st else "NO_STATE"))
                 continue
             ecode, eo, ee = _python(
-                "zenodo_task_factory.py", "export",
-                "--state", state_root, "--output", package,
-                "--task", task_id, "--incremental",
+                "zenodo_task_factory.py",
+                "export",
+                "--state",
+                state_root,
+                "--output",
+                package,
+                "--task",
+                task_id,
+                "--incremental",
             )
             target_list = exported if ecode == 0 else skipped
             target_list.append((task_id, "EXPORTED" if ecode == 0 else ee[-200:]))
-        checkpoint("4_export", {"exported": len(exported), "skipped": len(skipped),
-                                "detail": {"exported": exported, "skipped": skipped}})
+        checkpoint(
+            "4_export",
+            {
+                "exported": len(exported),
+                "skipped": len(skipped),
+                "detail": {"exported": exported, "skipped": skipped},
+            },
+        )
 
     # Phase 5 — Stage G evaluator (Docker; free) if the package exists.
     if package.exists() and (package / "candidates.json").exists():
@@ -507,9 +664,18 @@ def produce(args):
         if not 1 <= args.solve_budget <= 500:
             raise ValueError("Solving needs a 1..500 call budget under --execute")
         code, out, err = _python(
-            "zenodo_factory_solver.py", "--package", package, "--output", solver_dir,
-            "--execute", "--budget", args.solve_budget,
-            "--max-attempts", args.max_attempts, "--reasoning", args.reasoning,
+            "zenodo_factory_solver.py",
+            "--package",
+            package,
+            "--output",
+            solver_dir,
+            "--execute",
+            "--budget",
+            args.solve_budget,
+            "--max-attempts",
+            args.max_attempts,
+            "--reasoning",
+            args.reasoning,
         )
         checkpoint("6_solve", {"exit": code, "summary": out.strip().splitlines()[-8:]})
 
@@ -518,6 +684,13 @@ def produce(args):
     ledger = _load(ROOT / "reports/final-acceptance.json") or {}
     checkpoint("7_ledger", _counts_from_ledger(ledger))
 
+    # Distinguish a run that actually produced/validated new candidates from one
+    # that selected sources but produced nothing new. A COMPLETE with zero
+    # cached proposals this run is reported as NO_PROPOSALS so the pilot is never
+    # read as productive when it produced nothing.
+    this_run_proposals = _load(proposals) or [] if proposals.exists() else []
+    if selected_ids and not this_run_proposals:
+        return _finish(run_dir, pstate, started, "NO_PROPOSALS", solver_dir, ledger)
     return _finish(run_dir, pstate, started, "COMPLETE", solver_dir, ledger)
 
 
