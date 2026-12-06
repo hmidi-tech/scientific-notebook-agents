@@ -95,6 +95,37 @@ def supported_recipe(recipe):
     still verified downstream against the real projected table.
     """
     template = recipe.get("template")
+
+    if template == "reviewed_program":
+        root = Path(__file__).resolve().parent.parent
+
+        task_identity(recipe)
+
+        inputs = recipe.get("inputs", [])
+        if not 1 <= len(inputs) <= 4:
+            raise ValueError("Expected one to four reviewed inputs")
+
+        for item in inputs:
+            valid_input(item)
+
+        if len({item["filename"] for item in inputs}) != len(inputs):
+            raise ValueError("Duplicate input filenames")
+
+        output = recipe.get("output", "")
+        if not BASENAME.fullmatch(output) or not output.endswith(".json"):
+            raise ValueError("Invalid reviewed program output")
+
+        if not recipe.get("oracle_method"):
+            raise ValueError("Missing independent oracle method")
+
+        for key in ("instruction", "reference", "oracle"):
+            read_reviewed_artifact(root, recipe[key])
+
+        if recipe.get("function") and not LABEL.fullmatch(recipe["function"]):
+            raise ValueError("Invalid reviewed function")
+
+        return
+
     if template not in COLUMN_ARITY:
         raise ValueError(f"Unsupported template {template!r}")
     require_column_arity(recipe)
@@ -185,6 +216,24 @@ def deterministic_oracle(data, spec):
     return results
 
 
+def apply_projection(data, projection):
+    """Produce canonical projected CSV bytes for any supported source format.
+
+    The CSV path (no ``format`` or ``format == "csv"``) stays byte-identical to
+    :func:`project_csv`, so every committed recipe and batch is unchanged. Any
+    other format is routed to the generalized adapter layer
+    (:mod:`scripts.zenodo_factory_adapters`), imported lazily to avoid a circular
+    import (adapters depends on ``project_csv``). The adapters emit the same
+    canonical CSV the oracle and gold program already consume, so the rest of
+    the factory is reused unchanged (mission P2).
+    """
+    if not projection or projection.get("format", "csv") == "csv":
+        return project_csv(data, projection)
+    from scripts.zenodo_factory_adapters import adapt_to_csv
+
+    return adapt_to_csv(data, projection)
+
+
 def project_csv(data, spec):
     rows = csv.reader(io.StringIO(data.decode("utf-8-sig")), delimiter=spec.get("delimiter", ","))
     for _ in range(spec.get("skip_rows", 0)):
@@ -254,7 +303,7 @@ def deterministic_files(recipe, datasets):
         raw = datasets[item["filename"]]
         projection = item.get("projection")
         chunks.append(
-            (project_csv(raw, projection) if projection else raw).splitlines(keepends=True)
+            (apply_projection(raw, projection) if projection else raw).splitlines(keepends=True)
         )
     if any(not chunk or chunk[0] != chunks[0][0] for chunk in chunks):
         raise ValueError("Projected tables have incompatible headers")
@@ -354,7 +403,7 @@ def synthesize(root, recipe, datasets):
         oracle = json.loads(read_reviewed_artifact(root, recipe["oracle"]))
         data = {
             item["filename"]: (
-                project_csv(datasets[item["filename"]], item["projection"])
+                apply_projection(datasets[item["filename"]], item["projection"])
                 if "projection" in item
                 else datasets[item["filename"]]
             )

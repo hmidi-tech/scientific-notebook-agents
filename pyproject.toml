@@ -43,3 +43,13 @@ extend-exclude = ["external", ".local", "tests/fixtures"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# The rich-plan pilot modules embed the verbatim model system prompt and the
+# verbatim gold-program / instruction templates as long single-line string
+# literals. Their byte content is part of the content-addressed synthesis
+# cache key and of the emitted reference program, so they must not be wrapped.
+# Only the line-length rule is relaxed for these two files; all other rules
+# (including B023) stay enforced.
+"scripts/zenodo_rich_plans.py" = ["E501"]
+"scripts/zenodo_rich_plans_v2.py" = ["E501"]
