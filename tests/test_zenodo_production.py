@@ -149,6 +149,37 @@ def test_inventory_marks_fully_exploited_when_no_signals_remain(tmp_path, monkey
     assert 301 not in inv["pilot_pool"]["candidate_pool_for_new_work"]
 
 
+def test_candidate_pool_puts_unexploited_notebooks_first(tmp_path, monkeypatch):
+    # Two eligible notebooks: 400 has one accepted task, 401 has none. The pool
+    # must attempt the never-accepted 401 before the partially-exploited 400, so
+    # a bounded budget targets the sources most likely to yield new work.
+    data = b"a\n1\n2\n"
+    asset400 = _asset("x.csv", data)
+    asset401 = _asset("y.csv", data)
+    tasks = [
+        {
+            "notebook_id": 400,
+            "status": "FINAL_ACCEPTED",
+            "dataset_hashes": ["h"],
+            "oracle_fingerprint": "f",
+        }
+    ]
+    _empty_ledger(monkeypatch, tmp_path, tasks=tasks)
+    rights = [
+        {"notebook_id": 400, "data_rights": "CONTENT_LICENSE_COVERS_DATA", "asset": asset400},
+        {"notebook_id": 401, "data_rights": "CONTENT_LICENSE_COVERS_DATA", "asset": asset401},
+    ]
+    state = _build_state(
+        tmp_path,
+        [_source(400, signals=3), _source(401, signals=3)],
+        rights,
+        {asset400["sha256"]: data, asset401["sha256"]: data},
+    )
+    inv = prod.inventory(state, tmp_path)
+    pool = inv["pilot_pool"]["candidate_pool_for_new_work"]
+    assert pool.index(401) < pool.index(400)
+
+
 def test_gate_rejects_code_license_only_and_reports_shortage(tmp_path):
     good = _asset("good.csv", b"a\n1\n")
     bad = _asset("bad.csv", b"a\n1\n", license="UNKNOWN")  # fails valid_input

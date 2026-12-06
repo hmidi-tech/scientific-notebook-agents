@@ -76,6 +76,42 @@ def require_column_arity(spec):
         )
 
 
+# The scalar statistics a ``summary`` recipe may request. These are exactly the
+# keys the oracle computes below (plus ``std``); any other metric is unsupported
+# and must be rejected before reference execution rather than crashing the oracle.
+SUMMARY_METRICS = frozenset({"count", "mean", "sum", "min", "max", "median", "std"})
+
+
+def supported_recipe(recipe):
+    """Cheap, deterministic pre-flight validation of a reviewed recipe.
+
+    This rejects a structurally unsupported proposal *before* it reaches
+    dataset download or reference execution, so an invalid schema costs no
+    Docker runs and, crucially, never aborts a whole batch: the caller records
+    the raised reason as a per-task ``BLOCKED`` outcome and keeps processing the
+    remaining recipes. It checks only what can be decided from the recipe text
+    (known template, column arity, a valid ``summary`` metric, a well-formed
+    slug and at least one declared input). Column existence and data-rights are
+    still verified downstream against the real projected table.
+    """
+    template = recipe.get("template")
+    if template not in COLUMN_ARITY:
+        raise ValueError(f"Unsupported template {template!r}")
+    require_column_arity(recipe)
+    if template == "summary":
+        metric = recipe.get("metric")
+        if metric not in SUMMARY_METRICS:
+            raise ValueError(
+                f"Unsupported summary metric {metric!r}; "
+                f"expected one of {sorted(SUMMARY_METRICS)}"
+            )
+    slug = recipe.get("slug")
+    if slug is not None and not LABEL.fullmatch(slug):
+        raise ValueError(f"Invalid subtask slug {slug!r}")
+    if not recipe.get("inputs"):
+        raise ValueError("Recipe declares no inputs")
+
+
 def deterministic_oracle(data, spec):
     """Compute via exact rational moments, independent of the float reference."""
     require_column_arity(spec)

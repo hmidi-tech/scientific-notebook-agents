@@ -700,19 +700,62 @@ def task_attempt(source, recipe, root, args, *, repaired_program=None):
 def process_batch(root, args):
     source_rows = {row["id"]: row for row in load_sources(root)}
     selected = read(args.recipes)
-    if len({recipes.task_identity(recipe) for recipe in selected}) != len(selected):
-        raise ValueError("Reviewed recipes reuse a task ID")
     work = []
+    rejected = []
+    seen_identity = {}
+    legacy = batch.candidates()
     for recipe in selected:
         if args.id and recipe["id"] not in args.id:
             continue
+        # A malformed recipe must not crash the whole batch. Resolve its task
+        # identity defensively and reject it on its own if even that fails.
+        try:
+            task_id = recipes.task_identity(recipe)
+        except (ValueError, KeyError, TypeError) as exc:
+            rejected.append(
+                {
+                    "task_id": None,
+                    "notebook_id": recipe.get("id"),
+                    "state": "BLOCKED",
+                    "reason": f"{type(exc).__name__}: {exc}",
+                    "phase": "PREPARATION",
+                }
+            )
+            continue
+        # A duplicate task identity, a legacy-ID collision or a structurally
+        # unsupported schema is rejected for this one recipe only; the rest of
+        # the batch proceeds. Previously any of these raised and aborted the
+        # entire run before a single reference executed.
+        reason = None
+        if task_id in seen_identity:
+            reason = (
+                "Duplicate task identity "
+                f"(already produced by notebook {seen_identity[task_id]})"
+            )
+        elif task_id in legacy:
+            reason = "Factory recipe collides with a legacy task ID"
+        else:
+            try:
+                recipes.supported_recipe(recipe)
+            except (ValueError, KeyError, TypeError) as exc:
+                reason = f"{type(exc).__name__}: {exc}"
+        if reason is not None:
+            rejected.append(
+                {
+                    "task_id": task_id,
+                    "notebook_id": recipe["id"],
+                    "state": "BLOCKED",
+                    "reason": reason,
+                    "phase": "PREPARATION",
+                }
+            )
+            continue
+        seen_identity[task_id] = recipe["id"]
         source = source_rows.get(recipe["id"])
         if source is None or source["state"] != "SOURCE_ACQUIRED":
             continue
         if "duplicate_content_of" in source:
             continue
-        if recipes.task_identity(recipe) in batch.candidates():
-            raise ValueError("Factory recipe collides with a legacy task ID")
         work.append((source, recipe))
     missing = {
         item["sha256"]: item["bytes"]
@@ -722,6 +765,8 @@ def process_batch(root, args):
     }
     if sum(missing.values()) > 30_000_000:
         raise ValueError("Select fewer recipes to keep reviewed dataset downloads below 30 MB")
+    for record in rejected:
+        print(json.dumps(record))
     with ThreadPoolExecutor(max_workers=args.execution_workers) as executor:
         pending = [executor.submit(process_task, *pair, root, args) for pair in work]
         for (_, recipe), future in zip(work, pending, strict=True):

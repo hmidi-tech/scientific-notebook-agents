@@ -171,3 +171,88 @@ def test_export_consistency_ignores_relational_schemas():
 def test_export_consistency_requires_a_schema():
     assert factory.export_consistency({"output_schema": {"key": [], "values": []}}) is not None
     assert factory.export_consistency({}) is not None
+
+
+def test_supported_recipe_accepts_and_rejects_structural_shapes():
+    recipes = factory.recipes
+    # One-column describe, grouped single-column summary and a relational pair
+    # are all structurally supported.
+    recipes.supported_recipe(
+        {"id": 1, "template": "describe", "group": [], "columns": ["x"], "inputs": [{}]}
+    )
+    recipes.supported_recipe(
+        {
+            "id": 1,
+            "template": "summary",
+            "metric": "mean",
+            "group": ["g"],
+            "columns": ["x"],
+            "inputs": [{}],
+        }
+    )
+    recipes.supported_recipe(
+        {"id": 1, "template": "correlation", "group": [], "columns": ["x", "y"], "inputs": [{}]}
+    )
+    # Multi-column summary (the batch-05/06 ambiguity), an unknown template, a
+    # bad summary metric and a recipe with no inputs are each rejected.
+    with pytest.raises(ValueError, match="exactly 1 column"):
+        recipes.supported_recipe(
+            {"id": 1, "template": "summary", "metric": "mean",
+             "group": [], "columns": ["a", "b"], "inputs": [{}]}
+        )
+    with pytest.raises(ValueError, match="Unsupported template"):
+        recipes.supported_recipe(
+            {"id": 1, "template": "histogram", "group": [], "columns": ["x"], "inputs": [{}]}
+        )
+    with pytest.raises(ValueError, match="Unsupported summary metric"):
+        recipes.supported_recipe(
+            {"id": 1, "template": "summary", "metric": "variance",
+             "group": [], "columns": ["x"], "inputs": [{}]}
+        )
+    with pytest.raises(ValueError, match="no inputs"):
+        recipes.supported_recipe(
+            {"id": 1, "template": "describe", "group": [], "columns": ["x"], "inputs": []}
+        )
+
+
+class _BatchArgs:
+    def __init__(self, recipes_path):
+        self.recipes = recipes_path
+        self.id = None
+        self.execution_workers = 1
+        self.attempts = 1
+        self.retry_failed = False
+        self.auto_repair = False
+        self.execution_seconds = 5
+        self.cached_only = True
+
+
+def test_process_batch_rejects_bad_recipes_per_item_without_aborting(tmp_path, capsys):
+    # A batch mixing a duplicate task identity, an unsupported multi-column
+    # summary and a well-formed recipe must not abort: each bad recipe is
+    # rejected on its own and the batch keeps going. None of these notebook IDs
+    # exist in the real source cache, so no Docker reference runs; the point is
+    # the pre-execution gate.
+    base = {"group": [], "columns": ["x"], "inputs": [{"sha256": "0" * 64, "bytes": 1}]}
+    selected = [
+        {"id": 90001, "slug": "dup", "template": "describe", **base},
+        {"id": 90001, "slug": "dup", "template": "summary", "metric": "mean", **base},
+        {"id": 90002, "slug": "wide", "template": "summary", "metric": "mean",
+         "group": [], "columns": ["a", "b", "c"], "inputs": [{"sha256": "0" * 64, "bytes": 1}]},
+        {"id": 90003, "slug": "ok", "template": "describe", **base},
+    ]
+    recipes_path = tmp_path / "recipes.json"
+    recipes_path.write_text(json.dumps(selected))
+    factory.process_batch(tmp_path, _BatchArgs(recipes_path))
+    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines() if line.strip()]
+    by_reason = {line["task_id"]: line for line in lines}
+    # The second "dup" recipe is rejected as a duplicate identity.
+    assert "Duplicate task identity" in by_reason["task_zenodo_90001_dup"]["reason"]
+    # The 3-column summary is rejected for arity before any execution.
+    assert "exactly 1 column" in by_reason["task_zenodo_90002_wide"]["reason"]
+    # Every emitted bad record is BLOCKED. Both invalid recipes produced a
+    # record; the well-formed one (90003) has no source in this tmp cache, so
+    # it is silently skipped — the batch did not crash on the first bad recipe.
+    assert all(line["state"] == "BLOCKED" for line in lines)
+    assert len(lines) == 2
+

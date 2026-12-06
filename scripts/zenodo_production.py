@@ -292,8 +292,15 @@ def inventory(state_root, run_dir):
         if row.get("status") == "FINAL_ACCEPTED":
             nid = row.get("notebook_id")
             accepted_count[nid] = accepted_count.get(nid, 0) + 1
+    # A notebook with no accepted task yet is the most likely to yield genuinely
+    # new work, so order the pool to attempt those before partially-exploited
+    # notebooks. This spends a bounded synthesis/solve budget where novelty is
+    # most probable and is why the earlier pilot, which re-fed already-accepted
+    # sources, retained nothing. Ordering only; it weakens no gate and the
+    # three-level ledger dedup still confirms actual novelty downstream.
     candidate_pool = sorted(
-        n for n in promising if n not in accepted or signals(n) > accepted_count.get(n, 0)
+        (n for n in promising if n not in accepted or signals(n) > accepted_count.get(n, 0)),
+        key=lambda n: (accepted_count.get(n, 0), -signals(n), n),
     )
     exploited_fully = sorted(
         n for n in eligible if n in accepted and signals(n) <= accepted_count.get(n, 0)
