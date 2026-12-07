@@ -134,7 +134,7 @@ def generate(config, gold_rows):
     )
 
 
-def build_reference(task_id, config, source, oracle, out):
+def build_reference(task_id, config, source, oracle, out, *, executor=None):
     """Produce the step2_executed gold layout the controls harness expects."""
     run = out / "reference"
     run.mkdir(parents=True)
@@ -147,16 +147,18 @@ def build_reference(task_id, config, source, oracle, out):
         oracle_rows=oracle,
         manifest_hash=factory.recipe_key(config),
         execution_seconds=20,
+        **({"executor": executor} if executor is not None else {}),
     )
     if receipt["status"] != "REFERENCE_VALIDATED":
         raise ValueError(f"Reference did not validate: {receipt.get('reason')}")
     return run
 
 
-def validate_task(package, root, task_id):
+def validate_task(package, root, task_id, *, executor=None):
     config, oracle, source = load_candidate(package, task_id)
     out = Path(mkdtemp(dir=factory.private_root(root), prefix=f"{task_id}-"))
-    reference = build_reference(task_id, config, source, oracle, out)
+    options = {"executor": executor} if executor is not None else {}
+    reference = build_reference(task_id, config, source, oracle, out, **options)
     gold_rows = oracle  # reference already proved gold == oracle
     script_text = generate(config, gold_rows)
     evaluator_path = out / "eval_script.py"
@@ -165,7 +167,7 @@ def validate_task(package, root, task_id):
     actual = out / "controls"
     actual.mkdir()
     receipt = controls.validate(
-        config, source, evaluator_path, reference, actual, oracle_rows=oracle
+        config, source, evaluator_path, reference, actual, oracle_rows=oracle, **options
     )
     result = {
         "task_id": task_id,

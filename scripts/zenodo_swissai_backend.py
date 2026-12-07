@@ -22,8 +22,7 @@ Design rules enforced here:
   the verified smoke test requires; disabling it is the default for
   structured extraction because thinking returns ``null`` final content.
 
-The module degrades gracefully when ``requests`` is unavailable so the rest
-of the factory still imports.
+The transport uses the standard library when ``requests`` is unavailable.
 """
 
 from __future__ import annotations
@@ -31,7 +30,10 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass, field
+from types import SimpleNamespace
 from typing import Any
+from urllib.error import HTTPError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 try:  # requests is an installed runtime dependency; guard so imports never break.
     import requests
@@ -66,6 +68,13 @@ INVALID_JSON = "INVALID_JSON"
 EMPTY_COMPLETION = "EMPTY_COMPLETION"
 TOKEN_BUDGET_EXHAUSTED = "TOKEN_BUDGET_EXHAUSTED"
 DEPENDENCY_MISSING = "DEPENDENCY_MISSING"
+INPUT_CONTEXT_TOO_LARGE = "INPUT_CONTEXT_TOO_LARGE"
+MAX_RESPONSE_BYTES = 1_048_576
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 @dataclass
@@ -104,6 +113,7 @@ class SwissAIConfig:
     max_tokens: int = 2048
     timeout: float = 120.0
     temperature: float = 0.0
+    max_context_bytes: int | None = None
     # Extra per-model request fields. The task warns that not all models accept
     # identical parameters, so callers may add/remove keys per model instead of
     # the client assuming a universal schema.
@@ -124,6 +134,8 @@ class SwissAIChatClient:
             raise ValueError("SwissAIChatClient requires a model id")
         if not config.base_url:
             raise ValueError("SwissAIChatClient requires a base URL")
+        if config.max_context_bytes is not None and config.max_context_bytes < 1:
+            raise ValueError("max_context_bytes must be positive")
         self.config = config
 
     def _api_key(self) -> str | None:
@@ -155,8 +167,6 @@ class SwissAIChatClient:
         typed :class:`SwissAIOutcome`. Only genuine programming errors (e.g. a
         malformed ``messages`` argument) propagate.
         """
-        if requests is None:
-            return SwissAIOutcome(DEPENDENCY_MISSING, detail="requests is not installed")
         if not messages:
             return SwissAIOutcome(MISSING_ARGUMENT, detail="messages must be non-empty")
         key = self._api_key()
@@ -171,6 +181,8 @@ class SwissAIChatClient:
             "Accept": "application/json",
         }
         body = self.build_request(messages)
+        if requests is None:
+            return self._stdlib_call(headers, body)
         try:
             response = requests.post(
                 self._chat_url(),
@@ -183,6 +195,27 @@ class SwissAIChatClient:
             # an empty scientific answer.
             return SwissAIOutcome(TRANSPORT_FAILURE, detail=type(exc).__name__)
         return self._classify(response)
+
+    def _stdlib_call(self, headers, body):
+        request = Request(
+            self._chat_url(),
+            data=json.dumps(body).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            try:
+                response = build_opener(_NoRedirect()).open(request, timeout=self.config.timeout)
+            except HTTPError as exc:
+                response = exc
+            with response:
+                status = response.status
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
+        except OSError as exc:
+            return SwissAIOutcome(TRANSPORT_FAILURE, detail=type(exc).__name__)
+        if len(raw) > MAX_RESPONSE_BYTES:
+            return SwissAIOutcome(INVALID_JSON, http_status=status, detail="response too large")
+        return self._classify(SimpleNamespace(status_code=status, json=lambda: json.loads(raw)))
 
     def _classify(self, response: Any) -> SwissAIOutcome:
         status = getattr(response, "status_code", None)
@@ -203,6 +236,8 @@ class SwissAIChatClient:
                     message = str(err.get("type") or err.get("message") or "")
                 elif isinstance(err, str):
                     message = err
+            if key := self._api_key():
+                message = message.replace(key, "[redacted]")
             return SwissAIOutcome(HTTP_ERROR, http_status=status, detail=message[:200])
         choices = payload.get("choices") if isinstance(payload, dict) else None
         usage = payload.get("usage") if isinstance(payload, dict) else {}
@@ -288,7 +323,20 @@ def make_transport(config: SwissAIConfig):
     client = SwissAIChatClient(config)
 
     def transport(payload: dict[str, Any]) -> dict[str, Any] | None:
-        outcome = client.complete(build_messages(payload))
+        messages = build_messages(payload)
+        if config.max_context_bytes is not None:
+            context_bytes = len(
+                json.dumps(
+                    messages, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                ).encode("utf-8")
+            )
+            if context_bytes > config.max_context_bytes:
+                transport.last_outcome = SwissAIOutcome(
+                    INPUT_CONTEXT_TOO_LARGE,
+                    detail=f"serialized input context exceeds {config.max_context_bytes} bytes",
+                )
+                return None
+        outcome = client.complete(messages)
         transport.last_outcome = outcome  # type: ignore[attr-defined]
         if not outcome.ok or outcome.content is None:
             return None

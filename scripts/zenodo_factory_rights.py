@@ -19,8 +19,10 @@ import argparse
 import hashlib
 import json
 import posixpath
+import re
 import sys
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +114,59 @@ def fetch_cached(state, repo, commit, repo_path):
         tmp.write_bytes(data)
         tmp.rename(blob)
     return url, digest, len(data)
+
+
+def explicit_file_license(raw):
+    """Recognize an unambiguous REUSE declaration for one exact file."""
+    text = raw.decode("utf-8")
+    if "REUSE-Ignore" in text:
+        raise ValueError("Ignored SPDX text requires review")
+    licenses = re.findall(r"^\s*SPDX-License-Identifier:\s*([^\r\n]+)", text, re.M)
+    holders = re.findall(r"^\s*SPDX-FileCopyrightText:\s*([^\r\n]+)", text, re.M)
+    if (
+        len(licenses) != 1
+        or licenses[0].strip().lower() not in CONTENT_LICENSES
+        or not any(holder.strip().upper() not in {"", "NONE", "NOASSERTION"} for holder in holders)
+    ):
+        raise ValueError("Expected one supported content license and named attribution")
+    return CONTENT_LICENSES[licenses[0].strip().lower()], "; ".join(h.strip() for h in holders)
+
+
+def check_file_license(source, path, output):
+    repo, commit = source["repository_key"], source["commit"]
+    if not (
+        re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo)
+        and re.fullmatch(r"[a-f0-9]{40}", commit)
+    ):
+        raise ValueError("Expected a pinned repository and commit")
+    url = f"{RAW}/{repo}/{commit}/{quote(path, safe='/')}.license"
+    try:
+        raw = fetch(url, 16_384)
+    except HTTPError as exc:
+        if exc.code == 404:
+            return {"path": path, "state": "NO_FILE_LICENSE"}
+        raise
+    digest = hashlib.sha256(raw).hexdigest()
+    from scripts.zenodo_task_factory import save_blob
+
+    save_blob(output / "notices" / digest, raw)
+    receipt = {
+        "path": path,
+        "url": url,
+        "sha256": digest,
+        "downloaded_bytes": len(raw),
+        "source_commit": commit,
+    }
+    try:
+        license_id, attribution = explicit_file_license(raw)
+    except ValueError:
+        return {**receipt, "state": "LICENSE_REVIEW_REQUIRED"}
+    return {
+        **receipt,
+        "state": "FILE_LEVEL_LICENSE_EVIDENCE",
+        "license": license_id,
+        "attribution": attribution,
+    }
 
 
 def extract_source(source, licenses, state, *, fetch_data):

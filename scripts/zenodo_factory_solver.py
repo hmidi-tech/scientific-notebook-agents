@@ -18,10 +18,11 @@ Boundary and isolation (verified, not assumed):
     credential) OUTSIDE the workspace and confirm the exported workspace does
     not contain them, and that no path escapes the workspace. This is a
     deterministic access probe, not a claim about the model's reasoning.
-  * Codex runs with a scrubbed environment and a throwaway HOME (only
-    CODEX_HOME preserved for auth), ``--sandbox workspace-write`` rooted at
-    the solver workspace, network disabled. It cannot read the real home,
-    repository gold/oracles, or secret-bearing environment variables.
+  * Codex is configured with a reduced environment and workspace-write policy.
+    CODEX_HOME is still supplied for authentication. The workspace inventory
+    probe does not demonstrate a filesystem read boundary or isolate the
+    adapter from curator artifacts. This launcher is not approved for the
+    paired SCITAS production campaign.
   * The produced solver program is executed in Docker with
     ``--network=none --read-only --cap-drop=ALL`` against a read-only bind of
     the inputs, writing only to a tmpfs ``pred_results``. Its output is then

@@ -610,3 +610,139 @@ no new scientific generation, no model inference.
   agent workspace holds only `task_instruction.txt` and `benchmark/datasets/`
   (no gold/oracle/reference). Tests: **462 passed, 59 skipped**; Ruff clean;
   preflight OK. Model-reservation ledger unchanged; no model inference run.
+
+## Source-grounded extraction route (POSEIDON-inspired, 7 December 2026)
+
+Diagnosed and fixed the measured rich-v2 production failure. The run
+`experiments/runs/rich_production_20261207_050408` made 6 Swiss AI requests on
+6 notebooks and produced 2 invalid plans and 0 compiled candidates. The cause
+was scientific dependency coverage: the rich-plan context builder fed the model
+old task-specific column projections, so the model correctly refused notebooks
+needing columns those projections dropped. No existing component was rebuilt.
+
+- **New route** (`scripts/zenodo_source_grounded.py` +
+  `src/scientific_notebook_agents/source_grounded/`): resolves the full original
+  dataset (every column, checksum-pinned, `projection` omitted) and ships a
+  curator-reviewed, source-derived reference program extracted from the original
+  notebook cells (standard-library only; the `.xlsx` is parsed with
+  `zipfile`+`xml.etree`). An independent pandas/scipy oracle is cross-checked
+  byte-for-byte against the reference before any task is emitted. The emitted
+  `reviewed_program` recipes feed the existing factory reference, Stage G
+  evaluator, dedup and blinded solver unchanged. Fully offline.
+- **First real-source milestone (measured, local)** in
+  `experiments/runs/source_grounded_pilot_01/` (private):
+  `task_zenodo_11264_v2_source_throughput_fold` (throughput `n/R*60` → melt →
+  fold-change vs the `mlst` baseline, 207 rows / **414 values**, original order
+  preserved) and `task_zenodo_18923_v2_source_colony_gmean` (joint
+  `(cond, short_name)` geometric mean, zero-group → 0.0 preserved, 24 groups /
+  **24 values**). Both **REFERENCE_VALIDATED** by 2 byte-identical network-off
+  Docker runs with the SYNTHETIC negative control rejected; both independent
+  oracle cross-checks max abs error **0.0**; both **Stage G 8/8 controls**.
+  Both recover the columns the rich-v2 projections dropped and are distinct from
+  the prior single-metric 11264/18923 tasks by oracle fingerprint.
+- **Acceptance unchanged:** FINAL_ACCEPTED stays **112**; the two new tasks are
+  reference+evaluator-validated and await operator-gated Stage H blinded
+  solving. `reports/final-acceptance.json` is byte-identical to a fresh
+  regeneration (restored after exploratory campaign runs).
+- **Controller integration:** `zenodo_autoproduction` gains a `source-grounded`
+  synthesis route (offline; candidates enter the non-blocking review queue and
+  are released by `--rich-reviewed-id` human sign-off). The offline launcher
+  `scripts/operator/run_offline.sh` is hardened to scrub external-inference and
+  Codex credentials and pin the offline route, so it cannot accidentally call an
+  external model or Codex (verified: a fake key in the parent shell still yields
+  `swissai_synthesis: false`).
+- **HPC backends** (`scripts/hpc/`, `docs/HPC_SOURCE_GROUNDED.md`): a Jed Slurm
+  extraction array (static disjoint shards, isolated manifests), a genuine Kuma
+  L40S inference worker (loads an open-weight model on the GPU, not a Swiss AI
+  proxy; model/provider parameterized), and a read-only central aggregator that
+  never mutates acceptance. Account `cs-433`, partition `academic`, env
+  `$HOME/venvs/ml26-hpc`. Validated locally: Jed worker (1- and 2-shard, both
+  shards REFERENCE_VALIDATED, no id overlap), aggregator (ledger unmodified),
+  Kuma dry-run (no model load), and both sbatch dry-run previews. **No remote
+  job was submitted and no external model was contacted.**
+- **Tests:** **509 passed, 59 skipped** (12 new: 7 source-grounded, 5 HPC);
+  Ruff clean; preflight OK. Operator commands in
+  [PRODUCTION_AUTOMATION.md](PRODUCTION_AUTOMATION.md) and
+  [HPC_SOURCE_GROUNDED.md](HPC_SOURCE_GROUNDED.md).
+
+## Remote diagnostic + full-release preparation (7 December 2026, Kiro)
+
+Takeover reconciled (112 committed / **114 working-tree** FINAL_ACCEPTED, ledger
+byte-identical to a fresh regeneration; 537 passed / 59 skipped locally).
+Operator-authorized **read-only** SSH diagnostics to `hmidi@jed`/`hmidi@kuma`
+(no remote file changed, no job submitted, no external model called).
+
+- **Measured resource envelope.** Jed `cs-433`/`academic` QoS: 7-day wall,
+  1152 CPU GrpTRES, Apptainer 1.4.0, SIF staged. Kuma `academic` QoS: 3-day
+  wall, **4 L40S/user**; Qwen2.5-Coder-14B (72 GB) staged. Shared `/home` 514 T
+  free; scratch cluster-specific. `squeue` empty on both. Job history matches
+  the record.
+- **Deployment gap found.** The remote factory state has **only the 3 pilot
+  sources** staged (4256/19519/20784); the other 24 eligible notebooks are not
+  yet transferred. Jed venv has numpy+pandas but **no scipy/openpyxl**.
+- **Real deployable inventory = 27 eligible notebooks** (via
+  `zenodo_scitas.inventory`); 105 sources pending per-input data-rights review;
+  20 no-license. Empirical multiplier **3.17 tasks/notebook** (114 from 36).
+- **Full release prepared locally** (`.runtime/full-release/`): `intake-02`
+  candidate, **99 files / 30.44 MB / 0 missing**, deterministic scope SHA
+  `f8e64f96…`. Ready to stage beside `intake-01` on authorization.
+- **Feasibility:** compute is not the bottleneck; **rights-cleared source
+  supply is.** 1,000 tasks needs ~200–315 productive notebooks (have 27 cleared
+  + 105 pending); 10,000 exceeds the 879-record catalog and needs materially
+  broader authorized acquisition. Scale command is unchanged: `run --target N`.
+- **Deliverables:** [REMOTE_DIAGNOSTIC_20261207.md](REMOTE_DIAGNOSTIC_20261207.md),
+  [AUTHORIZATION_REQUEST_20261207.md](AUTHORIZATION_REQUEST_20261207.md),
+  [HANDOVER_20261207.md](HANDOVER_20261207.md). Acceptance unchanged at **114**;
+  nothing promoted, nothing committed, no secrets printed.
+
+## SCITAS ModelBackend integration (7 December 2026)
+
+The Jed worker now has an opt-in route through the existing
+`zenodo_factory_synthesis.ModelBackend`. It is additive to the deterministic
+static/workflow compiler, preserves the existing source/data-rights inventory,
+and sends only the rights-filtered notebook analysis plus approved dataset
+schemas to Swiss AI. Model proposals still require the factory reference and
+Stage-G evaluator (all eight controls); no worker writes to the acceptance
+ledger. Model slots are reserved per source so deterministic proposals do not
+silently crowd out synthesis. The existing Kuma L40S advisory remains a
+separate local-model path and does not receive the Swiss AI credential.
+
+Live Swiss AI is disabled unless an approved policy supplies the exact source
+IDs and notebook hashes, separate external-inference and API-budget approval
+references, and the matching source-scope digest. The bounded proposal is at
+most 24 cumulative reservations, 2,048 output tokens per request, 16 KiB
+serialized input context, and 120 seconds per request. The secret remains
+environment-only and is passed only to the trusted Jed coordinator; Apptainer
+uses `--cleanenv`. Stage H stays `QUEUE_ONLY`.
+
+The approval proposal and secure configuration draft are in
+[SWISSAI_BACKEND.md](SWISSAI_BACKEND.md). It was not activated here: no API key
+was accessed, no external request was sent, and no policy approval was
+invented. No new release or Slurm job was submitted. The documented
+`production-auto-01` supply pass is exhausted; a new release and campaign need
+their own exact source-scope and resource approvals. The later deployed
+`intake-03` record and completed job IDs are in
+[PRODUCTION_LAUNCH_20261207.md](PRODUCTION_LAUNCH_20261207.md); the earlier
+read-only diagnostic above is historical and does not supersede that launch
+record.
+
+## SCITAS intake-04 approval preparation (7 December 2026)
+
+The approved 72-hour envelope is now represented in the launch code: up to
+8 Jed CPUs/16 GiB and one Kuma L40S, with deadline and request accounting
+preserved on resume. The focused campaign/integration tests pass. No remote
+release was staged and no new job was submitted.
+
+The exact code signature, existing Jed SIF checksum, 26-source release scope,
+and 22-source Swiss AI inference scope are recorded in
+[SCITAS_INTAKE04_MANIFEST.json](SCITAS_INTAKE04_MANIFEST.json) and
+[SCITAS_INTAKE04_SOURCE_SCOPE.json](SCITAS_INTAKE04_SOURCE_SCOPE.json). The
+previous 26-source count omitted the two canonical rights receipts; with both
+receipts, the inventory is 27 and the 99-file candidate package checksum-
+verifies. Notebook 19676 remains quarantined from this release because its
+source-specific rights receipt could not be verified for transfer. The 879
+catalog records and 384 computation opportunities remain discovery-only until
+individual rights are verified. Swiss AI is a 24-request initial tranche, not
+a final production budget; the model's real accepted yield and provider quota
+remain unverified. Stage H remains `QUEUE_ONLY`; 114 `FINAL_ACCEPTED` tasks
+remain untouched.

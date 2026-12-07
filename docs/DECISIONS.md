@@ -153,3 +153,55 @@
   skip) and a ledger-time invalidation skip. Preserve invalidated evidence as
   an audit trail; never reuse an invalidated receipt. Remove the invalidated
   two-column 22604 describe from the committed batch-05 package.
+
+
+## Source-grounded extraction route (POSEIDON-inspired) — 7 December 2026
+
+- Diagnose the rich-v2 production failure
+  (`experiments/runs/rich_production_20261207_050408`: 6 Swiss AI requests, 2
+  invalid plans, 0 compiled) as a **scientific dependency-coverage** problem,
+  not API or orchestration. The rich-plan context builder fed the model old
+  task-specific column *projections*; the model correctly refused notebooks
+  whose original computation needs columns those projections dropped (11264:
+  `n` and the replicate/context columns; 18923: `cond` and `short_name` split
+  across two projections). Fix the input resolution, not the model.
+- Add a productive source-grounded route *inside* the existing factory rather
+  than a new orchestrator. Reuse the `reviewed_program` template, the factory
+  Docker reference, the Stage G evaluator, dedup and the blinded solver
+  unchanged. The route resolves the **full original dataset** (every column,
+  `projection` omitted) from the checksum-pinned cache and ships
+  curator-reviewed, source-derived reference programs extracted from the
+  original notebook cells, preserving the source formula, filtering, grouping,
+  missing-value policy, units and ordering.
+- Re-express each reference in the **standard library only** (even parsing the
+  `.xlsx` with `zipfile`+`xml.etree`) because the pinned Docker reference image
+  carries no third-party packages. Compute the oracle with an **independent**
+  implementation (pandas/scipy, off-host) and cross-check it byte-for-byte
+  against the reference before emitting any task, so acceptance never rests on
+  oracle sensitivity alone. Reference-program helper constants are inlined into
+  their functions so the factory's `selected_program` function-extraction path
+  yields a self-contained gold program.
+- Keep models to *describe or adapt* a seed; never require them to reconstruct
+  the mathematics. Keep ambiguous candidates in the non-blocking review queue;
+  the rich-v2 auto-verifier cannot mechanically reconstruct a source-derived
+  reference, so source-grounded candidates stay PENDING_REVIEW until explicit
+  human scientific sign-off (`--rich-reviewed-id`). Do not change the
+  FINAL_ACCEPTED count: the two new tasks are reference+evaluator-validated and
+  await operator-gated Stage H blinded solving.
+- Wire a `source-grounded` route into the `zenodo_autoproduction` controller
+  as a fully offline route (no external call, no remote submission), exempt
+  from the external-inference gates. Harden the offline launcher so it cannot
+  accidentally reach an external model or Codex: scrub Swiss AI / OpenAI / Codex
+  credentials from the child environment, force `--provider cli --no-codex-probe`,
+  pin the offline route, and never pass `--confirm-external`.
+- HPC backends distribute the offline work (Jed Slurm array, static disjoint
+  shards, isolated per-shard manifests) and provide genuine local inference
+  (Kuma L40S loading an open-weight model on the GPU, not a Swiss AI proxy),
+  both parameterized by model/provider, both refusing to start with external
+  credentials visible, both bounded by explicit resource limits. Only the
+  central aggregator reads manifests together, and it never mutates the
+  committed ledger. Account `cs-433`, partition `academic`, env
+  `$HOME/venvs/ml26-hpc`. No remote job submitted and no external model
+  contacted in the engineering session; keep Docker validation and independent
+  solving local until remote isolation and permissions are confirmed; RCP
+  optional.

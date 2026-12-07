@@ -1,0 +1,202 @@
+{
+  "release": "intake-04",
+  "supersedes_for_new_work": "intake-03",
+  "code_signature_sha256": "50845a066b3c7f7e960be03805daf86fc5a1a8f85937d1582bd0e26be66a85a3",
+  "pipeline_files": {
+    "production.sh": {
+      "bytes": 298,
+      "sha256": "09c19dd1af6510ce3732fc4ea6f40e42b825a059c2a4e6bdaa4e2d3f29b2a603"
+    },
+    "scripts/hpc/executor.py": {
+      "bytes": 5076,
+      "sha256": "19a0e4e9fd7edd38ae3c73daa26e8db89dbb71f44c8bd8bde967a9b930393733"
+    },
+    "scripts/hpc/scitas_advisory_queue.py": {
+      "bytes": 7294,
+      "sha256": "e0a6d4bbf3cd12b2bb3d3edcd5d8470717c802af499410d07fc1aca0a1002a83"
+    },
+    "scripts/hpc/scitas_pair.py": {
+      "bytes": 16993,
+      "sha256": "f2bd00901a6932da062927f2f3666525bcaefc03c336923ee0874e516b070eac"
+    },
+    "scripts/validate_zenodo_d3_batch_evaluator.py": {
+      "bytes": 6356,
+      "sha256": "6d2a16e467cb24c009aa8014af9b01d38f3eca8da145c95d4bcf503e7cee10ae"
+    },
+    "scripts/zenodo_d3_batch.py": {
+      "bytes": 13826,
+      "sha256": "07dd5b0dbfacd384e7a5adb03165a296ee78808c644533168450c6fcd058c898"
+    },
+    "scripts/zenodo_factory_analysis.py": {
+      "bytes": 14172,
+      "sha256": "3a405073afc0d446eef20fee5daaec82c33e09debce1226f470a2832bd95cf29"
+    },
+    "scripts/zenodo_factory_evaluator.py": {
+      "bytes": 8297,
+      "sha256": "9f306fe0844d6e83c31efecfdcee808edbe08fde2d5a206e77e8f4f40d612448"
+    },
+    "scripts/zenodo_factory_recipes.py": {
+      "bytes": 18101,
+      "sha256": "f73ae0758340e0057e19261755c44344ccf566c0774e496f0c54b65cdee86aa5"
+    },
+    "scripts/zenodo_factory_synthesis.py": {
+      "bytes": 26841,
+      "sha256": "1874c5f73f0d29df5990d4062de37fcb8f29e092747bf18be5eb567032343841"
+    },
+    "scripts/zenodo_import_recovered.py": {
+      "bytes": 7469,
+      "sha256": "24da76421ef01caaaedb92895d5aa7e0719ebada3ec271e6d5f18698e9fbccdf"
+    },
+    "scripts/zenodo_numeric_seed.py": {
+      "bytes": 6284,
+      "sha256": "5cd4a4827841c80e7f131a3062616cd0907e3fb1983cc789f46091b688cb04cf"
+    },
+    "scripts/zenodo_scitas.py": {
+      "bytes": 63421,
+      "sha256": "8816cfad85150b42fb1d8563cbf5f27c94bcd6b581b8403927d690c73cbb5efe"
+    },
+    "scripts/zenodo_static_subflows.py": {
+      "bytes": 19229,
+      "sha256": "e466147e6151e499c86ae3f074778be5be8662727b2e96048cb72422bc047a6f"
+    },
+    "scripts/zenodo_swissai_backend.py": {
+      "bytes": 15911,
+      "sha256": "c7cd7d2e143f27c0a61cb062e52191545a2272097d8acd65f0e0872073020089"
+    },
+    "scripts/zenodo_tabular_join.py": {
+      "bytes": 11544,
+      "sha256": "32b4950e6a2222d8eaf49191c5c8f03f7ddb7f4b520e4a77f9e74f581a38799e"
+    },
+    "scripts/zenodo_task_factory.py": {
+      "bytes": 50580,
+      "sha256": "f8fd468712590e0c9cf91dfcd23ab7bcc8118785e0b281309fafbb785903fea5"
+    },
+    "scripts/zenodo_workflow.py": {
+      "bytes": 41830,
+      "sha256": "255cc9111f401d910c8580c938d9a2de3a4741f898002d90b7edb766586bf838"
+    }
+  },
+  "reference_runtime": {
+    "cluster": "Jed",
+    "apptainer": "/usr/bin/apptainer",
+    "apptainer_version": "apptainer version 1.4.0-1.el9",
+    "python_sif": "/home/hmidi/scientific-factory/.runtime/python.sif",
+    "python_sif_sha256": "f85204a48c562d100d04de3e6dadad713dea47e79f03939ba4858a041cc0afc4"
+  },
+  "source_inventory": {
+    "discovered_catalog_records": 879,
+    "acquired_source_records": 234,
+    "verified_code_notices": 233,
+    "verified_code_and_some_data_with_canonical_receipts": 29,
+    "unique_acquired_notebooks": 224,
+    "eligible_with_canonical_receipts": 27,
+    "approved_release_scope_notebooks": 26,
+    "quarantined_notebook_ids": [
+      19676
+    ],
+    "quarantine_reason": "Rights receipt was not verified for this release scope; retry only after rights review.",
+    "cached_approved_input_blobs_in_release_scope": 40,
+    "cached_approved_input_blobs_across_eligible_inventory": 44,
+    "scope_sha256": "b9f2ff42a95609b9d6dd0850327c9392fb3b9fc781eef31e4ee0f3343758ba5b",
+    "source_scope_ids_file_sha256": "f5e9a06da4635eff5269c9a70de0bff13b6e2797e16a4d8be944ad4b1b131ecd",
+    "deployed_source_scope_sha256": "01c6e34e4fa01ba05c2668e6aed811b1c813dfa91d1690e351b0cfef7877f1a0",
+    "transfer_manifest_sha256": "034a3e085614c1bb3e45389e412613745ccc5ac4a0dde94947ba9f1b66e95f06",
+    "transfer_file_count": 184,
+    "transfer_bytes": 31063496,
+    "private_stage": ".local/intake-04",
+    "eligible_notebook_ids": [
+      21,
+      2826,
+      2827,
+      4253,
+      4256,
+      4678,
+      5859,
+      5861,
+      5862,
+      6270,
+      6990,
+      18910,
+      18912,
+      18913,
+      18914,
+      19416,
+      19515,
+      19519,
+      19661,
+      19673,
+      20779,
+      20784,
+      22604,
+      22624,
+      22642,
+      22662
+    ],
+    "identified_computation_opportunities": {
+      "count": 384,
+      "authorization": "DISCOVERY_ONLY; assess rights per source before acquisition or execution"
+    }
+  },
+  "production_limits": {
+    "cumulative_campaign_minutes": 4320,
+    "jed": {
+      "account": "cs-433",
+      "partition": "academic",
+      "max_cpus": 8,
+      "memory": "16G"
+    },
+    "kuma": {
+      "account": "cs-433",
+      "qos": "academic",
+      "partition": "l40s",
+      "max_gpu_count": 1,
+      "gpu": "NVIDIA L40S",
+      "cpus": 4,
+      "memory": "22G"
+    },
+    "kuma_cumulative_inference_requests": 256
+  },
+  "swiss_ai": {
+    "model": "SwissAI-Research/Qwen/Qwen3.8-27B",
+    "endpoint": "https://api.swissai.svc.cscs.ch/v1",
+    "source_scope_sha256": "872fb31ffbcd18f9aa408163c7761abec8a6b33045b71201d1dc3bd3a980332d",
+    "notebook_ids": [
+      21,
+      2826,
+      2827,
+      4253,
+      4256,
+      4678,
+      5859,
+      5861,
+      5862,
+      6270,
+      6990,
+      18910,
+      18912,
+      18913,
+      18914,
+      19416,
+      19519,
+      19661,
+      19673,
+      20779,
+      20784,
+      22662
+    ],
+    "max_cumulative_requests": 24,
+    "max_output_tokens_per_request": 2048,
+    "max_cumulative_output_tokens": 49152,
+    "max_serialized_input_bytes_per_request": 16384,
+    "request_timeout_seconds": 120,
+    "credential_environment_name": "SWISSAI_RESEARCH_API_KEY",
+    "approval_required_for_external_inference": true,
+    "approval_required_for_billing_quota": true
+  },
+  "repair": {
+    "max_rounds": 3,
+    "automatic_continuation": "same immutable campaign deadline and cumulative ledgers",
+    "intake": "only rights-reviewed, individually approved manifests"
+  },
+  "stage_h": "QUEUE_ONLY; no independent solving or FINAL_ACCEPTED promotion authorized by this manifest"
+}

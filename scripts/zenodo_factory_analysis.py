@@ -1,10 +1,12 @@
 """Static, conservative analysis of notebook slices and numeric table expressions."""
 
 import ast
+import json
 import posixpath
 import re
 import symtable
 import warnings
+from types import SimpleNamespace
 
 LOAD = {
     "load",
@@ -195,17 +197,25 @@ def ast_cells(notebook):
 
 
 def notebook_document(raw):
-    from nbformat import NBFormatError
-    from nbformat.reader import NotJSONError, reads
-    from nbformat.validator import ValidationError
-
     try:
-        notebook = reads(raw.decode("utf-8"))
-    except (NBFormatError, NotJSONError, ValidationError) as exc:
+        notebook = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise ValueError("Malformed notebook document") from exc
-    if notebook.nbformat != 4:
+    if not isinstance(notebook, dict) or notebook.get("nbformat") != 4:
         raise ValueError("Only notebook format 4 is supported")
-    return notebook
+    if not isinstance(notebook.get("cells"), list):
+        raise ValueError("Malformed notebook cell list")
+    cells = []
+    for record in notebook["cells"]:
+        if not isinstance(record, dict) or not isinstance(record.get("cell_type"), str):
+            raise ValueError("Malformed notebook cell")
+        source = record.get("source", "")
+        if isinstance(source, list) and all(isinstance(line, str) for line in source):
+            source = "".join(source)
+        if not isinstance(source, str):
+            raise ValueError("Malformed notebook cell source")
+        cells.append(SimpleNamespace(cell_type=record["cell_type"], source=source))
+    return SimpleNamespace(nbformat=4, cells=cells)
 
 
 def mutation(node):

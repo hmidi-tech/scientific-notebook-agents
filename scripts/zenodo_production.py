@@ -836,7 +836,7 @@ def prededup(package, run_dir):
     return report
 
 
-def produce(args):
+def produce(args, prebuilt_recipes=None):
     state_root = factory.private_root(args.state)
     run_dir = Path(args.output).resolve()
     if ROOT not in run_dir.parents:
@@ -904,6 +904,27 @@ def produce(args):
     proposals = run_dir / "proposals.json"
     selected_ids = gated["selected_notebooks"]
 
+    # Rich-v2 integration hook: when the campaign controller supplies compiled,
+    # scientifically-reviewed-pending recipes, write them as this wave's
+    # proposals and run them through the SAME reference/export/evaluator/dedup/
+    # solver/ledger stages. Phase 2 (template synthesis) is skipped: these
+    # recipes already carry their reviewed program, oracle and output schema.
+    prebuilt_mode = bool(prebuilt_recipes)
+    if prebuilt_mode:
+        proposals.write_text(json.dumps(prebuilt_recipes, indent=2) + "\n")
+        selected_ids = sorted({str(r["id"]) for r in prebuilt_recipes})
+        checkpoint(
+            "2_synthesize",
+            {
+                "route": "rich-v2",
+                "prebuilt_recipes": len(prebuilt_recipes),
+                "notebooks": selected_ids,
+                "note": "Compiled rich-plan recipes supplied by the controller; "
+                        "template synthesis skipped.",
+            },
+        )
+
+
     if not selected_ids:
         checkpoint(
             "shortage",
@@ -918,7 +939,7 @@ def produce(args):
         )
 
     # Phase 2 — synthesis (inference; only with --execute and a budget).
-    if args.execute and selected_ids:
+    if args.execute and selected_ids and not prebuilt_mode:
         if not 1 <= args.synthesis_budget <= 200:
             raise ValueError("Synthesis needs a 1..200 call budget under --execute")
         # Use the SAME verified rights records the gate selected and persisted,
@@ -966,7 +987,7 @@ def produce(args):
                 },
             )
             return _finish(run_dir, pstate, started, "NO_PROPOSALS")
-    elif proposals.exists():
+    elif proposals.exists() and not prebuilt_mode:
         checkpoint("2_synthesize", {"reused_cached_proposals": True})
 
     # Phase 3 — reference validation (Docker; free). Failures recorded, skipped.

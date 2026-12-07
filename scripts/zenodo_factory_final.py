@@ -50,18 +50,22 @@ PILOT_DIR = ROOT / "experiments/zenodo_d3_batch"
 
 
 def discover_packages():
-    """Auto-discover delivery packages: the pilot plus every batch-* dir.
+    """Auto-discover delivery packages: the pilot plus every batch-* dir and
+    every autonomous campaign wave (campaign-*-wave-* dir).
 
     A directory counts as a package when it has a candidates.json. New batches
-    are picked up automatically, so no hardcoded path edit is needed when
-    production emits batch-05, batch-06, and so on.
+    and campaign waves are picked up automatically, so no hardcoded path edit is
+    needed when production emits batch-05, batch-06, or campaign waves. Campaign
+    wave directories are namespaced by campaign id (campaign-<id>-wave-NNN) so
+    two different campaigns cannot collide in this shared factory directory.
     """
     packages = {}
     if (PILOT_DIR / "candidates.json").is_file():
         packages["pilot"] = PILOT_DIR
-    for child in sorted(FACTORY_DIR.glob("batch-*")):
-        if child.is_dir() and (child / "candidates.json").is_file():
-            packages[child.name] = child
+    for pattern in ("batch-*", "campaign-*"):
+        for child in sorted(FACTORY_DIR.glob(pattern)):
+            if child.is_dir() and (child / "candidates.json").is_file():
+                packages[child.name] = child
     return packages
 
 

@@ -182,11 +182,12 @@ def fetch_retry(url, limit, attempts=3):
     raise AssertionError("Unreachable retry state")
 
 
-def fetch_license_notice(row, root):
+def fetch_license_notice(row, root, *, fetcher=None):
+    download = fetcher or fetch_retry
     for filename in ("LICENSE", "License", "LICENSE.md", "LICENSE.txt", "COPYING"):
         url = f"{RAW}/{row['repo']}/{row['commit']}/{filename}"
         try:
-            payload = fetch_retry(url, 100_000)
+            payload = download(url, 100_000)
         except HTTPError as exc:
             if exc.code == 404:
                 continue
@@ -211,7 +212,8 @@ def repository_path(notebook_path, reference):
     return resolved
 
 
-def source_bytes(row, root):
+def source_bytes(row, root, *, fetcher=None):
+    download = fetcher or fetch_retry
     path = row["path"]
     visited = []
     for _ in range(4):
@@ -234,7 +236,7 @@ def source_bytes(row, root):
             if batch.sha(data) != equivalent["sha256"]:
                 raise ValueError("Cached pointer target hash differs")
             return data, path, visited
-        raw = fetch_retry(f"{RAW}/{row['repo']}/{row['commit']}/{quote(path, safe='/')}", LIMIT)
+        raw = download(f"{RAW}/{row['repo']}/{row['commit']}/{quote(path, safe='/')}", LIMIT)
         if len(raw) > 512 or raw.lstrip().startswith(b"{"):
             return raw, path, visited
         try:
@@ -247,13 +249,17 @@ def source_bytes(row, root):
     raise ValueError("Notebook pointer depth exceeded")
 
 
-def fetch_license(row, root):
+def fetch_license(row, root, *, fetcher=None):
     identity = batch.sha(f"{row['repository_key']}@{row['commit']}".encode())
     cache = root / "license-receipts" / f"{identity}.json"
     with LICENSE_LOCKS.setdefault(identity, Lock()):
         if cache.exists():
             return read(cache)
-        result = fetch_license_notice(row, root)
+        result = (
+            fetch_license_notice(row, root, fetcher=fetcher)
+            if fetcher
+            else fetch_license_notice(row, root)
+        )
         atomic_json(cache, result)
         return result
 
@@ -270,7 +276,7 @@ def save_blob(path, payload):
                 raise ValueError("Content cache differs from requested bytes") from None
 
 
-def acquire_one(row, root, retry=False):
+def acquire_one(row, root, retry=False, *, fetcher=None):
     receipt = root / "sources" / f"{row['id']}.json"
     if receipt.exists():
         old = read(receipt)
@@ -286,7 +292,9 @@ def acquire_one(row, root, retry=False):
     result = {**row, "source_url": url, "state": "BLOCKED"}
     started = time.monotonic()
     try:
-        raw, path, visited = source_bytes(row, root)
+        raw, path, visited = (
+            source_bytes(row, root, fetcher=fetcher) if fetcher else source_bytes(row, root)
+        )
         digest = batch.sha(raw)
         result.update(sha256=digest, git_blob_sha1_computed=blob_hash(raw), bytes=len(raw))
         if len(visited) > 1:
@@ -298,7 +306,9 @@ def acquire_one(row, root, retry=False):
         result["reason"] = f"{type(exc).__name__}: {exc}"
     if result["state"] == "SOURCE_ACQUIRED":
         try:
-            result["code_license"] = fetch_license(row, root)
+            result["code_license"] = (
+                fetch_license(row, root, fetcher=fetcher) if fetcher else fetch_license(row, root)
+            )
         except (OSError, ValueError) as exc:
             result["code_license"] = {
                 "status": "UNVERIFIED",
@@ -430,7 +440,7 @@ def asset_bytes(root, item, *, cached_only=False):
     recipes.valid_input(item)
     path = root / "inputs" / item["sha256"]
     if not path.exists():
-        if cached_only:
+        if cached_only or item.get("zenodo"):
             raise ValueError(f"Cached-only input missing: {item['filename']}")
         data = download_asset(item["url"], item["bytes"])
         if len(data) != item["bytes"] or batch.sha(data) != item["sha256"]:
@@ -484,8 +494,9 @@ def projected_value_columns(config):
     key_columns = set(config.get("output_schema", {}).get("key", []))
     measured = set()
     for item in config.get("source", {}).get("data", []):
-        mapping = (item.get("projection") or {}).get("mapping")
-        targets = set(mapping.values()) if mapping else set()
+        projection = item.get("projection") or {}
+        mapping = projection.get("mapping") or {}
+        targets = set(projection.get("result_columns", mapping.values()))
         measured |= targets - key_columns
     return measured
 
@@ -587,6 +598,8 @@ def prepare_task(root, source, recipe, payload, *, cached_only=False, repaired_p
         "oracle_method",
         "oracle_source",
         "output_schema",
+        "workflow",
+        "environment",
     ):
         if field in recipe:
             config[field] = recipe[field]
@@ -680,6 +693,7 @@ def task_attempt(source, recipe, root, args, *, repaired_program=None):
                 oracle_rows=oracle,
                 manifest_hash=recipe_key(config),
                 execution_seconds=args.execution_seconds,
+                **({"executor": args.executor} if getattr(args, "executor", None) else {}),
             )
             atomic_json(receipt, result)
         else:

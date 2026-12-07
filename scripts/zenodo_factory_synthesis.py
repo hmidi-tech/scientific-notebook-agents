@@ -28,7 +28,7 @@ def normalized_input(path, notebook):
     return value if not value.startswith(("../", "/")) else None
 
 
-def packaged_input(asset, group, columns):
+def packaged_input(asset, group, columns, *, restrict_projection=False):
     """Return the reviewed input record with a delimiter projection when needed.
 
     The reviewed asset may carry a non-comma ``delimiter`` (and optional
@@ -44,6 +44,13 @@ def packaged_input(asset, group, columns):
     delimiter = record.pop("delimiter", ",")
     skip_rows = record.pop("skip_rows", 0)
     needed = list(dict.fromkeys([*group, *columns]))
+    projection = record.get("projection")
+    if restrict_projection and projection:
+        mapping = projection["mapping"]
+        if not set(needed) <= set(mapping):
+            raise ValueError("Model fields lie outside the reviewed table projection")
+        record["projection"] = {**projection, "result_columns": needed}
+        return record
     if delimiter != "," or skip_rows:
         record["projection"] = {
             "delimiter": delimiter,
@@ -121,7 +128,7 @@ class TemplateBackend:
                 "question": f"Summarize {measure}{unit} for {subject}.",
                 "title": f"{spec['metric'].replace('_', ' ').capitalize()} of {measure}",
                 "inputs": [packaged_input(asset["asset"], spec["group"], spec["columns"])],
-                "domain": asset["domain"],
+                "domain": asset.get("domain"),
                 "synthesis": "AUTOMATIC_TEMPLATE",
                 "scientific_relation": "DERIVED_SUBTASK"
                 if spec.get("derived")
@@ -357,6 +364,7 @@ class ModelBackend:
         timeout=120,
         provenance="UNATTENDED_MODEL",
         inputs_dir=None,
+        restrict_projection=False,
     ):
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
@@ -368,6 +376,7 @@ class ModelBackend:
         self.model = model
         self.timeout = timeout
         self.inputs_dir = Path(inputs_dir) if inputs_dir else None
+        self.restrict_projection = restrict_projection
         if (self.command or self.transport) and not self.budget_dir:
             raise ValueError("A live synthesis backend requires a budget directory")
         if model and not MODEL_SELECTOR.fullmatch(model):
@@ -419,7 +428,8 @@ class ModelBackend:
         """One HTTP (or other callable) provider call via the transport."""
         try:
             response = self.transport(payload)
-        except Exception:  # noqa: BLE001 - a transport bug must not fake science
+        except Exception as exc:  # noqa: BLE001 - a transport bug must not fake science
+            self.stats["last_outcome"] = f"TRANSPORT_EXCEPTION:{type(exc).__name__}"
             return None
         self.stats["model_calls"] += 1
         if not response:
@@ -528,7 +538,9 @@ class ModelBackend:
         # delimiter projection onto the model's own columns when the asset is
         # not plain CSV. This is mechanical plumbing, not a hand-authored
         # recipe, and it never changes which columns are summarized.
-        source_input = packaged_input(asset["asset"], group, columns)
+        source_input = packaged_input(
+            asset["asset"], group, columns, restrict_projection=self.restrict_projection
+        )
         return {
             "id": source["id"],
             "notebook_sha256": source["sha256"],
@@ -604,22 +616,27 @@ class ModelBackend:
                 return header, "\t"
             return header, ","
 
+    def prepare_context(self, source, analysis, assets):
+        schemas = self._schemas(assets)
+        return context_payload(source, analysis, assets, schemas), schemas
+
+    def validate_response(self, source, analysis, assets, schemas, response):
+        if not isinstance(response, dict) or not isinstance(response.get("recipes"), list):
+            return
+        for record in response["recipes"]:
+            try:
+                yield self._finalize(source, analysis, record, assets, schemas)
+            except (ValueError, TypeError, KeyError):
+                self.stats["rejected"] += 1
+
     def proposals(self, source, analysis, assets):
         if not assets:
             return
-        schemas = self._schemas(assets)
-        payload = context_payload(source, analysis, assets, schemas)
+        payload, schemas = self.prepare_context(source, analysis, assets)
         digest = context_digest(payload)
         response = self._cached(digest)
         if response is not None:
             self.stats["cache_hits"] += 1
         else:
             response = self._invoke(payload, digest)
-        if not response:
-            return
-        for record in response.get("recipes", []):
-            try:
-                yield self._finalize(source, analysis, record, assets, schemas)
-            except (ValueError, TypeError, KeyError):
-                self.stats["rejected"] += 1
-                continue
+        yield from self.validate_response(source, analysis, assets, schemas, response)

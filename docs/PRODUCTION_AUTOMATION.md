@@ -226,3 +226,247 @@ python scripts/scientific_task_pipeline.py produce \
 proposed, reference-validated, evaluator-validated, independently-solved and
 uniquely-accepted counts (from the ledger), plus solver tokens, solve seconds
 and rejection categories, and the per-phase checkpoints.
+
+## Persistent multi-wave campaign controller (7 December 2026)
+
+`scripts/zenodo_autoproduction.py` is the campaign driver that runs
+`zenodo_production.produce` wave after wave toward a **cumulative** target. It
+re-implements no stage. It adds the pieces the single-wave tool lacks: a
+cumulative target read from the authoritative ledger
+(`reports/final-acceptance.json`), hard campaign ceilings (wall-clock, combined
+NEW synthesis requests, NEW solver attempts), a capability preflight, an
+atomic resumable checkpoint (`campaign-state.json` written via temp + replace),
+an append-only `campaign-log.jsonl`, auto-scaling wave sizes (10 → 25 → 50 →
+100) and a zero-progress stop rule so a route that cannot produce is abandoned
+rather than looped.
+
+```bash
+# Read-only status (spends nothing):
+python scripts/zenodo_autoproduction.py status \
+  --campaign-dir experiments/runs/campaign_01 \
+  --state data/raw/zenodo-task-factory-phase2 --target 1000
+
+# Plan the waves without spending anything:
+python scripts/zenodo_autoproduction.py run \
+  --campaign-dir experiments/runs/campaign_01 \
+  --state data/raw/zenodo-task-factory-phase2 --target 1000 --dry-run
+
+# Bounded real pilot (operator terminal, key exported, ~10-25 new calls):
+export SWISSAI_RESEARCH_API_KEY=...   # never echoed or committed
+python scripts/zenodo_autoproduction.py run \
+  --campaign-dir experiments/runs/pilot_01 \
+  --state data/raw/zenodo-task-factory-phase2 \
+  --target 130 \
+  --max-synthesis-requests 25 \
+  --confirm-external
+
+# Autonomous production toward 1000 (then re-run with --target 10000):
+nohup python scripts/zenodo_autoproduction.py run \
+  --campaign-dir experiments/runs/campaign_01 \
+  --state data/raw/zenodo-task-factory-phase2 \
+  --target 1000 \
+  --confirm-external \
+  --acquire-per-wave 20 \
+  > experiments/runs/campaign_01/campaign.out 2>&1 &
+echo $!   # PID to monitor (tail campaign.out) or stop (kill PID)
+```
+
+**Monitor:** `tail -f experiments/runs/campaign_01/campaign.out` or read
+`campaign-state.json` / `campaign-log.jsonl`. **Stop:** `kill <PID>` — the
+checkpoint is written after every wave and the controller holds an exclusive
+`campaign.lock`, so a stop never loses completed waves and a second controller
+cannot double-spend. **Resume:** re-run the identical `run` command; completed
+waves are skipped by their campaign-namespaced batch name, the reservation
+ledger is read (never reset), and a stale BLOCKED marker is cleared.
+
+### Integration contract (verified 7 December 2026)
+
+* **Inference accounting** is the authoritative reservation-ledger delta
+  (`model-synthesis-cache/model-budget.json`, read via the factory's own
+  `model_inference_invocations`), not a field `produce` never wrote. Each
+  wave's per-wave NEW-call budget is translated into a **cumulative** ceiling
+  (`reserved_before + new_calls`) so a historical reserved count no longer
+  starves every wave of calls. The factory's 200-call cumulative cap is
+  respected (`FACTORY_CALL_CAP_REACHED`), never silently exceeded.
+* **Solver accounting** counts every attempt (SOLVED, WRONG_ANSWER, INFRA,
+  timeouts) from the per-task `solver-state.json` receipts and sums real tokens
+  and seconds.
+* **Wave semantics** classify the real outcome
+  (`ALL_CANDIDATES_REFERENCE_BLOCKED`, `ALL_CANDIDATES_DUPLICATE`,
+  `NO_PROPOSALS`, `PRODUCED_NEW_TASKS`, ...) instead of echoing COMPLETE.
+* **Rights (fix #7):** a Swiss AI (or rich-v2) wave transmits source material
+  externally and requires explicit `--confirm-external`. Delivery eligibility
+  (`data_rights`) in the committed rights files is never treated as
+  external-inference permission.
+* **Acceptance (fix #6):** `zenodo_factory_final.discover_packages()` now
+  matches `campaign-*` as well as `batch-*`, so genuinely accepted campaign-wave
+  tasks appear exactly once in the authoritative ledger; wave packages are
+  campaign-namespaced to avoid cross-campaign collisions.
+
+
+### Honest offline fallback
+
+If `SWISSAI_RESEARCH_API_KEY` / `SWISSAI_BASE_URL` are not set (Route B
+synthesis unavailable) and `--offline-ok` is not given, the controller does not
+fake production. It runs the offline inventory (no `--execute`, zero inference)
+and writes `blocked-queue.json` with the exact reason, the live accepted count,
+the per-queue source breakdown, the rights-cleared candidate pool and the next
+action, then exits `BLOCKED`. Measured on the 7 December state: 112 accepted,
+888 short, synthesis blocked (no key), Codex available but idle because there
+is no new candidate to solve without synthesis first. Delivery wave packages
+go under `campaign-wave-NNN`, never overwriting the committed `batch-01..15`.
+
+
+## Source-grounded extraction route (POSEIDON-inspired, 7 December 2026)
+
+### Why it exists — the measured rich-v2 failure
+
+The rich-v2 campaign `experiments/runs/rich_production_20261207_050408` made six
+Swiss AI requests on six notebooks and produced **two invalid plans and zero
+compiled candidates**. The cause was not the API or the orchestration: the
+rich-plan context builder fed the model **old task-specific column projections**
+instead of the full original dataset schema, so the model correctly refused the
+notebooks whose original computation needs columns those projections dropped.
+
+| Notebook | Model-reported reason | Root cause (measured) |
+|---|---|---|
+| 11264 | missing `n` and full replicate/context columns | assets projected to `['R1']` and `['R1','R2']`; the source needs `n,R1,R2,R3,CPU,Tool,Specie` |
+| 18923 | `cond` and `short_name` split across two projections | two assets `['short_name','CFU_od_ml']` and `['cond','CFU_od_ml']`; the joint groupby needs both in one table |
+| 18914 | missing experimental-condition columns | projection dropped the condition columns |
+| 19661 | missing sequence data and Subunits | projection kept only derived scores |
+| 18913 | mathematically incorrect model formulas | DSL could not express the source equation |
+| 5862 | empty response | — |
+
+### What the route does
+
+`scripts/zenodo_source_grounded.py` extracts an executable **scientific seed**
+from the original notebook cells at the pinned commit and resolves the **full
+required columns from the checksum-pinned original dataset** (`projection`
+omitted — every column shipped). The seed is a curator-reviewed, source-derived
+reference program (`src/scientific_notebook_agents/source_grounded/`) that
+preserves the original formula, filtering, grouping, missing-value policy, units
+and ordering. Because the pinned Docker reference image carries no third-party
+packages, the reference is re-expressed in the standard library (it even parses
+the `.xlsx` with `zipfile`+`xml.etree`). An **independent** pandas/scipy oracle
+is computed off-host and cross-checked byte-for-byte against the reference before
+any task is emitted, so acceptance never rests on oracle sensitivity alone. The
+emitted `reviewed_program` recipe then runs through the existing factory
+reference, evaluator, dedup and solver stages unchanged. The route is fully
+offline: zero external model calls, zero remote submissions.
+
+Models may *describe or adapt* a seed; they are never required to reconstruct
+the mathematics. Ambiguous candidates stay in the non-blocking review queue.
+
+### First real-source milestone (measured, local)
+
+`experiments/runs/source_grounded_pilot_01/` (private, gitignored):
+
+* **`task_zenodo_11264_v2_source_throughput_fold`** — throughput
+  `n/R*60` for R1/R2/R3 melted to 207 records, then fold-change against the
+  `mlst` baseline (`iloc[3]`), original row order preserved. **2 byte-identical
+  network-off Docker runs, 414 values checked**, SYNTHETIC negative control
+  rejected; independent pandas oracle max abs error 0.0.
+* **`task_zenodo_18923_v2_source_colony_gmean`** — joint `(cond, short_name)`
+  geometric mean of `CFU_od_ml`, zero-group → 0.0 behavior preserved, 24 groups
+  sorted lexicographically. **2 byte-identical network-off Docker runs, 24
+  values checked**, SYNTHETIC negative control rejected; independent scipy oracle
+  max abs error 0.0.
+* Both recover the columns the rich-v2 projections dropped (18923 recovers
+  `cond`, `short_name`, `CFU_od_ml` together; 11264 recovers `n,R1,R2,R3,CPU,
+  Tool,Specie`), both are **Stage G 8/8 controls**, and both are distinct from
+  the prior single-metric tasks (`_mlst_runtime_describe`,
+  `_colony_cfu_by_condition`, ...) by oracle fingerprint and row/value counts.
+* **FINAL_ACCEPTED stays 112**: these two are EVALUATOR_VALIDATED and await
+  operator-gated Stage H blinded solving; no task is accepted without
+  independent solver evidence.
+
+### Exact operator commands
+
+Bounded source-grounded **local** production (no external calls, no remote
+submission). Generate the recipes, run the factory Docker reference, export and
+run the Stage G evaluator:
+
+```bash
+RUN=experiments/runs/source_grounded_pilot_01
+# 1. Generate source-derived reviewed_program recipes + independent oracle cross-check
+python -m scripts.zenodo_source_grounded generate --run "$RUN" --id 11264 18923
+
+# 2. Isolated factory state: symlink the shared caches, copy the two source records
+ST=$RUN/factory_state; mkdir -p "$ST/sources"
+for d in inputs notebooks licenses license-receipts; do
+  ln -sfn "$PWD/data/raw/zenodo-task-factory-phase2/$d" "$ST/$d"; done
+cp data/raw/zenodo-task-factory-phase2/sources/{11264,18923}.json "$ST/sources/"
+
+# 3. Factory Docker reference (network-off, read-only, cap-drop ALL; 2 runs + negative control)
+python -m scripts.zenodo_task_factory batch --state "$ST" \
+  --recipes "$RUN/recipes.json" --cached-only --id 11264 18923
+
+# 4. Export the validated tasks into a private package, then Stage G (8 controls each)
+python -m scripts.zenodo_task_factory export --state "$ST" --output "$RUN/package" --id 11264 18923
+python scripts/zenodo_factory_evaluator.py --package "$RUN/package" --output "$RUN/evaluator_stageG"
+```
+
+Importing approved teammate-recovered notebooks into the factory state (dry-run
+first; `--apply` only after review):
+
+```bash
+python scripts/zenodo_import_recovered.py --manifest /path/to/recovery-manifest.json \
+  --state data/raw/zenodo-task-factory-phase2            # preview
+python scripts/zenodo_import_recovered.py --manifest /path/to/recovery-manifest.json \
+  --state data/raw/zenodo-task-factory-phase2 --apply    # stage after review
+```
+
+Continuous hybrid campaign with a single aggregator, source-grounded route,
+through the existing controller (fully offline; the produce wave runs
+reference + evaluator locally, Stage H solving stays operator-gated):
+
+```bash
+# Read-only status (spends nothing)
+python scripts/zenodo_autoproduction.py status \
+  --campaign-dir experiments/runs/campaign_source_grounded
+
+# Plan the waves (spends nothing)
+python scripts/zenodo_autoproduction.py run \
+  --campaign-dir experiments/runs/campaign_source_grounded \
+  --synthesis-route source-grounded --source-grounded-id 11264 18923 \
+  --target 114 --no-codex-probe --dry-run
+
+# Run (offline); candidates enter the non-blocking review queue. A human reviewer
+# releases a verified candidate with --rich-reviewed-id (repeatable).
+python scripts/zenodo_autoproduction.py run \
+  --campaign-dir experiments/runs/campaign_source_grounded \
+  --synthesis-route source-grounded --source-grounded-id 11264 18923 \
+  --target 114 --no-codex-probe --offline-ok \
+  --rich-reviewed-id task_zenodo_11264_v2_source_throughput_fold \
+  --rich-reviewed-id task_zenodo_18923_v2_source_colony_gmean
+```
+
+Hardened offline launcher (scrubs Swiss AI / OpenAI / Codex credentials from
+the child env, forces `--provider cli --no-codex-probe`, pins the offline
+route — it **cannot** reach an external model or Codex even if the operator's
+shell has a key loaded):
+
+```bash
+CAMPAIGN=experiments/runs/campaign_offline \
+  bash scripts/operator/run_offline.sh --target 1000 --hours 12 --id "11264 18923"
+```
+
+Stopping and resuming: the controller is resumable — re-run the identical
+`run` command against the same `--campaign-dir`. It never re-runs a finished
+wave, stops on `--target`, `--wall-clock-seconds`, the zero-progress limit or an
+explicit blocker, and prints the exact resume command. A `status` call is
+read-only.
+
+Submitting Jed (Slurm) extraction/preparation workers and a genuine Kuma L40S
+inference worker: see `docs/HPC_SOURCE_GROUNDED.md`. These remain **operator
+terminal + authorization only**; none were submitted in the engineering
+session, per the no-remote-submission constraint.
+
+### Pilot before scaling
+
+Run `--id 11264 18923` first (the two-notebook pilot above). Only after it
+passes the local reference + Stage G should the operator register more reviewed
+seeds in `src/scientific_notebook_agents/source_grounded/` and widen
+`--source-grounded-id`. Each new seed needs per-source column-schema and
+data-rights review; a seed without a reviewed rights record is skipped, never
+invented.

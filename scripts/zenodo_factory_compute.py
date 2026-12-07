@@ -22,6 +22,14 @@ def describe(values):
     return [len(flat), statistics.mean(flat), statistics.stdev(flat), min(flat), max(flat)]
 
 
+def quantile_profile(values):
+    series = [row[0] for row in values]
+    return [
+        min(series), max(series), statistics.mean(series), statistics.stdev(series),
+        *statistics.quantiles(series, n=4, method="inclusive"),
+    ]
+
+
 def paired_error(values):
     truth, pred = zip(*values, strict=True)
     errors = [a - b for a, b in values]
@@ -85,6 +93,7 @@ def calculate(path, spec):
         ]
     methods = {
         "describe": describe,
+        "quantile_profile": quantile_profile,
         "paired_error": paired_error,
         "correlation": correlation,
         "regression": regression,

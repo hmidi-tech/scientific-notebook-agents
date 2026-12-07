@@ -81,3 +81,20 @@ reports/local-runs/**
 *:Zone.Identifier
 *:Zone.Identifier:*
 *.Zone.Identifier
+
+# Local runtime and dependencies
+.runtime/
+.local/
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.safetensors
+*.sif
+
+# Private scientific pilot artifacts
+/experiments/zenodo_d3_factory/batch-sourcepilot01/

@@ -97,6 +97,29 @@ def test_successful_completion(key, monkeypatch):
     assert captured["auth"] == "Bearer secret-value-never-printed"
 
 
+def test_stdlib_transport_uses_the_same_bounded_contract(key, monkeypatch):
+    from io import BytesIO
+    from types import SimpleNamespace
+
+    class Response(BytesIO):
+        status = 200
+
+    def open_request(request, timeout):
+        assert request.full_url == swissai.DEFAULT_BASE_URL + "/chat/completions"
+        assert request.get_header("Authorization") == "Bearer secret-value-never-printed"
+        assert json.loads(request.data)["max_tokens"] == 256
+        assert timeout == 10
+        return Response(json.dumps(_chat_payload('{"recipes": []}')).encode())
+
+    monkeypatch.setattr(swissai, "requests", None)
+    monkeypatch.setattr(swissai, "build_opener", lambda *_: SimpleNamespace(open=open_request))
+    outcome = swissai.SwissAIChatClient(_config(max_tokens=256, timeout=10)).complete(
+        [{"role": "user", "content": "SYNTHETIC example"}]
+    )
+    assert outcome.kind == swissai.OK
+    assert outcome.usage["total_tokens"] == 120
+
+
 def test_http_error_is_classified(key, monkeypatch):
     def fake_post(url, headers, json, timeout):
         return _FakeResponse(429, {"error": {"type": "rate_limit"}})
@@ -221,6 +244,16 @@ def test_make_transport_reports_failure_without_fabrication(key, monkeypatch):
     transport = swissai.make_transport(_config())
     assert transport({"notebook_id": 1}) is None
     assert transport.last_outcome.kind == swissai.HTTP_ERROR
+
+
+def test_make_transport_blocks_oversized_context_before_request(key, monkeypatch):
+    def forbidden_post(*args, **kwargs):
+        raise AssertionError("oversized input must not reach the provider")
+
+    monkeypatch.setattr(swissai.requests, "post", forbidden_post)
+    transport = swissai.make_transport(_config(max_context_bytes=32))
+    assert transport({"notebook_id": 1}) is None
+    assert transport.last_outcome.kind == swissai.INPUT_CONTEXT_TOO_LARGE
 
 
 def test_model_backend_uses_swissai_transport(tmp_path, key, monkeypatch):

@@ -71,7 +71,7 @@ def controls(config, gold, oracle):
     )
 
 
-def run_control(fixture, script, prediction, gold, filename):
+def run_control(fixture, script, prediction, gold, filename, *, executor=None):
     pred_dir = fixture / "pred_results"
     pred_dir.mkdir(parents=True)
     gold_dir = fixture / "benchmark/eval_programs/gold_results"
@@ -80,11 +80,14 @@ def run_control(fixture, script, prediction, gold, filename):
     if prediction is not None:
         (pred_dir / filename).write_bytes(prediction)
     (fixture / "eval_script.py").write_bytes(script)
-    argv = batch.docker_command(fixture, filename)
-    tmpfs = argv.index("--tmpfs")
-    del argv[tmpfs : tmpfs + 2]
-    argv[-2:] = [RUNNER]
-    completed = subprocess.run(argv, capture_output=True, timeout=30, check=False)
+    if executor is None:
+        argv = batch.docker_command(fixture, filename)
+        tmpfs = argv.index("--tmpfs")
+        del argv[tmpfs : tmpfs + 2]
+        argv[-2:] = [RUNNER]
+        completed = subprocess.run(argv, capture_output=True, timeout=30, check=False)
+    else:
+        completed = executor.run(fixture, RUNNER, [], timeout=30, writable=False)
     record = {"exit_code": completed.returncode, "observed": None}
     if completed.returncode:
         record["reason"] = "Evaluator exited nonzero"
@@ -96,7 +99,7 @@ def run_control(fixture, script, prediction, gold, filename):
     return record
 
 
-def validate(config, source, evaluator, reference, out, *, oracle_rows=None):
+def validate(config, source, evaluator, reference, out, *, oracle_rows=None, executor=None):
     task = config["task_id"]
     check = batch.parse_json((reference / "reference-receipt.json").read_bytes())
     if check["status"] != "REFERENCE_VALIDATED" or check["task_id"] != task:
@@ -119,7 +122,10 @@ def validate(config, source, evaluator, reference, out, *, oracle_rows=None):
     oracle = batch.expected_rows(task, source) if oracle_rows is None else oracle_rows
     for name, pred, expected in controls(config, batch.parse_json(gold), oracle):
         try:
-            result = run_control(out / name, script, pred, gold, config["output"])
+            result = run_control(
+                out / name, script, pred, gold, config["output"],
+                **({"executor": executor} if executor is not None else {}),
+            )
         except (OSError, ValueError, subprocess.TimeoutExpired) as error:
             result = {"observed": None, "reason": type(error).__name__}
         records.append({"name": name, "expected": expected, **result})
@@ -127,7 +133,8 @@ def validate(config, source, evaluator, reference, out, *, oracle_rows=None):
         "task_id": task,
         "evaluator_sha256": batch.sha(script),
         "reference_sha256": batch.sha(gold),
-        "image": batch.IMAGE,
+        "image": executor.image if executor else batch.IMAGE,
+        **({"execution_backend": executor.backend} if executor else {}),
         "controls": records,
         "passed": all(record["observed"] is record["expected"] for record in records),
     }

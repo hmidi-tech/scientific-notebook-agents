@@ -234,6 +234,7 @@ def execute_reference(
     oracle_rows=None,
     manifest_hash=None,
     execution_seconds=20,
+    executor=None,
 ):
     run_hash = manifest_hash or sha((BATCH / "candidates.json").read_bytes())
     baseline = {
@@ -255,13 +256,19 @@ def execute_reference(
             baseline["stage1_summary_sha256"] = verify_filtered(config, filtered)
         stage = copy_candidate(config, source, run / "reference_input")
         (stage / "pred_results").mkdir()
-        command = docker_command(stage, config["output"], execution_seconds=execution_seconds)
-        baseline["docker_argv"] = [
-            arg.replace(str(stage), "<run>/reference_input/" + task_id)
-            if arg != command[-2]
-            else "<CONTAINER_RUNNER>"
-            for arg in command
-        ]
+        if executor is None:
+            command = docker_command(stage, config["output"], execution_seconds=execution_seconds)
+            baseline["docker_argv"] = [
+                arg.replace(str(stage), "<run>/reference_input/" + task_id)
+                if arg != command[-2]
+                else "<CONTAINER_RUNNER>"
+                for arg in command
+            ]
+        else:
+            baseline.update(
+                image=executor.image, execution_backend=executor.backend,
+                isolation_probe=executor.probe,
+            )
         oracle = expected_rows(task_id, stage) if oracle_rows is None else oracle_rows
         wrong = copy.deepcopy(oracle)
         first = wrong[0]["values"][0]
@@ -275,9 +282,18 @@ def execute_reference(
             started = time.monotonic()
             attempt = {"exit_code": None}
             baseline["runs"].append(attempt)
-            completed = subprocess.run(
-                command, capture_output=True, timeout=execution_seconds + 20, check=False
-            )
+            if executor is not None and executor.backend == "trusted_host":
+                (stage / "pred_results" / config["output"]).unlink(missing_ok=True)
+            if executor is None:
+                completed = subprocess.run(
+                    command, capture_output=True, timeout=execution_seconds + 20, check=False
+                )
+            else:
+                runner = CONTAINER_RUNNER.replace("timeout=20", f"timeout={execution_seconds}")
+                completed = executor.run(
+                    stage, runner, [config["output"]], timeout=execution_seconds + 20,
+                    writable=True,
+                )
             attempt.update(
                 elapsed_seconds=round(time.monotonic() - started, 6),
                 exit_code=completed.returncode,
@@ -299,7 +315,7 @@ def execute_reference(
                 check=check,
             )
             if report["sha256"] != attempt["output_sha256"]:
-                raise ValueError("Docker output hash differs from the received bytes")
+                raise ValueError("Reference output hash differs from the received bytes")
             if not check["passed"] or check["compared_values"] != config["expected_values"]:
                 raise ValueError("Output failed the independent oracle")
             if previous is not None and prediction != previous:
