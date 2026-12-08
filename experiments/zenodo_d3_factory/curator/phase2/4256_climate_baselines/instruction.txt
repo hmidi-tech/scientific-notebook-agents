@@ -1,0 +1,3 @@
+Compare the four published convective climate emulator summaries AED, ANN, LR and VAE using their named CSVs in benchmark/datasets. Treat test_bias as the signed mean error. For each model, report the percent reduction in test MSE relative to LR (100 times the reduction divided by LR test MSE), RMSE, signed mean error and centered RMSE (the square root of MSE minus the squared mean error). The key contains the model name. Keep the normalized score units used in the input files.
+
+Write pred_results/climate_baselines.json as a JSON array ordered lexicographically by key. Each row must contain "key" (array of strings) and "values" (array of finite numbers in the requested order). Preserve precision.

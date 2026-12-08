@@ -1,0 +1,381 @@
+{
+  "task_zenodo_5862_model_b65e8b62e4": {
+    "task_id": "task_zenodo_5862_model_b65e8b62e4",
+    "notebook_id": 5862,
+    "title": "Correlation of RMSD RNA, fulllength|FULL|tanimoto",
+    "output": "model_b65e8b62e4.json",
+    "recipe_sha256": "fc476c14602e4745de03bc3537dabccbac462a6845bc50a1a80e07f41e9eb9c9",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        22,
+        28
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/puzzle/ligrmsd+similarity.csv",
+          "bytes": 11956,
+          "sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361",
+          "filename": "ligrmsd_similarity.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "source_path": "RNA_puzzle_23/puzzle/ligrmsd+similarity.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 508,
+        "sha256": "49ec3dd4087163029fd5b86a8f8363d242b1176690684926daaf3d10044159d3"
+      },
+      "gold_program.py": {
+        "bytes": 3432,
+        "sha256": "75490fa946840eaab757b94a52230ee12cad7656c6608dad86b9063d283a3558"
+      },
+      "benchmark/datasets/ligrmsd_similarity.csv": {
+        "bytes": 11956,
+        "sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_19676_model_89a1204390": {
+    "task_id": "task_zenodo_19676_model_89a1204390",
+    "notebook_id": 19676,
+    "title": "Summary of stability_sc",
+    "output": "model_89a1204390.json",
+    "recipe_sha256": "6da0bfec29cf02f85f969b3c97d6f04cd5f9955916422d6b487245bc0923bbf5",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/LassoLogisticRegression.ipynb",
+      "notebook_sha256": "0d260ed5dc02233055a4ff2e2ce3b5f16c0335b19ccba68b50ea2f7ea899bf82",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "bytes": 120592,
+          "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb",
+          "filename": "all_des_stability_scores.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "source_path": "ProteaseAnalysisExp1/all_des_stability_scores.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 434,
+        "sha256": "d362279dbcf13b660c6fcdb66ef4cf5efc3daba4f42b941ba9f795b90b9dee4a"
+      },
+      "gold_program.py": {
+        "bytes": 3403,
+        "sha256": "0755826ef66d187ec2d8fd32b4f2298380540fbe2638b91b94ff403c3542cf16"
+      },
+      "benchmark/datasets/all_des_stability_scores.csv": {
+        "bytes": 120592,
+        "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "mean"
+      ]
+    }
+  },
+  "task_zenodo_19676_model_e8df36a041": {
+    "task_id": "task_zenodo_19676_model_e8df36a041",
+    "notebook_id": 19676,
+    "title": "Summary of stability_sc",
+    "output": "model_e8df36a041.json",
+    "recipe_sha256": "93197ba90f8e60327262fb912a78558c27ddb319cbf526db96e41d2359e9e8df",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/LassoLogisticRegression.ipynb",
+      "notebook_sha256": "0d260ed5dc02233055a4ff2e2ce3b5f16c0335b19ccba68b50ea2f7ea899bf82",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "bytes": 120592,
+          "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb",
+          "filename": "all_des_stability_scores.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "source_path": "ProteaseAnalysisExp1/all_des_stability_scores.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 455,
+        "sha256": "5a1ccfc9a54492639ad99bb005b040ade990d1ef50ec152106f8d5640582e961"
+      },
+      "gold_program.py": {
+        "bytes": 3402,
+        "sha256": "2d68a4265278d6f992c3674cc5689d7ed7c15dc9f4d63e5834a9a7a0ecc657c2"
+      },
+      "benchmark/datasets/all_des_stability_scores.csv": {
+        "bytes": 120592,
+        "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "std"
+      ]
+    }
+  },
+  "task_zenodo_19676_model_924febdc0c": {
+    "task_id": "task_zenodo_19676_model_924febdc0c",
+    "notebook_id": 19676,
+    "title": "Summary of stability_sc",
+    "output": "model_924febdc0c.json",
+    "recipe_sha256": "7324b5bc1eef4da5cec3e4e7728b0779502972670b2d5955ac459c9171612e80",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/LassoLogisticRegression.ipynb",
+      "notebook_sha256": "0d260ed5dc02233055a4ff2e2ce3b5f16c0335b19ccba68b50ea2f7ea899bf82",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "bytes": 120592,
+          "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb",
+          "filename": "all_des_stability_scores.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "source_path": "ProteaseAnalysisExp1/all_des_stability_scores.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 433,
+        "sha256": "6a7b07014082f3ba5ad4431611e3012aa809ea4191350ce31a0c9ebec3737cfa"
+      },
+      "gold_program.py": {
+        "bytes": 3402,
+        "sha256": "b6ea1721fac25db900e19f372c332cf4430e4b4176d3cc171dcfa479e3a2f6bb"
+      },
+      "benchmark/datasets/all_des_stability_scores.csv": {
+        "bytes": 120592,
+        "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "min"
+      ]
+    }
+  },
+  "task_zenodo_19676_model_14179ee2d5": {
+    "task_id": "task_zenodo_19676_model_14179ee2d5",
+    "notebook_id": 19676,
+    "title": "Summary of stability_sc",
+    "output": "model_14179ee2d5.json",
+    "recipe_sha256": "b11fb4e80575ca22bf16d8e82220b15ac346163004aa175f8326e49c243be02c",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/LassoLogisticRegression.ipynb",
+      "notebook_sha256": "0d260ed5dc02233055a4ff2e2ce3b5f16c0335b19ccba68b50ea2f7ea899bf82",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "bytes": 120592,
+          "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb",
+          "filename": "all_des_stability_scores.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "source_path": "ProteaseAnalysisExp1/all_des_stability_scores.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 433,
+        "sha256": "3e5ee776b9f7d33d1984d29f5ae6f00a5a6ada0a5182095118b6f825234c1ee6"
+      },
+      "gold_program.py": {
+        "bytes": 3402,
+        "sha256": "b0a447cc78486668ff066f6bc1bae6b1eafdaad0867125436ef2e137dc0222e9"
+      },
+      "benchmark/datasets/all_des_stability_scores.csv": {
+        "bytes": 120592,
+        "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "max"
+      ]
+    }
+  },
+  "task_zenodo_19676_model_e56b5bc98f": {
+    "task_id": "task_zenodo_19676_model_e56b5bc98f",
+    "notebook_id": 19676,
+    "title": "Summary of stability_sc",
+    "output": "model_e56b5bc98f.json",
+    "recipe_sha256": "931e89b0123bbaec2c16f56185eb64719a0dc093354ea6eb51a5db3d57986d39",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/LassoLogisticRegression.ipynb",
+      "notebook_sha256": "0d260ed5dc02233055a4ff2e2ce3b5f16c0335b19ccba68b50ea2f7ea899bf82",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "bytes": 120592,
+          "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb",
+          "filename": "all_des_stability_scores.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "source_path": "ProteaseAnalysisExp1/all_des_stability_scores.csv"
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 439,
+        "sha256": "82df67ed9a34e44a968c4d43e1439a082c15894b0322bc875569402795024350"
+      },
+      "gold_program.py": {
+        "bytes": 3404,
+        "sha256": "c62f6d85e681013436df244053a1ceaed0ffb82ae2f84e54146906e76a108f2d"
+      },
+      "benchmark/datasets/all_des_stability_scores.csv": {
+        "bytes": 120592,
+        "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count"
+      ]
+    }
+  }
+}

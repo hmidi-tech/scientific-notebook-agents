@@ -1,0 +1,3 @@
+Correlate the long-head biceps (BIClong) and brachialis (BRA) maximal muscle forces across the elbow-flexor simulation. Use benchmark/datasets/f_elbowflexors.mot. Use one group with an empty key. Use columns BIClong, BRA. Report Pearson's sample correlation coefficient in that order.
+
+Write pred_results/mp03_biclong_bra_correlation.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

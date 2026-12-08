@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_22662_mp03_pendulum_m3z_describe",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "dd5f0514796921c2944fc151b256a79b32c5ec50cd2619868870b6d52ffa4a24",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.53069,
+      "python": "3.12.14",
+      "output_sha256": "880bee67f7badda8f539547fd91fa17be21ff38f9f20c1957c422d64c313d5f8",
+      "normalized_rows_sha256": "324beae51658d79632f6355978c33eda385545ccde6eb50ecdd3c03855d2f7a1",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.539669,
+      "python": "3.12.14",
+      "output_sha256": "880bee67f7badda8f539547fd91fa17be21ff38f9f20c1957c422d64c313d5f8",
+      "normalized_rows_sha256": "324beae51658d79632f6355978c33eda385545ccde6eb50ecdd3c03855d2f7a1",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_22662_mp03_pendulum_m3z_describe,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp03_pendulum_m3z_describe.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 5,
+    "max_absolute_error": 0.009999999999990905
+  }
+}

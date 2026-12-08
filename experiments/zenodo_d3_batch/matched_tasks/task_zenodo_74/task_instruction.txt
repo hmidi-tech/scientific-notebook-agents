@@ -1,0 +1,5 @@
+Reconstruct the costs comparison of Visium, DBiT-seq, and xDBiT using the published slide-level estimates and layout sizes in benchmark/datasets/spatial_cost_inputs.csv. Use the supplied historical values in euros.
+
+For each method, report the cost per slide as given, the cost per section as the slide cost divided by sections_per_slide, and the cost per spot as the slide cost divided by sections_per_slide times spots_per_section (the product of the two counts is the denominator). Use all three methods in this order: Visium, DBiT-seq, xDBiT.
+
+Write pred_results/spatial_costs.json as a JSON array of three objects. Each has "key": [method] and "values": [cost_per_slide_eur, cost_per_section_eur, cost_per_spot_eur]. Use finite JSON numbers without rounding to cents.

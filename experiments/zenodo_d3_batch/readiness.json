@@ -1,0 +1,80 @@
+{
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "simo_integration_commit": "e8b8580e9212b3c06f95df2ac59a709232db92c0",
+  "candidate_manifest": "candidates.json",
+  "catalog_review": "catalog-review.json",
+  "states": {
+    "METADATA_ONLY": "A historical catalog record.",
+    "SOURCE_ACQUIRED": "Pinned notebook bytes and separate code license verified.",
+    "CANDIDATE_PREPARED": "Reviewed task instruction, gold program and data packaged.",
+    "REFERENCE_VALIDATED": "Two Docker executions checked against an independent oracle.",
+    "D3_GYM_VALIDATED": "Real pinned creation stages and an isolated evaluator acceptance check.",
+    "BLOCKED": "A required item or suitability condition is unresolved."
+  },
+  "candidate_count": 3,
+  "catalog_candidate_count": 2,
+  "candidates": {
+    "task_zenodo_18879": {
+      "state": "REFERENCE_VALIDATED",
+      "source": "SOURCE_ACQUIRED",
+      "package": "CANDIDATE_PREPARED",
+      "reference": "REFERENCE_VALIDATED",
+      "isolated_reference_receipt": "evidence/18879-reference.json",
+      "bounded_source_reacquisition": "VERIFIED",
+      "stage_1_filter": "NOT_RUN",
+      "stage_2_after_filter": "NOT_RUN",
+      "stage_3_judge": "NOT_RUN",
+      "stage_4_generation": "NOT_RUN",
+      "generated_evaluator_controls": "NOT_RUN",
+      "reviewed_evaluator_controls": "NOT_RUN",
+      "creation_receipt": null,
+      "open_model_runs": "NOT_RUN",
+      "blinded_solver_runs": "NOT_RUN"
+    },
+    "task_zenodo_4083": {
+      "state": "D3_GYM_VALIDATED",
+      "source": "SOURCE_ACQUIRED",
+      "package": "CANDIDATE_PREPARED",
+      "reference": "REFERENCE_VALIDATED",
+      "isolated_reference_receipt": "evidence/4083-reference.json",
+      "bounded_source_reacquisition": "VERIFIED",
+      "stage_1_filter": "ACCEPTED",
+      "stage_2_after_filter": "REFERENCE_VALIDATED",
+      "stage_3_judge": "ACCEPTED",
+      "stage_4_generation": "COMPLETED",
+      "generated_evaluator_controls": "FAILED_TOLERANCE_CONTROL",
+      "reviewed_evaluator_controls": "PASS_8_OF_8",
+      "creation_receipt": "evidence/4083-codex-creation.json",
+      "open_model_runs": "NOT_RUN",
+      "blinded_solver_runs": "NOT_RUN"
+    },
+    "task_zenodo_74": {
+      "state": "REFERENCE_VALIDATED",
+      "source": "SOURCE_ACQUIRED",
+      "package": "CANDIDATE_PREPARED",
+      "reference": "REFERENCE_VALIDATED",
+      "isolated_reference_receipt": "evidence/74-reference.json",
+      "bounded_source_reacquisition": "VERIFIED",
+      "stage_1_filter": "NOT_RUN",
+      "stage_2_after_filter": "NOT_RUN",
+      "stage_3_judge": "NOT_RUN",
+      "stage_4_generation": "NOT_RUN",
+      "generated_evaluator_controls": "NOT_RUN",
+      "reviewed_evaluator_controls": "NOT_RUN",
+      "creation_receipt": null,
+      "open_model_runs": "NOT_RUN",
+      "blinded_solver_runs": "NOT_RUN"
+    }
+  },
+  "remaining": {
+    "9251": "BLOCKED",
+    "22508": "BLOCKED",
+    "6959": "BLOCKED",
+    "22652": "HISTORICAL_FIXTURE"
+  },
+  "catalog_remainder": "METADATA_ONLY",
+  "production_factory": {
+    "readiness": "../zenodo_d3_factory/batch-01/readiness.json",
+    "receipt": "../zenodo_d3_factory/production.json"
+  }
+}

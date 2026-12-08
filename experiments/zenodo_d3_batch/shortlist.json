@@ -1,0 +1,10 @@
+{
+  "catalog": "reports/zenodo-reproducible-notebooks.json",
+  "selection": "Review this bounded set in order. Each row matched the historical exploratory license filter and points to a pinned Python analysis notebook. Titles and repositories suggested graphical or tabular scientific analysis. Release requires an independently reviewed data license, small accessible inputs and a deterministic numerical subtask.",
+  "notebooks": [
+    {"id": 9251, "review_focus": "Field photosynthesis data and the numerical analysis behind the plots"},
+    {"id": 4083, "review_focus": "Diblock copolymer phase data and the tabular calculations behind the analysis"},
+    {"id": 74, "review_focus": "Tabular costs of the spatial transcriptomics method"},
+    {"id": 22508, "review_focus": "Heat demand pipeline and the size and rights of the versioned inputs"}
+  ]
+}

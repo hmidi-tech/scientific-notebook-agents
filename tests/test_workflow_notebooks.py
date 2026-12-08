@@ -18,6 +18,37 @@ def test_filter_contract():
         parse_filter_response(raw.replace("valid: 1", "valid: 0"))
     with pytest.raises(ValueError):
         parse_filter_response(raw + "\n#### valid: 1")
+    with pytest.raises(ValueError):
+        parse_filter_response("#### has_mock: nonsense\n" + raw)
+    with pytest.raises(ValueError):
+        parse_filter_response(raw.replace("response: fixture", "response:   "))
+    with pytest.raises(ValueError):
+        parse_filter_response(raw + "\u2028#### valid: 0")
+
+
+@pytest.mark.parametrize(
+    ("dummy_data", "has_mock", "valid", "expected"),
+    [
+        (0, 0, 0, None),  # Conservative rejection is outside the pinned prompt's grammar.
+        (0, 0, 1, 1),
+        (0, 1, 0, 0),
+        (0, 1, 1, None),
+        (1, 0, 0, 0),
+        (1, 0, 1, None),
+        (1, 1, 0, 0),
+        (1, 1, 1, None),
+    ],
+)
+def test_pinned_filter_truth_table(dummy_data, has_mock, valid, expected):
+    response = (
+        f"#### dummy_data: {dummy_data}\n#### has_mock: {has_mock}\n"
+        f"#### valid: {valid}\n#### response: SYNTHETIC recorded judgement"
+    )
+    if expected is None:
+        with pytest.raises(ValueError, match="Contradictory filter verdict"):
+            parse_filter_response(response)
+    else:
+        assert parse_filter_response(response)["valid"] == expected
 
 
 def test_workflow_plan_preassembled_only(task, tmp_path):

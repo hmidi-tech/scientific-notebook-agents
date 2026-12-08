@@ -1,0 +1,36 @@
+{
+  "recipes": [
+    {
+      "cells": [
+        15,
+        16
+      ],
+      "columns": [
+        "Distance"
+      ],
+      "filename": "interactions.csv",
+      "group": [
+        "Interaction"
+      ],
+      "metric": "count",
+      "scientific_relation": "ADAPTED_SOURCE_ALGORITHM",
+      "template": "summary"
+    },
+    {
+      "cells": [
+        15,
+        16
+      ],
+      "columns": [
+        "Distance"
+      ],
+      "filename": "interactions.csv",
+      "group": [
+        "Interaction"
+      ],
+      "metric": null,
+      "scientific_relation": "DERIVED_SUBTASK",
+      "template": "describe"
+    }
+  ]
+}

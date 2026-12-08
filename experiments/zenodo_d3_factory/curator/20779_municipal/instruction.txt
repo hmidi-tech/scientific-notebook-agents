@@ -1,0 +1,5 @@
+Use the four municipal projection CSVs benchmark/datasets/municipal_26.csv, municipal_45.csv, municipal_60.csv and municipal_85.csv. In each file select AMHERSTBURG using RegName. Read the annual maximum-temperature ensemble means (°C) from the columns after RCPs and RegName. These columns begin at 1981 and end at 2099 in year order.
+
+For each scenario report [early_year_count, late_year_count, early_average_C, late_average_C, late_minus_early_C] for inclusive periods 1981–2010 and 2071–2099. Use one row per scenario in the order RCP2.6, RCP4.5, RCP6.0, RCP8.5, keyed by the scenario label.
+
+Write pred_results/municipal.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

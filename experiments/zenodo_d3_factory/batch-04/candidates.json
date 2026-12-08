@@ -1,0 +1,154 @@
+{
+  "task_zenodo_5859_model_169a0e5a31": {
+    "task_id": "task_zenodo_5859_model_169a0e5a31",
+    "notebook_id": 5859,
+    "title": "Summary of Distance",
+    "output": "model_169a0e5a31.json",
+    "recipe_sha256": "168b92d42eb2288a9ed9ff5114217d02e16c0491cd8e65657c58ad810cb53fc8",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/Analysis-of-interactions.ipynb",
+      "notebook_sha256": "1bb79ebfdf8d2205e8cf8ed4889389ece2a788162b5b3314ab6e39e14aefec7a",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        15,
+        16
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "bytes": 925655,
+          "sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087",
+          "filename": "interactions.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); authors analysis output over public PDB structures.",
+          "rights_scope": "Author-generated fingeRNAt interaction table (the repository is the authors own Apache-2.0 supplementary code and derived outputs over public PDB structures).",
+          "source_path": "3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Interaction": "Interaction",
+              "Distance": "Distance"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 9,
+    "expected_values": 9,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 431,
+        "sha256": "9b363d9204bde14fe64260251a92c4976ce36f0d0c545a23c254d393930824b0"
+      },
+      "gold_program.py": {
+        "bytes": 3401,
+        "sha256": "1664e55af4c2be0811726d5c5e4c417e185b8164f0a57e3438c471a09f30947e"
+      },
+      "benchmark/datasets/interactions.csv": {
+        "bytes": 145872,
+        "sha256": "82d07bd7f34d7f28bd727780cb7bd9950868a9e23a89fb51e450551de75b2678"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "ADAPTED_SOURCE_ALGORITHM",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "Interaction"
+      ],
+      "values": [
+        "count"
+      ]
+    }
+  },
+  "task_zenodo_5859_model_405c08e2be": {
+    "task_id": "task_zenodo_5859_model_405c08e2be",
+    "notebook_id": 5859,
+    "title": "Describe of Distance",
+    "output": "model_405c08e2be.json",
+    "recipe_sha256": "b09c0df11fa7a3094bc8959ffca8f50557fe60e8c0aec301e98abd3df2273c0c",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/Analysis-of-interactions.ipynb",
+      "notebook_sha256": "1bb79ebfdf8d2205e8cf8ed4889389ece2a788162b5b3314ab6e39e14aefec7a",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        15,
+        16
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "bytes": 925655,
+          "sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087",
+          "filename": "interactions.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary (Apache-2.0); authors analysis output over public PDB structures.",
+          "rights_scope": "Author-generated fingeRNAt interaction table (the repository is the authors own Apache-2.0 supplementary code and derived outputs over public PDB structures).",
+          "source_path": "3-1-resolution/SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Interaction": "Interaction",
+              "Distance": "Distance"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 9,
+    "expected_values": 45,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 489,
+        "sha256": "e744c8070ffa05d8c63592833dcbeaf7daacb49b82a7d3be4f51ed97c0a7a714"
+      },
+      "gold_program.py": {
+        "bytes": 3405,
+        "sha256": "0724505003a1243b3cefb5f85dc09f092dfc8b0bb9790dcca1393629d7e45d69"
+      },
+      "benchmark/datasets/interactions.csv": {
+        "bytes": 145872,
+        "sha256": "82d07bd7f34d7f28bd727780cb7bd9950868a9e23a89fb51e450551de75b2678"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [
+        "Interaction"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  }
+}

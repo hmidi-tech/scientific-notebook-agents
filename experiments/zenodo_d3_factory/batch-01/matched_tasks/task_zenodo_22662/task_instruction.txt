@@ -1,0 +1,5 @@
+Use benchmark/datasets/pendulum.csv, a time series with columns t and three xyz marker positions in metres. At each frame form v1=m2−m1 and v2=m3−m2. Let e1 be unit(v1), e2 be unit(v2 cross v1), and e3=e1 cross e2. For each interior sample use the centred two-sided finite difference with sample interval t[1] to compute the time derivatives of the three basis vectors. Compute the three body-frame angular velocity components as dot(de2/dt,e3), dot(de3/dt,e1) and dot(de1/dt,e2).
+
+Return rows for zero-based sample indices 20, 75, 125, 175, 220 and 275, in that order. Use the sample index as a one-string key. Return [time_seconds, omega1_radians_per_second, omega2_radians_per_second, omega3_radians_per_second].
+
+Write pred_results/pendulum.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

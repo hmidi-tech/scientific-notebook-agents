@@ -1,0 +1,238 @@
+{
+  "task_zenodo_18910_co2_od600": {
+    "task_id": "task_zenodo_18910_co2_od600",
+    "notebook_id": 18910,
+    "title": "Endpoint OD600 of CCMB1 cultures by CO2 condition",
+    "output": "co2_od600.json",
+    "recipe_sha256": "7fd90db71b892878fa4ae2645319b142f42d3f38fa852c103b557f973e783e82",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+          "bytes": 2286,
+          "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+          "filename": "endpoint_ph.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli repository, MIT license.",
+          "rights_scope": "Author-generated endpoint OD600 measurements committed to the authors' own MIT-licensed paper repository (figure 4S2 source data). Not third-party data.",
+          "source_path": "notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+          "projection": {
+            "mapping": {
+              "condition": "condition",
+              "OD600": "OD600"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 2,
+    "expected_values": 10,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 470,
+        "sha256": "d1f6ec955279dcfe5695ae49aaa32bfda28dfa58154b04aed3048a56725b1fa6"
+      },
+      "gold_program.py": {
+        "bytes": 3361,
+        "sha256": "4ff03451d27ce67f5ed8ce3f135eb2d170f4a43a68a2946a39e999e96b67a329"
+      },
+      "benchmark/datasets/endpoint_ph.csv": {
+        "bytes": 449,
+        "sha256": "443530ac9784d3a5fd5b3aae219ce48088c7b3f6799775bfa2f5d5e86228d322"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the projected OD600 column.",
+    "output_schema": {
+      "key": [
+        "condition"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18910_co2_ph": {
+    "task_id": "task_zenodo_18910_co2_ph",
+    "notebook_id": 18910,
+    "title": "Endpoint pH of CCMB1 cultures by CO2 condition",
+    "output": "co2_ph.json",
+    "recipe_sha256": "27b49e8dcb3b0f104ff9a274bc34537c0f83e9a9df6857809c0bd1a228539b58",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/Figure%204S2%20endpoint%20pH%20measurement.ipynb",
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        1
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+          "bytes": 2286,
+          "sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0",
+          "filename": "endpoint_ph.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli repository, MIT license.",
+          "rights_scope": "Author-generated endpoint pH measurements committed to the authors' own MIT-licensed paper repository (figure 4S2 source data). Not third-party data.",
+          "source_path": "notebooks/data/fig4/082420_endpoint_pH_measurement.csv",
+          "projection": {
+            "mapping": {
+              "condition": "condition",
+              "pH": "pH"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 2,
+    "expected_values": 10,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 445,
+        "sha256": "2bc10d121983dbe7cbad3b51328edb0b4b7f3c45b36ce763b3034daeae0ac16f"
+      },
+      "gold_program.py": {
+        "bytes": 3355,
+        "sha256": "3dce00ed81ece8e1ced8f959ba7a948ba8d1b64fc80dbd8eaab242af0399cf34"
+      },
+      "benchmark/datasets/endpoint_ph.csv": {
+        "bytes": 422,
+        "sha256": "6cb6abee07b81be48c5282f20a9ab1ef07ffadc1cead2a4ad8cc76eef4f1921c"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the projected pH column.",
+    "output_schema": {
+      "key": [
+        "condition"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5859_xray_resolution": {
+    "task_id": "task_zenodo_5859_xray_resolution",
+    "notebook_id": 5859,
+    "title": "X-ray diffraction resolution of the analysed PDB structures",
+    "output": "xray_resolution.json",
+    "recipe_sha256": "b4ac466a638ed9ec2601d3cf820c2f96d8408731f9ea8332ad82a98998481f04",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/Analysis-of-interactions.ipynb",
+      "notebook_sha256": "1bb79ebfdf8d2205e8cf8ed4889389ece2a788162b5b3314ab6e39e14aefec7a",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        5,
+        7
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/3-1-resolution/data/PDBs_method_resolution.tsv",
+          "bytes": 5715,
+          "sha256": "b80ec1d3461e33a5ccd79d2e0a4fc815147df518d9312a70a18944455bddc616",
+          "filename": "pdb_resolution.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingernat-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt supplementary repository, Apache-2.0. Resolution values are public RCSB PDB structure metadata.",
+          "rights_scope": "Public RCSB Protein Data Bank structure metadata (experimental method and resolution), redistributed in the authors' Apache-2.0 supplementary repository. PDB metadata is public-domain factual data.",
+          "source_path": "3-1-resolution/data/PDBs_method_resolution.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Method": "Method",
+              "Resolution": "Resolution"
+            },
+            "select": [
+              "Method",
+              [
+                "X-ray diffraction"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 520,
+        "sha256": "decb37870923995d019d0378738f21c490d5407188da32f445888d0f98413cdc"
+      },
+      "gold_program.py": {
+        "bytes": 3372,
+        "sha256": "08e3ddbe2aa3d502f967f4f59f4cb11195eb6c7a7c2eeb297e0a569d2f22cff3"
+      },
+      "benchmark/datasets/pdb_resolution.csv": {
+        "bytes": 4009,
+        "sha256": "502b3f0ff4211ffb8b1b84bef347744e8566a79a909073d35d1187f2a2e81d98"
+      }
+    },
+    "synthesis": "SESSION_ASSISTED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the X-ray resolution column after selecting X-ray rows.",
+    "output_schema": {
+      "key": [
+        "Method"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  }
+}

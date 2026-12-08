@@ -1,0 +1,845 @@
+{
+  "evidence_type": "TESTED_REAL",
+  "input_catalog_sha256": "53a423f33bd0f15fdfa0a5f55d0c83cb11d57d31598b904f927ab936d8e82762",
+  "autosdt_reference_commit": "744a3c70a49c6e53effae65a93d2a7ad9ce923ba",
+  "d3_gym_pin": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "initial_source_selection": [
+    16041,
+    16042,
+    19515,
+    19516,
+    19518,
+    19519,
+    20775,
+    20778,
+    20779,
+    20783,
+    20784,
+    22588,
+    22591,
+    22598,
+    22599,
+    22606,
+    22616,
+    22624,
+    22634,
+    22638,
+    22650,
+    22651,
+    22657,
+    22659,
+    22661,
+    22662,
+    22663,
+    22671,
+    22673,
+    22676,
+    23418,
+    23435,
+    23440,
+    23443,
+    23629,
+    6433,
+    4678,
+    3475,
+    6349,
+    1103
+  ],
+  "metadata_ranked": 879,
+  "exploratory_license_matches": 400,
+  "normalized_repositories": 272,
+  "acquisition_attempts": 40,
+  "distinct_notebooks_downloaded_and_inspected": 39,
+  "distinct_repositories_inspected": 11,
+  "source_bytes": 10582991,
+  "source_receipts": [
+    {
+      "id": 1103,
+      "repo": "syseng-ostrava/3-level-opinion-aggregation",
+      "commit": "2f6544fa9457e7ab0728ecc78f5843bb00e964a3",
+      "path": "notebooks/level_3.ipynb",
+      "sha256": "5d21231eefa95d8283d7001e748e1e4323974e8e168a41c2dc6333c249a7367f",
+      "bytes": 5941,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.650361,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/syseng-ostrava/3-level-opinion-aggregation/2f6544fa9457e7ab0728ecc78f5843bb00e964a3/LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 3475,
+      "repo": "rpgoldman/replication-paper-data-analysis",
+      "commit": "62e46526a829b1b0f215f50bc04384ab56d0487f",
+      "path": "data_helpers.ipynb",
+      "sha256": "9f4d7197f10bff39407e8032f0cb885f49cb10db976daeccd172819700955c48",
+      "bytes": 3072,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.608312,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/rpgoldman/replication-paper-data-analysis/62e46526a829b1b0f215f50bc04384ab56d0487f/LICENSE",
+        "sha256": "dfd93c0445a5f5cf7a94e4adb6a336ffd71434cbe1233041843b4600004965c2",
+        "archived_spdx": "bsd-3-clause",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 4678,
+      "repo": "flw88/mut_sex_bias_amniotes",
+      "commit": "37da9bdbc2c7cb839de15aadb554cf6c98128add",
+      "path": "figures/scripts/Figure_3.ipynb",
+      "sha256": "35391221a45cc59d55b798be8bd4672cc2a310b07f2231171789d24ad9e4fd12",
+      "bytes": 26581,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.620373,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flw88/mut_sex_bias_amniotes/37da9bdbc2c7cb839de15aadb554cf6c98128add/LICENSE",
+        "sha256": "5c8c17446b6e2087524ae4667bddfb975a65e3f51999eabd84a43ecfba077ee6",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 6349,
+      "repo": "SeldonIO/alibi",
+      "commit": "c7f2c051cce74f074291efaca1c540024ef38338",
+      "path": "doc/source/methods/ale_figures.ipynb",
+      "sha256": "cdc988a0de8553d9d496e4462c3bd915282cb847470ed3f7a1aa89820a1c9ac7",
+      "bytes": 154054,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.730908,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/LICENSE",
+        "sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 6433,
+      "repo": "TauferLab/Src_Metabolomics",
+      "commit": "98059b3084980b70b7a1bf52f39c83fb795e229a",
+      "path": "src/cluster_analysis.ipynb",
+      "sha256": "71536e6cca3c1917b8537c4be77410e1d7c3c77dd98a8551fd706d60ad55b187",
+      "bytes": 3560519,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 1.428351,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/TauferLab/Src_Metabolomics/98059b3084980b70b7a1bf52f39c83fb795e229a/LICENSE",
+        "sha256": "bc33d2480554a30906d673de38a451619a11dd7aa5a2ef5691b00ba17a07dc35",
+        "archived_spdx": "bsd-3-clause",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 16041,
+      "repo": "kris-geyer/UsageLoggerPublished",
+      "commit": "c18beeb6f9d09938d58f75edfe32a9706176b189",
+      "path": "sample data and scripts/Python/context_analysis.ipynb",
+      "sha256": "d41b613a21c0776e4c47ad0492b1afdf3992ff5d18661f7c4c1c4158344a4450",
+      "bytes": 297567,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.237636,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/kris-geyer/UsageLoggerPublished/c18beeb6f9d09938d58f75edfe32a9706176b189/LICENSE",
+        "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 16042,
+      "repo": "kris-geyer/UsageLoggerPublished",
+      "commit": "c18beeb6f9d09938d58f75edfe32a9706176b189",
+      "path": "sample data and scripts/Python/continuous_analysis.ipynb",
+      "sha256": "a3c0fc99f6b32d2d4d9aeb98244e214b47f743a69762d88adf70cca300fb19f1",
+      "bytes": 130782,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.234203,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/kris-geyer/UsageLoggerPublished/c18beeb6f9d09938d58f75edfe32a9706176b189/LICENSE",
+        "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 19515,
+      "repo": "LobellLab/csdl",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "path": "validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "bytes": 601375,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.227088,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 19516,
+      "repo": "LobellLab/csdl",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "path": "validate_map/3_cropRotation.ipynb",
+      "sha256": "79ef83f2a309f81362f7a827904ea1b7cf3ec0393dc68a546ee0be9a09bce827",
+      "bytes": 91553,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.222723,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 19518,
+      "repo": "LobellLab/csdl",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "path": "validate_map/4_LandsatAvailability.ipynb",
+      "sha256": "a6bae2c58ba7245f1b4a034e11b3ed2548e14cd58e3fbb8c418217b65ddc2b2d",
+      "bytes": 187968,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.223455,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 19519,
+      "repo": "LobellLab/csdl",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "path": "create_map/3_assembleDataFrame.ipynb",
+      "sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c",
+      "bytes": 69447,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.22058,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 20775,
+      "repo": "LAMPSYORKU/OntarioClimateDataPortal",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "path": "pythonCode/Convert_data_of_Maps_Indices_section_to_csvfiles.ipynb",
+      "sha256": "ee56c45fa56ed123f0f0d3fa63e6e57b2acf7bb03dcce1a5fbdda9af1a683577",
+      "bytes": 4231,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.229193,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 20778,
+      "repo": "LAMPSYORKU/OntarioClimateDataPortal",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "path": "pythonCode/Extract-data_data_Future_EnsembleMean_Province.ipynb",
+      "sha256": "a8a618484e185fee6b263b047e6b975057336913d88bbc7d13703e416d93997c",
+      "bytes": 143317,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 2.226515,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 20779,
+      "repo": "LAMPSYORKU/OntarioClimateDataPortal",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "path": "pythonCode/Extract-data_data_Future_EnsembleMean_Municipalities.ipynb",
+      "sha256": "56f0deeba44fc4e5f9524fc943995b8e96180b5932af0c1189a02c1217e65891",
+      "bytes": 109381,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.376891,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 20783,
+      "repo": "LAMPSYORKU/OntarioClimateDataPortal",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "path": "pythonCode/Convert_data_of_Maps_BasicVariables_section_to_csvfiles.ipynb",
+      "sha256": "b4adb52f77a0f0df9a7983acdc422ea57085612445e499fb08a9541d69ce38da",
+      "bytes": 3615,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.322873,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 20784,
+      "repo": "LAMPSYORKU/OntarioClimateDataPortal",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "path": "pythonCode/Extract-data_data_Future_EnsembleMean_Regions.ipynb",
+      "sha256": "dd255db68d2774ed652c571047f4b990b125d83a598653cb17e303c25846103d",
+      "bytes": 107400,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.372929,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22588,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/TimeNormalization.ipynb",
+      "sha256": "99d52729a6f7ad74fdc49b10f10e130be07b6c994f3cd8c18d38a320a587721f",
+      "bytes": 328091,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 1.2061,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22591,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/detect_onset.ipynb",
+      "sha256": "ac6c753dbcf51014984b3d63d168812e8a5ddf3344a7e62128dd40777613b2df",
+      "bytes": 257473,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 1.201927,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22598,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/KinematicChain.ipynb",
+      "sha256": "dc7c321ab230cc9b34833f3a6049c0987b660310f58afb1cc947a4b634805dc7",
+      "bytes": 662312,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 1.202054,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22599,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/CenterOfMassAndMomentOfInertia.ipynb",
+      "sha256": "0d326f639ac89a2e4a8d034b477bb65e6744c5a1c7a3135fa6c18c37ccd0ff06",
+      "bytes": 62880,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 1.196487,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22606,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/BodySegmentParameters.ipynb",
+      "sha256": "03c3e3fbe70d16392704421b8bf90e19f3c3a2f74dbbbd4c90540059d49b706c",
+      "bytes": 137287,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 1.195658,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22616,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/SVDalgorithm.ipynb",
+      "sha256": "b56572c90a8054cf0e5d5563c3554dbe9457c4c01c3fec94cbc3ae9646f44acd",
+      "bytes": 17869,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.887168,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22624,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/GaitAnalysis2D.ipynb",
+      "sha256": "ea706080f1c0454595bf6f1489435aef204ffb7c3b6ff8a1845975f9e7f5916f",
+      "bytes": 464365,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.841221,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22634,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/BMClab.ipynb",
+      "sha256": "9d5689768e7e7b375d2191eddb18bdfdafba980392f7260c7f0833e60a4e597e",
+      "bytes": 89228,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.83621,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22638,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/DetectCUSUM.ipynb",
+      "sha256": "de829e8d75340977c5fb2c56badc3de57339f893c149e332269af43681618e2c",
+      "bytes": 227746,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.348067,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22650,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/PathFrame.ipynb",
+      "sha256": "19dffa9ec1b218c2e064b0484db288d7db46bdd25ab4d12f46a3d2dae58fa75e",
+      "bytes": 35662,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.329959,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22651,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/DetectOnset.ipynb",
+      "sha256": "1ca5d0a45013d3be0afc57d242f7cfcdbb6544a816e6b535d5e0dc14368181b7",
+      "bytes": 254442,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.361021,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22657,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/resample.ipynb",
+      "sha256": "58f935c37aa93bb16a78f1d2c6da5346c9f52d7a8f5b248a7f4caa9c29c9ac2d",
+      "bytes": 7819,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.278997,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22659,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/ConfidencePredictionIntervals.ipynb",
+      "sha256": "7e5f10f1b63928a98b23d70735ba2405506581caf6e93a44858c505c8b9aee38",
+      "bytes": 715941,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.468531,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22661,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/MinimumJerkHypothesis.ipynb",
+      "sha256": "cdbe28682fd0085dde7e4ccf97510d88f3a29fb257941d3a3c6c9f0af47e231f",
+      "bytes": 261609,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.383931,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22662,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/AngularVelocity3D.ipynb",
+      "sha256": "6a0fde2e930fc36cd38b84a24fdccb9f27808179939a144ede686bd64726de71",
+      "bytes": 48135,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.308416,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22663,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/VerticalJump.ipynb",
+      "sha256": "10115412c5e489525a9b29ac120982a71ca86574f68af9c66d2784adf9709ee9",
+      "bytes": 218365,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.365487,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22671,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/statistics_bayesian.ipynb",
+      "sha256": "789ec7d7a2df673236cbb06370ed751f629b3151f11c63b7cadc096427fc9caf",
+      "bytes": 10674,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.326849,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22673,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/FreeBodyDiagram.ipynb",
+      "sha256": "253a6573473f3504a3f88ca9e00dfb9e564f085f3aa1331be37ca26772c1a613",
+      "bytes": 41474,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.31017,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 22676,
+      "repo": "demotu/BMC",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "path": "notebooks/DLT.ipynb",
+      "sha256": "9a944e6a35ab17bf092c139f3f1e06d32f39efd1c9c0554d6c45afb3e9a43d9d",
+      "bytes": 17162,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.290118,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 23418,
+      "repo": "pythoninchemistry/sim_and_scat",
+      "commit": "103bf61297d58378eaa23496163ececb89e019f4",
+      "path": "run_local/11_build_an_md.ipynb",
+      "sha256": "57ad576c6f8d332ef11fec12eac708e5f3f7b516d617eca0d6eb3fbc49cb335d",
+      "bytes": 47,
+      "state": "BLOCKED",
+      "elapsed_seconds": 0.312335,
+      "reason": "NotJSONError: Notebook does not appear to be JSON: '../content/molecular_dynamics/build_an_..."
+    },
+    {
+      "id": 23435,
+      "repo": "pythoninchemistry/sim_and_scat",
+      "commit": "103bf61297d58378eaa23496163ececb89e019f4",
+      "path": "content/molecular_dynamics/build_an_md.ipynb",
+      "sha256": "17777ccea8d29087a0bfc791aa03a48d84e6ce1c7c001a21a7c17400c28d576c",
+      "bytes": 21421,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.596945,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/LICENSE",
+        "sha256": "6bbda9d2e8e339e9ef31556f437fbc95ef2d1ed3679618f63f0142f95c9b3705",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 23440,
+      "repo": "pythoninchemistry/sim_and_scat",
+      "commit": "103bf61297d58378eaa23496163ececb89e019f4",
+      "path": "content/classical_methods/bonds.ipynb",
+      "sha256": "086f4ff0abcfa335b7c09d41425675fde3c76619bc9dba95f0351468e22ab09d",
+      "bytes": 22301,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.583597,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/LICENSE",
+        "sha256": "6bbda9d2e8e339e9ef31556f437fbc95ef2d1ed3679618f63f0142f95c9b3705",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 23443,
+      "repo": "pythoninchemistry/sim_and_scat",
+      "commit": "103bf61297d58378eaa23496163ececb89e019f4",
+      "path": "content/classical_methods/van_der_waals.ipynb",
+      "sha256": "5f81642ff6ad02efd72af2a44164ee1786277dba1e79aadd3831412e6aa685d9",
+      "bytes": 47569,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.569405,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/pythoninchemistry/sim_and_scat/103bf61297d58378eaa23496163ececb89e019f4/LICENSE",
+        "sha256": "6bbda9d2e8e339e9ef31556f437fbc95ef2d1ed3679618f63f0142f95c9b3705",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    },
+    {
+      "id": 23629,
+      "repo": "pog87/PtitPrince",
+      "commit": "23debd9b70fca94724a06e72e049721426235f50",
+      "path": "RainCloud_Plot.ipynb",
+      "sha256": "95d3f508de2901ca612602840bcd093707c81ca86751190701be7ce1426ea1b0",
+      "bytes": 1136316,
+      "state": "SOURCE_ACQUIRED",
+      "elapsed_seconds": 0.969618,
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/pog87/PtitPrince/23debd9b70fca94724a06e72e049721426235f50/LICENSE",
+        "sha256": "de3841d531d23d49b32f020a5f8b691cbe68f201e5ea708b7fce8a464be68296",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      }
+    }
+  ],
+  "ast_subtask_signals": 80,
+  "scientifically_reviewed_synthesis_recipes": 10,
+  "conversion_attempts": 22,
+  "attempt_accounting": {
+    "initial_science_and_reference_attempts": 12,
+    "final_minimal_reference_revalidation_attempts": 10
+  },
+  "prepared_candidates": 10,
+  "validated_candidates": 10,
+  "distinct_candidate_notebooks": 8,
+  "new_model_validated_candidates": 0,
+  "model_stages": "NOT_RUN",
+  "blinded_solver": "NOT_RUN",
+  "new_external_model_invocations": 0,
+  "accepted_docker_runs": 20,
+  "values_checked_across_exported_docker_runs": 740,
+  "accepted_run_seconds": {
+    "min": 0.455242,
+    "max": 0.626267,
+    "sum": 10.795346
+  },
+  "failures_and_deferrals": {
+    "source_pointer": {
+      "notebook": 23418,
+      "status": "BLOCKED",
+      "reason": "Pinned notebook path contains a relative pointer, not a notebook document"
+    },
+    "regional_oracle_order": {
+      "task": "task_zenodo_20784",
+      "original_status": "FAILED",
+      "original_receipt_sha256": "ce87b02c21c739a0015d053f569c91cdfba2d47ae904a4f3f339178c610e1d19",
+      "reason": "Oracle sorted raw labels before trimming inconsistent leading tabs",
+      "resolved": "Sorted trimmed names; both reference replays then passed"
+    },
+    "provincial_heating": {
+      "notebook": 20778,
+      "status": "BLOCKED",
+      "reason": "Provincial Figshare release metadata did not declare a license. The separate Ontario open release explicitly covers municipal and subregional temperature and precipitation."
+    },
+    "source_simulation": {
+      "notebook": 22624,
+      "status": "DEFERRED",
+      "reason": "Notebook identifies the running trajectories as simulated; the original simulation data rights were not independently established."
+    },
+    "other_static_signals": "Retained in the synthesis queue for input, rights and oracle review."
+  },
+  "stage2_interface_smoke": {
+    "filter": "SYNTHETIC",
+    "reference": "TESTED_REAL",
+    "receipt_sha256": "bef2b372c87afa4f738f6c4b065cbbcd7c011ac7dfeffcc96195b0020c87c3d8"
+  },
+  "validation": {
+    "task_zenodo_19515": {
+      "receipt": "batch-01/evidence/task_zenodo_19515.json",
+      "rows_per_run": 13,
+      "values_per_run": 52,
+      "max_absolute_error": 1.0913936421275139e-11,
+      "docker_elapsed_seconds": [
+        0.544622,
+        0.56016
+      ]
+    },
+    "task_zenodo_19516": {
+      "receipt": "batch-01/evidence/task_zenodo_19516.json",
+      "rows_per_run": 3,
+      "values_per_run": 12,
+      "max_absolute_error": 2.220446049250313e-16,
+      "docker_elapsed_seconds": [
+        0.529173,
+        0.562911
+      ]
+    },
+    "task_zenodo_19518": {
+      "receipt": "batch-01/evidence/task_zenodo_19518.json",
+      "rows_per_run": 13,
+      "values_per_run": 65,
+      "max_absolute_error": 2.220446049250313e-16,
+      "docker_elapsed_seconds": [
+        0.50487,
+        0.507816
+      ]
+    },
+    "task_zenodo_20779": {
+      "receipt": "batch-01/evidence/task_zenodo_20779.json",
+      "rows_per_run": 4,
+      "values_per_run": 20,
+      "max_absolute_error": 5.329070518200751e-15,
+      "docker_elapsed_seconds": [
+        0.543356,
+        0.487412
+      ]
+    },
+    "task_zenodo_20784": {
+      "receipt": "batch-01/evidence/task_zenodo_20784.json",
+      "rows_per_run": 50,
+      "values_per_run": 150,
+      "max_absolute_error": 3.552713678800501e-15,
+      "docker_elapsed_seconds": [
+        0.517923,
+        0.517631
+      ]
+    },
+    "task_zenodo_22606": {
+      "receipt": "batch-01/evidence/task_zenodo_22606.json",
+      "rows_per_run": 11,
+      "values_per_run": 22,
+      "max_absolute_error": 0.0,
+      "docker_elapsed_seconds": [
+        0.622289,
+        0.57322
+      ]
+    },
+    "task_zenodo_22606_inertia": {
+      "receipt": "batch-01/evidence/task_zenodo_22606_inertia.json",
+      "rows_per_run": 4,
+      "values_per_run": 14,
+      "max_absolute_error": 4.440892098500626e-15,
+      "docker_elapsed_seconds": [
+        0.455242,
+        0.474992
+      ]
+    },
+    "task_zenodo_22662": {
+      "receipt": "batch-01/evidence/task_zenodo_22662.json",
+      "rows_per_run": 6,
+      "values_per_run": 24,
+      "max_absolute_error": 1.9564154549224893e-15,
+      "docker_elapsed_seconds": [
+        0.498018,
+        0.524523
+      ]
+    },
+    "task_zenodo_22663_flight": {
+      "receipt": "batch-01/evidence/task_zenodo_22663_flight.json",
+      "rows_per_run": 1,
+      "values_per_run": 4,
+      "max_absolute_error": 0.0,
+      "docker_elapsed_seconds": [
+        0.6118,
+        0.581371
+      ]
+    },
+    "task_zenodo_22663_propulsion": {
+      "receipt": "batch-01/evidence/task_zenodo_22663_propulsion.json",
+      "rows_per_run": 1,
+      "values_per_run": 7,
+      "max_absolute_error": 4.547473508864641e-13,
+      "docker_elapsed_seconds": [
+        0.626267,
+        0.55175
+      ]
+    }
+  }
+}

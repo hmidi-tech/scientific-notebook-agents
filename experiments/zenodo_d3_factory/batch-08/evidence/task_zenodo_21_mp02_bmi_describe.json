@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_21_mp02_bmi_describe",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "e7deb60a5c818f491feec78034f3133bdcd38a941d49557ab4eee17af38aa5f0",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.614916,
+      "python": "3.12.14",
+      "output_sha256": "3181df8e6c8a3aa3f0568704aaa589ddd958122ea4c2401fe2fa1a52a24590a1",
+      "normalized_rows_sha256": "1efce1d8709bcb7a97df0ce3d0733c4986b82760122d15db4524be83f4e9059f",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.53904,
+      "python": "3.12.14",
+      "output_sha256": "3181df8e6c8a3aa3f0568704aaa589ddd958122ea4c2401fe2fa1a52a24590a1",
+      "normalized_rows_sha256": "1efce1d8709bcb7a97df0ce3d0733c4986b82760122d15db4524be83f4e9059f",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_21_mp02_bmi_describe,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp02_bmi_describe.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 5,
+    "max_absolute_error": 0.010000000000218279
+  }
+}

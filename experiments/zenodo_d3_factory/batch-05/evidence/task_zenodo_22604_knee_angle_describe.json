@@ -1,0 +1,66 @@
+{
+  "task_id": "task_zenodo_22604_knee_angle_describe",
+  "notebook_id": 22604,
+  "supersedes": "task_zenodo_22604_model_53ec7a5710",
+  "status": "REFERENCE_VALIDATED",
+  "evidence_type": "TESTED_REAL",
+  "template": "describe",
+  "columns": [
+    "knee_angle_r"
+  ],
+  "expected_rows": 1,
+  "expected_values": 5,
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "dataset_sha256": "3b37d2ee6f45be4e23a4012d3741bf0de20591f0a4084bf7679c6c865dd89947",
+  "instruction_sha256": "15b3ce7125f7afa541ef98a268a4a6ad57ceedf41aba4ae875b1186534eeda03",
+  "gold_program_sha256": "b961a0a2d8ae49ec89d390c1710c192317362defec8feac98ece5b6daece3df5",
+  "output_sha256": "18cc4828d5e4ab64c4134235cf121bef626d8182a085d67ed5a85c7766f48795",
+  "oracle": [
+    {
+      "key": [],
+      "values": [
+        100,
+        -54.9999997938,
+        38.09589859471697,
+        -119.99999986,
+        10.00000028
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "elapsed_seconds": 0.557504,
+      "exit_code": 0,
+      "python": "3.12.14",
+      "output_sha256": "18cc4828d5e4ab64c4134235cf121bef626d8182a085d67ed5a85c7766f48795",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "elapsed_seconds": 0.447047,
+      "exit_code": 0,
+      "python": "3.12.14",
+      "output_sha256": "18cc4828d5e4ab64c4134235cf121bef626d8182a085d67ed5a85c7766f48795",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 5,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 5,
+    "max_absolute_error": 0.010000000000005116
+  },
+  "instruction_text": "Summarize the right knee flexion angle (degrees) over the published OpenSim simulation samples. Use benchmark/datasets/vas_int_r.mot. Use one group with an empty key. Use columns knee_angle_r. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column knee_angle_r; emit exactly five values per group row in the stated order.\n\nWrite pred_results/knee_angle_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain \"key\" (an array of group labels) and \"values\" (an array of the requested finite numbers). Preserve precision.\n"
+}

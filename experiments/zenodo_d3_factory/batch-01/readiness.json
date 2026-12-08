@@ -1,0 +1,122 @@
+{
+  "task_zenodo_19515": {
+    "task_id": "task_zenodo_19515",
+    "notebook_id": 19515,
+    "attempts": 1,
+    "recipe_sha256": "bc143bfc80979329847dd1ccc3cf168784d1fb6273bb14bf62ea356d65e577ce",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_19515.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "26d64105e84276c06240ea1c5283bd9bd38d86b7c6922048c6b8636026ed9a69"
+  },
+  "task_zenodo_19516": {
+    "task_id": "task_zenodo_19516",
+    "notebook_id": 19516,
+    "attempts": 1,
+    "recipe_sha256": "3e80460aedfdc6ca067ed1430ba93b9986fcfa60eadd832f6eb94e369ff17071",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_19516.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "3559ae94fd607ed7062f693b532625d500d88528dbba50f4a75194d818ceee43"
+  },
+  "task_zenodo_19518": {
+    "task_id": "task_zenodo_19518",
+    "notebook_id": 19518,
+    "attempts": 1,
+    "recipe_sha256": "f500ea95dc5cb95faff8b6bcd41ac9ba4557256822562426a9b9f0323fcaa16d",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_19518.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "b709c7794217f2da8b51524794d91e908c58af30f3dc8bd5cd2154e43aa1725a"
+  },
+  "task_zenodo_20779": {
+    "task_id": "task_zenodo_20779",
+    "notebook_id": 20779,
+    "attempts": 1,
+    "recipe_sha256": "00a67727d8003daf4ddadea6441947b097e7fe16ece88784c672622b9faea110",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_20779.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "7546f460a0f54fa6a9db9de2247a38cca394026cfde949d68953948f9fedacb7"
+  },
+  "task_zenodo_20784": {
+    "task_id": "task_zenodo_20784",
+    "notebook_id": 20784,
+    "attempts": 1,
+    "recipe_sha256": "f23c1de1517aab2d1848cbd30dddb1dfaa895afa756677ebd75ddb2172b9ff1e",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_20784.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "6e126d3f556bc3dab2432009d34aaf97eefb9255108a8005154c60e92ebe0f1d"
+  },
+  "task_zenodo_22606": {
+    "task_id": "task_zenodo_22606",
+    "notebook_id": 22606,
+    "attempts": 1,
+    "recipe_sha256": "3699ef6f5c40eb8d91a53cb31b4349a0a08f527f7afa59883a698a037e1dce49",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_22606.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "f53a295086cdc8faa932f1f19d258c409bd665d6a7a3052e3f7343d3babf07fb"
+  },
+  "task_zenodo_22606_inertia": {
+    "task_id": "task_zenodo_22606_inertia",
+    "notebook_id": 22606,
+    "attempts": 1,
+    "recipe_sha256": "01ded6b80cea168ffafae581a25e6f46239db352f9b2ae556c1360156baf1cec",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_22606_inertia.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "34915b8f0374c25223ea760cae199845e5a337ba7131fdcaaaf39bc57aa6febe"
+  },
+  "task_zenodo_22662": {
+    "task_id": "task_zenodo_22662",
+    "notebook_id": 22662,
+    "attempts": 1,
+    "recipe_sha256": "84aa9cbbc19ef1aeefc96fe5cda9b48a227b8139201c6a3a351f67a28d94c171",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_22662.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "7f4304b24a22e61b00fa4ccb5068ac545fd1e9632a162cf9b6eb9c33900ea1ee"
+  },
+  "task_zenodo_22663_flight": {
+    "task_id": "task_zenodo_22663_flight",
+    "notebook_id": 22663,
+    "attempts": 1,
+    "recipe_sha256": "43bca9e403dab000f6ea9c241474aa8a23ba8a175efc6f6539c341ecbcd62539",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_22663_flight.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "e7365f24b0b52a3799da41bc4c844f6ee364e4b30b3d7b55fceb08c6e73f07ab"
+  },
+  "task_zenodo_22663_propulsion": {
+    "task_id": "task_zenodo_22663_propulsion",
+    "notebook_id": 22663,
+    "attempts": 1,
+    "recipe_sha256": "407e9530fe8d05acf3e62305ecdb9337377fa7b34fc626a1238f7a8793e77604",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_22663_propulsion.json",
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "ca36cd0d26bab461f8e3768f4e336ec5eed265c49924c1b441d28260073bb6a6"
+  }
+}

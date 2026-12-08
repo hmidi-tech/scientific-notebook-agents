@@ -1,0 +1,5 @@
+Use the vertical ground-reaction force trace in benchmark/datasets/vertical_force.txt, one sample per line at 600 Hz. Subtract the minimum of the entire trace to remove the force offset. Define takeoff and landing as the first and last samples strictly below 10 N after that correction. Compute time as the zero-based sample index divided by 600. Compute ballistic jump height from flight duration T as 9.8 × T² / 8.
+
+Return one row keyed ["flight"], with takeoff time (s), landing time (s), duration (s) and ballistic height (m), in that order.
+
+Write pred_results/flight.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

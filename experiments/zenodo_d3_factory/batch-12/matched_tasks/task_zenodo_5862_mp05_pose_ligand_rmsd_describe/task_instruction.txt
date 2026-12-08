@@ -1,0 +1,3 @@
+Summarize the per-pose ligand RMSD to the reference across the fingeRNAt RNA-Puzzle 23 redocking set (with ions and water). Use benchmark/datasets/rmsd_similarity_rna_ions.tsv. Use one group with an empty key. Use columns RMSD Ligand. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column RMSD Ligand; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp05_pose_ligand_rmsd_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

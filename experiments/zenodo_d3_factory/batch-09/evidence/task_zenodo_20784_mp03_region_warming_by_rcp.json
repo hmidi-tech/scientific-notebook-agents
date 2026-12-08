@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_20784_mp03_region_warming_by_rcp",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "7b4f50d707f1737a5eb59fd305b801ecd6dca0f1de62279524178c5a6bc71ea4",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.558316,
+      "python": "3.12.14",
+      "output_sha256": "d9d9d4ceda1cb986a87cc1144f2c22e27403deb224d6f80917292a9e7a25f96e",
+      "normalized_rows_sha256": "fec2c78381c9fdf18a336d87412e66213012be23de4ac2a140a91e3efd61cd11",
+      "check": {
+        "passed": true,
+        "rows": 4,
+        "compared_values": 20,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.556013,
+      "python": "3.12.14",
+      "output_sha256": "d9d9d4ceda1cb986a87cc1144f2c22e27403deb224d6f80917292a9e7a25f96e",
+      "normalized_rows_sha256": "fec2c78381c9fdf18a336d87412e66213012be23de4ac2a140a91e3efd61cd11",
+      "check": {
+        "passed": true,
+        "rows": 4,
+        "compared_values": 20,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_20784_mp03_region_warming_by_rcp,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp03_region_warming_by_rcp.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 4,
+    "compared_values": 20,
+    "max_absolute_error": 0.00999999999999801
+  }
+}

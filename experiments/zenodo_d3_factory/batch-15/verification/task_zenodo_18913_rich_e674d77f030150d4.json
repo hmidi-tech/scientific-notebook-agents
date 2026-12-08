@@ -1,0 +1,50 @@
+[
+  {
+    "key": [
+      "100% 13C biomass"
+    ],
+    "values": [
+      0.099038936
+    ]
+  },
+  {
+    "key": [
+      "25% 13C biomass"
+    ],
+    "values": [
+      0.841618216
+    ]
+  },
+  {
+    "key": [
+      "50% 13C biomass"
+    ],
+    "values": [
+      0.671562796
+    ]
+  },
+  {
+    "key": [
+      "75% 13C biomass"
+    ],
+    "values": [
+      0.2462515615
+    ]
+  },
+  {
+    "key": [
+      "CAfree_bioreactor"
+    ],
+    "values": [
+      0.196605550875
+    ]
+  },
+  {
+    "key": [
+      "CCMB1_bioreactor"
+    ],
+    "values": [
+      0.607941639
+    ]
+  }
+]

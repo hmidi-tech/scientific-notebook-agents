@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_21_mp02_age_bmi_correlation",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "258fd0f55e4876f85597c27d8317c02ab7842143dac63bab5fb34bded1d549db",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.618796,
+      "python": "3.12.14",
+      "output_sha256": "d5cdc0db00e841f548594d2a716102af0c50cece5afb4603c5a83791aaa6a78d",
+      "normalized_rows_sha256": "01831a4215ed081e6d2a803b62dc43bab4c70410a2badbf7f44a7c22e379a09d",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 1.734723475976807e-18
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.519891,
+      "python": "3.12.14",
+      "output_sha256": "d5cdc0db00e841f548594d2a716102af0c50cece5afb4603c5a83791aaa6a78d",
+      "normalized_rows_sha256": "01831a4215ed081e6d2a803b62dc43bab4c70410a2badbf7f44a7c22e379a09d",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 1.734723475976807e-18
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_21_mp02_age_bmi_correlation,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp02_age_bmi_correlation.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 1,
+    "max_absolute_error": 0.009999999999999998
+  }
+}

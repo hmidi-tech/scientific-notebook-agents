@@ -1,0 +1,3 @@
+Summarize ligand octanol-water logP across the NTF2 clustered ligand-feature table. Use benchmark/datasets/ligand_feat.csv. Use one group with an empty key. Use columns logp. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column logp; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp02_logp_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

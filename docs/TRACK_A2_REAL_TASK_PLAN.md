@@ -7,6 +7,30 @@ The [integration receipt](../reports/d3-team-integration-20261119.json)
 summarizes the reported results. The raw receipts and reference artifacts are
 kept in the originating curator workspace and are unavailable in a fresh clone.
 
+## Preparation for the next model runs
+
+Use one rights-cleared prepared text candidate to check the full creation
+contract before expanding to two open-weight task-creation runs. Task 207
+is a text-output lead. Notebook 22652's numeric slice is the Zenodo
+integration lead. Task 389's file-level data rights remain unresolved and
+Task 525 requires image-capable judging. Review Stage 1 previews, require
+isolated reference execution and independent checks at Stage 2, then
+inspect Stage 3/4 verdicts, outputs and evaluator controls for each task.
+[Notebook protocol](NOTEBOOK_PROTOCOL.md) · [D3 workflow audit](D3_WORKFLOW_AUDIT.md)
+
+Freeze the model release and weight license, transport, CLI version, exact
+provider model identifier, matched-task hashes, prompts, tool policy,
+retry rules and budgets. Run one worker per model stage. Plan for one
+filter, one judge and one planner/coder pair per attempted complete
+candidate, with independent provider turn/time/spending limits. Obtain
+approval for the selected candidate material and egress. Use an authorized
+programmatic API for future automated runs. The reported interactive
+Qwen3.7-Plus connection used Alibaba Token Plan, whose interactive-use
+scope excludes the automated workflow. Confirm a specific licensed
+open-weight model separately before counting a run toward the open model
+objective. All new runs are `NOT_RUN`.
+[Current Stage 1 runbook](NOTEBOOK_PROTOCOL.md#stage-1-programmatic-api-runbook)
+
 ## Source and candidate selection
 
 D3-Gym repository: [OSU-NLP-Group/D3-Gym](https://github.com/OSU-NLP-Group/D3-Gym/tree/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb).
@@ -93,17 +117,18 @@ county GeoJSON `9e428cbeab4882930b334abd972b9ca39c2d2e606c04f0653e2cd39902581084
   upstream Stage 2 runner provides no OS security boundary. Task 389 used the
   isolated runner below.
 
-## Exact command plan
+## Historical Task 389 command record
 
 Follow the [pinned checkout and patch instructions](../patches/d3_gym/README.md).
 Set these paths from the project root after preparing reviewed private inputs.
-Run these commands only for an approved curator experiment. Use a fresh output
-directory to preserve prior artifacts. The original run directory was
-`experiments/runs/track_a2_task_389`.
+The CLI commands below document the historical pilot. Future automated
+experiments follow the programmatic API runbook above. The original run directory was
+`experiments/runs/track_a2_task_389`. Set `D3_WORKFLOW` first if you prepared
+a different pinned checkout.
 
 ```bash
 PROJECT_ROOT=$(pwd -P)
-D3_WORKFLOW="$PROJECT_ROOT/external/D3-Gym-codex/workflow"
+D3_WORKFLOW="${D3_WORKFLOW:-$PROJECT_ROOT/external/D3-Gym-codex/workflow}"
 RUN_DIR="$PROJECT_ROOT/experiments/runs/track_a2_task_389_$(date -u +%Y%m%dT%H%M%SZ)"
 ```
 

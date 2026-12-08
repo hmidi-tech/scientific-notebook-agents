@@ -1,0 +1,33 @@
+short_name,condition,pH
+CCMB1:pCB'+pCCM',10% CO2,6.38
+CCMB1:pCB'+pCCM',10% CO2,6.37
+CCMB1:pCB'+pCCM',10% CO2,6.63
+CCMB1:pCB'+pCCM',10% CO2,6.59
+CCMB1:pCB'+pCCM',10% CO2,6.4
+CCMB1:pCB'+pCCM',10% CO2,6.43
+CCMB1:pCB'+pCCM',10% CO2,6.42
+CCMB1:pCB'+pCCM',10% CO2,6.44
+CCMB1:p1A+pFA-sfGFP,10% CO2,6.33
+CCMB1:p1A+pFA-sfGFP,10% CO2,6.33
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,6.27
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,6.28
+CCMB1:p1A+pFA-sfGFP,10% CO2,6.34
+CCMB1:p1A+pFA-sfGFP,10% CO2,6.32
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,6.31
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,6.28
+CCMB1:pCB'+pCCM',ambient,6.49
+CCMB1:pCB'+pCCM',ambient,6.57
+CCMB1:pCB'+pCCM',ambient,6.95
+CCMB1:pCB'+pCCM',ambient,6.49
+CCMB1:pCB'+pCCM',ambient,6.58
+CCMB1:pCB'+pCCM',ambient,6.59
+CCMB1:pCB'+pCCM',ambient,6.59
+CCMB1:pCB'+pCCM',ambient,6.57
+CCMB1:p1A+pFA-sfGFP,ambient,7.04
+CCMB1:p1A+pFA-sfGFP,ambient,7
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,6.27
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,6.24
+CCMB1:p1A+pFA-sfGFP,ambient,7.01
+CCMB1:p1A+pFA-sfGFP,ambient,7
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,6.27
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,6.24

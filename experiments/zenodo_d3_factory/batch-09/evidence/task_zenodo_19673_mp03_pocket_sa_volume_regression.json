@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_19673_mp03_pocket_sa_volume_regression",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "ee27e7a0eeb91224235b137d1cff0bdc045a567a096e3fbf31e696b809d6198a",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.555105,
+      "python": "3.12.14",
+      "output_sha256": "ba59238532b9b84c6cae242ea08d189f62be0cc23ccbdf3f612704f218b1e770",
+      "normalized_rows_sha256": "cc0d0758ba550a48f5cffbefcf61f97f587708fd50a77f51c91503402855c274",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 3,
+        "max_absolute_error": 2.1316282072803006e-14
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.537857,
+      "python": "3.12.14",
+      "output_sha256": "ba59238532b9b84c6cae242ea08d189f62be0cc23ccbdf3f612704f218b1e770",
+      "normalized_rows_sha256": "cc0d0758ba550a48f5cffbefcf61f97f587708fd50a77f51c91503402855c274",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 3,
+        "max_absolute_error": 2.1316282072803006e-14
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_19673_mp03_pocket_sa_volume_regression,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp03_pocket_sa_volume_regression.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 3,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

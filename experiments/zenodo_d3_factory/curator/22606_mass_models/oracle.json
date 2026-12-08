@@ -1,0 +1,101 @@
+[
+  {
+    "key": [
+      "Foot"
+    ],
+    "values": [
+      -11.0,
+      -6.0
+    ]
+  },
+  {
+    "key": [
+      "Shank"
+    ],
+    "values": [
+      3.0,
+      -7.0
+    ]
+  },
+  {
+    "key": [
+      "Thigh"
+    ],
+    "values": [
+      48.0,
+      42.0
+    ]
+  },
+  {
+    "key": [
+      "Lower trunk"
+    ],
+    "values": [
+      -12.0,
+      -21.0
+    ]
+  },
+  {
+    "key": [
+      "Middle trunk"
+    ],
+    "values": [
+      5.0,
+      17.0
+    ]
+  },
+  {
+    "key": [
+      "Upper trunk"
+    ],
+    "values": [
+      -28.0,
+      -26.0
+    ]
+  },
+  {
+    "key": [
+      "Trunk"
+    ],
+    "values": [
+      -14.0,
+      -13.0
+    ]
+  },
+  {
+    "key": [
+      "Upper arm"
+    ],
+    "values": [
+      -9.0,
+      -3.0
+    ]
+  },
+  {
+    "key": [
+      "Forearm"
+    ],
+    "values": [
+      -14.0,
+      1.0
+    ]
+  },
+  {
+    "key": [
+      "Hand"
+    ],
+    "values": [
+      -7.0,
+      2.0
+    ]
+  },
+  {
+    "key": [
+      "Head"
+    ],
+    "values": [
+      -18.0,
+      -14.0
+    ]
+  }
+]

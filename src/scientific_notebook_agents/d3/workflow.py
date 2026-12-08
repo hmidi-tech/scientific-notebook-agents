@@ -8,18 +8,24 @@ from pathlib import Path
 
 
 def parse_filter_response(raw: str) -> dict:
-    result = {}
-    for name in ("dummy_data", "has_mock", "valid"):
-        values = re.findall(rf"^#### {name}: ([01])\s*$", raw, flags=re.MULTILINE)
-        if len(values) != 1:
-            raise ValueError(f"Exactly one binary {name} required")
-        result[name] = int(values[0])
-    if result["valid"] != int(not result["dummy_data"] and not result["has_mock"]):
+    match = re.fullmatch(
+        r"#### dummy_data:[ \t]+([01])[ \t]*\n"
+        r"#### has_mock:[ \t]+([01])[ \t]*\n"
+        r"#### valid:[ \t]+([01])[ \t]*\n"
+        r"#### response:[ \t]+([^\r\n]+)",
+        "\n".join(raw.strip().splitlines()),
+    )
+    if match is None or not match[4].strip():
+        raise ValueError("Expected exactly four filter lines with binary flags and a reason")
+    dummy_data, has_mock, valid = map(int, match.groups()[:3])
+    if valid != int(dummy_data == has_mock == 0):
         raise ValueError("Contradictory filter verdict")
-    reasons = re.findall(r"^#### response: (.+)$", raw, flags=re.MULTILINE)
-    if len(reasons) != 1:
-        raise ValueError("Exactly one explanation required")
-    return {**result, "response": reasons[0]}
+    return {
+        "dummy_data": dummy_data,
+        "has_mock": has_mock,
+        "valid": valid,
+        "response": match[4].strip(),
+    }
 
 
 def parse_judge_response(raw: str) -> dict:

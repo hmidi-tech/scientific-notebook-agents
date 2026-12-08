@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_20784_mp03b_region_midhorizon_by_rcp",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "8677ddd4956f33797e26aaf823013328a06933d5a781cc2565f5ad418fa2e3d1",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.515557,
+      "python": "3.12.14",
+      "output_sha256": "714dbe3a753ef1759c92a024250b7fa53eda33b0e07ae279cd9a93adfb6054dc",
+      "normalized_rows_sha256": "d059c77fd59ec45334089347599829a085438e194a36444a7749a7ced5b7444d",
+      "check": {
+        "passed": true,
+        "rows": 4,
+        "compared_values": 20,
+        "max_absolute_error": 0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.51493,
+      "python": "3.12.14",
+      "output_sha256": "714dbe3a753ef1759c92a024250b7fa53eda33b0e07ae279cd9a93adfb6054dc",
+      "normalized_rows_sha256": "d059c77fd59ec45334089347599829a085438e194a36444a7749a7ced5b7444d",
+      "check": {
+        "passed": true,
+        "rows": 4,
+        "compared_values": 20,
+        "max_absolute_error": 0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_20784_mp03b_region_midhorizon_by_rcp,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp03b_region_midhorizon_by_rcp.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 4,
+    "compared_values": 20,
+    "max_absolute_error": 0.00999999999999801
+  }
+}

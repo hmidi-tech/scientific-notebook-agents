@@ -1,0 +1,41 @@
+{
+  "task_zenodo_18910_co2_od600": {
+    "task_id": "task_zenodo_18910_co2_od600",
+    "notebook_id": 18910,
+    "attempts": 1,
+    "recipe_sha256": "7fd90db71b892878fa4ae2645319b142f42d3f38fa852c103b557f973e783e82",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_18910_co2_od600.json",
+    "elapsed_seconds": 1.039229,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "7cedb9e2413a6de455b75448556fc9bbfdaa274ea000a0bf15d8cd16422f5c30"
+  },
+  "task_zenodo_18910_co2_ph": {
+    "task_id": "task_zenodo_18910_co2_ph",
+    "notebook_id": 18910,
+    "attempts": 1,
+    "recipe_sha256": "27b49e8dcb3b0f104ff9a274bc34537c0f83e9a9df6857809c0bd1a228539b58",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_18910_co2_ph.json",
+    "elapsed_seconds": 1.030411,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "385994293d5c913b0e46f2fe30d8dcf4deccfce5a61ada540f96e3cf4f0f28a6"
+  },
+  "task_zenodo_5859_xray_resolution": {
+    "task_id": "task_zenodo_5859_xray_resolution",
+    "notebook_id": 5859,
+    "attempts": 1,
+    "recipe_sha256": "b4ac466a638ed9ec2601d3cf820c2f96d8408731f9ea8332ad82a98998481f04",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_5859_xray_resolution.json",
+    "elapsed_seconds": 1.035103,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "b5c3440d9e0c53800635da89af535c18997149e10c181744fc66133c40303583"
+  }
+}

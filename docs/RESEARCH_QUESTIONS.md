@@ -17,7 +17,8 @@ are separate objects. See BENCHMARK_METHODS for the current pilot endpoints.
 - RQ5: Which tolerances reduce false rejection without increasing scientific false
   acceptance? Fix policies and negative examples before measurement.
 
-Proposed measures: attempted/eligible/executed counts, evaluator verdicts, failure
-causes, runtime and reruns; verifier confusion matrix against independent labels.
-An LLM plausibility judgment is not a human annotation. Only synthetic engineering
-validation is currently available.
+Proposed measures include attempted, eligible and executed counts, evaluator
+verdicts, failure causes, runtime, reruns and a verifier confusion matrix
+against independent labels. Record model plausibility judgments separately
+from independent annotations. See [current evidence](STATUS.md) and the
+[recovery sampling proposal](NOTEBOOK_PROTOCOL.md).

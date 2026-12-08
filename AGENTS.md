@@ -45,3 +45,20 @@ Follow `CONTRIBUTING.md`: feature branches, small commits and peer review before
 merging into main. Do not stage, commit, publish or invite collaborators without
 an explicit instruction. `docs/PUBLISHING_CHECKLIST.md` is a manual runbook, not
 authorization to execute its commands.
+
+## Production campaigns
+
+Use `production.sh` for SCITAS campaign state. Workers own per-attempt
+directories and the coordinator imports results by checksum. Use approved
+personal storage, pinned runtime artifacts and Slurm compute allocations.
+Reconcile Slurm ownership before resubmitting. Keep budgets across restarts.
+
+Maintain separate code and data rights receipts. Preserve original scientific
+operations, the reference oracle and evaluator tolerances through every repair.
+Record numerical and data-dependency controls and keep Stage H isolated and
+independent. Preserve all historical accepted IDs. Count only verified
+promotions toward the final corpus. The local generated-code pilot provides
+engineering evidence and cannot support promotion.
+
+Repository playbooks live in [skills/](skills/) and the
+[SCITAS runbook](docs/SCITAS_PRODUCTION.md).

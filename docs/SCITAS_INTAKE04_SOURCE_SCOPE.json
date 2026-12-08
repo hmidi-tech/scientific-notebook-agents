@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "notebook_id": 21,
+      "notebook_sha256": "59b9d4a2a49cfef7018257737e9ed9b518d5830d32747efd00c64f03c0331c9f"
+    },
+    {
+      "notebook_id": 2826,
+      "notebook_sha256": "03a8b2ff3adc09bc7f9a0c1ed63c2aa38d21cdff095221c296187673fb69f707"
+    },
+    {
+      "notebook_id": 2827,
+      "notebook_sha256": "daf0774a04eef5daabd2fcce0a48f6dbe05c0065802831fb74d4ef2af987f4e7"
+    },
+    {
+      "notebook_id": 4253,
+      "notebook_sha256": "a2309af22e9b694c8bdf3ef40b43e50ff38195cfb278c353f9b40393c853b5ae"
+    },
+    {
+      "notebook_id": 4256,
+      "notebook_sha256": "6c11d6dcfc2240f24078cf7833f2d5a749a5ecde99fd0963338e1052f4f214d2"
+    },
+    {
+      "notebook_id": 4678,
+      "notebook_sha256": "35391221a45cc59d55b798be8bd4672cc2a310b07f2231171789d24ad9e4fd12"
+    },
+    {
+      "notebook_id": 5859,
+      "notebook_sha256": "1bb79ebfdf8d2205e8cf8ed4889389ece2a788162b5b3314ab6e39e14aefec7a"
+    },
+    {
+      "notebook_id": 5861,
+      "notebook_sha256": "c88486f4f75e98e9f4fccfa52518eb531d8d4b6dfcf4f6506970ae13748ff7b4"
+    },
+    {
+      "notebook_id": 5862,
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5"
+    },
+    {
+      "notebook_id": 6270,
+      "notebook_sha256": "e8351af8b7cf32b1d34debd393cb0c30f1ed83140426a59600fa267aa55f35dc"
+    },
+    {
+      "notebook_id": 6990,
+      "notebook_sha256": "731442b8a3fa06a50f56e3ec9e4f601dc96c3d863445a54e5d7a7d908b54b4e2"
+    },
+    {
+      "notebook_id": 18910,
+      "notebook_sha256": "5c8b9f363121977cbe9e746d59bfdd02f3dba81ac91a6514896a6ee29a8a2a79"
+    },
+    {
+      "notebook_id": 18912,
+      "notebook_sha256": "cbbfdb73fd06325e9cd12374639ecf89c91236b1191c5f7538c3d0810c66d471"
+    },
+    {
+      "notebook_id": 18913,
+      "notebook_sha256": "37e1b69bbc15c46d6cce6a08c12452d438384fe87c5914daa02c8b294ab785d2"
+    },
+    {
+      "notebook_id": 18914,
+      "notebook_sha256": "00a8e26c7747127977e40edc13685b336b2b06dd4895f1a562462075c3d07dbc"
+    },
+    {
+      "notebook_id": 19416,
+      "notebook_sha256": "b1b70be8ddb17c95a6fd4f5e09e44a2f6fe629edc07afa3fb7aab7cd42b55db7"
+    },
+    {
+      "notebook_id": 19515,
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a"
+    },
+    {
+      "notebook_id": 19519,
+      "notebook_sha256": "b7fdd62505236ad953ee2d81c306e9b69d2bc42e6b9cb1dbd9fb51cfd83ed08c"
+    },
+    {
+      "notebook_id": 19661,
+      "notebook_sha256": "0d3bf9b09db0d84fa3909aa7eb1ae0719c5621c088a56e049dcb1b668f758d86"
+    },
+    {
+      "notebook_id": 19673,
+      "notebook_sha256": "55f9958d42b419b88df5c2cb72301a99a512eb5aace09fa5dbf6b70ada294d06"
+    },
+    {
+      "notebook_id": 20779,
+      "notebook_sha256": "56f0deeba44fc4e5f9524fc943995b8e96180b5932af0c1189a02c1217e65891"
+    },
+    {
+      "notebook_id": 20784,
+      "notebook_sha256": "dd255db68d2774ed652c571047f4b990b125d83a598653cb17e303c25846103d"
+    },
+    {
+      "notebook_id": 22604,
+      "notebook_sha256": "93ffc77d8cfa2a29ff364d56b834ef096e93cf49c4cd2861ef02ec741d426ae6"
+    },
+    {
+      "notebook_id": 22624,
+      "notebook_sha256": "ea706080f1c0454595bf6f1489435aef204ffb7c3b6ff8a1845975f9e7f5916f"
+    },
+    {
+      "notebook_id": 22642,
+      "notebook_sha256": "7e95a4e24cb35b770a6fc53f0f4e9f329afe616802422e6f0eb43666ecdcc6d0"
+    },
+    {
+      "notebook_id": 22662,
+      "notebook_sha256": "6a0fde2e930fc36cd38b84a24fdccb9f27808179939a144ede686bd64726de71"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "task_zenodo_18879": {
+    "task_id": "task_zenodo_18879",
+    "notebook_id": 18879,
+    "origin": "RECOVERY_STUDY_OUTSIDE_CATALOG",
+    "title": "Daily solar production per unit of floor area",
+    "source": {
+      "id": 18879,
+      "source_url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/a6f3e17dd9a80cd4176928bc229fc185bc1cfa4e/notebooks/04_Normalized-consumption.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "1f304c69661e82f1f1887255d369c334c9ead2cb024e8de85ebe19dabaace59f",
+      "git_blob_sha1": "128a1131abd1fa610abce96365482f61529f0864",
+      "bytes": 424377,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE",
+      "license_sha256": "993c6e1211fabe1623e577c506a277a0d4c670fd6036b55c0607b5f1cf48887c",
+      "license_spdx": "MIT",
+      "commit": "a6f3e17dd9a80cd4176928bc229fc185bc1cfa4e",
+      "repository": "buds-lab/building-data-genome-project-2",
+      "article_doi": "10.1038/s41597-020-00712-x",
+      "code_license_url": "https://github.com/buds-lab/building-data-genome-project-2/blob/a6f3e17dd9a80cd4176928bc229fc185bc1cfa4e/LICENSE",
+      "code_license_notice": "licenses/18879/LICENSE-MIT.txt",
+      "data_license": "CC-BY-4.0",
+      "data_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "data_release": "v1.0",
+      "data_release_url": "https://zenodo.org/records/3887306",
+      "data_attribution": "Clayton Miller et al., Building Data Genome Project 2 v1.0",
+      "dataset_files": {
+        "metadata.csv": {
+          "upstream_path": "data/metadata/metadata.csv",
+          "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02",
+          "bytes": 272024
+        },
+        "solar.csv": {
+          "upstream_path": "data/meters/raw/solar.csv",
+          "sha256": "efa65f32b1661b733bd29818c097a2ddc2f36034bdce7bd757d87bfe13af0ead",
+          "bytes": 743887
+        }
+      },
+      "dataset_delivery": "Unmodified CSV bytes. Pinned and Zenodo-linked v1.0 Git LFS pointers matched."
+    },
+    "files": {
+      "benchmark/datasets/metadata.csv": {
+        "bytes": 272024,
+        "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02"
+      },
+      "benchmark/datasets/solar.csv": {
+        "bytes": 743887,
+        "sha256": "efa65f32b1661b733bd29818c097a2ddc2f36034bdce7bd757d87bfe13af0ead"
+      },
+      "gold_program.py": {
+        "bytes": 2507,
+        "sha256": "8f071c18b8867762db9c79bfac0d26eb7c4c11f25663b88fee3d2efd3db19f1c"
+      },
+      "task_instruction.txt": {
+        "bytes": 1014,
+        "sha256": "7656e378aed031e52030fa96e94a9bfd4caa35266757c2f87cecc7630c61d058"
+      }
+    },
+    "output": "solar_daily.json",
+    "expected_rows": 21,
+    "expected_values": 42,
+    "atol": 1e-12,
+    "rtol": 1e-10
+  },
+  "task_zenodo_4083": {
+    "task_id": "task_zenodo_4083",
+    "notebook_id": 4083,
+    "origin": "ZENODO_CATALOG",
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "source": {
+      "id": 4083,
+      "source_url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/analysis.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "6684c985546a2dcfd3c03b8a01dcc07b72bfbcb06fa3b5887a6926dbe79b6347",
+      "git_blob_sha1": "7d31188e1ab8f5c586cb582a772807f58ee17e12",
+      "bytes": 157686,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE",
+      "license_sha256": "4ef9682f72ede67442b9fd976812c34884ce9bbc35b4eb56cb1642f6bdca299d",
+      "license_spdx": "MIT",
+      "repository": "coleygroup/polymer-chemprop-data",
+      "commit": "2af92df9560c9f1caf6ddc8a71e2290768a71674",
+      "article_doi": "10.1039/d2sc02839e",
+      "code_license_url": "https://github.com/coleygroup/polymer-chemprop-data/blob/2af92df9560c9f1caf6ddc8a71e2290768a71674/LICENSE",
+      "code_license_notice": "licenses/4083/LICENSE-MIT.txt",
+      "original_input_files": {
+        "input_test_0.csv": {
+          "bytes": 20906,
+          "git_blob_sha1": "c8954caaa317a6be20ef8f1a3b875a939bf3ec86",
+          "sha256": "583ada15989cb8454003f5374732691c10ded2aab93a4661c991be1a79d01d74",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_0.csv"
+        },
+        "input_test_1.csv": {
+          "bytes": 20339,
+          "git_blob_sha1": "ec9eccad05614c977fa3969985e2679baec78d50",
+          "sha256": "e403b111075453d8afa8b1f76211ee866b8a9f57f7940ab957437efc1b96650e",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_1.csv"
+        },
+        "input_test_2.csv": {
+          "bytes": 20602,
+          "git_blob_sha1": "96d0870ef9674ee3a873dd9ae1f3d63a87586326",
+          "sha256": "44e2e212ba1054b62fb083d8337a3be1dfbb0bdeeffc9f5d562276c2b18a3a86",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_2.csv"
+        },
+        "input_test_3.csv": {
+          "bytes": 20963,
+          "git_blob_sha1": "d9168af76dcf290c913744aff6452ecbdfed27c1",
+          "sha256": "98c33d9e58ec7f0124cad334b8b5c8fde962e826ce3a029eeaf1db36f60f7ecb",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_3.csv"
+        },
+        "input_test_4.csv": {
+          "bytes": 20795,
+          "git_blob_sha1": "04fdd6f20717794623797659546cc062ca997c06",
+          "sha256": "b346ff1b5d6446cb27162e6557d26dd33f157a03880b9fbd6eb620da70f0de93",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_4.csv"
+        },
+        "input_test_5.csv": {
+          "bytes": 21389,
+          "git_blob_sha1": "31d75addd3ce8c553eb095fa1c7cab3999b38dc1",
+          "sha256": "d4762665479ad280555088c9b2328638021926ce228e2a9e12cac3161f1cf092",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_5.csv"
+        },
+        "input_test_6.csv": {
+          "bytes": 21314,
+          "git_blob_sha1": "5ea4c2e09bf62a565ac2e9be6ab71fca760fc12b",
+          "sha256": "75b37b9abbd507c9f90e2168a92c8dc6ad0cec1f56ad6045ffe305abd3693a8a",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_6.csv"
+        },
+        "input_test_7.csv": {
+          "bytes": 20696,
+          "git_blob_sha1": "13bcfb88a714554fa8c2594b253f472fbaf2bc2c",
+          "sha256": "4f7f04ad02d77a064238e7875a8aef48fc2cf6bf5ee18986e77fbd6449d70c8b",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_7.csv"
+        },
+        "input_test_8.csv": {
+          "bytes": 20427,
+          "git_blob_sha1": "dc2dd1ddac01e93ba60b67cc24a4beb44f1c691a",
+          "sha256": "fbd624daf48df8dbeef3f8162f6e8e9d1e21a766453c81cbe5559d98dc752de8",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_8.csv"
+        },
+        "input_test_9.csv": {
+          "bytes": 20849,
+          "git_blob_sha1": "2d1c49cab1ab8e738b2d92e562459edae46cd85a",
+          "sha256": "784126365efb79004078555f444588f09a6f61135c8ca0003eac7c71da04cf27",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/input_test_9.csv"
+        },
+        "predictions_0.csv": {
+          "bytes": 64279,
+          "git_blob_sha1": "21fef831330a8305cf7a2417aa8808f1645e7bcb",
+          "sha256": "28973e275be850b6e9973b68e06bedbcf063c5b0ceefbb5f43021bf8fb3f16d6",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_0.csv"
+        },
+        "predictions_1.csv": {
+          "bytes": 64009,
+          "git_blob_sha1": "cf834ce52db4a6a1b16e3233164d7b6b68b40c92",
+          "sha256": "ce2c973b33cd63b6e2b151040fd727d5d69f77143ec72522da50b7e14877c689",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_1.csv"
+        },
+        "predictions_2.csv": {
+          "bytes": 64009,
+          "git_blob_sha1": "b1e197cfd6ee01271bd1198b1c9db798e9234b57",
+          "sha256": "3a20348f529cefb68b91ca74a6008b24a7d42cc4f45c3ae929dd53898a63ee0f",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_2.csv"
+        },
+        "predictions_3.csv": {
+          "bytes": 64531,
+          "git_blob_sha1": "a9a86b7e2e872e26fabdedc565a11f71eac59881",
+          "sha256": "d7d1c2c872314d0e61597595885b82bdff950fd7098871c1728c4e44d9fd502c",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_3.csv"
+        },
+        "predictions_4.csv": {
+          "bytes": 64451,
+          "git_blob_sha1": "47cd489f1cf9e3923b7a7d2082dd518d9ac733b5",
+          "sha256": "2de3efe3681c0019b9a33ea577faee507e783b95c160814c2fc9086110640497",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_4.csv"
+        },
+        "predictions_5.csv": {
+          "bytes": 64720,
+          "git_blob_sha1": "4e127220d0dbf49d2c03e5fc4c8282aaf71d7e80",
+          "sha256": "792a2b69905392643136b4396d494be25f72eae7aaf6d55df934d7b1e4779b83",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_5.csv"
+        },
+        "predictions_6.csv": {
+          "bytes": 64726,
+          "git_blob_sha1": "ff46518a11f377882b0b3cf5bdf34aa47e56247c",
+          "sha256": "e6d135316175e324b074411f1df7135a3d7a3e54a389e52c4d6d1b08d5594fb3",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_6.csv"
+        },
+        "predictions_7.csv": {
+          "bytes": 64227,
+          "git_blob_sha1": "53edd992a2ad88736c9bd5b161507ddfa1806847",
+          "sha256": "5773717e8d4a5678c3df77626b538f20624a4b4dc8ca93a6eb0808630a16bd21",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_7.csv"
+        },
+        "predictions_8.csv": {
+          "bytes": 63784,
+          "git_blob_sha1": "e7746a53f8b8ef0aefd52633a6c2db6cb8c96fd2",
+          "sha256": "74528910daf10b8c8db2c0faccb0b0eb49e879cc66dd56128b0b0151dadb922d",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_8.csv"
+        },
+        "predictions_9.csv": {
+          "bytes": 64668,
+          "git_blob_sha1": "00aedae519727313e57eea6257af2fa1ff5a7cb9",
+          "sha256": "ed7ea02467625366c54eeeb4c3e670df949177e74a8ffd753d6992e2c63d4188",
+          "url": "https://raw.githubusercontent.com/coleygroup/polymer-chemprop-data/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master/predictions_9.csv"
+        }
+      },
+      "data_license": {
+        "phase_labels": "CC-BY-4.0",
+        "model_scores": "Numerical research results distributed by the authors alongside the MIT-licensed analysis in the pinned results directory. Reuse is limited here to numerical scores with attribution."
+      },
+      "data_license_url": "https://doi.org/10.5281/zenodo.4780309",
+      "label_lineage_url": "https://github.com/coleygroup/polymer-chemprop-data/blob/2af92df9560c9f1caf6ddc8a71e2290768a71674/datasets/diblock-phases/README.md",
+      "scores_lineage_url": "https://github.com/coleygroup/polymer-chemprop-data/tree/2af92df9560c9f1caf6ddc8a71e2290768a71674/results/diblock-phases/cv10-stratified/master",
+      "article_license": "CC-BY-NC-3.0 (article only; no article text, graphics or supplementary files incorporated)",
+      "data_attribution": "Nathan J. Rebello et al., Block Copolymer Phase Behavior Database; Akash Arora et al., DOI 10.1021/acsmacrolett.1c00521; and Matteo Aldeghi and Connor W. Coley, DOI 10.1039/D2SC02839E.",
+      "data_change": "Ten held-out truth/prediction pairs projected onto five binary labels and five score columns. Matching molecular identifiers were verified in original row order, then dropped. Fold IDs were added. Neither scores nor labels were modified."
+    },
+    "title": "Macro validation metrics for diblock copolymer phase predictions",
+    "output": "diblock_metrics.json",
+    "expected_rows": 12,
+    "expected_values": 24,
+    "input_rows_by_fold": {
+      "0": 478,
+      "1": 478,
+      "2": 478,
+      "3": 478,
+      "4": 478,
+      "5": 478,
+      "6": 478,
+      "7": 478,
+      "8": 478,
+      "9": 478
+    },
+    "classes_per_fold": 5,
+    "files": {
+      "benchmark/datasets/diblock_fold_scores.csv": {
+        "bytes": 535645,
+        "sha256": "1157fb488553ed2f11abc3e1ed08c2fc83aa9cc5538022b899f5c41cfef7df5c"
+      },
+      "gold_program.py": {
+        "bytes": 2609,
+        "sha256": "32df70e7e86c9a006bd92a21e2ab2873fd1e536509f6e37abccf21ec102dea7b"
+      },
+      "task_instruction.txt": {
+        "bytes": 1377,
+        "sha256": "314276c69bd500469e2c18780985714f04a1e8183c3f52542d2681b429683729"
+      }
+    }
+  },
+  "task_zenodo_74": {
+    "task_id": "task_zenodo_74",
+    "notebook_id": 74,
+    "origin": "ZENODO_CATALOG",
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "source": {
+      "id": 74,
+      "source_url": "https://raw.githubusercontent.com/jwrth/xDBiT_toolbox/cecf03435ae8bb182e268da666ccf7d19b508624/publication/notebooks/SpatialMouse_00_costs_xdbit.ipynb",
+      "source_status": "PINNED_VERIFIED",
+      "source_sha256": "5b7b78b1ed11d43c08993abf75ebc4c6c6d256e8bf87297029f5bfc7a8652ede",
+      "git_blob_sha1": "b1b2e3aaa680aa8649fd7af95a0b48e2ec578a7c",
+      "bytes": 97069,
+      "license_status": "PINNED_VERIFIED",
+      "license_path": "LICENSE",
+      "license_sha256": "47389163c25fa1987e18f66bdc6a10421cea1016c2cf6c4347a3b1bb18b04671",
+      "license_spdx": "MIT",
+      "repository": "jwrth/xDBiT_toolbox",
+      "commit": "cecf03435ae8bb182e268da666ccf7d19b508624",
+      "article_doi": "10.1038/s41467-023-37111-w",
+      "code_license_url": "https://github.com/jwrth/xDBiT_toolbox/blob/cecf03435ae8bb182e268da666ccf7d19b508624/LICENSE",
+      "code_license_notice": "licenses/74/LICENSE-MIT.txt",
+      "original_input_files": {
+        "costs_xdbit.xlsx": {
+          "bytes": 19551,
+          "sha256": "e9076124d9cd88f9d16cc06f95ad0357430fc2541eae1d3f701370051541eba9",
+          "git_blob_sha1": "2ca8fd5d68b7c4da228d570027624c8563cd2786",
+          "url": "https://raw.githubusercontent.com/jwrth/xDBiT_toolbox/cecf03435ae8bb182e268da666ccf7d19b508624/publication/source_data/costs_xdbit.xlsx"
+        }
+      },
+      "data_license": "CC-BY-4.0 (publication-linked source data for the supplementary cost comparison)",
+      "data_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "data_release_url": "https://www.nature.com/articles/s41467-023-37111-w#Sec21",
+      "license_metadata_url": "https://api.crossref.org/works/10.1038/s41467-023-37111-w",
+      "publisher_source_tag": "v2.1",
+      "publisher_source_tag_same_git_blob": true,
+      "data_attribution": "Janina Wirth et al., Spatial transcriptomics using multiplexed deterministic barcoding in tissue, Nature Communications 14, 1523 (2023), DOI 10.1038/s41467-023-37111-w.",
+      "data_change": "The three method names and the archived section counts, spot counts and slide cost estimates were projected into CSV from the xDBiT_costs sheet. The cached answers for costs per section and spot are held separately for curator validation."
+    },
+    "title": "Historical slide, section and spot cost estimates for three spatial transcriptomics methods",
+    "output": "spatial_costs.json",
+    "expected_rows": 3,
+    "expected_values": 9,
+    "oracle_sha256": "3033762b46faa10d99df1a6e9c6a8bcfbf6680100c6f26cb0f0728945ea6c7d4",
+    "files": {
+      "benchmark/datasets/spatial_cost_inputs.csv": {
+        "bytes": 149,
+        "sha256": "b9bd477390e371fa61d5b00982e3d91ba2b6a6d7cf42c4570b3e562df3d534d1"
+      },
+      "gold_program.py": {
+        "bytes": 1030,
+        "sha256": "0a64496d92f4b8dbfe49319e1400444d19b8bdbc8b0c0cf4434998df14a8c024"
+      },
+      "task_instruction.txt": {
+        "bytes": 773,
+        "sha256": "24e50db48285c5d3d33bfe4d8b006cfc1df508d78f5dc5472c55a5fcdbfd8b66"
+      }
+    }
+  }
+}

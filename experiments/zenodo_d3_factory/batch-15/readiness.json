@@ -1,0 +1,15 @@
+{
+  "task_zenodo_18913_rich_e674d77f030150d4": {
+    "task_id": "task_zenodo_18913_rich_e674d77f030150d4",
+    "notebook_id": 18913,
+    "attempts": 1,
+    "recipe_sha256": "a50ef7598f25edd1324e0eaa34861f90e5441769ab07f7574d8dda634ad81762",
+    "state": "REFERENCE_VALIDATED",
+    "phase": "REFERENCE",
+    "receipt": "evidence/task_zenodo_18913_rich_e674d77f030150d4.json",
+    "elapsed_seconds": 1.186978,
+    "d3_creation": "NOT_RUN",
+    "blinded_solver": "NOT_RUN",
+    "oracle_sha256": "f6c595eb9141e18269bdf1bd7bb486a1aa678d6c77d9394e29b803262a32231c"
+  }
+}

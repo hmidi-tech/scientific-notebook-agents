@@ -1,0 +1,2120 @@
+{
+  "generated_from": "reports/zenodo-accepted-tasks.json",
+  "accepted_total": 112,
+  "runnable_from_git": 112,
+  "portability_blocked": 0,
+  "note": "runnable_from_git means every agent-visible input and committed trusted artifact is present and checksum-verified in the Git package, so Simo can reconstruct and run the task without any gitignored local state. training_permission_status is a separate, orthogonal gate: a runnable task may still be PENDING_INSTITUTIONAL_PERMISSION for model inference / post-training.",
+  "execution_clearance": {
+    "reference_and_evaluator_run_cleared": 112,
+    "model_inference_cleared_pending_review": 106,
+    "model_inference_permission_pending": 6,
+    "model_inference_permission_pending_ids": [
+      "task_zenodo_18913_rich_e674d77f030150d4",
+      "task_zenodo_22604_model_e0e6ccf2d5",
+      "task_zenodo_22642_model_192c0d5c94",
+      "task_zenodo_22642_model_af4ab3e6d9",
+      "task_zenodo_5859_model_405c08e2be",
+      "task_zenodo_5862_model_b65e8b62e4"
+    ]
+  },
+  "runnable_tasks": [
+    {
+      "task_id": "task_zenodo_19515",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "csdl.csv",
+        "nass.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "nass.csv",
+          "source_sha256": "3ac1c33f8105f6be20634b3e6d5f09b509adb3d255b43a9a08693665983ecb09"
+        },
+        {
+          "filename": "csdl.csv",
+          "source_sha256": "24235d45bc07183cef5c20da1888b69a887be34afdf727ff85e5e591b002f665"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19516",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "rotation_2001.csv",
+        "rotation_2005.csv",
+        "rotation_2010.csv",
+        "survey.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "survey.csv",
+          "source_sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58"
+        },
+        {
+          "filename": "rotation_2001.csv",
+          "source_sha256": "e2c7b4fd9cdeacae749f8e5f41169a710df7d55923e32c65c902f302f86c4515"
+        },
+        {
+          "filename": "rotation_2005.csv",
+          "source_sha256": "cfef93ba8eef2ffe8c7e28e21514d1244459d072a15e70849d23c8e70ee0b8b8"
+        },
+        {
+          "filename": "rotation_2010.csv",
+          "source_sha256": "e35bed4b3f79604c097cb545688c838a09f8827e1822fe77dad4d0f21ba5e2c2"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19518",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "landsat_coverage.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "coverage_1999.csv",
+          "source_sha256": "a935ae44c880456af21159d2c9dfdadde6f648036ffbf92fd360dd0eb05d0b0a"
+        },
+        {
+          "filename": "coverage_2005.csv",
+          "source_sha256": "0bb055ce5eb295a7a98a2016880ee615532c72b832e29a15e6eff18e589fbd28"
+        },
+        {
+          "filename": "coverage_2010.csv",
+          "source_sha256": "f589d8edc6b358b602ac06e59c4802711336b680d8ee06669d40db79e55a1c09"
+        },
+        {
+          "filename": "coverage_2018.csv",
+          "source_sha256": "0acbaeea424e39b160b700117a77ca79fa71ac33f969eb11891c4c1bebecddc6"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_20779",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "municipal_26.csv",
+        "municipal_45.csv",
+        "municipal_60.csv",
+        "municipal_85.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "municipal_26.csv",
+          "source_sha256": "73048e2f3aeb1b7fba9d8c87abe705f2a1302f482244c9315ed69a5f36dbc63c"
+        },
+        {
+          "filename": "municipal_45.csv",
+          "source_sha256": "c26e2dd63990d5be11857624a68e6c2f36c6e8b9f3b2c49f10888ef76945dcc9"
+        },
+        {
+          "filename": "municipal_60.csv",
+          "source_sha256": "37e60b8170539ec5d4f3ff715c430a47a243ed2a42cedc9ee6fb202ab1d64605"
+        },
+        {
+          "filename": "municipal_85.csv",
+          "source_sha256": "12a49d4bfc7328e16d41bd4ceea0bb5c3d87297346b438871cde4da5a05257ec"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_20784",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "regions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "regions.csv",
+          "source_sha256": "518f52b1e82641aefb853008c5f9055dacdad7d9ba5bda34998c80ccea504bd9"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22606",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "dempster.tsv",
+        "female.tsv",
+        "male.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "dempster.tsv",
+          "source_sha256": "2377d64cd7ef164007bbb740d1154dcd06dbec92086396555da557f672215df1"
+        },
+        {
+          "filename": "female.tsv",
+          "source_sha256": "83e54e3ef20a6d2475f4629df4e8b2f264090a475870a892ee9abe13d7737699"
+        },
+        {
+          "filename": "male.tsv",
+          "source_sha256": "7b1fea6dfd4b79f6b19cce3b2ec36117f00c1c6a0687e42a16848811b3189d2c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22606_inertia",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "dempster.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "dempster.tsv",
+          "source_sha256": "2377d64cd7ef164007bbb740d1154dcd06dbec92086396555da557f672215df1"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22662",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "pendulum.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "pendulum.csv",
+          "source_sha256": "bd36a6456b9f4813a493e1ef6b46e620a2c6a34d9881c9b128bcdae289db7965"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22663_flight",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "vertical_force.txt"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "vertical_force.txt",
+          "source_sha256": "02d19bae85c362a7acf0d8d346d6a6ed7594aa483dad4cd5e8fbcdfb4343a9b0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22663_propulsion",
+      "batch": "batch-01",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "vertical_force.txt"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "vertical_force.txt",
+          "source_sha256": "02d19bae85c362a7acf0d8d346d6a6ed7594aa483dad4cd5e8fbcdfb4343a9b0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_auto_cbc1d734d8",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "AUTOMATIC_TEMPLATE",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_crop_join",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "harmonics.csv",
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        },
+        {
+          "filename": "harmonics.csv",
+          "source_sha256": "7ee58de772b459a1d830135e2a9f3986fccda3b1e3a5cb7b9829e86c90503387"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22642_elbow_forces",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "force_limits.mot",
+        "moment_arms.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "moment_arms.mot",
+          "source_sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c"
+        },
+        {
+          "filename": "force_limits.mot",
+          "source_sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_4253_width_tradeoffs",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "width_2.csv",
+        "width_4.csv",
+        "width_6.csv",
+        "width_8.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "width_2.csv",
+          "source_sha256": "d5ddc01e1c849c0405c15aee825b73b49221a7f00a8b67039e58579ea76ac9b9"
+        },
+        {
+          "filename": "width_4.csv",
+          "source_sha256": "ffc405c298de17423a448359034a22c74515a440433cfa0fa0d6f625ca0ef3a1"
+        },
+        {
+          "filename": "width_6.csv",
+          "source_sha256": "f9a82a1aa04b1d122e60e1f37e96fd9c6b6ccb325850ad37a0b4cec2cfe40a82"
+        },
+        {
+          "filename": "width_8.csv",
+          "source_sha256": "5197995ad6fd1bd44e4323811b1a649c0ef775c8ad993b0592d9395451f1eb5c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_4256_climate_baselines",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "AED.csv",
+        "ANN.csv",
+        "LR.csv",
+        "VAE.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "AED.csv",
+          "source_sha256": "445170017ab19960fa44a0f15d86334e980b067437a79ad6950e25bc93e53d42"
+        },
+        {
+          "filename": "ANN.csv",
+          "source_sha256": "be53cf2dffdf9494bb5e02e7337518f804c4d486037d4eab50815b231c909d64"
+        },
+        {
+          "filename": "LR.csv",
+          "source_sha256": "7e357b3f9a35f68f88dd030d50b79cec1fd7f154144ce5514b91329f6444b158"
+        },
+        {
+          "filename": "VAE.csv",
+          "source_sha256": "0f83abfd197c9788de92f8175c7d5a3fa8a4fe68f14cddcdf80fc6ec312bdfdc"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_4678_figure_lines",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "Birds_fit.csv",
+        "Birds_observations.csv",
+        "Mammals_fit.csv",
+        "Mammals_observations.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "Birds_fit.csv",
+          "source_sha256": "c69e60be6c1864fd1bd33b5f90be0cbe354e9ac002cd717c579c92d551a518fa"
+        },
+        {
+          "filename": "Birds_observations.csv",
+          "source_sha256": "a991137011608b2263896120d390cb4a4b861edc5f1ecd60ef7d96cb30f1c8f4"
+        },
+        {
+          "filename": "Mammals_fit.csv",
+          "source_sha256": "6ef295607b5161cf064a85bc468a1eba8d2c38958f9d6e8835b090e56557766d"
+        },
+        {
+          "filename": "Mammals_observations.csv",
+          "source_sha256": "d6d539e9170c245a5064b8f4fd6b4285c706e318a9b25fa988f59aae077d7951"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6270_iris_neighbours",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "iris.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "iris.csv",
+          "source_sha256": "f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6277_auto_0021312da2",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "AUTOMATIC_TEMPLATE",
+      "packaged_dataset_files": [
+        "mobility.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "mobility.csv",
+          "source_sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6281_income_baseline",
+      "batch": "batch-02",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "hours_income.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "hours_income.csv",
+          "source_sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_co2_od600",
+      "batch": "batch-03",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "endpoint_ph.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "endpoint_ph.csv",
+          "source_sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_co2_ph",
+      "batch": "batch-03",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "endpoint_ph.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "endpoint_ph.csv",
+          "source_sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5859_xray_resolution",
+      "batch": "batch-03",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "SESSION_ASSISTED",
+      "packaged_dataset_files": [
+        "pdb_resolution.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "pdb_resolution.csv",
+          "source_sha256": "b80ec1d3461e33a5ccd79d2e0a4fc815147df518d9312a70a18944455bddc616"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5859_model_405c08e2be",
+      "batch": "batch-04",
+      "runnable_from_git": true,
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION",
+      "synthesis": "UNATTENDED_MODEL",
+      "packaged_dataset_files": [
+        "interactions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "interactions.csv",
+          "source_sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22604_model_e0e6ccf2d5",
+      "batch": "batch-05",
+      "runnable_from_git": true,
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION",
+      "synthesis": "UNATTENDED_MODEL",
+      "packaged_dataset_files": [
+        "vas_int_r.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "vas_int_r.mot",
+          "source_sha256": "16b54b3495b175d2e7723f81f4663f7aa9b2377b374bf7220156f4c77c79ebe0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22642_model_192c0d5c94",
+      "batch": "batch-06",
+      "runnable_from_git": true,
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION",
+      "synthesis": "UNATTENDED_MODEL",
+      "packaged_dataset_files": [
+        "f_elbowflexors.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "f_elbowflexors.mot",
+          "source_sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22642_model_af4ab3e6d9",
+      "batch": "batch-06",
+      "runnable_from_git": true,
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION",
+      "synthesis": "UNATTENDED_MODEL",
+      "packaged_dataset_files": [
+        "r_elbowflexors.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "r_elbowflexors.mot",
+          "source_sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_corr_od600_ph",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "endpoint_ph.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "endpoint_ph.csv",
+          "source_sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_od600_by_strain_condition",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "endpoint_ph.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "endpoint_ph.csv",
+          "source_sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_ph_by_strain_condition",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "endpoint_ph.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "endpoint_ph.csv",
+          "source_sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_aridity_by_state",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_corr_tmaxjul_gdd",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_regression_lat_tmaxjul",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_4678_corr_birds_xy",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "Birds_observations.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "Birds_observations.csv",
+          "source_sha256": "a991137011608b2263896120d390cb4a4b861edc5f1ecd60ef7d96cb30f1c8f4"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_4678_regression_birds_xy",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "Birds_observations.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "Birds_observations.csv",
+          "source_sha256": "a991137011608b2263896120d390cb4a4b861edc5f1ecd60ef7d96cb30f1c8f4"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5861_corr_ligandx_receptorx",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "interactions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "interactions.csv",
+          "source_sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5861_ligandx_by_interaction",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "interactions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "interactions.csv",
+          "source_sha256": "fad4de4e6c1e545289c53856d72df060250e7100228523fce60d28b67903e087"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6270_corr_sepal_len_width",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "iris.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "iris.csv",
+          "source_sha256": "f13ffa8fdd56fd8e6c8d16d4081a3fbd3114bcd0aae4256c43205169cd9d1449"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6277_corr_temp_cnt",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "mobility.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "mobility.csv",
+          "source_sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6277_hum_by_season",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "mobility.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "mobility.csv",
+          "source_sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6277_regression_temp_cnt",
+      "batch": "batch-07",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "mobility.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "mobility.csv",
+          "source_sha256": "a6bed1577f6e4de56dcfae6d8315985073cc0ad3446c8c99ed60c86a0b5ad9dc"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02_od600_regression_ph",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "endpoint.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "endpoint.csv",
+          "source_sha256": "572710eb2bdb05ebc34cca839d8a28b7fc8ea8da6d4f186780e2642fea5fcaf0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02b_co2_o2_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "resp.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "resp.csv",
+          "source_sha256": "b60f6c098656a2c65088c211730fa6c713525f8733ab2f0409900a8e32607548"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02b_co2_over_time_integration",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "resp.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "resp.csv",
+          "source_sha256": "b60f6c098656a2c65088c211730fa6c713525f8733ab2f0409900a8e32607548"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18910_mp02b_o2_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "resp.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "resp.csv",
+          "source_sha256": "b60f6c098656a2c65088c211730fa6c713525f8733ab2f0409900a8e32607548"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_aridity_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_corn_estimate_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "arms.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "arms.csv",
+          "source_sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_corn_soy_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "arms.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "arms.csv",
+          "source_sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_latitude_tmaxjul_regression",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19515_mp02_tmaxjul_gdd_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp02_logp_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ligand_feat.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ligand_feat.csv",
+          "source_sha256": "e670de732a7e6cace5d2eaf724fe2200e92b7f48cb2b8cadb9cfcd6c9918cb29"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp02_mw_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ligand_feat.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ligand_feat.csv",
+          "source_sha256": "e670de732a7e6cace5d2eaf724fe2200e92b7f48cb2b8cadb9cfcd6c9918cb29"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp02_mw_logp_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ligand_feat.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ligand_feat.csv",
+          "source_sha256": "e670de732a7e6cace5d2eaf724fe2200e92b7f48cb2b8cadb9cfcd6c9918cb29"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_20779_mp02b_rcp26_rcp85_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "prov.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "prov.csv",
+          "source_sha256": "14402f254429d2c247d41ecf524cb6436fbeffae3be8043e877b87f72eff53ea"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_21_mp02_age_bmi_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ican.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ican.csv",
+          "source_sha256": "eb0da82f57ab4da2ec05287509956b62a92eb61e31df485c1291d537dc4646e6"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_21_mp02_age_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ican.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ican.csv",
+          "source_sha256": "eb0da82f57ab4da2ec05287509956b62a92eb61e31df485c1291d537dc4646e6"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_21_mp02_bmi_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ican.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ican.csv",
+          "source_sha256": "eb0da82f57ab4da2ec05287509956b62a92eb61e31df485c1291d537dc4646e6"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_2827_mp02b_total_assigned_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "multiqc.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "multiqc.csv",
+          "source_sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_2827_mp02b_total_assigned_regression",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "multiqc.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "multiqc.csv",
+          "source_sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_2827_mp02b_total_reads_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "multiqc.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "multiqc.csv",
+          "source_sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5861_mp02_rmsd_cosine_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_sim.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_sim.csv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5861_mp02_rmsd_describe",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_sim.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_sim.csv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5861_mp02_tanimoto_tversky_correlation",
+      "batch": "batch-08",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_sim.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_sim.csv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18912_mp03_ambient_co2_o2_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "resp_ambient.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "resp_ambient.csv",
+          "source_sha256": "1dc51d08ab4e3bc03f6ef51b39763f990e40c92b9ba26b6117cae54c5f0d9f6d"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18912_mp03_ambient_o2_over_time_integration",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "resp_ambient.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "resp_ambient.csv",
+          "source_sha256": "1dc51d08ab4e3bc03f6ef51b39763f990e40c92b9ba26b6117cae54c5f0d9f6d"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03_blue_constant_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "harmonics.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "harmonics.csv",
+          "source_sha256": "7ee58de772b459a1d830135e2a9f3986fccda3b1e3a5cb7b9829e86c90503387"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03_evi_gcvi_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "harmonics.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "harmonics.csv",
+          "source_sha256": "7ee58de772b459a1d830135e2a9f3986fccda3b1e3a5cb7b9829e86c90503387"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_deficit_aridity_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_growseason_precip_gdd_regression",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_ppt_july_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19519_mp03b_ppt_june_august_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "weather.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "weather.csv",
+          "source_sha256": "8dbe3bb5c628b379e9f9c5f1133d1ab0dcee458c1fdedeae4f398ed05a914639"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_native_pocket_volume_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "native_vol.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "native_vol.csv",
+          "source_sha256": "3f66de64a56b576a04afb8fa798f17e9cdd65e7fdf853c9e6b5a18308d1f98e9"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_pocket_sa_volume_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "docking.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "docking.csv",
+          "source_sha256": "3dd6adcb2346b66e677b38363170c0fd9e9719031add46652bbef93e62bdade8"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_pocket_sa_volume_regression",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "docking.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "docking.csv",
+          "source_sha256": "3dd6adcb2346b66e677b38363170c0fd9e9719031add46652bbef93e62bdade8"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19673_mp03_pocket_volume_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "docking.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "docking.csv",
+          "source_sha256": "3dd6adcb2346b66e677b38363170c0fd9e9719031add46652bbef93e62bdade8"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_20784_mp03_region_early_late_regression",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "regions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "regions.csv",
+          "source_sha256": "518f52b1e82641aefb853008c5f9055dacdad7d9ba5bda34998c80ccea504bd9"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_20784_mp03_region_warming_by_rcp",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "regions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "regions.csv",
+          "source_sha256": "518f52b1e82641aefb853008c5f9055dacdad7d9ba5bda34998c80ccea504bd9"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_20784_mp03b_region_midhorizon_by_rcp",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "regions.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "regions.csv",
+          "source_sha256": "518f52b1e82641aefb853008c5f9055dacdad7d9ba5bda34998c80ccea504bd9"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_biclong_bra_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "f_elbowflexors.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "f_elbowflexors.mot",
+          "source_sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_bicshort_force_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "r_elbowflexors.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "r_elbowflexors.mot",
+          "source_sha256": "1af365af76b72870cdf193a2c06265700a60788e0d5451bc49e223493a044d5c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_bra_force_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "f_elbowflexors.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "f_elbowflexors.mot",
+          "source_sha256": "bdeb9da7861989ec93d7dfba5ad59fca0fc2e919dd6625f9d5782f64120d339a"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_time_vas_integration",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "vas_int_r.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "vas_int_r.mot",
+          "source_sha256": "16b54b3495b175d2e7723f81f4663f7aa9b2377b374bf7220156f4c77c79ebe0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22604_mp03_vas_force_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "vas_int_r.mot"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "vas_int_r.mot",
+          "source_sha256": "16b54b3495b175d2e7723f81f4663f7aa9b2377b374bf7220156f4c77c79ebe0"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22662_mp03_pendulum_m2x_m3x_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "pendulum.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "pendulum.csv",
+          "source_sha256": "bd36a6456b9f4813a493e1ef6b46e620a2c6a34d9881c9b128bcdae289db7965"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_22662_mp03_pendulum_m3z_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "pendulum.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "pendulum.csv",
+          "source_sha256": "bd36a6456b9f4813a493e1ef6b46e620a2c6a34d9881c9b128bcdae289db7965"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_2826_mp03b_growth_temperature_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "curated.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "curated.csv",
+          "source_sha256": "137382bc3f59a21263162b79993d9f9af878ebe1d78b506e19012869557833cb"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_2827_mp03_percent_assigned_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "multiqc.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "multiqc.csv",
+          "source_sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_2827_mp03_processed_aligned_correlation",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "multiqc.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "multiqc.csv",
+          "source_sha256": "45e12b4818ffea186921bc43053054cab774b1b24fbcaeebc4a937f17ad8db94"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_6990_mp03_insert_size_describe",
+      "batch": "batch-09",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "metadata.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "metadata.csv",
+          "source_sha256": "f40badf38b3715a1c3fcbed57252dbbb33ff141c01be53405b40b28a96fd189b"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18913_mp05_arg_f13c_describe",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "lcms_f13c.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "lcms_f13c.csv",
+          "source_sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18913_mp05_arg_glu_correlation",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "lcms_f13c.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "lcms_f13c.csv",
+          "source_sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18913_mp05_f13c_by_condition",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "lcms_f13c.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "lcms_f13c.csv",
+          "source_sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19676_mp05_design_stability_describe",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "all_des_stability_scores.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "all_des_stability_scores.csv",
+          "source_sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_cosine_tversky_correlation",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_similarity_rna_ions.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_di_inf_correlation",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ligrmsd_similarity.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ligrmsd_similarity.csv",
+          "source_sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_pose_ligand_rmsd_describe",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_similarity_rna_ions.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_correlation",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_similarity_rna_ions.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_regression",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_similarity_rna_ions.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_rna_rmsd_describe",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "ligrmsd_similarity.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ligrmsd_similarity.csv",
+          "source_sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_mp05_tanimoto_describe",
+      "batch": "batch-12",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "rmsd_similarity_rna_ions.tsv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "source_sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_5862_model_b65e8b62e4",
+      "batch": "batch-13",
+      "runnable_from_git": true,
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION",
+      "synthesis": "UNATTENDED_MODEL",
+      "packaged_dataset_files": [
+        "ligrmsd_similarity.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "ligrmsd_similarity.csv",
+          "source_sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_11264_v2_mlst_replicate_runtime_correlation",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "speedtest.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "speedtest.csv",
+          "source_sha256": "2cc682e66027299e27a4d4845a5c210d914452e02cfc855992bbcdce53b660c5"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_11264_v2_mlst_runtime_describe",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "speedtest.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "speedtest.csv",
+          "source_sha256": "2cc682e66027299e27a4d4845a5c210d914452e02cfc855992bbcdce53b660c5"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18914_v2_growth_od_describe",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "growth_curves.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "growth_curves.csv",
+          "source_sha256": "42e44d0e3595a7c3a48449aae308f558be9ac3807ea04659934c9d2a9101cbf7"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18914_v2_growth_time_od_correlation",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "growth_curves.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "growth_curves.csv",
+          "source_sha256": "42e44d0e3595a7c3a48449aae308f558be9ac3807ea04659934c9d2a9101cbf7"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18923_v2_colony_cfu_by_condition",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "anaerobic_colony_counts.xlsx"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "anaerobic_colony_counts.xlsx",
+          "source_sha256": "6a5560f9cef5b915a72c386df8d591d2d474ebd3b6e3f78b0e93789e79d00669"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18923_v2_colony_cfu_by_strain",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "anaerobic_colony_counts.xlsx"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "anaerobic_colony_counts.xlsx",
+          "source_sha256": "6a5560f9cef5b915a72c386df8d591d2d474ebd3b6e3f78b0e93789e79d00669"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19661_v2_design_stability_describe",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "chip1_clean_features2.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "chip1_clean_features2.csv",
+          "source_sha256": "3eaf9e997f5b99559ad1a6a05da9759d088558cbb1191115c8ee2fba44a8e328"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_19661_v2_total_vs_stability_correlation",
+      "batch": "batch-14",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "CURATOR_REVIEWED",
+      "packaged_dataset_files": [
+        "chip1_clean_features2.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "chip1_clean_features2.csv",
+          "source_sha256": "3eaf9e997f5b99559ad1a6a05da9759d088558cbb1191115c8ee2fba44a8e328"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18913_rich_e674d77f030150d4",
+      "batch": "batch-15",
+      "runnable_from_git": true,
+      "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION",
+      "synthesis": "UNATTENDED_MODEL",
+      "packaged_dataset_files": [
+        "table_8cbc9d0c613b.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "table_8cbc9d0c613b.csv",
+          "source_sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_18879",
+      "batch": "pilot",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "metadata.csv",
+        "solar.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "metadata.csv",
+          "source_sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02"
+        },
+        {
+          "filename": "solar.csv",
+          "source_sha256": "efa65f32b1661b733bd29818c097a2ddc2f36034bdce7bd757d87bfe13af0ead"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_4083",
+      "batch": "pilot",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "diblock_fold_scores.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "input_test_0.csv",
+          "source_sha256": "583ada15989cb8454003f5374732691c10ded2aab93a4661c991be1a79d01d74"
+        },
+        {
+          "filename": "input_test_1.csv",
+          "source_sha256": "e403b111075453d8afa8b1f76211ee866b8a9f57f7940ab957437efc1b96650e"
+        },
+        {
+          "filename": "input_test_2.csv",
+          "source_sha256": "44e2e212ba1054b62fb083d8337a3be1dfbb0bdeeffc9f5d562276c2b18a3a86"
+        },
+        {
+          "filename": "input_test_3.csv",
+          "source_sha256": "98c33d9e58ec7f0124cad334b8b5c8fde962e826ce3a029eeaf1db36f60f7ecb"
+        },
+        {
+          "filename": "input_test_4.csv",
+          "source_sha256": "b346ff1b5d6446cb27162e6557d26dd33f157a03880b9fbd6eb620da70f0de93"
+        },
+        {
+          "filename": "input_test_5.csv",
+          "source_sha256": "d4762665479ad280555088c9b2328638021926ce228e2a9e12cac3161f1cf092"
+        },
+        {
+          "filename": "input_test_6.csv",
+          "source_sha256": "75b37b9abbd507c9f90e2168a92c8dc6ad0cec1f56ad6045ffe305abd3693a8a"
+        },
+        {
+          "filename": "input_test_7.csv",
+          "source_sha256": "4f7f04ad02d77a064238e7875a8aef48fc2cf6bf5ee18986e77fbd6449d70c8b"
+        },
+        {
+          "filename": "input_test_8.csv",
+          "source_sha256": "fbd624daf48df8dbeef3f8162f6e8e9d1e21a766453c81cbe5559d98dc752de8"
+        },
+        {
+          "filename": "input_test_9.csv",
+          "source_sha256": "784126365efb79004078555f444588f09a6f61135c8ca0003eac7c71da04cf27"
+        },
+        {
+          "filename": "predictions_0.csv",
+          "source_sha256": "28973e275be850b6e9973b68e06bedbcf063c5b0ceefbb5f43021bf8fb3f16d6"
+        },
+        {
+          "filename": "predictions_1.csv",
+          "source_sha256": "ce2c973b33cd63b6e2b151040fd727d5d69f77143ec72522da50b7e14877c689"
+        },
+        {
+          "filename": "predictions_2.csv",
+          "source_sha256": "3a20348f529cefb68b91ca74a6008b24a7d42cc4f45c3ae929dd53898a63ee0f"
+        },
+        {
+          "filename": "predictions_3.csv",
+          "source_sha256": "d7d1c2c872314d0e61597595885b82bdff950fd7098871c1728c4e44d9fd502c"
+        },
+        {
+          "filename": "predictions_4.csv",
+          "source_sha256": "2de3efe3681c0019b9a33ea577faee507e783b95c160814c2fc9086110640497"
+        },
+        {
+          "filename": "predictions_5.csv",
+          "source_sha256": "792a2b69905392643136b4396d494be25f72eae7aaf6d55df934d7b1e4779b83"
+        },
+        {
+          "filename": "predictions_6.csv",
+          "source_sha256": "e6d135316175e324b074411f1df7135a3d7a3e54a389e52c4d6d1b08d5594fb3"
+        },
+        {
+          "filename": "predictions_7.csv",
+          "source_sha256": "5773717e8d4a5678c3df77626b538f20624a4b4dc8ca93a6eb0808630a16bd21"
+        },
+        {
+          "filename": "predictions_8.csv",
+          "source_sha256": "74528910daf10b8c8db2c0faccb0b0eb49e879cc66dd56128b0b0151dadb922d"
+        },
+        {
+          "filename": "predictions_9.csv",
+          "source_sha256": "ed7ea02467625366c54eeeb4c3e670df949177e74a8ffd753d6992e2c63d4188"
+        }
+      ],
+      "problems": []
+    },
+    {
+      "task_id": "task_zenodo_74",
+      "batch": "pilot",
+      "runnable_from_git": true,
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW",
+      "synthesis": "TEMPLATE_OR_SESSION",
+      "packaged_dataset_files": [
+        "spatial_cost_inputs.csv"
+      ],
+      "source_dataset_provenance": [
+        {
+          "filename": "costs_xdbit.xlsx",
+          "source_sha256": "e9076124d9cd88f9d16cc06f95ad0357430fc2541eae1d3f701370051541eba9"
+        }
+      ],
+      "problems": []
+    }
+  ],
+  "portability_blocked_tasks": []
+}

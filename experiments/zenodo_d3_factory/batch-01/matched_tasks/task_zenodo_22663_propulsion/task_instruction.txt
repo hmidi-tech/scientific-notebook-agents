@@ -1,0 +1,5 @@
+Use benchmark/datasets/vertical_force.txt, a vertical force plate trace with one sample per line at 600 Hz. Estimate body weight as the mean of the first 60 raw samples and mass as weight divided by 9.8 m/s². For every force sample subtract the minimum raw force. Start movement at the first corrected value strictly below 95% of the estimated weight and end it at the first corrected value strictly below 10 N, both samples included. Divide corrected net force (force minus estimated weight) by mass. Starting at zero, integrate acceleration by the composite trapezoidal rule to obtain velocity, then integrate velocity by the same rule to obtain displacement. Power is corrected force times the corresponding velocity.
+
+Return one row keyed ["propulsion"], with start time and takeoff time (s, from the start of the original file), body mass (kg), net force impulse (N·s), takeoff velocity (m/s), takeoff displacement (m), and peak power (W) in that order.
+
+Write pred_results/propulsion.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

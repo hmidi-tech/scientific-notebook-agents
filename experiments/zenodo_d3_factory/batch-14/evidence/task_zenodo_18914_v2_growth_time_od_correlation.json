@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_18914_v2_growth_time_od_correlation",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "b4d4233abb89b3df28470b7e0dc4c85126eadba62b7f8b084e5bdc04744a6f5d",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.908857,
+      "python": "3.12.14",
+      "output_sha256": "7b2f596113b75ef260c1d93c438f7c781afd6e68b2d30905de00460bfa265619",
+      "normalized_rows_sha256": "f4a9f4a0bf6fe22dc94129e364e0b4fd34c534055792cea85952aee1917115ed",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 1.1102230246251565e-16
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.959829,
+      "python": "3.12.14",
+      "output_sha256": "7b2f596113b75ef260c1d93c438f7c781afd6e68b2d30905de00460bfa265619",
+      "normalized_rows_sha256": "f4a9f4a0bf6fe22dc94129e364e0b4fd34c534055792cea85952aee1917115ed",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_18914_v2_growth_time_od_correlation,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "v2_growth_time_od_correlation.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 1,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

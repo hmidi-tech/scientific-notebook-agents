@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_18912_mp03_ambient_co2_o2_correlation",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "66037d8194a94b5bcc588291678532ad3f835ebe00a1280f54419a5612011252",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.44552,
+      "python": "3.12.14",
+      "output_sha256": "34ceb899183abfed9bb2974df8ab72a881d465a4c2d1b07e3f25cf9413cb6090",
+      "normalized_rows_sha256": "cc3e57ae99b7b8df07490bfd996c23f9978b9beea5c03d0b906ae763e59cf9cc",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 0.0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.461741,
+      "python": "3.12.14",
+      "output_sha256": "34ceb899183abfed9bb2974df8ab72a881d465a4c2d1b07e3f25cf9413cb6090",
+      "normalized_rows_sha256": "cc3e57ae99b7b8df07490bfd996c23f9978b9beea5c03d0b906ae763e59cf9cc",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 0.0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_18912_mp03_ambient_co2_o2_correlation,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp03_ambient_co2_o2_correlation.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 1,
+    "max_absolute_error": 0.010000000000000002
+  }
+}

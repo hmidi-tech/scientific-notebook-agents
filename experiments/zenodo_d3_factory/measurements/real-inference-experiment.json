@@ -1,0 +1,36 @@
+{
+  "experiment": "Real unattended Codex synthesis (Production Phase 3)",
+  "evidence_type": "TESTED_REAL",
+  "authorization": "User authorized up to 3 genuine Codex CLI calls on existing authenticated ChatGPT access; no paid API, no credit purchase.",
+  "source": {
+    "notebook_id": 5859,
+    "repository": "n-szulc/fingernat-supplementary",
+    "dataset": "SIFs_outputs/SUMMARY/DETAILED-all-data.tsv (10369 rows of fingeRNAt RNA-ligand interactions)",
+    "status": "PREVIOUSLY_UNPROCESSED, no prewritten task-specific recipe"
+  },
+  "isolation_verified": {
+    "context_excludes_gold": true,
+    "context_excludes_oracle": true,
+    "codex_workspace": "isolated empty tempdir via --cd, --sandbox read-only; no repository gold/oracle readable"
+  },
+  "calls": [
+    {
+      "attempt": 1,
+      "model_requested": "gpt-5-codex",
+      "outcome": "NO_RESPONSE",
+      "reason": "codex exec reported: 'The gpt-5-codex model is not supported when using Codex with a ChatGPT account.' The adapter returned {\"recipes\": []}; the ModelBackend produced 0 UNATTENDED_MODEL proposals (no fabrication).",
+      "budget_consumed": 1
+    }
+  ],
+  "account_default_model": "gpt-6.2-sol",
+  "quota_status": "EXHAUSTED",
+  "quota_message": "You've hit your usage limit ... try again at 5:19 AM (observed via a direct codex exec diagnostic with the account default model).",
+  "unattended_model_candidates_produced": 0,
+  "note": "Inference was stopped immediately on confirming the quota is exhausted. State is preserved. The single template proposal emitted during the run is labelled AUTOMATIC_TEMPLATE (TemplateBackend), NOT UNATTENDED_MODEL; no synthetic proposal was counted as a genuine model result.",
+  "resume": {
+    "precondition": "Codex ChatGPT quota reset (after the reported time) and `codex login` valid.",
+    "command": "python scripts/zenodo_task_factory.py synthesize --state data/raw/zenodo-task-factory-phase2 --rights experiments/runs/real_inference/rights.json --model-synthesis --execute-models --inference-budget 3 --model gpt-6.2-sol --model-command \"$(which python)\" scripts/zenodo_synthesis_codex_cli.py \"{prompt_file}\" --output experiments/runs/real_inference/proposals.json --id 5859",
+    "then_validate": "python scripts/zenodo_task_factory.py batch --state data/raw/zenodo-task-factory-phase2 --recipes experiments/runs/real_inference/proposals.json --cached-only --attempts 2 --execution-seconds 30",
+    "note": "The resume command drops the unsupported gpt-5-codex override; the adapter now defaults to the account model when no model is passed. The ModelBackend cache makes the resume idempotent and bills nothing for already-answered contexts."
+  }
+}

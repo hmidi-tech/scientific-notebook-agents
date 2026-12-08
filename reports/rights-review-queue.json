@@ -1,0 +1,1043 @@
+[
+  {
+    "repository": "lampsyorku/ontarioclimatedataportal",
+    "notebooks": [
+      20775,
+      20778,
+      20779,
+      20783,
+      20784
+    ],
+    "notebook_count": 5,
+    "notebooks_loading_data": 3,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41597-020-0489-4"
+    ],
+    "data_files_referenced": [
+      "../data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP26_EnsembleMean_Ann_head.csv",
+      "../data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP45_EnsembleMean_Ann_head.csv",
+      "../data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP60_EnsembleMean_Ann_head.csv",
+      "../data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP85_EnsembleMean_Ann_head.csv",
+      "../data/data/Future/EnsembleMean/Province/HDD_ProvinceAverageEnsembleMean.csv",
+      "../data/data/Future/EnsembleMean/Province/ProvincialSummary.csv",
+      "../data/data/Future/EnsembleMean/Regions/Tm_50Regions_RCPs_EnsembleMean_Ann_head.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "lobelllab/csdl",
+    "notebooks": [
+      19515,
+      19516,
+      19518,
+      19519
+    ],
+    "notebook_count": 4,
+    "notebooks_loading_data": 3,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41597-020-00646-4"
+    ],
+    "data_files_referenced": [
+      "../data/arms_rotation/ARMS_priorCrop.csv",
+      "../data/csdl_rotation/2001_CSDL_cropsYearPrior_corn.csv",
+      "../data/csdl_rotation/2005_CSDL_cropsYearPrior_corn.csv",
+      "../data/csdl_rotation/2010_CSDL_cropsYearPrior_corn.csv",
+      "../data/example_samples/harmonics_2terms_omega1-5_grid250pts_2018_0.csv",
+      "../data/example_samples/weatherVars_grid250pts_2018_0.csv",
+      "../data/nass_counties/NASS_cropAreaCorn_1999to2018_raw.csv",
+      "../data/nass_counties/NASS_cropAreaSoy_1999to2018_raw.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "jupyter-guide/ten-rules-jupyter",
+    "notebooks": [
+      22963,
+      22964,
+      22967
+    ],
+    "notebook_count": 3,
+    "notebooks_loading_data": 2,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1371/journal.pcbi.1007007"
+    ],
+    "data_files_referenced": [
+      "./intermediate_data/features.json",
+      "./intermediate_data/foldClassification.json"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "kris-geyer/usageloggerpublished",
+    "notebooks": [
+      16041,
+      16042
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 2,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.3758/s13428-021-01585-7"
+    ],
+    "data_files_referenced": [
+      "context.csv",
+      "continuous.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "flamholz/carboxecoli",
+    "notebooks": [
+      18910,
+      18912
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 2,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.7554/eLife.59882"
+    ],
+    "data_files_referenced": [
+      "data/fig4/082420_endpoint_pH_measurement.csv",
+      "data/sup_figs/071420_ED_OD600_ON_5pctCO2.csv",
+      "data/sup_figs/071920_ED_OD600_ON_ambientCO2.csv",
+      "data/sup_figs/variable_pCO2/032719_gly_growth_5pctCO2.csv",
+      "data/sup_figs/variable_pCO2/040619_gly_growth_1pctCO2.csv",
+      "data/sup_figs/variable_pCO2/041919_gly_growth_0.5pctCO2.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "avsastry/modulome-workflow",
+    "notebooks": [
+      2826,
+      2827
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 2,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1128/msystems.00467-22"
+    ],
+    "data_files_referenced": [
+      "../data/interim/metadata_qc_part1_all.tsv",
+      "../data/interim/metadata_qc_part1_curated.tsv",
+      "../data/raw_data/Bacillus_subtilis_2020-08-20.tsv",
+      "../data/raw_data/log_tpm.csv",
+      "../data/raw_data/multiqc_stats.tsv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "eyringmlclimategroup/behrens22james_spcam_ved",
+    "notebooks": [
+      4253,
+      4256
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 2,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1029/2022MS003130"
+    ],
+    "data_files_referenced": [
+      "perf_analy/AED_clim_clim_conv.csv",
+      "perf_analy/LR_clim_clim_conv.csv",
+      "perf_analy/VAE_clim_clim_conv_BN2.csv",
+      "perf_analy/VAE_clim_clim_conv_BN2_PNAS_scaling.csv",
+      "perf_analy/VAE_clim_clim_conv_BN3.csv",
+      "perf_analy/VAE_clim_clim_conv_BN3_PNAS_scaling.csv",
+      "perf_analy/VAE_clim_clim_conv_BN4.csv",
+      "perf_analy/VAE_clim_clim_conv_BN4_PNAS_scaling.csv",
+      "perf_analy/VAE_clim_clim_conv_BN5.csv",
+      "perf_analy/VAE_clim_clim_conv_BN5_PNAS_scaling.csv",
+      "perf_analy/VAE_clim_clim_conv_BN6.csv",
+      "perf_analy/VAE_clim_clim_conv_BN6_PNAS_scaling.csv",
+      "perf_analy/VAE_clim_clim_conv_BN7.csv",
+      "perf_analy/VAE_clim_clim_conv_BN7_PNAS_scaling.csv",
+      "perf_analy/VAE_clim_clim_conv_BN8.csv",
+      "perf_analy/VAE_clim_clim_conv_BN8_PNAS_scaling.csv",
+      "perf_analy/reference_ANN.csv",
+      "perf_analy/reference_ANN_PNAS_scaling.csv",
+      "perf_analy/reference_ANN_linear_model.csv",
+      "perf_analy/reference_ANN_linear_model_PNAS_scaling.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "ican-aneurysms/ria-predict",
+    "notebooks": [
+      21,
+      24
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 1,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1016/j.csbj.2023.03.003"
+    ],
+    "data_files_referenced": [
+      "simulated_ican_clinical_data.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "openbiolink/ito",
+    "notebooks": [
+      3079,
+      3080
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 1,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41467-022-34591-0"
+    ],
+    "data_files_referenced": [
+      "data/sota_ITO_00101.csv",
+      "data/sota_ITO_00141.csv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "thrash-lab/sparse-growth-curve",
+    "notebooks": [
+      16217
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 1,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1128/MRA.00296-21"
+    ],
+    "data_files_referenced": [
+      "./LSUCC0096_all_salinity.xlsx"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "flw88/mut_sex_bias_amniotes",
+    "notebooks": [
+      4678
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 1,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.7554/eLife.80008"
+    ],
+    "data_files_referenced": [
+      "../../data/plot_colors.tsv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "n-szulc/fingernat-supplementary",
+    "notebooks": [
+      5859
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 1,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1371/journal.pcbi.1009783"
+    ],
+    "data_files_referenced": [
+      "SIFs_outputs/SUMMARY/DETAILED-all-data.tsv",
+      "data/PDBs_method_resolution.tsv"
+    ],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "pythoninchemistry/sim_and_scat",
+    "notebooks": [
+      23418,
+      23419,
+      23423,
+      23424,
+      23425,
+      23435,
+      23440,
+      23443
+    ],
+    "notebook_count": 8,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1107/S1600576719004333"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "quantomatic/pyzx",
+    "notebooks": [
+      24176,
+      24181,
+      24183,
+      24198,
+      24200,
+      24202,
+      24205
+    ],
+    "notebook_count": 7,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1371/journal.pone.0208561"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "seldonio/alibi",
+    "notebooks": [
+      6270,
+      6271,
+      6275,
+      6277,
+      6281,
+      6290,
+      6349
+    ],
+    "notebook_count": 7,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1016/j.patter.2022.100493"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "zechnerlab/compartor",
+    "notebooks": [
+      17876,
+      17877,
+      17879,
+      17880,
+      17881,
+      17882
+    ],
+    "notebook_count": 6,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-2-clause"
+    ],
+    "article_dois": [
+      "10.1093/bioinformatics/btab058"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "camdavidsonpilon/lifelines",
+    "notebooks": [
+      18544,
+      18545,
+      18548,
+      18551,
+      18552,
+      18554
+    ],
+    "notebook_count": 6,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1093/gigascience/giaa128"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "nplinker/nplinker",
+    "notebooks": [
+      1280,
+      1284
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1186/s40168-022-01444-3"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "shenwanxiang/aggmap-megma",
+    "notebooks": [
+      1359,
+      1361
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1016/j.patter.2022.100658"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "cerlymarco/linear-tree",
+    "notebooks": [
+      1867,
+      1868
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41598-022-25453-2"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "dfm/emcee",
+    "notebooks": [
+      23149,
+      23152
+    ],
+    "notebook_count": 2,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41597-019-0086-6"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "syseng-ostrava/3-level-opinion-aggregation",
+    "notebooks": [
+      1103
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1007/s00500-023-07853-2"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "amc-laeb/within_host_h3vh1",
+    "notebooks": [
+      15106
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.7554/eLife.68917"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "machenslab/dpca",
+    "notebooks": [
+      15812
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41467-021-23884-5"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "biocommons/biocommons.seqrepo",
+    "notebooks": [
+      18468
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1371/journal.pone.0239883"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "basantab/ntf2analysis",
+    "notebooks": [
+      19677
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1073/pnas.2005412117"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "dtscalibration/python-dts-calibration",
+    "notebooks": [
+      21090
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.3390/s20082235"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "sagacitysite/brian2_loihi_utils",
+    "notebooks": [
+      2130
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.3389/fninf.2022.1015624"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "gmod/jbrowse-jupyter",
+    "notebooks": [
+      2272
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.1093/bioinformatics/btad032"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "neuralensemble/neurotune",
+    "notebooks": [
+      23502
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.7554/eLife.44494"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "pog87/ptitprince",
+    "notebooks": [
+      23629
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.12688/wellcomeopenres.15191.1"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "lmcinnes/umap",
+    "notebooks": [
+      2649
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.1016/j.celrep.2022.111176"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "pauljaffe/lumos-ncpt-tools",
+    "notebooks": [
+      2865
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41597-022-01872-8"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "bodenmillergroup/imcsegmentationpipeline",
+    "notebooks": [
+      3138
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s43018-021-00301-w"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "rpgoldman/replication-paper-data-analysis",
+    "notebooks": [
+      3475
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.1093/synbio/ysac018"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "slundberg/shap",
+    "notebooks": [
+      3723
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1038/s41467-022-33026-0"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "urbangrammarai/spatial_signatures",
+    "notebooks": [
+      3896
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.1038/s41597-022-01640-8"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "loosolab/tf-comb",
+    "notebooks": [
+      4920
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1016/j.csbj.2022.07.025"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "ravipurohit1991/lauetoolsnn",
+    "notebooks": [
+      5561
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "mit"
+    ],
+    "article_dois": [
+      "10.1107/S1600576722004198"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "tauferlab/src_metabolomics",
+    "notebooks": [
+      6433
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.1128/msystems.00312-22"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "rosalindfranklininstitute/redlionfish",
+    "notebooks": [
+      6974
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "apache-2.0"
+    ],
+    "article_dois": [
+      "10.3389/fcell.2022.842342"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  },
+  {
+    "repository": "trasse/opsef-iv",
+    "notebooks": [
+      7319
+    ],
+    "notebook_count": 1,
+    "notebooks_loading_data": 0,
+    "code_licenses": [
+      "bsd-3-clause"
+    ],
+    "article_dois": [
+      "10.3389/fphys.2022.833333"
+    ],
+    "data_files_referenced": [],
+    "automated_decision": "PENDING_DATA_REVIEW",
+    "eligibility": {
+      "internal_research": "PENDING",
+      "redistribution": "PENDING",
+      "model_training": "PENDING"
+    },
+    "note": "Software license is not a data-rights grant. Review whether the listed data files are author-generated (own-repo), third-party, or restricted, and record per-use eligibility."
+  }
+]

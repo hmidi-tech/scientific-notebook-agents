@@ -1,0 +1,27 @@
+Compute the laboratory-frame position and instantaneous velocity of one
+material point on a planar rigid body that translates and rotates.
+
+Use datasets/kinematics.json. At the first time sample the body frame is
+aligned with the laboratory frame and the body center is at the origin.
+The body center translates with the supplied constant laboratory-frame
+velocity. Positive angular speed rotates the body counterclockwise about
+its center. Use a uniformly spaced time grid over the supplied time span,
+including both endpoints. The frames are zero-based indices into that grid.
+
+The point lies on a body-frame ellipse. Its body coordinates are
+(a cos(phi), b sin(phi)), where a and b are the supplied semiaxes. Its angle
+phi is the entry at the supplied zero-based point index in a uniformly
+spaced contour grid from 0 to 2 pi radians, including both endpoints. Follow
+that same material point at every requested time.
+
+Write pred_results/kinematics.json as a JSON array with one object for each
+requested frame in input order. Each object must contain exactly these keys.
+
+- frame is the integer frame index.
+- time_s is the time in seconds.
+- position is a two-number array [x, y] in metres.
+- velocity is a two-number array [vx, vy] in metres per second.
+
+Use finite JSON numbers and retain enough precision for an absolute tolerance
+of 1e-12 plus a relative tolerance of 1e-12 times the absolute reference
+value for each scalar. The output consists of the requested numerical values.

@@ -1,0 +1,145 @@
+{
+  "task_id": "task_zenodo_4083",
+  "evidence_type": "TESTED_REAL",
+  "state": "D3_GYM_VALIDATED",
+  "scope": "Pinned task creation with reviewer-corrected evaluator, no blinded solving",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "model": "gpt-6.2-sol",
+  "cli_version": "0.173.0",
+  "authentication": "ChatGPT",
+  "paid_api_invocations": 0,
+  "cli_invocations": 4,
+  "tool_isolation": {
+    "status": "OFFLINE_VERIFIED",
+    "exposed_tools": [
+      "request_user_input"
+    ],
+    "tool_filesystem_probe_passed": true,
+    "tool_network_probe_passed": true,
+    "working_directory_empty": true
+  },
+  "credential_copy_removed": true,
+  "stages": {
+    "filter": {
+      "status": "ACCEPTED",
+      "binary_flags": {
+        "dummy_data": 0,
+        "has_mock": 0,
+        "valid": 1
+      },
+      "preview": "Prepared by the curator from pinned raw CSV rows.",
+      "initial_transport_status": "UNEXPECTED_TOOL",
+      "reconciliation": "Codex 0.173.0 encodes three configuration warnings as error items before turn.started. The exact warnings were checked and excluded before replaying the strict validator over the existing event stream. No filter retry was made."
+    },
+    "reference": {
+      "status": "REFERENCE_VALIDATED",
+      "receipt": "4083-reference-after-filter.json"
+    },
+    "judge": {
+      "status": "ACCEPTED",
+      "confidence": 0.97,
+      "scope": "Model plausibility judgment; numerical verification used the independent oracle."
+    },
+    "evaluator": {
+      "status": "GENERATED_AND_REVIEWED",
+      "generated_passed": 7,
+      "reviewed_passed": 8,
+      "controls_per_version": 8,
+      "failure_reason": "The generated evaluator used only the absolute 1e-12 tolerance and rejected an input inside the declared combined tolerance.",
+      "review_change": "Apply abs(actual - expected) <= 1e-12 + 1e-10 * abs(expected), keeping the raw model artifact.",
+      "generated_sha256": "6ac32eb0d008f57f099353cc3d86eeb96414a5325b468f77c5259f0c1396e63c",
+      "reviewed_sha256": "208bc2e2d64e52b4b6928849cb14a4ad803b7b4b05f8e406aca2ad91f18e7e02",
+      "control_comparison": "4083-evaluator-comparison.json",
+      "reviewed_reproduction": "4083-reviewed-evaluator-controls.json"
+    }
+  },
+  "call_receipts": {
+    "filter": {
+      "prompt_sha256": "d4a5f8adaf3b7392b6bfdad14e1443ca042ea557eec24f530a40c99170e4a08d",
+      "prompt_bytes": 8109,
+      "completion_sha256": "d9c8bc69f907dd2be07896b172c059fed3255ac58ef29b251d0efbbbfaddd489",
+      "events_sha256": "4fd075b879b3e25132f3f7bf1041603c2cfffe732ad77fd622bfbd22f0dc36c0",
+      "cli_exit_code": 0,
+      "cli_invocations_attempted": 1,
+      "elapsed_seconds": 3.620168,
+      "usage": null,
+      "outcome": "ERROR",
+      "error_category": "UNEXPECTED_TOOL",
+      "usage_recovered_from_verified_cli_events": {
+        "input_tokens": 3024,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "judge": {
+      "prompt_sha256": "27e7dfa5c1c98eb69f087e797e6f100fd95ccf969a60bf18e81cd77a8d2dbcc6",
+      "prompt_bytes": 4883,
+      "completion_sha256": "d8b4c96610393f70f225b18e0d0843d27ed77b20ae1a847289b4bea4496ad42e",
+      "events_sha256": "025fc2094ec72f07adcef4a27c95393ab9b7c75bfe1f6cd43b0fd50df7101ff2",
+      "cli_exit_code": 0,
+      "cli_invocations_attempted": 1,
+      "elapsed_seconds": 5.824848,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 2238,
+        "output_tokens": 188,
+        "reasoning_output_tokens": 111
+      },
+      "outcome": "COMPLETION_RECORDED",
+      "error_category": null
+    },
+    "planner": {
+      "prompt_sha256": "5c86a6f2d4798b26867a702c7d6b92010133a16887dabfc4e34c767355720069",
+      "prompt_bytes": 4913,
+      "completion_sha256": "a957c477a3b672868ca188143f6081b3ad4cce081de1a2cd91cc52fcb09db49b",
+      "events_sha256": "1a1887b9102ce6e6e40799e497a3815ed71f08e09f5e8cecdbbb5900cc1c6ff7",
+      "cli_exit_code": 0,
+      "cli_invocations_attempted": 1,
+      "elapsed_seconds": 13.939339,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 2217,
+        "output_tokens": 635,
+        "reasoning_output_tokens": 192
+      },
+      "outcome": "COMPLETION_RECORDED",
+      "error_category": null
+    },
+    "coder": {
+      "prompt_sha256": "d48ce32b47eb3ddd6f8003d9bb0172ba72ef17af29a56efe8b544a2433c453f5",
+      "prompt_bytes": 7118,
+      "completion_sha256": "6ac32eb0d008f57f099353cc3d86eeb96414a5325b468f77c5259f0c1396e63c",
+      "events_sha256": "d5390b606139401d68722b2817f26f59b0493dc4c89182ac323ff40c6f2f5790",
+      "cli_exit_code": 0,
+      "cli_invocations_attempted": 1,
+      "elapsed_seconds": 24.614427,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 2731,
+        "output_tokens": 1207,
+        "reasoning_output_tokens": 493
+      },
+      "outcome": "COMPLETION_RECORDED",
+      "error_category": null
+    }
+  },
+  "private_artifacts": {
+    "directory": "experiments/runs/zenodo_d3_batch_4083_codex_02",
+    "file_sha256": {
+      "creation-receipt.json": "a898eeede19629aeeb474d5638363602b74084591e7c7b76b6e253242ac07bae",
+      "continuation-receipt.json": "368d523ec9f1f7f1ce0875a74743e32df644a6cf19c34c3dddd2e9f569f7cf8a",
+      "workflow-receipt.json": "ba88052ae8585f0910c328d0c9f9751a2563b9c700ca101be2680db52ddd4be7",
+      "transport-verification-escalated.json": "be44fe6f1b63aaff6fecfa0270fcf981ae47312bc523ddeefabb48d4544b1332",
+      "evaluator-controls.json": "eee9b8a9f2a19c346372648ecd9616a6120aa4d2c4de389f8ab9d16fb363107c",
+      "curator-review/evaluator-controls.json": "09ae671934703a028fbd364ede848ce523e29764d2936fd5c9ca14c07e93744c",
+      "reproducible-evaluator-controls/evaluator-controls.json": "0957db56418a3704637f3645e3f3feceadd6ffe4860de6aa0eea7ce791f669b0",
+      "workflow/step4_final/task_zenodo_4083/eval_script.py": "6ac32eb0d008f57f099353cc3d86eeb96414a5325b468f77c5259f0c1396e63c",
+      "curator-review/eval_script.py": "208bc2e2d64e52b4b6928849cb14a4ad803b7b4b05f8e406aca2ad91f18e7e02"
+    }
+  }
+}

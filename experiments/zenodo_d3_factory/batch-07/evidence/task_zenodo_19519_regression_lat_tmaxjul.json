@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_19519_regression_lat_tmaxjul",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "3b338baf00d9862b9e9decc6cdbeb9c7fe5b8b7af39b796dc3f5850a75be7d88",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.492723,
+      "python": "3.12.14",
+      "output_sha256": "2218ad3a12fd7e5af6e9762f0dd2871a5cd17efef2575f7e0f29308bf0c2dc60",
+      "normalized_rows_sha256": "bc3242b270520e76d804ce0709b21f7304734ad772257a22cc4d23c557988515",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 3,
+        "max_absolute_error": 1.3677947663381929e-13
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.535334,
+      "python": "3.12.14",
+      "output_sha256": "2218ad3a12fd7e5af6e9762f0dd2871a5cd17efef2575f7e0f29308bf0c2dc60",
+      "normalized_rows_sha256": "bc3242b270520e76d804ce0709b21f7304734ad772257a22cc4d23c557988515",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 3,
+        "max_absolute_error": 1.3677947663381929e-13
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_19519_regression_lat_tmaxjul,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "regression_lat_tmaxjul.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 3,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

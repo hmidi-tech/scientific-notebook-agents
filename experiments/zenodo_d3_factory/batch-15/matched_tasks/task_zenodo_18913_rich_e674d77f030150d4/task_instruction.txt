@@ -1,0 +1,5 @@
+Analyze the provided scientific table benchmark/datasets/table_8cbc9d0c613b.csv. Use only its packaged rows.
+Group by ['sample_name'] in this order; if empty use a single group.
+mean_f12c_cyto: evaluate (1.0 - ((((6 * column "arg") - (5 * column "glu")) + ((6 * column "arg") - (5 * column "pro"))) / 2)) for each retained row, then compute mean within the group.
+All required numerical values must be finite. Count counts retained rows. Sample standard deviation uses n-1. Geometric mean requires strictly positive inputs. Do not impute or silently drop missing values.
+Write pred_results/rich_e674d77f030150d4.json as a JSON array sorted lexicographically by group labels (strings). Each element is an object with key (array of group labels, empty for no group) and values (array of finite numbers in the metric order above). Preserve precision.

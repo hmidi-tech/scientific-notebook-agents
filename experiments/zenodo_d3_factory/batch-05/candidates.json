@@ -1,0 +1,77 @@
+{
+  "task_zenodo_22604_model_e0e6ccf2d5": {
+    "task_id": "task_zenodo_22604_model_e0e6ccf2d5",
+    "notebook_id": 22604,
+    "title": "Correlation of knee_angle_r, vas_int_r",
+    "output": "model_e0e6ccf2d5.json",
+    "recipe_sha256": "a7b1c69381bd770f11fc42d66c0bc2bca32b5990cc3bb762810704b33c352975",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/MusculoskeletaModelingSimulation.ipynb",
+      "notebook_sha256": "93ffc77d8cfa2a29ff364d56b834ef096e93cf49c4cd2861ef02ec741d426ae6",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": null,
+      "cells": [
+        21,
+        23,
+        24
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/vas_int_r.mot",
+          "bytes": 5190,
+          "sha256": "16b54b3495b175d2e7723f81f4663f7aa9b2377b374bf7220156f4c77c79ebe0",
+          "filename": "vas_int_r.mot",
+          "license": "CC-BY-4.0",
+          "license_url": "https://raw.githubusercontent.com/demotu/bmc/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE",
+          "attribution": "demotu/bmc repository at dfe65e265287, CC-BY-4.0.",
+          "source_path": "data/vas_int_r.mot",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "knee_angle_r": "knee_angle_r",
+              "vas_int_r": "vas_int_r"
+            },
+            "skip_rows": 6
+          }
+        }
+      ],
+      "repository_doi": "10.5281/zenodo.4599319",
+      "provenance_correction": "2026-12-06: catalog article_doi 10.1038/s41586-019-1563-y was wrong for the demotu/BMC biomechanics teaching repository (no companion research article). Verified against the repository README at commit dfe65e2652874c735cd917144cfb3f20f1bdb70a. Repository citation DOI 10.5281/zenodo.4599319 (Duarte & Watanabe). Content CC BY 4.0; code MIT."
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 477,
+        "sha256": "0eebd15d3fc4f7371be0590fd69b228455b8c9ee3e5722bdc828efafc029e58f"
+      },
+      "gold_program.py": {
+        "bytes": 3412,
+        "sha256": "7f5f82138ead80d20ba0d38a89a374e75b727b4d3805956d1f7d6ce56267b4d0"
+      },
+      "benchmark/datasets/vas_int_r.mot": {
+        "bytes": 2416,
+        "sha256": "3b37d2ee6f45be4e23a4012d3741bf0de20591f0a4084bf7679c6c865dd89947"
+      }
+    },
+    "synthesis": "UNATTENDED_MODEL",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": null,
+    "oracle_method": "Independent exact rational arithmetic on the numeric input table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  }
+}

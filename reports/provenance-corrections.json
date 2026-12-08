@@ -1,0 +1,40 @@
+{
+  "correction_id": "demotu-bmc-article-doi-2026-12-06",
+  "date": "2026-12-06",
+  "issue": "The source catalog (queue.json) assigned article_doi 10.1038/s41586-019-1563-y to every demotu/BMC notebook. That DOI is unrelated to demotu/BMC, which is a biomechanics teaching repository ('Notes on Scientific Computing for Biomechanics and Motor Control') with no single companion research article.",
+  "verified_source_evidence": {
+    "repository": "demotu/BMC",
+    "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+    "readme_url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md",
+    "license_file_url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+    "repository_doi": "10.5281/zenodo.4599319",
+    "authors": "Marcos Duarte and Renato Naville Watanabe",
+    "content_license": "CC BY 4.0 (non-software content; LICENSE.txt archived)",
+    "code_license": "MIT (software code)"
+  },
+  "correction_applied": {
+    "article_doi": null,
+    "repository_doi": "10.5281/zenodo.4599319",
+    "method": "Corrected at the source record, then the affected candidates were regenerated from scratch (reference re-run, Stage G evaluator and Stage H blinded solve re-run) so the manifest hash, evidence receipt and oracle recompute consistently. No hash was hand-edited."
+  },
+  "corrected_in_this_session": [
+    "batch-06: task_zenodo_22642_model_192c0d5c94",
+    "batch-06: task_zenodo_22642_model_af4ab3e6d9",
+    "batch-05: task_zenodo_22604_model_e0e6ccf2d5"
+  ],
+  "pending_same_correction": {
+    "note": "The same inherited catalog error affects six pre-existing FINAL_ACCEPTED demotu/BMC tasks in batch-01 and batch-02. They are not regenerated here because re-deriving committed, accepted evidence for a provenance-string change is beyond this session's authorized scope and would re-spend solver quota. Their scientific evidence (reference, evaluator, solver) is unaffected; only the article_doi string is wrong. Correct them in a dedicated follow-up by the same regenerate-from-source method.",
+    "tasks": [
+      "batch-01: task_zenodo_22606",
+      "batch-01: task_zenodo_22606_inertia",
+      "batch-01: task_zenodo_22662",
+      "batch-01: task_zenodo_22663_flight",
+      "batch-01: task_zenodo_22663_propulsion",
+      "batch-02: task_zenodo_22642_elbow_forces"
+    ],
+    "verified_correct_values": {
+      "article_doi": null,
+      "repository_doi": "10.5281/zenodo.4599319"
+    }
+  }
+}

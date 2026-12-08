@@ -1,0 +1,788 @@
+{
+  "task_zenodo_19515": {
+    "task_id": "task_zenodo_19515",
+    "notebook_id": 19515,
+    "title": "Agreement of mapped and surveyed 2018 county corn area",
+    "output": "county_agreement.json",
+    "recipe_sha256": "bc143bfc80979329847dd1ccc3cf168784d1fb6273bb14bf62ea356d65e577ce",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/1_NASSvsCSDLvsCDL.ipynb",
+      "notebook_sha256": "e2da4d1b5a4efbfd0b29ae6b24d7d384dd3b2e2c464acd12a724b4c300a1290a",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        7,
+        8,
+        17,
+        21,
+        26,
+        27
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/nass_counties/NASS_cropAreaCorn_1999to2018_raw.csv",
+          "sha256": "3ac1c33f8105f6be20634b3e6d5f09b509adb3d255b43a9a08693665983ecb09",
+          "bytes": 6716546,
+          "git_blob_sha1_computed": "d258efb5b70c44b53556495def1e98814d6f2fd9",
+          "filename": "nass.csv",
+          "license": "US Government public data",
+          "license_url": "https://www.nass.usda.gov/developer/index.php",
+          "attribution": "USDA National Agricultural Statistics Service public survey estimates, pinned copy distributed by the CSDL authors.",
+          "projection": {
+            "mapping": {
+              "state_fips_code": "state_fips_code",
+              "county_code": "county_code",
+              "Value": "Value",
+              "year": "year"
+            },
+            "select": [
+              "year",
+              [
+                "2018"
+              ]
+            ]
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/csdl_counties/2018_CSDL_13States_area_m2.csv",
+          "sha256": "24235d45bc07183cef5c20da1888b69a887be34afdf727ff85e5e591b002f665",
+          "bytes": 71575,
+          "git_blob_sha1_computed": "971bebafb0a11481a03d5b65bb09c943da570074",
+          "filename": "csdl.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://zenodo.org/records/4571628",
+          "attribution": "Sherrie Wang, Stefania Di Tommaso, Jillian Deines, and David Lobell, Corn-Soy Data Layer, DOI 10.5281/zenodo.4571628.",
+          "projection": {
+            "mapping": {
+              "masterid": "masterid",
+              "STATEFP": "STATEFP",
+              "1": "1"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 13,
+    "expected_values": 52,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 945,
+        "sha256": "665db5257a15891d00b6705b952c249d6c74622c3165c9d5fbb8245498c07717"
+      },
+      "gold_program.py": {
+        "bytes": 1720,
+        "sha256": "7a0d9e574cb218e78c24c98af037eb53d2a571b2077efa4bfdc55eadc5e1eb56"
+      },
+      "benchmark/datasets/nass.csv": {
+        "bytes": 18769,
+        "sha256": "95e30264f86ba149665b72c1a011576e55eb448022873e5c9f1e6449462376f7"
+      },
+      "benchmark/datasets/csdl.csv": {
+        "bytes": 33795,
+        "sha256": "af1b950bf731baa9c1ff5a78fe0dc5246352c40d5f0357f22d45c27bfdc334b7"
+      }
+    }
+  },
+  "task_zenodo_19516": {
+    "task_id": "task_zenodo_19516",
+    "notebook_id": 19516,
+    "title": "Agreement of state crop-rotation shares in survey and satellite estimates",
+    "output": "rotation.json",
+    "recipe_sha256": "3e80460aedfdc6ca067ed1430ba93b9986fcfa60eadd832f6eb94e369ff17071",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/3_cropRotation.ipynb",
+      "notebook_sha256": "79ef83f2a309f81362f7a827904ea1b7cf3ec0393dc68a546ee0be9a09bce827",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        4,
+        6,
+        7,
+        8
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/arms_rotation/ARMS_priorCrop.csv",
+          "sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58",
+          "bytes": 1642,
+          "git_blob_sha1_computed": "191e7f06c4a06138e949f1e1b1eb1c570400b65c",
+          "filename": "survey.csv",
+          "license": "US Government public data",
+          "license_url": "https://www.nass.usda.gov/developer/index.php",
+          "attribution": "USDA National Agricultural Statistics Service public survey estimates, pinned copy distributed by the CSDL authors."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/csdl_rotation/2001_CSDL_cropsYearPrior_corn.csv",
+          "sha256": "e2c7b4fd9cdeacae749f8e5f41169a710df7d55923e32c65c902f302f86c4515",
+          "bytes": 3759,
+          "git_blob_sha1_computed": "e0347202f8f76ef24efe30ef05c6eeb8240111ca",
+          "filename": "rotation_2001.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://zenodo.org/records/4571628",
+          "attribution": "Sherrie Wang, Stefania Di Tommaso, Jillian Deines, and David Lobell, Corn-Soy Data Layer, DOI 10.5281/zenodo.4571628.",
+          "projection": {
+            "mapping": {
+              "STATE_ABBR": "STATE_ABBR",
+              "year": "year",
+              "1": "1",
+              "5": "5"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/csdl_rotation/2005_CSDL_cropsYearPrior_corn.csv",
+          "sha256": "cfef93ba8eef2ffe8c7e28e21514d1244459d072a15e70849d23c8e70ee0b8b8",
+          "bytes": 3825,
+          "git_blob_sha1_computed": "90a6e7d841768a009a78ca998a85ddeff1708f9e",
+          "filename": "rotation_2005.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://zenodo.org/records/4571628",
+          "attribution": "Sherrie Wang, Stefania Di Tommaso, Jillian Deines, and David Lobell, Corn-Soy Data Layer, DOI 10.5281/zenodo.4571628.",
+          "projection": {
+            "mapping": {
+              "STATE_ABBR": "STATE_ABBR",
+              "year": "year",
+              "1": "1",
+              "5": "5"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/csdl_rotation/2010_CSDL_cropsYearPrior_corn.csv",
+          "sha256": "e35bed4b3f79604c097cb545688c838a09f8827e1822fe77dad4d0f21ba5e2c2",
+          "bytes": 3865,
+          "git_blob_sha1_computed": "b81bf1d8a3579aa791df2b89fa38817bdeaee39f",
+          "filename": "rotation_2010.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://zenodo.org/records/4571628",
+          "attribution": "Sherrie Wang, Stefania Di Tommaso, Jillian Deines, and David Lobell, Corn-Soy Data Layer, DOI 10.5281/zenodo.4571628.",
+          "projection": {
+            "mapping": {
+              "STATE_ABBR": "STATE_ABBR",
+              "year": "year",
+              "1": "1",
+              "5": "5"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 3,
+    "expected_values": 12,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 1043,
+        "sha256": "3342c41741ee6032449e6a108c003f42f11956cf439dd1453fa3d2ac74f47333"
+      },
+      "gold_program.py": {
+        "bytes": 1445,
+        "sha256": "e19c285aceab0ef5e711768e0d6aac68834fe50fd61a71a4a4c696ad98ee55aa"
+      },
+      "benchmark/datasets/survey.csv": {
+        "bytes": 1642,
+        "sha256": "72d9cfb0f6ee36a51c55149fc90a52b6fd2d538107649e80dbd884634a4a2e58"
+      },
+      "benchmark/datasets/rotation_2001.csv": {
+        "bytes": 651,
+        "sha256": "2e952dfa6762c48f15c25f2506ee55e3dc6bf8aa751fcb3d021c3ad4e80ad7f5"
+      },
+      "benchmark/datasets/rotation_2005.csv": {
+        "bytes": 657,
+        "sha256": "c00ccf5e76eeeffc483a06089c5b051c5f0a6198d30ea885665c3f09f324f4ea"
+      },
+      "benchmark/datasets/rotation_2010.csv": {
+        "bytes": 666,
+        "sha256": "e6a268540948bf9def2295a0f7c8122b18ba47d4beb5c096bcd88370f13e8021"
+      }
+    }
+  },
+  "task_zenodo_19518": {
+    "task_id": "task_zenodo_19518",
+    "notebook_id": 19518,
+    "title": "State variation in summer satellite-image coverage",
+    "output": "landsat_coverage.json",
+    "recipe_sha256": "f500ea95dc5cb95faff8b6bcd41ac9ba4557256822562426a9b9f0323fcaa16d",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/validate_map/4_LandsatAvailability.ipynb",
+      "notebook_sha256": "a6bae2c58ba7245f1b4a034e11b3ed2548e14cd58e3fbb8c418217b65ddc2b2d",
+      "commit": "dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf",
+      "article_doi": "10.1038/s41597-020-00646-4",
+      "cells": [
+        3,
+        4,
+        5
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/LICENSE",
+        "sha256": "80e613c8d796b9cb2da75025881713ab6503704c2cefe888b2121db1f73a2004",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/landsat_availability/1999_landsatAvailability_JJA_13states.csv",
+          "sha256": "a935ae44c880456af21159d2c9dfdadde6f648036ffbf92fd360dd0eb05d0b0a",
+          "bytes": 1836,
+          "git_blob_sha1_computed": "70692461ed5500c8131aba8fa2ec32391fe89c3f",
+          "filename": "coverage_1999.csv",
+          "license": "US Government public data; published numerical research outputs",
+          "license_url": "https://www.usgs.gov/landsat-missions/landsat-data-access",
+          "attribution": "USGS Landsat imagery availability; Wang et al., Corn-Soy Data Layer validation, DOI 10.5281/zenodo.4571628. Numeric counts only.",
+          "projection": {
+            "mapping": {
+              "state": "STATE_NAME",
+              "year": "year",
+              "mean_images": "mean"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/landsat_availability/2005_landsatAvailability_JJA_13states.csv",
+          "sha256": "0bb055ce5eb295a7a98a2016880ee615532c72b832e29a15e6eff18e589fbd28",
+          "bytes": 1837,
+          "git_blob_sha1_computed": "78ebdde6774ccad1a4f17824c6bd83dd8a71e8dc",
+          "filename": "coverage_2005.csv",
+          "license": "US Government public data; published numerical research outputs",
+          "license_url": "https://www.usgs.gov/landsat-missions/landsat-data-access",
+          "attribution": "USGS Landsat imagery availability; Wang et al., Corn-Soy Data Layer validation, DOI 10.5281/zenodo.4571628. Numeric counts only.",
+          "projection": {
+            "mapping": {
+              "state": "STATE_NAME",
+              "year": "year",
+              "mean_images": "mean"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/landsat_availability/2010_landsatAvailability_JJA_13states.csv",
+          "sha256": "f589d8edc6b358b602ac06e59c4802711336b680d8ee06669d40db79e55a1c09",
+          "bytes": 1819,
+          "git_blob_sha1_computed": "e9710fef2be0ba24587792a433ce7dc2128febae",
+          "filename": "coverage_2010.csv",
+          "license": "US Government public data; published numerical research outputs",
+          "license_url": "https://www.usgs.gov/landsat-missions/landsat-data-access",
+          "attribution": "USGS Landsat imagery availability; Wang et al., Corn-Soy Data Layer validation, DOI 10.5281/zenodo.4571628. Numeric counts only.",
+          "projection": {
+            "mapping": {
+              "state": "STATE_NAME",
+              "year": "year",
+              "mean_images": "mean"
+            }
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LobellLab/csdl/dc3e40ffff0c654429c238a00e2a7ff8cf7f29cf/data/landsat_availability/2018_landsatAvailability_JJA_13states.csv",
+          "sha256": "0acbaeea424e39b160b700117a77ca79fa71ac33f969eb11891c4c1bebecddc6",
+          "bytes": 1813,
+          "git_blob_sha1_computed": "671b298683592ef60d08850a5e5c36d177c40a63",
+          "filename": "coverage_2018.csv",
+          "license": "US Government public data; published numerical research outputs",
+          "license_url": "https://www.usgs.gov/landsat-missions/landsat-data-access",
+          "attribution": "USGS Landsat imagery availability; Wang et al., Corn-Soy Data Layer validation, DOI 10.5281/zenodo.4571628. Numeric counts only.",
+          "projection": {
+            "mapping": {
+              "state": "STATE_NAME",
+              "year": "year",
+              "mean_images": "mean"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 13,
+    "expected_values": 65,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 585,
+        "sha256": "9b95818c178151e33cf5fcf0264a2160731908a187d6b19e787c4ed34165d9e3"
+      },
+      "gold_program.py": {
+        "bytes": 1790,
+        "sha256": "eabfeacbd84ce18240e46deab359f8f40e8dc07f8037839839ed8a40ecd1cf4a"
+      },
+      "benchmark/datasets/landsat_coverage.csv": {
+        "bytes": 1686,
+        "sha256": "e7c17daaeb13956c5707fa85ae118b470f45dc9dce40c201287a546fe8cb89c3"
+      }
+    }
+  },
+  "task_zenodo_20779": {
+    "task_id": "task_zenodo_20779",
+    "notebook_id": 20779,
+    "title": "Maximum-temperature change in Amherstburg by pathway",
+    "output": "municipal.json",
+    "recipe_sha256": "00a67727d8003daf4ddadea6441947b097e7fe16ece88784c672622b9faea110",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/pythonCode/Extract-data_data_Future_EnsembleMean_Municipalities.ipynb",
+      "notebook_sha256": "56f0deeba44fc4e5f9524fc943995b8e96180b5932af0c1189a02c1217e65891",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "article_doi": "10.1038/s41597-020-0489-4",
+      "cells": [
+        2
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP26_EnsembleMean_Ann_head.csv",
+          "sha256": "73048e2f3aeb1b7fba9d8c87abe705f2a1302f482244c9315ed69a5f36dbc63c",
+          "bytes": 87275,
+          "git_blob_sha1_computed": "f4aed0e2fb3922d9f368484e843f9c2befa28b76",
+          "filename": "municipal_26.csv",
+          "license": "Open Government Licence \u2013 Ontario",
+          "license_url": "https://data.ontario.ca/dataset/climate-data-high-resolution-projections",
+          "attribution": "Contains information licensed under the Open Government Licence \u2013 Ontario. Ontario Climate Data Portal, Huaiping Zhu et al., DOI 10.1038/s41597-020-0489-4."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP45_EnsembleMean_Ann_head.csv",
+          "sha256": "c26e2dd63990d5be11857624a68e6c2f36c6e8b9f3b2c49f10888ef76945dcc9",
+          "bytes": 87568,
+          "git_blob_sha1_computed": "4d1a5361844bafd2f57054a37690090e9e8b984d",
+          "filename": "municipal_45.csv",
+          "license": "Open Government Licence \u2013 Ontario",
+          "license_url": "https://data.ontario.ca/dataset/climate-data-high-resolution-projections",
+          "attribution": "Contains information licensed under the Open Government Licence \u2013 Ontario. Ontario Climate Data Portal, Huaiping Zhu et al., DOI 10.1038/s41597-020-0489-4."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP60_EnsembleMean_Ann_head.csv",
+          "sha256": "37e60b8170539ec5d4f3ff715c430a47a243ed2a42cedc9ee6fb202ab1d64605",
+          "bytes": 87708,
+          "git_blob_sha1_computed": "8c2d9b623741039fe044815f780240edacb39fd3",
+          "filename": "municipal_60.csv",
+          "license": "Open Government Licence \u2013 Ontario",
+          "license_url": "https://data.ontario.ca/dataset/climate-data-high-resolution-projections",
+          "attribution": "Contains information licensed under the Open Government Licence \u2013 Ontario. Ontario Climate Data Portal, Huaiping Zhu et al., DOI 10.1038/s41597-020-0489-4."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/data/data/Future/EnsembleMean/Municipalities/Tx_150stations_RCP85_EnsembleMean_Ann_head.csv",
+          "sha256": "12a49d4bfc7328e16d41bd4ceea0bb5c3d87297346b438871cde4da5a05257ec",
+          "bytes": 87982,
+          "git_blob_sha1_computed": "79165c3529795e6a9a57a6ba0179482473904fa2",
+          "filename": "municipal_85.csv",
+          "license": "Open Government Licence \u2013 Ontario",
+          "license_url": "https://data.ontario.ca/dataset/climate-data-high-resolution-projections",
+          "attribution": "Contains information licensed under the Open Government Licence \u2013 Ontario. Ontario Climate Data Portal, Huaiping Zhu et al., DOI 10.1038/s41597-020-0489-4."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 4,
+    "expected_values": 20,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 777,
+        "sha256": "8cae93631b4700bfd18a84546e63a904f03e6f6a8aec03e77f0996c59f9666ab"
+      },
+      "gold_program.py": {
+        "bytes": 970,
+        "sha256": "d47f1295b40e84a602dce66339e1c724d14a4db6d92de5d26e40417337019ebf"
+      },
+      "benchmark/datasets/municipal_26.csv": {
+        "bytes": 87275,
+        "sha256": "73048e2f3aeb1b7fba9d8c87abe705f2a1302f482244c9315ed69a5f36dbc63c"
+      },
+      "benchmark/datasets/municipal_45.csv": {
+        "bytes": 87568,
+        "sha256": "c26e2dd63990d5be11857624a68e6c2f36c6e8b9f3b2c49f10888ef76945dcc9"
+      },
+      "benchmark/datasets/municipal_60.csv": {
+        "bytes": 87708,
+        "sha256": "37e60b8170539ec5d4f3ff715c430a47a243ed2a42cedc9ee6fb202ab1d64605"
+      },
+      "benchmark/datasets/municipal_85.csv": {
+        "bytes": 87982,
+        "sha256": "12a49d4bfc7328e16d41bd4ceea0bb5c3d87297346b438871cde4da5a05257ec"
+      }
+    }
+  },
+  "task_zenodo_20784": {
+    "task_id": "task_zenodo_20784",
+    "notebook_id": 20784,
+    "title": "Regional warming contrast between RCP2.6 and RCP8.5",
+    "output": "regional.json",
+    "recipe_sha256": "f23c1de1517aab2d1848cbd30dddb1dfaa895afa756677ebd75ddb2172b9ff1e",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/pythonCode/Extract-data_data_Future_EnsembleMean_Regions.ipynb",
+      "notebook_sha256": "dd255db68d2774ed652c571047f4b990b125d83a598653cb17e303c25846103d",
+      "commit": "82b4a9be9aa655fffe3765920cbd7ff0275bea77",
+      "article_doi": "10.1038/s41597-020-0489-4",
+      "cells": [
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/LICENSE",
+        "sha256": "ddd3e93154c08bcfe6f374de6a91f34cd26028846bdeb376585139a9f4d192e9",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/LAMPSYORKU/OntarioClimateDataPortal/82b4a9be9aa655fffe3765920cbd7ff0275bea77/data/data/Future/EnsembleMean/Regions/Tm_50Regions_RCPs_EnsembleMean_Ann_head.csv",
+          "sha256": "518f52b1e82641aefb853008c5f9055dacdad7d9ba5bda34998c80ccea504bd9",
+          "bytes": 101986,
+          "git_blob_sha1_computed": "ccd4aa89f975a817ef3785a595e0dfe94b6e8982",
+          "filename": "regions.csv",
+          "license": "Open Government Licence \u2013 Ontario",
+          "license_url": "https://data.ontario.ca/dataset/climate-data-high-resolution-projections",
+          "attribution": "Contains information licensed under the Open Government Licence \u2013 Ontario. Ontario Climate Data Portal, Huaiping Zhu et al., DOI 10.1038/s41597-020-0489-4."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 50,
+    "expected_values": 150,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 642,
+        "sha256": "887421589df70ce6119ee8d8f7da6cb5a804c6923688b61b32bde1c5914beef4"
+      },
+      "gold_program.py": {
+        "bytes": 914,
+        "sha256": "764d14e77f70c240da44f0216f3677ec41ebc80c49f161076f8cd2f601d4c337"
+      },
+      "benchmark/datasets/regions.csv": {
+        "bytes": 101986,
+        "sha256": "518f52b1e82641aefb853008c5f9055dacdad7d9ba5bda34998c80ccea504bd9"
+      }
+    }
+  },
+  "task_zenodo_22606": {
+    "task_id": "task_zenodo_22606",
+    "notebook_id": 22606,
+    "title": "Relative segment mass differences across anthropometric models",
+    "output": "mass_models.json",
+    "recipe_sha256": "3699ef6f5c40eb8d91a53cb31b4349a0a08f527f7afa59883a698a037e1dce49",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/BodySegmentParameters.ipynb",
+      "notebook_sha256": "03c3e3fbe70d16392704421b8bf90e19f3c3a2f74dbbbd4c90540059d49b706c",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": "10.1038/s41586-019-1563-y",
+      "cells": [
+        7,
+        10,
+        11,
+        13
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/BSP_DempsterWinter.txt",
+          "sha256": "2377d64cd7ef164007bbb740d1154dcd06dbec92086396555da557f672215df1",
+          "bytes": 1018,
+          "git_blob_sha1_computed": "50a900f390ddd0efac522fd68d9368fd7520a540",
+          "filename": "dempster.tsv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/BSPfemale_ZdeLeva.txt",
+          "sha256": "83e54e3ef20a6d2475f4629df4e8b2f264090a475870a892ee9abe13d7737699",
+          "bytes": 1114,
+          "git_blob_sha1_computed": "8e0f6991edac1e8147c1a0a5d6506128be20800c",
+          "filename": "female.tsv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/BSPmale_ZdeLeva.txt",
+          "sha256": "7b1fea6dfd4b79f6b19cce3b2ec36117f00c1c6a0687e42a16848811b3189d2c",
+          "bytes": 1112,
+          "git_blob_sha1_computed": "1f98072233c401a9194668578ed4b7f452409655",
+          "filename": "male.tsv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 11,
+    "expected_values": 22,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 870,
+        "sha256": "6f75cea6be959b295bf0de720596c5d1abddd103933a7a7cd8b090daddbd3c46"
+      },
+      "gold_program.py": {
+        "bytes": 1195,
+        "sha256": "456d636a52e3baa4e998684c4ba9c938790a7165f9a15397888bed5bbfbc7ac8"
+      },
+      "benchmark/datasets/dempster.tsv": {
+        "bytes": 1018,
+        "sha256": "2377d64cd7ef164007bbb740d1154dcd06dbec92086396555da557f672215df1"
+      },
+      "benchmark/datasets/female.tsv": {
+        "bytes": 1114,
+        "sha256": "83e54e3ef20a6d2475f4629df4e8b2f264090a475870a892ee9abe13d7737699"
+      },
+      "benchmark/datasets/male.tsv": {
+        "bytes": 1112,
+        "sha256": "7b1fea6dfd4b79f6b19cce3b2ec36117f00c1c6a0687e42a16848811b3189d2c"
+      }
+    }
+  },
+  "task_zenodo_22606_inertia": {
+    "task_id": "task_zenodo_22606_inertia",
+    "notebook_id": 22606,
+    "title": "Segment mass distribution and parallel-axis moments for a lower limb",
+    "output": "limb_inertia.json",
+    "recipe_sha256": "01ded6b80cea168ffafae581a25e6f46239db352f9b2ae556c1360156baf1cec",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/BodySegmentParameters.ipynb",
+      "notebook_sha256": "03c3e3fbe70d16392704421b8bf90e19f3c3a2f74dbbbd4c90540059d49b706c",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": "10.1038/s41586-019-1563-y",
+      "cells": [
+        7,
+        15,
+        17,
+        21,
+        23,
+        25
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/BSP_DempsterWinter.txt",
+          "sha256": "2377d64cd7ef164007bbb740d1154dcd06dbec92086396555da557f672215df1",
+          "bytes": 1018,
+          "git_blob_sha1_computed": "50a900f390ddd0efac522fd68d9368fd7520a540",
+          "filename": "dempster.tsv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 4,
+    "expected_values": 14,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 1064,
+        "sha256": "7a8274f2077c27c31c6a0ec96742dc8138de458ea5cb0cc03d37431c3ebd2916"
+      },
+      "gold_program.py": {
+        "bytes": 1709,
+        "sha256": "b6428c91c362847ba27da33db9ceb19817346e91b664914138eb395571303e04"
+      },
+      "benchmark/datasets/dempster.tsv": {
+        "bytes": 1018,
+        "sha256": "2377d64cd7ef164007bbb740d1154dcd06dbec92086396555da557f672215df1"
+      }
+    }
+  },
+  "task_zenodo_22662": {
+    "task_id": "task_zenodo_22662",
+    "notebook_id": 22662,
+    "title": "Angular velocity from three pendulum markers",
+    "output": "pendulum.json",
+    "recipe_sha256": "84aa9cbbc19ef1aeefc96fe5cda9b48a227b8139201c6a3a351f67a28d94c171",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/AngularVelocity3D.ipynb",
+      "notebook_sha256": "6a0fde2e930fc36cd38b84a24fdccb9f27808179939a144ede686bd64726de71",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": "10.1038/s41586-019-1563-y",
+      "cells": [
+        13,
+        15,
+        17,
+        19,
+        21
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/3dPendulum.txt",
+          "sha256": "bd36a6456b9f4813a493e1ef6b46e620a2c6a34d9881c9b128bcdae289db7965",
+          "bytes": 75683,
+          "git_blob_sha1_computed": "11691100acb46bd6266c80aa39747dad17ae92ac",
+          "filename": "pendulum.csv",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 6,
+    "expected_values": 24,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 894,
+        "sha256": "f0b9d5fe01b024da8890875e370a770ac24bd048454170cb3813bbe75653a431"
+      },
+      "gold_program.py": {
+        "bytes": 1686,
+        "sha256": "344fb321cc99b89ca1fc7d79d6ca0079c9676f57ebcad604130a79f189518dd3"
+      },
+      "benchmark/datasets/pendulum.csv": {
+        "bytes": 75683,
+        "sha256": "bd36a6456b9f4813a493e1ef6b46e620a2c6a34d9881c9b128bcdae289db7965"
+      }
+    }
+  },
+  "task_zenodo_22663_flight": {
+    "task_id": "task_zenodo_22663_flight",
+    "notebook_id": 22663,
+    "title": "Flight-time jump height from a force plate",
+    "output": "flight.json",
+    "recipe_sha256": "43bca9e403dab000f6ea9c241474aa8a23ba8a175efc6f6539c341ecbcd62539",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/VerticalJump.ipynb",
+      "notebook_sha256": "10115412c5e489525a9b29ac120982a71ca86574f68af9c66d2784adf9709ee9",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": "10.1038/s41586-019-1563-y",
+      "cells": [
+        17,
+        19,
+        21
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/GRFZjump.txt",
+          "sha256": "02d19bae85c362a7acf0d8d346d6a6ed7594aa483dad4cd5e8fbcdfb4343a9b0",
+          "bytes": 8293,
+          "git_blob_sha1_computed": "3e58f9d13625de3f581b096a36aade0d4c6fae46",
+          "filename": "vertical_force.txt",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 4,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 720,
+        "sha256": "b1c71c0bfcb86fd8df9754daf43a5373c1ccc16f9019d6571b582b397e862129"
+      },
+      "gold_program.py": {
+        "bytes": 899,
+        "sha256": "2546b4f5f5d56ccc9a89bd216e798de3d1279aa0358f4035845277ff40ae9e16"
+      },
+      "benchmark/datasets/vertical_force.txt": {
+        "bytes": 8293,
+        "sha256": "02d19bae85c362a7acf0d8d346d6a6ed7594aa483dad4cd5e8fbcdfb4343a9b0"
+      }
+    }
+  },
+  "task_zenodo_22663_propulsion": {
+    "task_id": "task_zenodo_22663_propulsion",
+    "notebook_id": 22663,
+    "title": "Vertical-jump propulsion dynamics",
+    "output": "propulsion.json",
+    "recipe_sha256": "407e9530fe8d05acf3e62305ecdb9337377fa7b34fc626a1238f7a8793e77604",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/notebooks/VerticalJump.ipynb",
+      "notebook_sha256": "10115412c5e489525a9b29ac120982a71ca86574f68af9c66d2784adf9709ee9",
+      "commit": "dfe65e2652874c735cd917144cfb3f20f1bdb70a",
+      "article_doi": "10.1038/s41586-019-1563-y",
+      "cells": [
+        17,
+        19,
+        23,
+        26
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/LICENSE.txt",
+        "sha256": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+        "archived_spdx": "cc-by-4.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/GRFZjump.txt",
+          "sha256": "02d19bae85c362a7acf0d8d346d6a6ed7594aa483dad4cd5e8fbcdfb4343a9b0",
+          "bytes": 8293,
+          "git_blob_sha1_computed": "3e58f9d13625de3f581b096a36aade0d4c6fae46",
+          "filename": "vertical_force.txt",
+          "license": "CC-BY-4.0",
+          "license_url": "https://github.com/demotu/BMC/blob/dfe65e2652874c735cd917144cfb3f20f1bdb70a/README.md#license",
+          "attribution": "Marcos Duarte and Renato Naville Watanabe, Notes on Scientific Computing for Biomechanics and Motor Control, DOI 10.5281/zenodo.4599319."
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 7,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 1137,
+        "sha256": "acf004eb5bdefcd8ad898df27df8f9ef360ff848d0956a2d37b53d7a072e25ad"
+      },
+      "gold_program.py": {
+        "bytes": 1385,
+        "sha256": "c7df3d713d160441cd2e3461a28b76163db1a1454828bb8fa4e7218b02294e9e"
+      },
+      "benchmark/datasets/vertical_force.txt": {
+        "bytes": 8293,
+        "sha256": "02d19bae85c362a7acf0d8d346d6a6ed7594aa483dad4cd5e8fbcdfb4343a9b0"
+      }
+    }
+  }
+}

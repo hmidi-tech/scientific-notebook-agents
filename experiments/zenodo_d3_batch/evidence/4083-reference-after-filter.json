@@ -1,0 +1,77 @@
+{
+  "task_id": "task_zenodo_4083",
+  "stage": 2,
+  "mode": "AFTER_FILTERED_COPY",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "df898539ab4b5326db3cd3af53c50ea7b310a33cd270f8e1c8b6c28e73a8bf94",
+  "runner_sha256": "498485b368957c0d8aa880b704bef0a239b3566c3fbf930cd48107fe821ec388",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.514599,
+      "python": "3.12.14",
+      "output_sha256": "a0bee2f946b442b3f605c5ca58ce210f91d168822209f600f23b6caab8b87a43",
+      "normalized_rows_sha256": "1aae537eaace644fb91fdb8f82d2b57afad34e584b3aee68eb8ffdeb32f4d10e",
+      "check": {
+        "passed": true,
+        "rows": 12,
+        "compared_values": 24,
+        "max_absolute_error": 1.1102230246251565e-16
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.411303,
+      "python": "3.12.14",
+      "output_sha256": "a0bee2f946b442b3f605c5ca58ce210f91d168822209f600f23b6caab8b87a43",
+      "normalized_rows_sha256": "1aae537eaace644fb91fdb8f82d2b57afad34e584b3aee68eb8ffdeb32f4d10e",
+      "check": {
+        "passed": true,
+        "rows": 12,
+        "compared_values": 24,
+        "max_absolute_error": 1.1102230246251565e-16
+      }
+    }
+  ],
+  "stage1_summary_sha256": "53c67541b2d73f40d43f987dde558c32b9908842e0cfd7780f36bff1c8ab446a",
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_4083,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "diblock_metrics.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 12,
+    "compared_values": 24,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

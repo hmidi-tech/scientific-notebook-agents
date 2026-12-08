@@ -1,0 +1,832 @@
+{
+  "task_zenodo_5862_mp05_pose_ligand_rmsd_describe": {
+    "task_id": "task_zenodo_5862_mp05_pose_ligand_rmsd_describe",
+    "notebook_id": 5862,
+    "title": "Describe of redocked ligand RMSD",
+    "output": "mp05_pose_ligand_rmsd_describe.json",
+    "recipe_sha256": "09ff37783555d96ebdbd390a3c30cc107937917809431671580ad0aeaa9b0a6e",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        26,
+        27
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "RMSD Ligand": "RMSD Ligand"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 695,
+        "sha256": "7afd7bfa04c7d0963e4c08914a3ba0c15d9330d302b2701677e90115fde03d3f"
+      },
+      "gold_program.py": {
+        "bytes": 3421,
+        "sha256": "d55516164356ddeda5e311804c1636bee1ef50846ed4eb58c9f35c975721c26c"
+      },
+      "benchmark/datasets/rmsd_similarity_rna_ions.tsv": {
+        "bytes": 2364,
+        "sha256": "56d5bdfc4ab9f4e5c1415285784c9ca94619ead329812a8a7c6cb101278f6cab"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected docking table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5862_mp05_tanimoto_describe": {
+    "task_id": "task_zenodo_5862_mp05_tanimoto_describe",
+    "notebook_id": 5862,
+    "title": "Describe of Tanimoto fingerprint similarity",
+    "output": "mp05_tanimoto_describe.json",
+    "recipe_sha256": "b8fae887e4a2f4345c097f945863426245c6a5b796eb8da54deb66ab8f1d2bf5",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        26,
+        27
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Tanimoto": "Tanimoto"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 702,
+        "sha256": "7988d2258278a24c56168996fe976edf7b7ab6c2f048a1efb1de25e135d5cae9"
+      },
+      "gold_program.py": {
+        "bytes": 3410,
+        "sha256": "cb19f63e57865ad630ad6ca8bebcee55aa04a5e669f9fe144e7bab9d9881060c"
+      },
+      "benchmark/datasets/rmsd_similarity_rna_ions.tsv": {
+        "bytes": 2750,
+        "sha256": "8c42d6a1c28f291b8b14d0847c6435838129ecc2c668a5e3b59a890e444e65a9"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected docking table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5862_mp05_rmsd_tanimoto_correlation": {
+    "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_correlation",
+    "notebook_id": 5862,
+    "title": "Correlation of ligand RMSD and Tanimoto similarity",
+    "output": "mp05_rmsd_tanimoto_correlation.json",
+    "recipe_sha256": "dcd8b36c27b396196fe45168fac9c6c4b5bc4cdf3e72396d112c2f5c3a8f6f12",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        26,
+        27
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "RMSD Ligand": "RMSD Ligand",
+              "Tanimoto": "Tanimoto"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 642,
+        "sha256": "c33b0e757403289d49cd308bf43022833cd88dccabd006be6795eeeb426d79e5"
+      },
+      "gold_program.py": {
+        "bytes": 3405,
+        "sha256": "5a9468dd1b69836e50dbb4b5db6bc4649a747e4fa4f262fc55dd108cb1ceeeaa"
+      },
+      "benchmark/datasets/rmsd_similarity_rna_ions.tsv": {
+        "bytes": 5114,
+        "sha256": "79e2df63eb95d8378d7f1371334124f96161532d4206686a07d780cb74ff2bf8"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "FIGURE_QUANTITY",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected docking table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_5862_mp05_rmsd_tanimoto_regression": {
+    "task_id": "task_zenodo_5862_mp05_rmsd_tanimoto_regression",
+    "notebook_id": 5862,
+    "title": "OLS of Tanimoto similarity on ligand RMSD",
+    "output": "mp05_rmsd_tanimoto_regression.json",
+    "recipe_sha256": "c5cb1590a932066789a004555a62b1df38f8a4eb518eb47e7d9facc376d79392",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        26,
+        27
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "RMSD Ligand": "RMSD Ligand",
+              "Tanimoto": "Tanimoto"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 3,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 575,
+        "sha256": "33dfbd02a2f374ed3961be7d943c28025b09efaf61f203ca37c92bf52179eb6e"
+      },
+      "gold_program.py": {
+        "bytes": 3403,
+        "sha256": "5656eb03b632ff4229d715cb2cb9d22ab0175f91d6c6b3b13d6284183ca28a0d"
+      },
+      "benchmark/datasets/rmsd_similarity_rna_ions.tsv": {
+        "bytes": 5114,
+        "sha256": "79e2df63eb95d8378d7f1371334124f96161532d4206686a07d780cb74ff2bf8"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "FIGURE_QUANTITY",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected docking table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "ols_slope",
+        "ols_intercept",
+        "r_squared"
+      ]
+    }
+  },
+  "task_zenodo_5862_mp05_cosine_tversky_correlation": {
+    "task_id": "task_zenodo_5862_mp05_cosine_tversky_correlation",
+    "notebook_id": 5862,
+    "title": "Correlation of cosine and Tversky similarity",
+    "output": "mp05_cosine_tversky_correlation.json",
+    "recipe_sha256": "fa1b31246f416be4f1db0bf1715c9c2b42921462f1ee27b448f41a048739d91b",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        26,
+        27
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "bytes": 23293,
+          "sha256": "9064cc63bc44cb66c6814eb8c22fb6115df3ae20f476d19aae66e33d5ca06874",
+          "filename": "rmsd_similarity_rna_ions.tsv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/docking/rmsd+similarity-RNA+ions.tsv",
+          "projection": {
+            "delimiter": "\t",
+            "mapping": {
+              "Cosine similarity": "Cosine similarity",
+              "Tversky": "Tversky"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 576,
+        "sha256": "066de6553e1e46ed70a5bb34dbc5c0a4303fca162cf4f7ec0a5479f08eaa0218"
+      },
+      "gold_program.py": {
+        "bytes": 3411,
+        "sha256": "148f1566c0a5f1decb21fbc2d7a03e8b1c8ea2ec310c73f72867a40456cdce9f"
+      },
+      "benchmark/datasets/rmsd_similarity_rna_ions.tsv": {
+        "bytes": 5601,
+        "sha256": "2a3bdac1183a7e442197bce53a248ec9773398bedf995ccc3a48837fccb16fa1"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected docking table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_5862_mp05_rna_rmsd_describe": {
+    "task_id": "task_zenodo_5862_mp05_rna_rmsd_describe",
+    "notebook_id": 5862,
+    "title": "Describe of RNA RMSD across submitted models",
+    "output": "mp05_rna_rmsd_describe.json",
+    "recipe_sha256": "f270b62f2264dd4d57fe3ba372084ebd6e353e877894ed86b0990491830fe85a",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        21,
+        22
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/puzzle/ligrmsd+similarity.csv",
+          "bytes": 11956,
+          "sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361",
+          "filename": "ligrmsd_similarity.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/puzzle/ligrmsd+similarity.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "RMSD RNA": "RMSD RNA"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 671,
+        "sha256": "aad29a87ae4edeb92464af96fc65af53bf57241616b867151e47f7ae3964a778"
+      },
+      "gold_program.py": {
+        "bytes": 3404,
+        "sha256": "b136f0c641bc86ffadef784f1d517ae6562d55637428345794c98ae70c84b381"
+      },
+      "benchmark/datasets/ligrmsd_similarity.csv": {
+        "bytes": 218,
+        "sha256": "4213b255128b1bd4f05961a6fbf56b92b73467f8b49d01b55d9ba743939798b6"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected prediction table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_5862_mp05_di_inf_correlation": {
+    "task_id": "task_zenodo_5862_mp05_di_inf_correlation",
+    "notebook_id": 5862,
+    "title": "Correlation of deformation index and interaction fidelity",
+    "output": "mp05_di_inf_correlation.json",
+    "recipe_sha256": "72e37624c8d4b3bb1a5c9212a26eab1e8ebddb9a409e770e7650b1b7765bb252",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/Pipeline.ipynb",
+      "notebook_sha256": "76348a66027e4e3f73a065aaaaf7ebb786bd5a342b70f261b34ee0b723dacdc5",
+      "commit": "c5fb7566bd1f6e18c632f44626debe61c207d5b7",
+      "article_doi": "10.1371/journal.pcbi.1009783",
+      "cells": [
+        21,
+        22
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+        "sha256": "cf90d659de5c1e6418267ab8043b756e65508ee5d8d50b29eb2d2fe444c2c3eb",
+        "archived_spdx": "apache-2.0",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/RNA_puzzle_23/puzzle/ligrmsd+similarity.csv",
+          "bytes": 11956,
+          "sha256": "05157a1e30645c3b96aafde19283d171e04338406e28ddea8bf0ca01fb7bb361",
+          "filename": "ligrmsd_similarity.csv",
+          "license": "Apache-2.0",
+          "license_url": "https://raw.githubusercontent.com/n-szulc/fingeRNAt-supplementary/c5fb7566bd1f6e18c632f44626debe61c207d5b7/LICENSE",
+          "attribution": "Szulc et al., fingeRNAt-supplementary (Apache-2.0); author-computed RNA-ligand RMSD and structural-interaction fingerprint similarity metrics, PLoS Comput Biol 2022 doi:10.1371/journal.pcbi.1009783.",
+          "rights_scope": "Author-computed fingeRNAt analysis table (tool output) in the authors' own Apache-2.0 repository; not third-party experimental data.",
+          "source_path": "RNA_puzzle_23/puzzle/ligrmsd+similarity.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "DI all": "DI all",
+              "INF all": "INF all"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 563,
+        "sha256": "cdd45a31b876c40e292a82ddf8a6355b8c8cb27569faf7650c6828680af7c726"
+      },
+      "gold_program.py": {
+        "bytes": 3386,
+        "sha256": "db5ef21460e6e47b44bf189ca5c577ce25194ee7b8d760595e464c544a779c96"
+      },
+      "benchmark/datasets/ligrmsd_similarity.csv": {
+        "bytes": 409,
+        "sha256": "7dee7307e4a5a3e74cc6d18aad17396fc041992259e829fc8327d0a76f3608bf"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural bioinformatics",
+    "oracle_method": "Independent exact rational arithmetic on the projected prediction table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_19676_mp05_design_stability_describe": {
+    "task_id": "task_zenodo_19676_mp05_design_stability_describe",
+    "notebook_id": 19676,
+    "title": "Describe of designed-protein stability score",
+    "output": "mp05_design_stability_describe.json",
+    "recipe_sha256": "78d8cdf247af4b1ab7204ec098327d61ae7fc27a73edfab74e0c0529cd42a2be",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/LassoLogisticRegression.ipynb",
+      "notebook_sha256": "0d260ed5dc02233055a4ff2e2ce3b5f16c0335b19ccba68b50ea2f7ea899bf82",
+      "commit": "a0351f2aa46e392c8a27dfa35264673c13e24d35",
+      "article_doi": "10.1073/pnas.2005412117",
+      "cells": [
+        2,
+        8
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+        "sha256": "ae7758cf78f60a2c0f06e7d7d00731735550268444cbefa91ce327c781315b7e",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "bytes": 120592,
+          "sha256": "4d17b6cd801ce6a8eb864d5fce98d45d850ebe14266200b7235f0ed00153adfb",
+          "filename": "all_des_stability_scores.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/basantab/NTF2Analysis/a0351f2aa46e392c8a27dfa35264673c13e24d35/LICENSE",
+          "attribution": "Basanta et al., NTF2Analysis (MIT); author-computed protease-assay stability scores for designed NTF2-like proteins, PNAS 2020 doi:10.1073/pnas.2005412117.",
+          "rights_scope": "Author-computed design stability-score table in the authors' own MIT-licensed repository.",
+          "source_path": "ProteaseAnalysisExp1/all_des_stability_scores.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "stability_sc": "stability_sc"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 761,
+        "sha256": "aa48e4e8426851b88303fbaa56c1dc44a8f4bb8119c4039e9835f2ad29aa0286"
+      },
+      "gold_program.py": {
+        "bytes": 3422,
+        "sha256": "b8a7d2b6e54824a141de2a5d41524eeb716bb9e82de9705afe5772e6883d3854"
+      },
+      "benchmark/datasets/all_des_stability_scores.csv": {
+        "bytes": 73808,
+        "sha256": "7ebbde3dbefb20b24fe9f7c7207e4ac8becf05f991a85ace4c726d854b713e57"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Structural biology",
+    "oracle_method": "Independent exact rational arithmetic on the projected stability table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18913_mp05_arg_glu_correlation": {
+    "task_id": "task_zenodo_18913_mp05_arg_glu_correlation",
+    "notebook_id": 18913,
+    "title": "Correlation of arginine and glutamate 13C fractions",
+    "output": "mp05_arg_glu_correlation.json",
+    "recipe_sha256": "27671dbacc456db8ee70f3b3e308e5261e61805df62ea82a2ca8ec16c5e5b955",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/00_LCMS_calcs.ipynb",
+      "notebook_sha256": "37e1b69bbc15c46d6cce6a08c12452d438384fe87c5914daa02c8b294ab785d2",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "bytes": 2089,
+          "sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c",
+          "filename": "lcms_f13c.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated LC-MS amino-acid 13C-fraction export, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated LC-MS measurement table in the authors' own MIT-licensed repository.",
+          "source_path": "notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "sample_name": "sample_name",
+              "arg": "arg",
+              "glu": "glu"
+            },
+            "select": [
+              "sample_name",
+              [
+                "CAfree_bioreactor",
+                "CCMB1_bioreactor"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 1,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 599,
+        "sha256": "3f7dc3195b0dd34f8793d85ad022902dd76dae11cd2571d51121581da64ef9b2"
+      },
+      "gold_program.py": {
+        "bytes": 3371,
+        "sha256": "35a40869d161b0bf6fb3563351e3f2783a5f53978e3b7fd55011332b2b31e596"
+      },
+      "benchmark/datasets/lcms_f13c.csv": {
+        "bytes": 348,
+        "sha256": "fbfdbecf019c2a2c1028f5b449c0d9a2464c4ac5c3483f72bc47a9ffbfe678de"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the projected LC-MS table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "pearson_r"
+      ]
+    }
+  },
+  "task_zenodo_18913_mp05_f13c_by_condition": {
+    "task_id": "task_zenodo_18913_mp05_f13c_by_condition",
+    "notebook_id": 18913,
+    "title": "Glutamate 13C fraction by bioreactor condition",
+    "output": "mp05_f13c_by_condition.json",
+    "recipe_sha256": "e189aaae985d7db29ce39674de090ee739b4e84751244639f0878a3eda23b372",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/00_LCMS_calcs.ipynb",
+      "notebook_sha256": "37e1b69bbc15c46d6cce6a08c12452d438384fe87c5914daa02c8b294ab785d2",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        2,
+        4
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "bytes": 2089,
+          "sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c",
+          "filename": "lcms_f13c.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated LC-MS amino-acid 13C-fraction export, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated LC-MS measurement table in the authors' own MIT-licensed repository.",
+          "source_path": "notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "sample_name": "sample_name",
+              "glu": "glu"
+            },
+            "select": [
+              "sample_name",
+              [
+                "CAfree_bioreactor",
+                "CCMB1_bioreactor"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 2,
+    "expected_values": 10,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 723,
+        "sha256": "f67a8c50368202a8072f64645b76df9b2b68bac1ff2463a2d398f29b2cc86487"
+      },
+      "gold_program.py": {
+        "bytes": 3403,
+        "sha256": "42c28cc716035285a51d7de742760bdcc4322df98347f190fa713ba219be1174"
+      },
+      "benchmark/datasets/lcms_f13c.csv": {
+        "bytes": 249,
+        "sha256": "1a02fadbc0e0e27577c48992bb28d626edad82749e6ba3439856ae79f80fe843"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "FIGURE_QUANTITY",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the projected LC-MS table, grouped by condition.",
+    "output_schema": {
+      "key": [
+        "sample_name"
+      ],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  },
+  "task_zenodo_18913_mp05_arg_f13c_describe": {
+    "task_id": "task_zenodo_18913_mp05_arg_f13c_describe",
+    "notebook_id": 18913,
+    "title": "Describe of arginine 13C fraction",
+    "output": "mp05_arg_f13c_describe.json",
+    "recipe_sha256": "106300d01d5530e27fd314a17ce66a8a9d774243a7e50947515642748f521e9e",
+    "source": {
+      "origin": "CATALOG",
+      "notebook": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/00_LCMS_calcs.ipynb",
+      "notebook_sha256": "37e1b69bbc15c46d6cce6a08c12452d438384fe87c5914daa02c8b294ab785d2",
+      "commit": "93c206d735ded50c5afe362109c50dd72986c301",
+      "article_doi": "10.7554/eLife.59882",
+      "cells": [
+        2,
+        3
+      ],
+      "code_license": {
+        "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+        "sha256": "0bdd1afbaaed16fdceb5c6f2bf374d02c706f3c1f60f733c40aae3b8243fd25c",
+        "archived_spdx": "mit",
+        "status": "NOTICE_ACQUIRED"
+      },
+      "data": [
+        {
+          "url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "bytes": 2089,
+          "sha256": "f07569f7909810fc2cffc705333f790732d3e1e99eef64eada1b99809852db4c",
+          "filename": "lcms_f13c.csv",
+          "license": "MIT",
+          "license_url": "https://raw.githubusercontent.com/flamholz/carboxecoli/93c206d735ded50c5afe362109c50dd72986c301/LICENSE",
+          "attribution": "Flamholz et al., carboxecoli (MIT); author-generated LC-MS amino-acid 13C-fraction export, eLife 2020 doi:10.7554/eLife.59882.",
+          "rights_scope": "Author-generated LC-MS measurement table in the authors' own MIT-licensed repository.",
+          "source_path": "notebooks/data/LCMS/062220_repeat2_f13c_extracted_transpose.csv",
+          "projection": {
+            "delimiter": ",",
+            "mapping": {
+              "arg": "arg"
+            }
+          }
+        }
+      ]
+    },
+    "atol": 1e-12,
+    "rtol": 1e-10,
+    "expected_rows": 1,
+    "expected_values": 5,
+    "files": {
+      "task_instruction.txt": {
+        "bytes": 710,
+        "sha256": "bc46685c33d1a9a8caaf6157c06ae218b279d62f0e4065af4c6e09feecff5018"
+      },
+      "gold_program.py": {
+        "bytes": 3390,
+        "sha256": "8e5c6b359d75f064c3b7b6994fe08d22c0c89c558bd4c28de02a6ebe0e507b78"
+      },
+      "benchmark/datasets/lcms_f13c.csv": {
+        "bytes": 147,
+        "sha256": "b7a58c0b0e7336b6ff61966da615bf95cf95c32480f88fbb4ce717dcbb97e55a"
+      }
+    },
+    "synthesis": "CURATOR_REVIEWED",
+    "scientific_relation": "DERIVED_SUBTASK",
+    "domain": "Microbial physiology",
+    "oracle_method": "Independent exact rational arithmetic on the projected LC-MS table.",
+    "output_schema": {
+      "key": [],
+      "values": [
+        "count",
+        "mean",
+        "sample_std",
+        "minimum",
+        "maximum"
+      ]
+    }
+  }
+}

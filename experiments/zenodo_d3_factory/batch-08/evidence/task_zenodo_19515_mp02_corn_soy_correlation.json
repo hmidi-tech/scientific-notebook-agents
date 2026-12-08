@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_19515_mp02_corn_soy_correlation",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "6ba4e6fdb87246d98065bd730f160944a27a828a425ad0690513bbbca2c05e3d",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.549081,
+      "python": "3.12.14",
+      "output_sha256": "a849bb9e60c743b5adec79d2d2b89d51a9e68c32e92338d6d0a3cda97fdffbe0",
+      "normalized_rows_sha256": "fdbbb786be39509fac6eccafbd8179ab945d5dd04de8f21e620f4a1b796a3148",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 0.0
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.571169,
+      "python": "3.12.14",
+      "output_sha256": "a849bb9e60c743b5adec79d2d2b89d51a9e68c32e92338d6d0a3cda97fdffbe0",
+      "normalized_rows_sha256": "fdbbb786be39509fac6eccafbd8179ab945d5dd04de8f21e620f4a1b796a3148",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 1,
+        "max_absolute_error": 0.0
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_19515_mp02_corn_soy_correlation,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "mp02_corn_soy_correlation.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 1,
+    "max_absolute_error": 0.010000000000000009
+  }
+}

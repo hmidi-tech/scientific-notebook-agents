@@ -1,0 +1,9 @@
+{
+  "invalidated_task": "task_zenodo_22604_model_53ec7a5710",
+  "batch": "batch-05",
+  "reason": "AMBIGUOUS_INSTRUCTION: the describe instruction named two columns (knee_angle_r, vas_int_r) but the single-column describe template, its independent oracle and the gold program all summarized only the first column. A blinded solver could not infer the output width or intended column, so Stage H recorded SOLVE_FAILED.",
+  "structural_fix": "recipes.require_column_arity now rejects a describe/summary recipe with other than one column (and the relational templates with other than two), so this ambiguity can no longer be synthesized.",
+  "evidence_status": "INVALIDATED",
+  "superseded_by": "task_zenodo_22604_knee_angle_describe",
+  "note": "The original candidate files are preserved as an audit record. Its reference and evaluator evidence no longer substantiate acceptance; the task remains EVALUATOR_VALIDATED (never FINAL_ACCEPTED)."
+}

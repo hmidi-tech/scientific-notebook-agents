@@ -1,0 +1,110 @@
+{
+  "generated": {
+    "sha256": "6ac32eb0d008f57f099353cc3d86eeb96414a5325b468f77c5259f0c1396e63c",
+    "controls": [
+      {
+        "name": "positive_independent",
+        "expected": true,
+        "exit_code": 0,
+        "observed": true
+      },
+      {
+        "name": "SYNTHETIC_within_tolerance",
+        "expected": true,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_outside_tolerance",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_altered_value",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_missing",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_malformed",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_duplicate_keys",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_wrong_order",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      }
+    ],
+    "passed": false
+  },
+  "reviewed": {
+    "sha256": "208bc2e2d64e52b4b6928849cb14a4ad803b7b4b05f8e406aca2ad91f18e7e02",
+    "controls": [
+      {
+        "name": "positive_independent",
+        "expected": true,
+        "exit_code": 0,
+        "observed": true
+      },
+      {
+        "name": "SYNTHETIC_within_tolerance",
+        "expected": true,
+        "exit_code": 0,
+        "observed": true
+      },
+      {
+        "name": "SYNTHETIC_outside_tolerance",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_altered_value",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_missing",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_malformed",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_duplicate_keys",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      },
+      {
+        "name": "SYNTHETIC_wrong_order",
+        "expected": false,
+        "exit_code": 0,
+        "observed": false
+      }
+    ],
+    "passed": true
+  }
+}

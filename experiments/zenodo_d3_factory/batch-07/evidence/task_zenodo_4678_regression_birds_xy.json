@@ -1,0 +1,76 @@
+{
+  "task_id": "task_zenodo_4678_regression_birds_xy",
+  "stage": 2,
+  "mode": "STANDALONE_REFERENCE",
+  "upstream_commit": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "manifest_sha256": "aadf8d21077471e09d8b2947071373fcf36eace32a3e2dc4d8e90c7213e97634",
+  "runner_sha256": "4dc29a3c493a0a075b746f2a452bcd0b3da476826032ade08cdc613a3cd90e27",
+  "image": "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+  "absolute_tolerance": 1e-12,
+  "relative_tolerance": 1e-10,
+  "evidence_type": "TESTED_REAL",
+  "status": "REFERENCE_VALIDATED",
+  "runs": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.532093,
+      "python": "3.12.14",
+      "output_sha256": "b55871a98d54cdd75da4266f65b927f0f9e622ae1afbd86aca655b187a75091a",
+      "normalized_rows_sha256": "48cb2f3785a8467e0195ba1ead7b2fd9057ffe8fc683a2ae9fd0beebf6400ce4",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 3,
+        "max_absolute_error": 2.220446049250313e-16
+      }
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 0.474189,
+      "python": "3.12.14",
+      "output_sha256": "b55871a98d54cdd75da4266f65b927f0f9e622ae1afbd86aca655b187a75091a",
+      "normalized_rows_sha256": "48cb2f3785a8467e0195ba1ead7b2fd9057ffe8fc683a2ae9fd0beebf6400ce4",
+      "check": {
+        "passed": true,
+        "rows": 1,
+        "compared_values": 3,
+        "max_absolute_error": 2.220446049250313e-16
+      }
+    }
+  ],
+  "docker_argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--pids-limit=32",
+    "--cpus=1",
+    "--memory=128m",
+    "--mount",
+    "type=bind,src=<run>/reference_input/task_zenodo_4678_regression_birds_xy,dst=/task,readonly",
+    "--tmpfs",
+    "/task/pred_results:rw,noexec,nosuid,nodev,size=2m,mode=1777",
+    "--workdir",
+    "/task",
+    "--entrypoint=python",
+    "python@sha256:1aaa65a85fda306ffb8b910824d4e93bdce61e212c7e87168123ea3073b41a1a",
+    "-I",
+    "-c",
+    "<CONTAINER_RUNNER>",
+    "regression_birds_xy.json"
+  ],
+  "negative_control": {
+    "evidence_type": "SYNTHETIC",
+    "passed": false,
+    "rows": 1,
+    "compared_values": 3,
+    "max_absolute_error": 0.010000000000000002
+  }
+}

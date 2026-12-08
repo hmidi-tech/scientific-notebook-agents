@@ -1,0 +1,48 @@
+{
+  "evidence_type": "TESTED_REAL",
+  "batch": "batch-02",
+  "generated_by": "Kiro continuation of the interrupted Codex Phase 2 factory run",
+  "autosdt_reference_commit": "744a3c70a49c6e53effae65a93d2a7ad9ce923ba",
+  "d3_gym_pin": "5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb",
+  "source_review": {
+    "sources_in_state": 99,
+    "sources_acquired": 98,
+    "distinct_notebook_contents": 96,
+    "distinct_repositories": 23,
+    "static_subtask_signals": 243,
+    "note": "Extends the batch-01 40-source review with additional acquired notebooks; one source is BLOCKED (relative pointer, not a notebook document) and one acquisition exceeded the byte budget."
+  },
+  "synthesis": {
+    "template_recipes_reviewed": 2,
+    "session_assisted_recipes": 7,
+    "unattended_model_recipes": 0,
+    "note": "Seven reviewed programs (crop_join, figure_lines, width_tradeoffs, climate_baselines, iris_neighbours, elbow_forces, income_baseline) and two deterministic template summaries (auto_0021312da2 on 6277 mobility, auto_cbc1d734d8 on 19519 weather). The unattended ModelBackend is integrated and demonstrated separately; it contributed zero recipes to this delivered batch."
+  },
+  "exported_candidates": 9,
+  "distinct_candidate_notebooks": 8,
+  "accepted_docker_runs": 18,
+  "values_checked_across_exported_docker_runs": 1604,
+  "new_external_model_invocations": 0,
+  "model_stages": "NOT_RUN",
+  "blinded_solver": "NOT_RUN",
+  "validation": {
+    "task_zenodo_19519_crop_join": {"runs": 2, "rows": 30, "values_checked": 180, "max_absolute_error": 8.881784197001252e-16, "negative_control_rejected": true, "scientific_relation": "ARCHIVED_RESULT_PROJECTION"},
+    "task_zenodo_19519_auto_cbc1d734d8": {"runs": 2, "rows": 1, "values_checked": 10, "max_absolute_error": 0.0, "negative_control_rejected": true, "scientific_relation": "DERIVED_SUBTASK"},
+    "task_zenodo_22642_elbow_forces": {"runs": 2, "rows": 100, "values_checked": 1200, "max_absolute_error": 1.1368683772161603e-13, "negative_control_rejected": true, "scientific_relation": "ADAPTED_SOURCE_ALGORITHM"},
+    "task_zenodo_4253_width_tradeoffs": {"runs": 2, "rows": 4, "values_checked": 32, "max_absolute_error": 1.0125233984581428e-12, "negative_control_rejected": true, "scientific_relation": "DERIVED_SUBTASK"},
+    "task_zenodo_4256_climate_baselines": {"runs": 2, "rows": 4, "values_checked": 32, "max_absolute_error": 2.842170943040401e-14, "negative_control_rejected": true, "scientific_relation": "DERIVED_SUBTASK"},
+    "task_zenodo_4678_figure_lines": {"runs": 2, "rows": 2, "values_checked": 20, "max_absolute_error": 0.0, "negative_control_rejected": true, "scientific_relation": "SOURCE_ALGORITHM"},
+    "task_zenodo_6270_iris_neighbours": {"runs": 2, "rows": 3, "values_checked": 24, "max_absolute_error": 1.7763568394002505e-15, "negative_control_rejected": true, "scientific_relation": "ADAPTED_SOURCE_ALGORITHM"},
+    "task_zenodo_6277_auto_0021312da2": {"runs": 2, "rows": 8, "values_checked": 80, "max_absolute_error": 2.2737367544323206e-13, "negative_control_rejected": true, "scientific_relation": "DERIVED_SUBTASK"},
+    "task_zenodo_6281_income_baseline": {"runs": 2, "rows": 3, "values_checked": 13, "max_absolute_error": 2.7755575615628914e-17, "negative_control_rejected": true, "scientific_relation": "DERIVED_SUBTASK"}
+  },
+  "failures_and_deferrals": {
+    "simulated_data": {"notebook": 6349, "status": "DEFERRED", "reason": "Identified as a simulated-data documentation example; simulation data rights were not independently established."}
+  },
+  "total_available_candidates": {
+    "pilot": 3,
+    "batch_01": 10,
+    "batch_02": 9,
+    "total": 22
+  }
+}
