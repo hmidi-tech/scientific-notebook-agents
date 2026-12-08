@@ -20,14 +20,15 @@ def main():
     parser.add_argument("inbox", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--policy", type=Path, help="pinned Apptainer policy for this runtime")
     args = parser.parse_args()
     if not os.environ.get("SLURM_JOB_ID"):
         raise ValueError("Validation requires a Jed allocation")
     os.umask(0o077)
     args.output.mkdir(parents=True, exist_ok=True)
-    runtime = executor.assessed_apptainer(
-        args.output, c.read(c.RUNS / "deployment-scitas.json")["apptainer"]
-    )
+    policy = (c.read(args.policy) if args.policy
+              else c.read(c.RUNS / "deployment-scitas.json")["apptainer"])
+    runtime = executor.assessed_apptainer(args.output, policy)
     tasks = sorted(p for p in args.inbox.glob("task_zenodo_*") if p.is_dir()
                    and not (args.output / p.name / "result.json").is_file()
                    and not (args.output / p.name / "failure.json").is_file())

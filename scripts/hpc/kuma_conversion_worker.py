@@ -70,10 +70,15 @@ def main():
                                                  add_generation_prompt=True) for r in requests]
         inputs = tokenizer(prompts, return_tensors="pt", padding=True).to("cuda")
         if inputs["input_ids"].shape[1] > 6000:
-            for path, request in zip(chunk, requests, strict=True):
-                atomic(args.run / "replies" / path.name,
-                       {"request": request, "text": "", "error": "CONTEXT_TOO_LONG"})
-            continue
+            # Serve the longest request alone (or reject only it) instead of failing the batch.
+            lengths = [len(tokenizer(p)["input_ids"]) for p in prompts]
+            longest = max(range(len(chunk)), key=lengths.__getitem__)
+            if lengths[longest] > 7000:
+                atomic(args.run / "replies" / chunk[longest].name,
+                       {"request": requests[longest], "text": "", "error": "CONTEXT_TOO_LONG"})
+                continue
+            chunk, requests, prompts = [chunk[longest]], [requests[longest]], [prompts[longest]]
+            inputs = tokenizer(prompts, return_tensors="pt", padding=True).to("cuda")
         budget = max(r.get("max_new_tokens", 1200) for r in requests)
         t0 = time.monotonic()
         try:
