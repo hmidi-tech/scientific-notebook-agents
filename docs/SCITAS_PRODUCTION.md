@@ -1,5 +1,8 @@
 # SCITAS production and local evidence
 
+See the [8 December intake-12 handoff](SCITAS_INTAKE12_HANDOFF.md) for the
+consolidated team artifacts, reconciled Stage G queue and Stage H probe.
+
 ## Autonomous intake and validation on SCITAS
 
 The intake-10 controller runs in private SCITAS storage. It reuses the

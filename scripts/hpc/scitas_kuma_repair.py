@@ -125,13 +125,11 @@ def repair_request(state, source, rights, accepted_operations, cache):
     if not typed:
         return None
     prompt = messages.build_messages(payload)
+    arities = ", ".join(f"{name}={count}" for name, count in recipes.COLUMN_ARITY.items())
     prompt[0]["content"] += (
-        " Repair earlier invalid scientific proposals. Use only the tables and fields below. "
-        "Value columns must be listed as numeric and group columns must have a scientific "
-        "role in the referenced notebook. Use at most two distinct dependency slices. "
-        "Include the analysis cell and input load cell in each recipe. "
-        "If no scientifically supported proposal remains, return an empty recipes array. "
-        "Return a single JSON object. Avoid these already evaluated operations: "
+        f" Exact numeric value columns per template: {arities}. Put grouping fields in group. "
+        "Use up to two dependency slices and include their input and analysis cells. "
+        "Use distinct notebook computations or return no recipes. Avoid these prior operations: "
         + json.dumps(accepted_operations, separators=(",", ":"))
         + ". Table constraints: "
         + json.dumps(typed, separators=(",", ":"))

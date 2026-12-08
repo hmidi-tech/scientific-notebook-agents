@@ -10,6 +10,7 @@ from pathlib import Path
 
 from scripts import zenodo_scitas as c
 from scripts.hpc import kuma_inference_worker as kuma
+from scripts.hpc.scitas_intake import CREDENTIAL
 from scripts.hpc.verify_kuma_advice import parse_reply
 from scripts.zenodo_autoproduction import _CampaignLock
 from scripts.zenodo_task_factory import atomic_json, read, recipe_key
@@ -31,7 +32,10 @@ def publish(folder, request):
 def can_accept_requests(folder):
     status = c.read_optional(folder / "gpu-status.json", {})
     return status.get("status") not in {
-        "FAILED", "BUDGET_EXHAUSTED", "GPU_TIME_LIMIT", "REPLAY_ONLY"
+        "FAILED",
+        "BUDGET_EXHAUSTED",
+        "GPU_TIME_LIMIT",
+        "REPLAY_ONLY",
     }
 
 
@@ -79,9 +83,9 @@ def run_worker(run, minutes):
     with _CampaignLock(folder / "gpu"):
         deadline_path = run / "gpu-deadline.json"
         allocation_deadline = time.time() + minutes * 60
-        absolute_deadline = c.read_optional(
-            deadline_path, {"deadline_epoch": allocation_deadline}
-        )["deadline_epoch"]
+        absolute_deadline = c.read_optional(deadline_path, {"deadline_epoch": allocation_deadline})[
+            "deadline_epoch"
+        ]
         if not deadline_path.exists():
             atomic_json(deadline_path, {"deadline_epoch": absolute_deadline})
         deadline = started + max(0, min(absolute_deadline, allocation_deadline) - time.time()) - 10
@@ -98,10 +102,15 @@ def run_worker(run, minutes):
             complete(folder, rid, row)
         tokenizer = weights = None
         status = "WAITING_FOR_REQUESTS"
+        model_load_seconds = None
+        queue_wait_seconds = generation_seconds = 0.0
         try:
             while time.monotonic() < deadline:
                 if (run / "stop.json").exists() or (run / "coordinator-finished.json").exists():
                     status = "DRAINED"
+                    break
+                if len(budget["reservations"]) >= limit:
+                    status = "BUDGET_EXHAUSTED"
                     break
                 pending = [
                     p
@@ -116,11 +125,13 @@ def run_worker(run, minutes):
                     if p.stem not in budget["reservations"]
                 ]
                 if not pending:
+                    if policy.get("drain_when_empty"):
+                        status = "DRAINED"
+                        break
+                    waiting = time.monotonic()
                     time.sleep(2)
+                    queue_wait_seconds += time.monotonic() - waiting
                     continue
-                if len(budget["reservations"]) >= limit:
-                    status = "BUDGET_EXHAUSTED"
-                    break
                 if deadline - time.monotonic() < 60:
                     status = "GPU_TIME_LIMIT"
                     break
@@ -132,17 +143,29 @@ def run_worker(run, minutes):
                     and policy.get("local_synthesis")
                     and re.fullmatch(r"[a-f0-9]{64}", request.get("context_sha256", ""))
                 )
+                scientific_batch = (
+                    re.fullmatch(r"science-[a-f0-9]{12}", round_text)
+                    and policy.get("prepared_request_sha256", {}).get(rid) == recipe_key(request)
+                    and 1 <= request.get("max_new_tokens", 0) <= 1024
+                )
                 if (
                     rid != pending[0].stem
                     or digest not in approved
-                    or (round_text not in {"1", "2", "3"} and not local_synthesis)
+                    or (
+                        round_text not in {"1", "2", "3"}
+                        and not (local_synthesis or scientific_batch)
+                    )
                 ):
                     raise ValueError("Advisor request outside the approved notebook or round scope")
                 if weights is None:
                     model = MODEL_HOME / REVISION
                     if not (model / "sha256.json").is_file():
                         raise ValueError("Verified cached model snapshot is unavailable")
-                    tokenizer, weights = kuma.load_local_model(str(model))
+                    loading = time.monotonic()
+                    try:
+                        tokenizer, weights = kuma.load_local_model(str(model))
+                    finally:
+                        model_load_seconds = round(time.monotonic() - loading, 3)
                 if (run / "stop.json").exists() or (run / "coordinator-finished.json").exists():
                     status = "DRAINED"
                     break
@@ -151,14 +174,30 @@ def run_worker(run, minutes):
                 row.update(job_id=os.environ["SLURM_JOB_ID"], request_sha256=recipe_key(request))
                 atomic_json(budget_path, budget)
                 try:
-                    text, p_tok, c_tok = kuma.generate_once(
-                        tokenizer,
-                        weights,
-                        request["messages"],
-                        max_new_tokens=768 if local_synthesis else 256,
-                        timeout=60,
-                    )
+                    generating = time.monotonic()
+                    try:
+                        text, p_tok, c_tok = kuma.generate_once(
+                            tokenizer,
+                            weights,
+                            request["messages"],
+                            max_new_tokens=(
+                                request["max_new_tokens"]
+                                if scientific_batch
+                                else 768
+                                if local_synthesis
+                                else 256
+                            ),
+                            timeout=60,
+                        )
+                    finally:
+                        duration = time.monotonic() - generating
+                        generation_seconds += duration
+                        row["generation_seconds"] = round(duration, 3)
                     row.update(prompt_tokens=p_tok, completion_tokens=c_tok)
+                    if scientific_batch and not CREDENTIAL.search(text.encode()):
+                        raw_path = folder / "raw-responses" / f"{rid}.json"
+                        atomic_json(raw_path, {"text": text, "request_sha256": recipe_key(request)})
+                        row["raw_response_sha256"] = c.sha(raw_path.read_bytes())
                     reply = (
                         synthesis_reply(text, request["context_sha256"])
                         if local_synthesis
@@ -196,6 +235,9 @@ def run_worker(run, minutes):
                     "prompt_tokens": sum(row.get("prompt_tokens", 0) for row in rows),
                     "completion_tokens": sum(row.get("completion_tokens", 0) for row in rows),
                     "elapsed_seconds": round(time.monotonic() - started, 3),
+                    "model_load_seconds": model_load_seconds,
+                    "generation_seconds": round(generation_seconds, 3),
+                    "queue_wait_seconds": round(queue_wait_seconds, 3),
                 },
             )
 

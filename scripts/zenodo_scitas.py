@@ -26,6 +26,7 @@ from scripts import zenodo_static_subflows as static
 from scripts import zenodo_workflow as workflow
 from scripts.hpc import executor
 from scripts.zenodo_autoproduction import _CampaignLock
+from scripts.zenodo_candidate_pool import Retention, ingest_worker
 from scripts.zenodo_promote_verified import accepted
 from scripts.zenodo_static_campaign import mirror
 from scripts.zenodo_task_factory import atomic_json, read, recipe_key
@@ -71,6 +72,7 @@ PIPELINE_FILES = (
     "scripts/zenodo_factory_rights.py",
     "scripts/zenodo_factory_analysis.py",
     "scripts/zenodo_factory_synthesis.py",
+    "scripts/zenodo_candidate_pool.py",
     "scripts/zenodo_factory_evaluator.py",
     "scripts/zenodo_swissai_backend.py",
     "scripts/validate_zenodo_d3_batch_evaluator.py",
@@ -326,6 +328,7 @@ def model_synthesis_proposals(state, out, source, rights, config, notebook_bytes
             temperature=0.0,
         )
     )
+    retention = Retention(out, source, rights)
     backend = synthesis.ModelBackend(
         cache,
         transport=transport,
@@ -334,6 +337,7 @@ def model_synthesis_proposals(state, out, source, rights, config, notebook_bytes
         timeout=model_config["timeout_seconds"],
         inputs_dir=state / "inputs",
         restrict_projection=True,
+        observe=retention.model_observer("SWISSAI"),
     )
     try:
         analysis = analysis_module.inspect_notebook(notebook_bytes)
@@ -424,8 +428,9 @@ def kuma_synthesis_reply(source, config):
     return None, None
 
 
-def kuma_synthesis_proposals(state, source, rights, config, notebook_bytes, reply):
+def kuma_synthesis_proposals(state, source, rights, config, notebook_bytes, reply, retention=None):
     from scripts import zenodo_factory_analysis as analysis_module
+    from scripts import zenodo_factory_recipes as recipes
     from scripts import zenodo_factory_synthesis as synthesis
     from scripts import zenodo_swissai_backend as swissai
     from scripts.hpc import scitas_advisory_queue as advisor
@@ -443,6 +448,7 @@ def kuma_synthesis_proposals(state, source, rights, config, notebook_bytes, repl
             inputs_dir=state / "inputs",
             model=advisor.SYNTHESIS_MODEL,
             restrict_projection=True,
+            observe=retention.model_observer("KUMA_LOCAL") if retention else None,
         )
         payload, schemas = backend.prepare_context(source, analysis, assets)
     except (ValueError, TypeError, KeyError):
@@ -453,15 +459,20 @@ def kuma_synthesis_proposals(state, source, rights, config, notebook_bytes, repl
     if reply is not None:
         if reply["context_sha256"] != digest:
             raise ValueError("Kuma synthesis reply differs from the approved context")
-        proposals = list(backend.validate_response(source, analysis, assets, schemas, reply))
+        proposals = list(backend.validate_response(
+            source, analysis, assets, schemas, reply, digest=digest
+        ))
         mark_model_workflow(proposals, source, "kuma_local")
         return proposals, {**backend.stats, "status": "KUMA_SYNTHESIS_REPLY_IMPORTED"}
     if not advisor.can_accept_requests(folder):
         return [], {"status": "KUMA_SYNTHESIS_UNAVAILABLE", "model_calls": 0}
     messages = swissai.build_messages(payload)
+    arities = ", ".join(f"{name}={count}" for name, count in recipes.COLUMN_ARITY.items())
     messages[0]["content"] += (
         " Propose at most three distinct computations grounded in the supplied dependency "
         "slices. Summary metrics are count, mean, sum, min, max, median and std. "
+        f" Exact value column counts: {arities}. List grouping keys only in group. "
+        "Propose only computations without filters or joins. "
         "Return an empty array when the notebook does not support any recipe."
     )
     if len(json.dumps(messages, ensure_ascii=False).encode()) > 8_192:
@@ -477,7 +488,7 @@ def kuma_synthesis_proposals(state, source, rights, config, notebook_bytes, repl
     return [], {"status": "KUMA_SYNTHESIS_QUEUED", "model_calls": 0}
 
 
-def load_rights(state, extra):
+def load_rights(state, extra, *, checkout_root=ROOT):
     records = []
     for path in [state / "production-rights.json", *map(Path, extra)]:
         for row in read_optional(path, []):
@@ -487,7 +498,11 @@ def load_rights(state, extra):
                         **row,
                         "receipt": {
                             "type": row["data_rights"],
-                            "file": str(path.relative_to(ROOT)),
+                            "file": str(
+                                path.relative_to(checkout_root)
+                                if path.is_relative_to(checkout_root)
+                                else path
+                            ),
                             "sha256": sha(path.read_bytes()),
                         },
                     }
@@ -574,7 +589,7 @@ def source_key(source, rights, config):
     return recipe_key([source, sorted(recipe_key(r) for r in rights), config["execution_identity"]])
 
 
-def import_result(db, key, path):
+def import_result(db, key, path, pool_dir=None):
     result = read(path)
     if result.get("source_key") != key:
         raise ValueError("Worker source key mismatch")
@@ -584,6 +599,8 @@ def import_result(db, key, path):
         raise ValueError("Previously imported worker result changed")
     if result.get("files"):
         verify_manifest(path.parent, result["files"])
+    if pool_dir is not None:
+        ingest_worker(pool_dir, path.parent)
     db["imports"][key] = {"sha256": checksum, "result": result}
 
 
@@ -638,6 +655,22 @@ def static_recipe(state, out, source, plan, rights):
     return result
 
 
+def compilation_flags(exc):
+    message = str(exc).lower()
+    flags = ["COMPILER_REJECTED", "NEEDS_REPAIR"]
+    if isinstance(exc, FileNotFoundError):
+        flags.append("DATA_MISSING")
+    elif "checksum" in message:
+        flags.append("DATA_CHECKSUM_MISMATCH")
+    elif "rights" in message or "reviewed original asset" in message:
+        flags.append("DEPENDENCY_UNRESOLVED")
+    elif "column" in message or "schema" in message:
+        flags.append("DATA_SCHEMA_MISMATCH")
+    elif "unsupported" in message:
+        flags.append("UNSUPPORTED_WORKFLOW")
+    return flags
+
+
 def worker(state, out, key, source, rights, runtime, config, existing_ids, advice, kuma_reply=None):
     from scripts import zenodo_factory_evaluator as evaluations
     from scripts import zenodo_factory_final as final
@@ -651,6 +684,7 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
     nb = (state / "notebooks" / f"{source['sha256']}.ipynb").read_bytes()
     if sha(nb) != source["sha256"]:
         raise ValueError("Source changed after inventory")
+    retention = Retention(out, source, rights)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", SyntaxWarning)
         static_plans = static.discover(nb)
@@ -667,10 +701,11 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
         state, out, source, rights, config, nb
     )
     kuma_stats = {"status": "NOT_CONFIGURED", "model_calls": 0}
-    if not model_recipes:
-        model_recipes, kuma_stats = kuma_synthesis_proposals(
-            state, source, rights, config, nb, kuma_reply
+    if not model_recipes or kuma_reply is not None:
+        kuma_recipes, kuma_stats = kuma_synthesis_proposals(
+            state, source, rights, config, nb, kuma_reply, retention
         )
+        model_recipes.extend(kuma_recipes)
     if not model_recipes and config.get("enable_source_templates"):
         model_recipes = source_template_proposals(source, rights, nb)
     archive_candidates = []
@@ -679,6 +714,10 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
 
         archive_candidates = archive_recipes(source, nb, rights)
         model_recipes.extend(archive_candidates)
+    recipes_by_key = {
+        id(recipe): retention.record_recipe(recipe.get("synthesis", "SOURCE_TEMPLATE"), recipe)
+        for recipe in model_recipes
+    }
     replies, advisory_allowed = advice
     repair_rounds = 0
     from_advice = False
@@ -743,6 +782,10 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
             break
         if compile_plan is not None and model_enabled and static_candidates >= static_slots:
             continue
+        route = {
+            static_recipe: "STATIC_SOURCE_SUBFLOW",
+            workflow.build: "SOURCE_WORKFLOW_IR",
+        }.get(compile_plan, plan.get("synthesis", "SOURCE_TEMPLATE"))
         try:
             recipe = (
                 compile_plan(state, out, source, plan, rights)
@@ -750,7 +793,16 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
                 else dict(plan)
             )
             tid = task_identity(recipe)
+            candidate_id = (
+                retention.record_recipe(route, recipe) if compile_plan is not None
+                else recipes_by_key[id(plan)]
+            )
             if tid in seen or tid in existing_ids:
+                retention.record_outcome(
+                    candidate_id, route, "CANDIDATE_GENERATED", ["DUPLICATE_SUSPECTED"],
+                    task_id=tid, phase="DEDUPLICATION",
+                    reason="Existing or repeated factory task ID",
+                )
                 continue
             seen.add(tid)
             recipe["workflow"]["via_kuma_advice"] = from_advice and compile_plan is workflow.build
@@ -760,6 +812,10 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
             if compile_plan is not None:
                 static_candidates += 1
         except (ValueError, KeyError, TypeError, OSError, ArithmeticError, IndexError) as exc:
+            if compile_plan is not None:
+                retention.record_opportunity(
+                    route, plan, compilation_flags(exc), str(exc)[:300]
+                )
             failures.append(
                 {
                     "category": str(exc).split(":")[0][:120],
@@ -772,6 +828,7 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
         recipe["environment"] = config["environment"]
         row = {
             "task_id": tid,
+            "candidate_pool_id": candidate_id,
             "notebook_id": source["id"],
             **recipe["workflow"],
             "reference": "NOT_RUN",
@@ -781,6 +838,7 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
             "repair_rounds": repair_rounds,
         }
         rows.append(row)
+        phase = "REFERENCE"
         try:
             result = factory.process_task(
                 source,
@@ -797,6 +855,11 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
             row["reference"] = result["state"]
             if row["reference"] != "REFERENCE_VALIDATED":
                 raise ValueError(result.get("reason", row["reference"]))
+            phase = "EXPORT"
+            retention.record_outcome(
+                candidate_id, route, "REFERENCE_VALIDATED", [],
+                task_id=tid, phase="REFERENCE", reference=row["reference"],
+            )
             package = out / "package"
             factory.export(
                 state_mirror,
@@ -810,11 +873,13 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
             )
             ev_dir = out / "evaluator"
             ev_dir.mkdir(exist_ok=True)
+            phase = "EVALUATOR"
             stage_g = evaluations.validate_task(package, ev_dir, tid, executor=runtime)
             row["evaluator"] = "PASS" if stage_g["passed"] and stage_g["controls"] == 8 else "FAIL"
             row["stage_g"] = stage_g
             if row["evaluator"] != "PASS":
                 raise ValueError("EVALUATOR_CONTROLS_FAILED")
+            phase = "EXPORT_VERIFICATION"
             cfg, oracle, location = factory.verified_export(package, tid)
             sig = final.candidate_signature(
                 cfg, oracle, (location / "task_instruction.txt").read_text()
@@ -823,7 +888,14 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
                 field: sig[field]
                 for field in ("dataset_hashes", "oracle_fingerprint", "semantic_fingerprint")
             }
+            retention.record_outcome(
+                candidate_id, route, "STAGE_G_VALIDATED", ["SOLVER_PENDING"],
+                task_id=tid, phase="EVALUATOR", controls=stage_g["controls"],
+                artifact=str(location.relative_to(out)),
+                dedup_signature=row["dedup_signature"],
+            )
             if config.get("experimental") and compile_plan is workflow.build:
+                phase = "EXPERIMENTAL"
                 experimental.extend(
                     workflow.experimental_series(
                         state,
@@ -835,7 +907,24 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
                         oracle,
                     )
                 )
-        except (OSError, KeyError, ValueError) as exc:
+        except (OSError, KeyError, ValueError, RuntimeError, ArithmeticError,
+                subprocess.SubprocessError) as exc:
+            flag = {
+                "REFERENCE": "REFERENCE_FAILED",
+                "EXPORT": "EXPORT_FAILED",
+                "EVALUATOR": "EVALUATOR_FAILED",
+                "EXPORT_VERIFICATION": "EXPORT_FAILED",
+                "EXPERIMENTAL": "EXPERIMENTAL_FOLLOWUP_FAILED",
+            }[phase]
+            if phase == "EXPORT_VERIFICATION":
+                row["evaluator"] = "FAIL"
+            retention.record_outcome(
+                candidate_id, route,
+                "STAGE_G_VALIDATED" if phase == "EXPERIMENTAL"
+                else "REFERENCE_VALIDATED" if row["reference"] == "REFERENCE_VALIDATED"
+                else "CANDIDATE_GENERATED",
+                [flag, "NEEDS_REPAIR"], task_id=tid, phase=phase, reason=str(exc)[:300],
+            )
             failures.append(
                 {
                     "category": "REFERENCE_OR_EVALUATOR_FAILURE",
@@ -846,6 +935,7 @@ def worker(state, out, key, source, rights, runtime, config, existing_ids, advic
             )
     usage = resource.getrusage(resource.RUSAGE_SELF)
     evidence = [p for p in out.rglob("*.json") if p.name in EVIDENCE_FILES and not p.is_symlink()]
+    evidence.extend(retention.directory.glob("*.json"))
     atomic_json(
         out / "result.json",
         {
@@ -1221,7 +1311,7 @@ def coordinate(run, config):
                     attempts = prior.get("attempts", 0)
                     path = run / "workers" / key / f"attempt-{attempts}" / "result.json"
                     if path.is_file():
-                        import_result(db, key, path)
+                        import_result(db, key, path, run / "candidate-pool")
                     elif time.time() < prior.get("retry_after", 0):
                         continue
                     elif attempts >= 3:
@@ -1280,10 +1370,12 @@ def coordinate(run, config):
                     path = folder / f"attempt-{attempts}/result.json"
                     try:
                         futures[key].result()
-                        import_result(db, key, path)
+                        import_result(db, key, path, run / "candidate-pool")
                     except (
                         ValueError, OSError, RuntimeError, TypeError, KeyError, ImportError
                     ) as exc:
+                        if not path.is_file():
+                            ingest_worker(run / "candidate-pool", path.parent)
                         db["attempts"][key]["reason"] = type(exc).__name__
                         if attempts == 3:
                             report_failure(run, key, source, type(exc).__name__)

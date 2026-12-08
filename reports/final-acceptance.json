@@ -1,26 +1,26 @@
 {
   "summary": {
-    "candidates_total": 120,
-    "unique_after_dedup": 117,
+    "candidates_total": 122,
+    "unique_after_dedup": 119,
     "duplicates": 3,
     "distinct_notebooks_all": 36,
     "distinct_notebooks_unique": 36,
-    "reference_validated": 120,
-    "independently_solved_unique": 112,
-    "evaluator_validated": 120,
+    "reference_validated": 122,
+    "independently_solved_unique": 114,
+    "evaluator_validated": 122,
     "evaluator_kinds": {
-      "factory_deterministic": 120,
+      "factory_deterministic": 122,
       "upstream_d3gym": 1
     },
-    "final_accepted": 112,
+    "final_accepted": 114,
     "status_counts": {
-      "FINAL_ACCEPTED": 112,
+      "FINAL_ACCEPTED": 114,
       "DEDUPLICATED_DUPLICATE": 3,
       "EVALUATOR_VALIDATED": 5
     },
     "isolation_verified_all": true,
     "training_permission": {
-      "ELIGIBLE_PENDING_REVIEW": 106,
+      "ELIGIBLE_PENDING_REVIEW": 108,
       "PENDING_INSTITUTIONAL_PERMISSION": 14
     },
     "evaluator_note": "All FINAL_ACCEPTED tasks carry a FACTORY_DETERMINISTIC evaluator validated with 8 isolated controls. Only task_zenodo_4083 additionally has an upstream D3-Gym model-generated evaluator. Stage G via the pinned D3-Gym model workflow for the other tasks remains NOT_RUN (needs upstream clone + Codex quota)."
@@ -6303,6 +6303,1428 @@
       "dedup_group": "0836f55c111c9ded",
       "status": "FINAL_ACCEPTED",
       "training_permission_status": "PENDING_INSTITUTIONAL_PERMISSION"
+    },
+    {
+      "task_id": "task_zenodo_11264_v2_source_throughput_fold",
+      "batch": "batch-sourcepilot01",
+      "notebook_id": 11264,
+      "notebook_sha256": "db638678a3bbde516f2430cafe062238e9f2f00426a00c99f02e4215c84cf2aa",
+      "domain": "microbial genomics benchmarking",
+      "synthesis": "SOURCE_GROUNDED_EXTRACTION",
+      "dataset_hashes": [
+        "2cc682e66027299e27a4d4845a5c210d914452e02cfc855992bbcdce53b660c5"
+      ],
+      "oracle_fingerprint": "4d80addaffe15854ce9d1b3373a7d6c3c9382892ced9578400e5d9aed2f66c03",
+      "group_keys": [
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "CGE/MLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "PubMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "1 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "16 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "2 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "32 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "4 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "64 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "FastMLST",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "MLSTar",
+          "M. pneumoniae",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "B. cepacia",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "B. cepacia",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "B. cepacia",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "C. botulinum",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "C. botulinum",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "C. botulinum",
+          "S3"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S1"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S2"
+        ],
+        [
+          "8 CPU",
+          "mlst",
+          "M. pneumoniae",
+          "S3"
+        ]
+      ],
+      "value_width": 2,
+      "semantic_fingerprint": "df78c36a176979c4a5c25d84014476a8b1798ca61c73a1a41761b348073c1409",
+      "gates": {
+        "provenance": "PASS",
+        "reference": "PASS",
+        "evaluator": {
+          "state": "PASS",
+          "kind": "FACTORY_DETERMINISTIC",
+          "controls": 8,
+          "receipt": "experiments/runs/source_grounded_pilot_01/evaluator_stageG/task_zenodo_11264_v2_source_throughput_fold-bv00vetn/controls/evaluator-controls.json"
+        },
+        "solver": {
+          "state": "SOLVED",
+          "attempts": 1,
+          "isolation_verified": true,
+          "tokens_used": 26368,
+          "solve_seconds": 33.353,
+          "solver_sha256": "8dd0b39421d28b8c4b6b62fccd5ecac3e64f3c46ae30cee7c8380904d9599456",
+          "receipt": "experiments/runs/solver_stageH_batchsourcepilot01/task_zenodo_11264_v2_source_throughput_fold/solver-state.json"
+        }
+      },
+      "dedup": {
+        "unique": true,
+        "representative": "task_zenodo_11264_v2_source_throughput_fold"
+      },
+      "dedup_group": "29b27d6e9930bb63",
+      "status": "FINAL_ACCEPTED",
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW"
+    },
+    {
+      "task_id": "task_zenodo_18923_v2_source_colony_gmean",
+      "batch": "batch-sourcepilot01",
+      "notebook_id": 18923,
+      "notebook_sha256": "9c92e9e92a5459a594ff6f3cf78794fd9b5da7d8ebe329511bd0f2e9a7c30b82",
+      "domain": "microbial physiology",
+      "synthesis": "SOURCE_GROUNDED_EXTRACTION",
+      "dataset_hashes": [
+        "6a5560f9cef5b915a72c386df8d591d2d474ebd3b6e3f78b0e93789e79d00669"
+      ],
+      "oracle_fingerprint": "febca49ee33d6257de6f8302d0d2fde90922139be2f446ba4c71a6ccd67a9d3b",
+      "group_keys": [
+        [
+          "10%_no3",
+          "CAfree"
+        ],
+        [
+          "10%_no3",
+          "CCMB1+pFE1A"
+        ],
+        [
+          "10%_no3",
+          "CCMB1+pFE1A cbbL-"
+        ],
+        [
+          "10%_no3",
+          "WT"
+        ],
+        [
+          "10pct",
+          "CAfree"
+        ],
+        [
+          "10pct",
+          "CCMB1+pFE1A"
+        ],
+        [
+          "10pct",
+          "CCMB1+pFE1A cbbL-"
+        ],
+        [
+          "10pct",
+          "WT"
+        ],
+        [
+          "ambient",
+          "CAfree"
+        ],
+        [
+          "ambient",
+          "CCMB1+pFE1A"
+        ],
+        [
+          "ambient",
+          "CCMB1+pFE1A cbbL-"
+        ],
+        [
+          "ambient",
+          "WT"
+        ],
+        [
+          "ambient_no3",
+          "CAfree"
+        ],
+        [
+          "ambient_no3",
+          "CCMB1+pFE1A"
+        ],
+        [
+          "ambient_no3",
+          "CCMB1+pFE1A cbbL-"
+        ],
+        [
+          "ambient_no3",
+          "WT"
+        ],
+        [
+          "anaerobic",
+          "CAfree"
+        ],
+        [
+          "anaerobic",
+          "CCMB1+pFE1A"
+        ],
+        [
+          "anaerobic",
+          "CCMB1+pFE1A cbbL-"
+        ],
+        [
+          "anaerobic",
+          "WT"
+        ],
+        [
+          "anaerobic_no3",
+          "CAfree"
+        ],
+        [
+          "anaerobic_no3",
+          "CCMB1+pFE1A"
+        ],
+        [
+          "anaerobic_no3",
+          "CCMB1+pFE1A cbbL-"
+        ],
+        [
+          "anaerobic_no3",
+          "WT"
+        ]
+      ],
+      "value_width": 1,
+      "semantic_fingerprint": "aea4af9eac1704bdd729124347d86d15ed443f41399ef7099f7d2e1b1ffe591c",
+      "gates": {
+        "provenance": "PASS",
+        "reference": "PASS",
+        "evaluator": {
+          "state": "PASS",
+          "kind": "FACTORY_DETERMINISTIC",
+          "controls": 8,
+          "receipt": "experiments/runs/source_grounded_pilot_01/evaluator_stageG/task_zenodo_18923_v2_source_colony_gmean-hwhrv_h6/controls/evaluator-controls.json"
+        },
+        "solver": {
+          "state": "SOLVED",
+          "attempts": 1,
+          "isolation_verified": true,
+          "tokens_used": 19033,
+          "solve_seconds": 42.713,
+          "solver_sha256": "520bf0ed1c58191eb21cab0c9425a5e3260ef7a51c74554975ddaad1815ef3f5",
+          "receipt": "experiments/runs/solver_stageH_batchsourcepilot01/task_zenodo_18923_v2_source_colony_gmean/solver-state.json"
+        }
+      },
+      "dedup": {
+        "unique": true,
+        "representative": "task_zenodo_18923_v2_source_colony_gmean"
+      },
+      "dedup_group": "924fc835ea1a32eb",
+      "status": "FINAL_ACCEPTED",
+      "training_permission_status": "ELIGIBLE_PENDING_REVIEW"
     }
   ]
 }

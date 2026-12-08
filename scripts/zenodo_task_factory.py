@@ -467,11 +467,9 @@ def recipe_key(value):
     return batch.sha(json.dumps(value, sort_keys=True, separators=(",", ":")).encode())
 
 
-# Output schemas whose measured statistics describe exactly one column. A
-# manifest with one of these schemas but more than one projected (non-group)
-# column is a stale describe/summary recipe from before the column-arity guard
-# (recipes.require_column_arity) existed, e.g. the invalidated two-column
-# task_zenodo_22604_model_53ec7a5710. Such manifests must never be exported.
+# Scalar summary schemas used to detect stale multi-column recipes, such as
+# task_zenodo_22604_model_53ec7a5710. Reviewed conditional counts record their
+# input roles explicitly in the workflow.
 SINGLE_COLUMN_VALUE_SETS = (
     {"count", "mean", "sample_std", "minimum", "maximum"},  # describe
     {"mean"},
@@ -484,21 +482,56 @@ SINGLE_COLUMN_VALUE_SETS = (
 )
 
 
-def projected_value_columns(config):
-    """Measured (non-group) columns a manifest's projection actually consumes.
-
-    The export manifest does not store the raw recipe ``columns``/``template``,
-    but each input records a projection ``mapping``; the measured columns are
-    the mapped targets that are not part of the output-schema group key.
-    """
-    key_columns = set(config.get("output_schema", {}).get("key", []))
-    measured = set()
+def projected_columns(config):
+    """Columns delivered by the manifest's input projections."""
+    columns = set()
     for item in config.get("source", {}).get("data", []):
         projection = item.get("projection") or {}
         mapping = projection.get("mapping") or {}
-        targets = set(projection.get("result_columns", mapping.values()))
-        measured |= targets - key_columns
-    return measured
+        columns.update(projection.get("result_columns", mapping.values()))
+    return columns
+
+
+def reviewed_conditional_count(config, projected):
+    """Check the exact source-reviewed equality-filter and category-count schema."""
+    workflow = config.get("workflow")
+    schema = config["output_schema"]
+    if (
+        schema["values"] != ["count"]
+        or config.get("synthesis") != "CURATOR_REVIEWED"
+        or config.get("oracle_source") != "SOURCE_DERIVED"
+        or config.get("scientific_relation") != "SOURCE_REPRODUCTION"
+        or len(config["source"]["data"]) != 1
+        or not isinstance(workflow, dict)
+        or workflow.get("category") != "Subflow"
+    ):
+        return False
+    operations = workflow.get("operations")
+    if not isinstance(operations, dict) or operations.keys() != {"filters", "outcome"}:
+        return False
+    outcome, filters = operations["outcome"], operations["filters"]
+    if (
+        not isinstance(outcome, str)
+        or not outcome
+        or schema.get("key") != [outcome]
+        or not isinstance(filters, (list, tuple))
+        or not filters
+        or not all(
+            isinstance(predicate, (list, tuple))
+            and len(predicate) == 2
+            and isinstance(predicate[0], str)
+            and predicate[0]
+            and isinstance(predicate[1], str)
+            for predicate in filters
+        )
+    ):
+        return False
+    filter_columns = {column for column, _ in filters}
+    return (
+        len(filter_columns) == len(filters)
+        and outcome not in filter_columns
+        and projected == filter_columns | {outcome}
+    )
 
 
 def export_consistency(config):
@@ -509,8 +542,8 @@ def export_consistency(config):
     for a delivery package, so it must re-check the invariants that acceptance
     depends on rather than trusting a stale ``REFERENCE_VALIDATED`` flag:
 
-      * a describe/summary output schema must describe exactly one measured
-        column (closes the batch-05/22604 two-column describe ambiguity);
+      * a describe/summary output schema may consume one measured column
+        (with an explicit role check for reviewed conditional counts);
       * the output schema must be present and nonempty.
 
     Returns ``None`` when consistent, or a short reason string when the
@@ -521,8 +554,9 @@ def export_consistency(config):
         return "manifest has no output schema"
     values = set(schema["values"])
     if any(values == allowed for allowed in SINGLE_COLUMN_VALUE_SETS):
-        measured = projected_value_columns(config)
-        if len(measured) > 1:
+        projected = projected_columns(config)
+        measured = projected - set(schema.get("key", []))
+        if len(measured) > 1 and not reviewed_conditional_count(config, projected):
             return (
                 "describe/summary schema over "
                 f"{len(measured)} projected columns {sorted(measured)}; "

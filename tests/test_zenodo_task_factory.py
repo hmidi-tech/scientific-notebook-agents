@@ -159,6 +159,48 @@ def test_export_consistency_accepts_grouped_single_column_mean():
     assert factory.export_consistency(manifest) is None
 
 
+def _synthetic_conditional_count_manifest():
+    manifest = _manifest(
+        ["count"],
+        [{"raw_cohort": "SYNTHETIC_cohort", "period": "period", "outcome": "outcome"}],
+        key=["outcome"],
+    )
+    manifest.update(
+        synthesis="CURATOR_REVIEWED",
+        scientific_relation="SOURCE_REPRODUCTION",
+        oracle_source="SOURCE_DERIVED",
+        workflow={
+            "category": "Subflow",
+            "operations": {
+                "filters": [["SYNTHETIC_cohort", "study"], ["period", "2020"]],
+                "outcome": "outcome",
+            },
+        },
+    )
+    return manifest
+
+
+def test_export_consistency_accepts_reviewed_count_with_two_filters():
+    manifest = _synthetic_conditional_count_manifest()
+    archived = json.dumps(manifest)
+    assert factory.export_consistency(manifest) is None
+    assert json.dumps(manifest) == archived
+
+
+@pytest.mark.parametrize("invalid", ["unknown_projection", "unreviewed", "non_count", "wrong_key"])
+def test_export_consistency_rejects_unverified_filter_roles(invalid):
+    manifest = _synthetic_conditional_count_manifest()
+    if invalid == "unknown_projection":
+        manifest["source"]["data"][0]["projection"]["mapping"]["measurement"] = "measurement"
+    elif invalid == "unreviewed":
+        manifest["synthesis"] = "UNATTENDED_MODEL"
+    elif invalid == "non_count":
+        manifest["output_schema"]["values"] = ["mean"]
+    else:
+        manifest["workflow"]["operations"]["outcome"] = "SYNTHETIC_cohort"
+    assert factory.export_consistency(manifest) is not None
+
+
 def test_export_consistency_ignores_relational_schemas():
     # A correlation schema (pearson_r) legitimately consumes two columns.
     manifest = _manifest(

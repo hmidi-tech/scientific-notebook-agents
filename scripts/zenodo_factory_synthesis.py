@@ -316,11 +316,10 @@ def _normalize_model_record(record):
     """
     if not isinstance(record, dict):
         return record
-    normalized = {}
-    for key, value in record.items():
-        canonical = _RECIPE_FIELD_ALIASES.get(key, key)
-        # Keep an explicit canonical field if the model also sent the alias.
-        normalized.setdefault(canonical, value)
+    normalized = dict(record)
+    for alias, canonical in _RECIPE_FIELD_ALIASES.items():
+        if alias in record:
+            normalized.setdefault(canonical, record[alias])
     group = normalized.get("group")
     if isinstance(group, str):
         normalized["group"] = [group] if group else []
@@ -328,6 +327,39 @@ def _normalize_model_record(record):
     if isinstance(columns, str):
         normalized["columns"] = [columns]
     return normalized
+
+
+class ProposalRejected(ValueError):
+    def __init__(self, flag, message):
+        super().__init__(message)
+        self.flag = flag
+
+
+def explicit_value_columns(record):
+    """Use declared value roles when the remaining listed fields are explicit group keys."""
+    values = record.get("value_columns")
+    columns = record.get("columns")
+    group = record.get("group")
+    if values is None:
+        return record, None
+    if (
+        not isinstance(values, list)
+        or not isinstance(columns, list)
+        or not isinstance(group, list)
+        or not all(isinstance(name, str) and name for name in [*values, *columns, *group])
+        or len(set(columns)) != len(columns)
+        or set(values).intersection(group)
+        or [name for name in columns if name not in group] != values
+    ):
+        raise ProposalRejected("WRONG_COLUMN_ARITY", "Conflicting explicit value and group roles")
+    if columns == values:
+        return record, None
+    return {**record, "columns": values}, {
+        "category": "EXPLICIT_COLUMN_ROLES",
+        "original_columns": columns,
+        "value_columns": values,
+        "group_columns": group,
+    }
 
 
 class ModelBackend:
@@ -365,6 +397,7 @@ class ModelBackend:
         provenance="UNATTENDED_MODEL",
         inputs_dir=None,
         restrict_projection=False,
+        observe=None,
     ):
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
@@ -377,6 +410,7 @@ class ModelBackend:
         self.timeout = timeout
         self.inputs_dir = Path(inputs_dir) if inputs_dir else None
         self.restrict_projection = restrict_projection
+        self.observe = observe
         if (self.command or self.transport) and not self.budget_dir:
             raise ValueError("A live synthesis backend requires a budget directory")
         if model and not MODEL_SELECTOR.fullmatch(model):
@@ -490,29 +524,43 @@ class ModelBackend:
         the model's scientific intent; it only refuses an unrunnable recipe.
         """
         record = _normalize_model_record(record)
+        if not isinstance(record, dict):
+            raise ProposalRejected("DATA_SCHEMA_MISMATCH", "Expected a recipe object")
         template = record.get("template")
         filename = record.get("filename")
-        if template not in recipes.METRICS:
-            raise ValueError("Model recipe used an unsupported template")
+        if not isinstance(template, str) or template not in recipes.METRICS:
+            raise ProposalRejected(
+                "UNSUPPORTED_WORKFLOW", "Model recipe used an unsupported template"
+            )
+        if any(record.get(key) for key in ("filter", "filters", "join", "joins", "join_keys")):
+            raise ProposalRejected("UNSUPPORTED_WORKFLOW", "Recipe specifies filters or joins")
         match = [a for a in assets.values() if a["asset"]["filename"] == filename]
         if len(match) != 1:
-            raise ValueError("Model recipe did not name exactly one authorized dataset")
+            raise ProposalRejected(
+                "DEPENDENCY_UNRESOLVED", "Model recipe did not name exactly one authorized dataset"
+            )
         asset = match[0]
         recipes.valid_input(asset["asset"])
         columns = record.get("columns")
         group = record.get("group", asset.get("group", []))
-        if not isinstance(columns, list) or not columns or not isinstance(group, list):
-            raise ValueError("Model recipe needs a column list and group list")
-        # Validate column arity for the template before anything else, so a
-        # multi-column describe/summary is refused at synthesis, not downstream.
-        recipes.require_column_arity({"template": template, "columns": columns})
+        if (
+            not isinstance(columns, list)
+            or not isinstance(group, list)
+            or not all(isinstance(name, str) and name for name in [*columns, *group])
+        ):
+            raise ProposalRejected("DATA_SCHEMA_MISMATCH", "Model recipe needs named columns")
+        try:
+            recipes.require_column_arity({"template": template, "columns": columns})
+        except ValueError as exc:
+            raise ProposalRejected("WRONG_COLUMN_ARITY", str(exc)) from exc
         # Validate the proposed columns and group keys against the real header.
         known = (schemas or {}).get(filename)
         if known:
             header = set(known)
             missing = [c for c in [*columns, *group] if c not in header]
             if missing:
-                raise ValueError(
+                raise ProposalRejected(
+                    "DATA_SCHEMA_MISMATCH",
                     f"Model recipe names column(s) absent from {filename}: {missing}"
                 )
         cells = record.get("cells")
@@ -522,7 +570,9 @@ class ModelBackend:
             or not cells
             or not all(type(c) is int and 0 <= c < count for c in cells)
         ):
-            raise ValueError("Model recipe referenced cells outside the notebook")
+            raise ProposalRejected(
+                "DEPENDENCY_UNRESOLVED", "Model recipe referenced cells outside the notebook"
+            )
         identity = (filename, template, record.get("metric", template), *group, *columns)
         slug = "model_" + hashlib.sha256(repr(identity).encode()).hexdigest()[:10]
         # Describe the columns the model actually chose, not the asset's
@@ -534,6 +584,9 @@ class ModelBackend:
         spec = {"template": template, "group": group, "columns": columns}
         if template == "summary":
             spec["metric"] = record.get("metric", "mean")
+            if (not isinstance(spec["metric"], str)
+                    or spec["metric"] not in recipes.SUMMARY_METRICS):
+                raise ProposalRejected("UNSUPPORTED_WORKFLOW", "Unsupported summary metric")
         # Build the input record from the reviewed asset, attaching a
         # delimiter projection onto the model's own columns when the asset is
         # not plain CSV. This is mechanical plumbing, not a hand-authored
@@ -620,14 +673,38 @@ class ModelBackend:
         schemas = self._schemas(assets)
         return context_payload(source, analysis, assets, schemas), schemas
 
-    def validate_response(self, source, analysis, assets, schemas, response):
+    def validate_response(self, source, analysis, assets, schemas, response, *, digest=None):
         if not isinstance(response, dict) or not isinstance(response.get("recipes"), list):
             return
-        for record in response["recipes"]:
+        context = {
+            "context_sha256": digest or response.get("context_sha256"),
+            "response_sha256": context_digest(response),
+            "model": self.model,
+            "evidence_type": self.provenance,
+        }
+        for index, record in enumerate(response["recipes"]):
+            recipe = reason = repair = None
+            flags = []
             try:
-                yield self._finalize(source, analysis, record, assets, schemas)
-            except (ValueError, TypeError, KeyError):
+                normalized = _normalize_model_record(record)
+                if isinstance(normalized, dict):
+                    normalized, repair = explicit_value_columns(normalized)
+                recipe = self._finalize(source, analysis, normalized, assets, schemas)
+            except (ValueError, TypeError, KeyError) as exc:
                 self.stats["rejected"] += 1
+                flags = ["COMPILER_REJECTED", "NEEDS_REPAIR"]
+                if isinstance(exc, ProposalRejected):
+                    flags.append(exc.flag)
+                    reason = str(exc)[:300]
+                else:
+                    reason = type(exc).__name__
+            if self.observe:
+                key = self.observe(record, recipe, flags, {**context, "proposal_index": index},
+                                   reason, repair)
+                if recipe is not None:
+                    recipe = {**recipe, "candidate_pool_id": key}
+            if recipe is not None:
+                yield recipe
 
     def proposals(self, source, analysis, assets):
         if not assets:
@@ -639,4 +716,6 @@ class ModelBackend:
             self.stats["cache_hits"] += 1
         else:
             response = self._invoke(payload, digest)
-        yield from self.validate_response(source, analysis, assets, schemas, response)
+        yield from self.validate_response(
+            source, analysis, assets, schemas, response, digest=digest
+        )

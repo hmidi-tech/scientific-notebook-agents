@@ -18,4 +18,12 @@ if [[ "${1:-}" == factory ]]; then
     shift
     exec "${PRODUCTION_PYTHON:-python}" -m scripts.hpc.scitas_factory "$@"
 fi
+if [[ "${1:-}" == convert ]]; then
+    shift
+    exec "${PRODUCTION_PYTHON:-python}" -m scripts.zenodo_conversion_coordinator "$@"
+fi
+if [[ "${1:-}" == mass ]]; then
+    shift
+    exec "${PRODUCTION_PYTHON:-python}" -m scripts.hpc.scitas_mass_candidates "$@"
+fi
 exec "${PRODUCTION_PYTHON:-python}" -m scripts.zenodo_scitas "$@"
