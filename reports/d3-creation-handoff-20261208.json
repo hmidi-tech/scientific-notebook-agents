@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-08",
+  "status": "STRUCTURE_VERIFIED",
+  "tasks_with_instruction_reference_and_data": 2025,
+  "references_and_evaluators_verified_locally": 1917,
+  "team_ledger_included_pending_training_eligibility_review": 108,
+  "task_counts": {
+    "battery_formation": 381,
+    "noaa_temperature": 1012,
+    "noaa_precipitation": 500,
+    "track_b_recovered": 24
+  },
+  "noaa_tasks_by_field": {
+    "air": 312,
+    "sst": 700,
+    "precip": 500
+  },
+  "corpus_notebooks_with_a_packaged_task": 50,
+  "corpus_notebooks_indexed": 1571,
+  "creation_archive_smoke_check": {
+    "reference_implementations": 6,
+    "isolated_runs_per_implementation": 2,
+    "status": "PASS"
+  },
+  "upstream_d3_creation_workflow_for_this_archive": "NOT_RUN",
+  "independent_model_solving_for_locally_verified_tasks": "NOT_RUN",
+  "archives": [
+    {
+      "name": "2025-d3gym-creation.zip",
+      "role": "CURATOR_CREATION_INTAKE",
+      "bytes": 375661178,
+      "sha256": "7f72a7bfc834bd94a27929f02f83a00426bb127b3945d281aa984d81812b7011"
+    },
+    {
+      "name": "2025-matched-tasks.zip",
+      "role": "BLINDED_SOLVER_INPUTS",
+      "bytes": 368705564,
+      "sha256": "11218a8744eafbe7074afb7f8705f612767b74a7a0969cd11e7314121a2415f6"
+    }
+  ],
+  "repackaging_command": "python -m scripts.package_d3_creation_handoff --solver-zip PATH --curator-zip PATH --output PATH"
+}
