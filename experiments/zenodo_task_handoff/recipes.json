@@ -1,0 +1,66 @@
+{
+  "datasets": {
+    "penguins": {"path": "inputs/seaborn/penguins.csv"},
+    "mpg": {"path": "inputs/seaborn/mpg.csv"},
+    "mpg_common_cylinders": {
+      "path": "inputs/seaborn/mpg.csv",
+      "include_values": {"cylinders": ["4", "6", "8"]}
+    },
+    "environment": {"path": "inputs/dataverse/analysis/data/aggregate_results_env.csv"},
+    "no_environment": {"path": "inputs/dataverse/analysis/data/aggregate_results_no_env.csv"},
+    "dataset_years": {
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv",
+      "join": {
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv",
+        "key": "doi",
+        "column": "publicationDate",
+        "first_year": 2015
+      }
+    },
+    "readability": {
+      "path": "inputs/dataverse/analysis/data/readability_metrics.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi", "filename", "line_no", "avg_line_len", "max_line_len", "avg_indentation",
+        "max_indentation", "avg_numbers", "avg_comments", "max_numbers", "avg_periods",
+        "avg_commas", "avg_spaces", "avg_parentheses", "avg_arithmetic_operators",
+        "avg_comparison_operators", "avg_assignments", "avg_branches", "avg_loops",
+        "avg_keywords", "max_keywords", "avg_blank_lines", "max_occurrence_of_character",
+        "avg_vars_len", "max_vars_len", "avg_vars_count", "max_vars_count",
+        "max_occurence_of_var", "vars"
+      ]
+    },
+    "rfiles": {
+      "path": "inputs/dataverse/analysis/data/rfile_stats.csv",
+      "delimiter": "\t",
+      "header": ["doi","filename","comments_no","dep_no","func_no","test_no","class_no","encoding","total_lines"],
+      "required_integer_columns": ["comments_no","dep_no","func_no","test_no","class_no","total_lines"]
+    }
+  },
+  "tasks": [
+    {"id":"penguin_island_counts","source":3366,"cells":[0,2],"dataset":"penguins","group":["island"],"statistics":{"*":["count"]},"question":"How many Palmer penguin records were collected on each island?"},
+    {"id":"penguin_species_sex_counts","source":3415,"cells":[0,8],"dataset":"penguins","group":["species","sex"],"statistics":{"*":["count"]},"question":"Reconstruct the penguin counts by species and sex underlying the grouped bar chart."},
+    {"id":"penguin_island_mass","source":3398,"cells":[0,2,12],"dataset":"penguins","group":["island"],"statistics":{"body_mass_g":["mean","sample_stdev"]},"question":"Compare average body mass and sample standard deviation across islands."},
+    {"id":"penguin_island_sex_mass","source":3398,"cells":[0,10],"dataset":"penguins","group":["island","sex"],"statistics":{"body_mass_g":["mean"]},"question":"Compare average body mass by island and sex for the stratified bar chart."},
+    {"id":"penguin_species_sex_mass","source":3415,"cells":[0,14],"dataset":"penguins","group":["species","sex"],"statistics":{"body_mass_g":["mean","sample_stdev"]},"question":"Summarize mean body mass and its sample standard deviation for each species and sex."},
+    {"id":"penguin_species_sex_bill_depth","source":3432,"cells":[0,12,14],"dataset":"penguins","group":["species","sex"],"statistics":{"bill_depth_mm":["mean"]},"question":"Recompute the mean bill depth for each species and sex group."},
+    {"id":"dataverse_environment_success","source":7903,"cells":[1,3],"dataset":"environment","group":["success"],"missing_groups":true,"statistics":{"*":["count"]},"question":"Count file-level reproduction outcomes for runs with the restored R environments. The success column uses 0.0 for failure, 1.0 for success, and blank for missing."},
+    {"id":"dataverse_no_environment_success","source":7903,"cells":[4,6],"dataset":"no_environment","group":["success"],"missing_groups":true,"statistics":{"*":["count"]},"question":"Count file-level reproduction outcomes for runs without restored R environments. The success column uses 0.0 for failure, 1.0 for success, and blank for missing."},
+    {"id":"dataverse_code_size","source":7913,"cells":[2,14,15],"dataset":"rfiles","group":[],"statistics":{"total_lines":["mean","median"]},"question":"Compute the mean and median total line count of the archived R files."},
+    {"id":"dataverse_code_encodings","source":7913,"cells":[2,63],"dataset":"rfiles","group":["encoding"],"statistics":{"*":["count"]},"top":4,"question":"Reconstruct the four most frequently detected source encodings in the archived R files."},
+    {"id":"dataverse_code_structure","source":7913,"cells":[2,29,31],"dataset":"rfiles","group":[],"statistics":{"func_no":["nonzero_count"],"class_no":["nonzero_count"]},"question":"Determine how many R files define at least one function and how many define at least one class."},
+    {"id":"dataverse_code_testing","source":7913,"cells":[2,54],"dataset":"rfiles","group":[],"statistics":{"test_no":["nonzero_count"]},"question":"Determine how many of the archived R files contain at least one detected test."},
+    {"id":"mpg_weight_acceleration_fit","source":3390,"cells":[0,2],"dataset":"mpg","group":[],"statistics":{},"regression":["weight","acceleration"],"question":"Recover the straight-line fit of acceleration against vehicle weight."},
+    {"id":"mpg_weight_horsepower_fit","source":3390,"cells":[0,14],"dataset":"mpg","group":[],"statistics":{},"regression":["weight","horsepower"],"question":"Recover the straight-line fit of horsepower against vehicle weight."},
+    {"id":"mpg_weight_displacement_fit","source":3411,"cells":[0,2],"dataset":"mpg","group":[],"statistics":{},"regression":["weight","displacement"],"question":"Recover the straight-line fit removed by the displacement-versus-weight residual plot."},
+    {"id":"mpg_horsepower_efficiency_fit","source":3411,"cells":[0,4],"dataset":"mpg","group":[],"statistics":{},"regression":["horsepower","mpg"],"question":"Recover the straight-line fit removed by the fuel-economy-versus-horsepower residual plot."},
+    {"id":"penguin_bill_dimensions_fit","source":3392,"cells":[1,3],"dataset":"penguins","group":[],"statistics":{},"regression":["bill_length_mm","bill_depth_mm"],"question":"Fit bill depth against bill length for the pooled Palmer penguin observations."},
+    {"id":"penguin_bill_dimensions_species_fit","source":3392,"cells":[1,5],"dataset":"penguins","group":["species"],"statistics":{},"regression":["bill_length_mm","bill_depth_mm"],"question":"Fit bill depth against bill length separately for each penguin species."},
+    {"id":"penguin_flipper_ecdf","source":3378,"cells":[2],"dataset":"penguins","group":[],"statistics":{},"ecdf":"flipper_length_mm","question":"Reconstruct the pooled empirical cumulative distribution of flipper length in Palmer penguins."},
+    {"id":"penguin_species_bill_ecdf","source":3378,"cells":[2,8],"dataset":"penguins","group":["species"],"statistics":{},"ecdf":"bill_length_mm","question":"Compare the empirical cumulative distribution of bill length across penguin species."},
+    {"id":"penguin_species_flipper_ecdf","source":3443,"cells":[4,58],"dataset":"penguins","group":["species"],"statistics":{},"ecdf":"flipper_length_mm","question":"Reconstruct the empirical cumulative distribution of flipper length separately for each species."},
+    {"id":"mpg_common_cylinder_counts","source":3377,"cells":[0,16],"dataset":"mpg_common_cylinders","group":["cylinders"],"statistics":{"*":["count"]},"question":"Reconstruct the count bars for four-, six-, and eight-cylinder cars using the supplied subset."},
+    {"id":"dataverse_yearly_dataset_composition","source":7912,"cells":[2,3,5,7,8,10],"dataset":"dataset_years","group":["publicationDate"],"statistics":{"sizeMB":["mean"],"files_count":["mean"],"r_file":["mean"],"dependen_no":["mean"],"unique_libs_no":["mean"],"comments_no":["mean"]},"question":"Reconstruct the annual central values behind the six Dataverse trend plots, using the supplied table already joined to publication years 2015 and later."},
+    {"id":"dataverse_short_variable_names","source":7906,"cells":[1,2,3],"dataset":"readability","group":[],"statistics":{"vars":["files_with_short_names"]},"question":"Count the archived R scripts with very short variable names under the readability study's exclusions."}
+  ]
+}

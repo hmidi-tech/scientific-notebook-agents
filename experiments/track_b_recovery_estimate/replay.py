@@ -53,7 +53,7 @@ def local_image_id():
     return image
 
 
-def isolated_run(image, payload):
+def isolated_run(image, payload, *, container_seconds=None):
     worker = (HERE / "worker.py").read_text(encoding="utf-8")
     name = f"sna-track-b-estimate-{uuid.uuid4().hex}"
     container = docker(
@@ -77,7 +77,9 @@ def isolated_run(image, payload):
         try:
             raw = docker(
                 "start", "--attach", "--interactive", container,
-                stdin=json.dumps(payload), timeout=PROTOCOL["budgets"]["container_seconds"],
+                stdin=json.dumps(payload),
+                timeout=(container_seconds if container_seconds is not None
+                         else PROTOCOL["budgets"]["container_seconds"]),
             )
             result = json.loads(raw)
         except subprocess.TimeoutExpired:
