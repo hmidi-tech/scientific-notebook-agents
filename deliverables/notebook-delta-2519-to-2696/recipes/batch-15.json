@@ -1,0 +1,243 @@
+{
+  "datasets": {
+    "source_3399_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3400_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3391_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3392_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3398_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3406_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3389_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3393_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3388_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3390_dataset_3": {
+      "path": "inputs/seaborn/mpg.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3388_141_minimum_missing_count_count",
+      "source": 3388,
+      "cells": [
+        4
+      ],
+      "dataset": "source_3388_dataset_3",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "minimum",
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3388, compute the minimum and missing-value count of `carat` and the number of records grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3389_142_maximum_mean_count",
+      "source": 3389,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3389_dataset_3",
+      "group": [],
+      "statistics": {
+        "body_mass_g": [
+          "maximum",
+          "mean"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3389, compute the maximum and arithmetic mean of `body_mass_g` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3390_143_mean_range_count",
+      "source": 3390,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3390_dataset_3",
+      "group": [],
+      "statistics": {
+        "horsepower": [
+          "mean",
+          "range"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3390, compute the arithmetic mean and range of `horsepower` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3391_144_maximum_range_count",
+      "source": 3391,
+      "cells": [
+        2,
+        16
+      ],
+      "dataset": "source_3391_dataset_3",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "maximum",
+          "range"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3391, compute the maximum and range of `bill_length_mm` and the number of records grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3392_145_median_sample_stdev_count",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "source_3392_dataset_3",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "median",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3392, compute the median and sample standard deviation of `bill_length_mm` and the number of records grouped by `species` and `sex`. Return one row per distinct `species` and `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3393_146_maximum_sum_count",
+      "source": 3393,
+      "cells": [
+        2,
+        22
+      ],
+      "dataset": "source_3393_dataset_3",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "maximum",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3393, compute the maximum and sum of `bill_length_mm` and the number of records grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3398_147_maximum_nonzero_count_count",
+      "source": 3398,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3398_dataset_3",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "maximum",
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3398, compute the maximum and nonzero-value count of `body_mass_g` and the number of records grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3399_148_maximum_missing_count_count",
+      "source": 3399,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3399_dataset_3",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "maximum",
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3399, compute the maximum and missing-value count of `bill_depth_mm` and the number of records grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3400_149_mean_sum_count",
+      "source": 3400,
+      "cells": [
+        11
+      ],
+      "dataset": "source_3400_dataset_3",
+      "group": [],
+      "statistics": {
+        "carat": [
+          "mean",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3400, compute the arithmetic mean and sum of `carat` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3406_150_range_sum_count",
+      "source": 3406,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3406_dataset_3",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "depth": [
+          "range",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3406, compute the range and sum of `depth` and the number of records grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Compare the Dempster model with the two de Leva models supplied as tab-delimited files benchmark/datasets/dempster.tsv, female.tsv and male.tsv. Use the Mass fraction for each corresponding segment. Compute 100 × (de Leva mass fraction − Dempster mass fraction) / Dempster mass fraction, then round to the nearest integer (ties to even).
+
+Use this order and matching. Dempster Foot, Leg, Thigh, Pelvis, Abdomen, Thorax, Trunk, Upper arm, Forearm, Hand and Head neck correspond to de Leva Foot, Shank, Thigh, Lower trunk, Middle trunk, Upper trunk, Trunk, Upper arm, Forearm, Hand and Head. Key each row with its de Leva name and return [female_percent_difference, male_percent_difference].
+
+Write pred_results/mass_models.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

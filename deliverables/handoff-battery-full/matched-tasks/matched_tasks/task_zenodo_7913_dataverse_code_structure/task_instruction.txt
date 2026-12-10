@@ -1,0 +1,10 @@
+Determine how many R files define at least one function and how many define at least one class.
+
+Read `input.csv` from the supplied dataset directory. Write `pred_results/result.json` as an array with one object per retained group.
+
+Use a single group for the entire table. Drop a row from grouping if any of its group values is blank. Sort rows lexicographically by the group fields in the stated order.
+
+Use exactly the required keys and write counts as JSON integers. Write JSON null for a mean or median with zero observations or sample standard deviation with fewer than two observations.
+
+- `func_no_nonzero_count` for `func_no`. Count nonzero numeric values, excluding missing values.
+- `class_no_nonzero_count` for `class_no`. Count nonzero numeric values, excluding missing values.

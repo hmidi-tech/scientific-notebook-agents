@@ -1,0 +1,896 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 23,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 24,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3727_adult_age_summary_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "cea08a30a3879c81cd33d7369176cd5a579bc3fbf8d1b261ccdcc1b5dbd1e337",
+        "input_preview.txt": "5da451a2c1244a36030b6c95db916fbda3ec1c47b13b0de9c0e0626a4162ddbd",
+        "datasets/input.csv": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614"
+      },
+      "fingerprint": "b4fc4f25b4f961871fbf51d42a8d1ee485f0d8bc22733a4305a3baafcd475619",
+      "source_notebook_id": 3727,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age"
+        ],
+        "projection_sha256": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3733_adult_weekly_hours_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "69e6a508c7efe9f566d324edbbc0f1786ec34cf57d160511b7e41fac35999bab",
+        "input_preview.txt": "bf7edc6ff2c357db3e6aa9f8b80703b35f038e4c973975d224f1a8f0e925433b",
+        "datasets/input.csv": "71056706079a338e7f82e04d04d129ca46a0639fe34ea1af86fe3a79485ba709"
+      },
+      "fingerprint": "d0ab2243c6859c4bfea40aecce67e1af4840ede320438b24a54954a8641c1d53",
+      "source_notebook_id": 3733,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "hours-per-week"
+        ],
+        "projection_sha256": "71056706079a338e7f82e04d04d129ca46a0639fe34ea1af86fe3a79485ba709",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3745_adult_education_level_counts_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "ba3eb69620faf42edba1787c3dc02078123a23cd06f6a0989076336b28f54fb9",
+        "input_preview.txt": "2f5009dd8c1a3eaebd19572dd9a5fdad342481edf65b485acd753640e56cd18e",
+        "datasets/input.csv": "5c54ffbd070a9dc8c477bb3f9232f26a266b1f33e7e6670a564e9814847e220e"
+      },
+      "fingerprint": "5f1e339f54016c7e8a9f784a074227cef214088c6b0f9e9dd35b106e8a4e8444",
+      "source_notebook_id": 3745,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "education-num",
+          "income"
+        ],
+        "projection_sha256": "5c54ffbd070a9dc8c477bb3f9232f26a266b1f33e7e6670a564e9814847e220e",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3751_adult_capital_gain_summary_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "904ff84e62b178ecfe7469af20da16911081d255653d3a88960cdfc569ba0263",
+        "input_preview.txt": "c2f0cab4d9ae85f447205aec585d272788f6a394c1da6a69ef5d387c7f4d4039",
+        "datasets/input.csv": "860dfd20cc6732da13f84733f5beac2f26b320da825caa5865e7eed924979058"
+      },
+      "fingerprint": "c9f5eafaa7511d94932fa0e197b637f0fd019a85378685c3b4a400c3bc299cfc",
+      "source_notebook_id": 3751,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "capital-gain"
+        ],
+        "projection_sha256": "860dfd20cc6732da13f84733f5beac2f26b320da825caa5865e7eed924979058",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3767_adult_income_counts_by_sex",
+      "public_files_sha256": {
+        "task_instruction.txt": "5ab6deac4ba642862b2421f60953fd2144672771f34df8307b7340cf27cb1152",
+        "input_preview.txt": "a23392ee6fc41612ce22d1d88ba16b906f9d9b5b6bae691467a278bb9f434021",
+        "datasets/input.csv": "142e482d6730708de6dd943b282510e70eb4fc67ac5f19e82b692d7123ded597"
+      },
+      "fingerprint": "c11682530df92bb7d59a18029dbd8d7c5d412aeae9121ed95980bf4b32bbe646",
+      "source_notebook_id": 3767,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "sex",
+          "income"
+        ],
+        "projection_sha256": "142e482d6730708de6dd943b282510e70eb4fc67ac5f19e82b692d7123ded597",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3768_adult_age_hours_correlation_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "30268e4e2b12c5a510aa3f02de332005b47a0102cecc609b4b0c5a8cb54ec403",
+        "input_preview.txt": "1c19b2d1651fd4d838b1a918cd4bb35e8821bccf504d8a8c7f194fbc1f5886c8",
+        "datasets/input.csv": "78069b4a46a2e182546d0a1ec6388d81793de5dc9c7dbbbbecb0e38f5b51392d"
+      },
+      "fingerprint": "fa2d06c7d7525f4a8c29ef3c28d1fe6def484b6399cbaefe352e977caa59297a",
+      "source_notebook_id": 3768,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age",
+          "hours-per-week"
+        ],
+        "projection_sha256": "78069b4a46a2e182546d0a1ec6388d81793de5dc9c7dbbbbecb0e38f5b51392d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3769_adult_education_hours_fit_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "fc91faba9a983485c3d46e3d4bd263a10128a6435cfd9081a58704981905da28",
+        "input_preview.txt": "e526923149eba6f279bc9dfa79b2e7145926ed10841caca95d1d046fcba53804",
+        "datasets/input.csv": "c198b089e1f0c6fc65bead6a98bea2a96bd62fd6d912affc98a5938e9f156e90"
+      },
+      "fingerprint": "c4cb6bbf50bce9cca16b83a8fd2db33d0bf2d48ab0567b2d4552379858d232d3",
+      "source_notebook_id": 3769,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "education-num",
+          "hours-per-week"
+        ],
+        "projection_sha256": "c198b089e1f0c6fc65bead6a98bea2a96bd62fd6d912affc98a5938e9f156e90",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3772_adult_age_ecdf_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "5b5a7f8904750f6af56fe7cfac3135e31a119dd9da19fedc90a6a17fc5d443a3",
+        "input_preview.txt": "5da451a2c1244a36030b6c95db916fbda3ec1c47b13b0de9c0e0626a4162ddbd",
+        "datasets/input.csv": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614"
+      },
+      "fingerprint": "cadf7aebfd310957e2ae81546b865c4df071937414d8fa1ee05b6d66e7db541e",
+      "source_notebook_id": 3772,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age"
+        ],
+        "projection_sha256": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3774_adult_workclass_counts_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "7bbc58165a467ee0d250ccb43ade8b5247497b4488600f482b876821471c26b1",
+        "input_preview.txt": "ada269b8e3b8e00d4cf07754bb381e1bb585c33636f4fa24c01002bb7c7edf3b",
+        "datasets/input.csv": "8da49d6036f4bcecea523227dd99d0ca338105114975d9645ee82ca527ddfd14"
+      },
+      "fingerprint": "081e5fa3add6eb958c5fd7224046efa457a892767e1e07e0d7a1bdb32987dc40",
+      "source_notebook_id": 3774,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "workclass",
+          "income"
+        ],
+        "projection_sha256": "8da49d6036f4bcecea523227dd99d0ca338105114975d9645ee82ca527ddfd14",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3776_adult_top_countries_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "3bc4c79111e2efd877ea23d6a8c950fd001529e015bed33484afdd9997861344",
+        "input_preview.txt": "83716bc1e3d5a6818202ce3df35b8b10124d1a84664754a8ba3a305c4d439c25",
+        "datasets/input.csv": "500120c47736393c210f9626cbc86ae5aed50e1d40cc4d8c50095c756a951aff"
+      },
+      "fingerprint": "b112c6e5f3cae8bc72fe67c4be6b052c86a08dde472aa9b4fcdfbbd9a7df2cf9",
+      "source_notebook_id": 3776,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "native-country",
+          "income"
+        ],
+        "projection_sha256": "500120c47736393c210f9626cbc86ae5aed50e1d40cc4d8c50095c756a951aff",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3777_adult_relationship_hours_by_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "6c27af0ab0f399aa47d1686c2f46ad6c9d89089352c797b7f1eace4464104c43",
+        "input_preview.txt": "353c3ab257ceddd52df1587c888d27999dfd1792596c7813cab37aefb4a3e21c",
+        "datasets/input.csv": "c3f7557d5fd7d0f9cbcb498c77a439d1da1760122c81b25de1dbb02c4d8fa3e1"
+      },
+      "fingerprint": "b02323539a710525a994f1e8e0a613377c4034cc3302cac137e5aee97ec6d5ae",
+      "source_notebook_id": 3777,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "relationship",
+          "income",
+          "hours-per-week"
+        ],
+        "projection_sha256": "c3f7557d5fd7d0f9cbcb498c77a439d1da1760122c81b25de1dbb02c4d8fa3e1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3778_adult_capital_loss_by_education_and_income",
+      "public_files_sha256": {
+        "task_instruction.txt": "d59bc5dd7719bc07ed2abea90b2644018577aefa60f832b2947aa2dc16aaf080",
+        "input_preview.txt": "c511d03b7e1ff86bcb7874431cea286f9d4d9a04b66fee12079e99306f4bb745",
+        "datasets/input.csv": "55554940afa3a91d3e991db15c6bd41c4d57fa4619a94ed135dadfb858d4ad4f"
+      },
+      "fingerprint": "1faec63726fe7205fc221246640c786fa09356a1e5847b9d27a9e7f6bdcfbccd",
+      "source_notebook_id": 3778,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "education-num",
+          "income",
+          "capital-loss"
+        ],
+        "projection_sha256": "55554940afa3a91d3e991db15c6bd41c4d57fa4619a94ed135dadfb858d4ad4f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_routes_by_destination_city",
+      "public_files_sha256": {
+        "task_instruction.txt": "a09a2e03715efa43234d6d3cddd71c1b7f7e52a16c325d7344456adc7945140b",
+        "input_preview.txt": "57ac59d1a77d35cc2f7ace22b23b81a6056aba4b5e7f73a250c7a0e915c031da",
+        "datasets/input.csv": "00fb29ba144539c802feae71f7958960f3a2a7c18d57faa34ea54f42f0c5b5d2"
+      },
+      "fingerprint": "88acca2890532e64be85ce9ef756009c97a9542d44c92c7c7544304a37b2052d",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "destination_city"
+        ],
+        "projection_sha256": "00fb29ba144539c802feae71f7958960f3a2a7c18d57faa34ea54f42f0c5b5d2",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_destination_coordinates_by_origin",
+      "public_files_sha256": {
+        "task_instruction.txt": "cd23d2b618f2f65c966ee9543306e26059f2ce752b5b536946a3cb816839d5ef",
+        "input_preview.txt": "cb97ec9b198c7409a87faf1040db2765dce13b621323b11f754ddf6de9e092c1",
+        "datasets/input.csv": "305184319831bd00377ebcaef9054e7c8b63e968221c28e91d340c8bead1824b"
+      },
+      "fingerprint": "6b1e588d8f835a52acc76bb82370bbcc7871901596d6f999c345d9f2405f7dbd",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin_city",
+          "destination_lat",
+          "destination_lon"
+        ],
+        "projection_sha256": "305184319831bd00377ebcaef9054e7c8b63e968221c28e91d340c8bead1824b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20449_origin_city_route_volume",
+      "public_files_sha256": {
+        "task_instruction.txt": "377db4414e08b37dbe2b1784da36101e736b0e4cb23975f11b5aafe6682e68b1",
+        "input_preview.txt": "0bf7a95cd34ac65b73c289544a942e0640bd61668a18ad0d0133c26ca8caaa89",
+        "datasets/input.csv": "85c05b24e7e47a4d8a2d5b9fb13f2b3ce55bf226622fdbfd2b409eac6e0a8cad"
+      },
+      "fingerprint": "6b202664a5223d8758729dd61f1ab35e25a3d94b7ebf57676a0f4e463582a83b",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin_city"
+        ],
+        "projection_sha256": "85c05b24e7e47a4d8a2d5b9fb13f2b3ce55bf226622fdbfd2b409eac6e0a8cad",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20449_carrier_destination_altitude_summary",
+      "public_files_sha256": {
+        "task_instruction.txt": "572f428b84ed614f10c4344ec00ad6455b3ea67389c396a820fffac17600a86a",
+        "input_preview.txt": "7d9b10023fea15598736e301d3eb4d05aa554b60d367c6571ea9929c332615bb",
+        "datasets/input.csv": "b55ff6fbf5518aea2d886b2f0ac5a44939a84ac3564f9acabae8e8dd23831c36"
+      },
+      "fingerprint": "c562bc0291ddcb73b8ff891d5d8d99a28730af6a71b85552a0cc672989bb6904",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "carrier",
+          "destination_alt_ft"
+        ],
+        "projection_sha256": "b55ff6fbf5518aea2d886b2f0ac5a44939a84ac3564f9acabae8e8dd23831c36",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20453_new_york_destination_city_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "b676808fa480c5505aa82ee4bb8ee49371164c2c5bc1edfaa166b44b7f98dab8",
+        "input_preview.txt": "57ac59d1a77d35cc2f7ace22b23b81a6056aba4b5e7f73a250c7a0e915c031da",
+        "datasets/input.csv": "1c630855342a397a823a5eb9839e00c3db8a74b0f2f6ae8c2bc9b563f372bdad"
+      },
+      "fingerprint": "f4ee8c6046aeb950f4192eeebd46577532e2b58dc08d5ff5f326e8ff10ea10a0",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "destination_city"
+        ],
+        "projection_sha256": "1c630855342a397a823a5eb9839e00c3db8a74b0f2f6ae8c2bc9b563f372bdad",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8949,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20453_new_york_carrier_arrival_elevation",
+      "public_files_sha256": {
+        "task_instruction.txt": "57eb0bc7b8664cff4919fef7b74fd29d90ee7a44ffbbbd7179722ce9c4900448",
+        "input_preview.txt": "7d9b10023fea15598736e301d3eb4d05aa554b60d367c6571ea9929c332615bb",
+        "datasets/input.csv": "ac377e8201622e91ce76ac738fb335886c22b9fdadd46d56a0796ab485b64696"
+      },
+      "fingerprint": "e6dc06e779a7f01af5d16f05458c7e8326b5caadf7e83091bb8143a3f8bd1e29",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "carrier",
+          "destination_alt_ft"
+        ],
+        "projection_sha256": "ac377e8201622e91ce76ac738fb335886c22b9fdadd46d56a0796ab485b64696",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8949,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20483_alaska_destination_latitude_spread",
+      "public_files_sha256": {
+        "task_instruction.txt": "083d58acf653c01aab3dc98809d12794fe73a98eb1512a1fdbe96289bf048022",
+        "input_preview.txt": "764975a223e1f0c06d48df699d8e82dfd87359e2900a9279b1ebda0a23871cd0",
+        "datasets/input.csv": "ef2b1c27e9284e2d46847198af4f9d316f5c06acc333edaa6822fe2784e5c2ff"
+      },
+      "fingerprint": "db38cc0221e5fc539eb6b05181e86e653d1cf6f6d2d5f860a3fdf79b4dd4ba2a",
+      "source_notebook_id": 20483,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin_city",
+          "destination_lat"
+        ],
+        "projection_sha256": "ef2b1c27e9284e2d46847198af4f9d316f5c06acc333edaa6822fe2784e5c2ff",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20488_destination_city_route_volume",
+      "public_files_sha256": {
+        "task_instruction.txt": "0b93687f7213fbf4f7e5d97862feef81b55493f80e43fe5ab8a19980dd69775e",
+        "input_preview.txt": "57ac59d1a77d35cc2f7ace22b23b81a6056aba4b5e7f73a250c7a0e915c031da",
+        "datasets/input.csv": "54f263d9ad2d308bad77f134d67a1e3e757e7f00ea3be1ec57fe6b6de08573f5"
+      },
+      "fingerprint": "337fcbaecc84fa9c4444ff7c64d46106e38817248f10a2faeee407ac1cb89618",
+      "source_notebook_id": 20488,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "destination_city"
+        ],
+        "projection_sha256": "54f263d9ad2d308bad77f134d67a1e3e757e7f00ea3be1ec57fe6b6de08573f5",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20488_city_pair_route_frequency",
+      "public_files_sha256": {
+        "task_instruction.txt": "0c646305d73134eb18221cc852be252679e8959a9d3d8737e19a55bd1cf1381b",
+        "input_preview.txt": "2fd11ed6cd01d7ee910dff42943c539d91b325a15d91c130d6e3a40c24ea76e2",
+        "datasets/input.csv": "45aa4a17bee4c1b396f930be57a0566ce64207c5715dff8988397eef3d0c47bb"
+      },
+      "fingerprint": "be8cbaea0bb0aa06b60feb253c0714e458e6ce8b4d9f0d5478c08d9eae873a83",
+      "source_notebook_id": 20488,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin_city",
+          "destination_city"
+        ],
+        "projection_sha256": "45aa4a17bee4c1b396f930be57a0566ce64207c5715dff8988397eef3d0c47bb",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20492_new_york_carrier_route_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "8e2ac4903074a009f9b45c6ded5a611a4901031ea605298a41456df85a446e58",
+        "input_preview.txt": "d3bb0c5efd3d9302ccb7ee8f6e2954599bdc70b0505564eed7c973f104b9253b",
+        "datasets/input.csv": "5f3d5845b0a2ca64d08c30ac0564472ad42d73b18067c8416ecc4298b1651c83"
+      },
+      "fingerprint": "1296cf3a55fbdb43e81f3ed2e1eb44cee2070edd9afe7336f96b6f4e8689de6e",
+      "source_notebook_id": 20492,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "carrier"
+        ],
+        "projection_sha256": "5f3d5845b0a2ca64d08c30ac0564472ad42d73b18067c8416ecc4298b1651c83",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8949,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20492_new_york_destination_coordinates",
+      "public_files_sha256": {
+        "task_instruction.txt": "7a1780cd0d95a5ee384a7250308f0649a006d174c6aa0e71943261f467070343",
+        "input_preview.txt": "d53f6077d4ac717f4c041d43c0efd31f2acfe2959974685663688e8fb798260e",
+        "datasets/input.csv": "e69d3dfed2230092442bf606e5faf977cea2d9e4f7bcd45fd9437d4c2b450bfd"
+      },
+      "fingerprint": "252fc5f506f0386fae59c23f24ffd0bbf77a5240c00b150694e93f87f8ce3ba1",
+      "source_notebook_id": 20492,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "destination_city",
+          "destination_lat",
+          "destination_lon"
+        ],
+        "projection_sha256": "e69d3dfed2230092442bf606e5faf977cea2d9e4f7bcd45fd9437d4c2b450bfd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8949,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "task_zenodo_20483_carrier_route_destination_latitude_span",
+      "status": "DUPLICATE"
+    }
+  ],
+  "notebook_task_counts": {
+    "3727": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3733": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3745": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3751": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3767": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3768": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3769": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3772": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3774": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3776": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3777": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "3778": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "20442": {
+      "previous": 5,
+      "new": 2,
+      "total": 7
+    },
+    "20449": {
+      "previous": 6,
+      "new": 2,
+      "total": 8
+    },
+    "20453": {
+      "previous": 6,
+      "new": 2,
+      "total": 8
+    },
+    "20483": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "20488": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20492": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    }
+  }
+}

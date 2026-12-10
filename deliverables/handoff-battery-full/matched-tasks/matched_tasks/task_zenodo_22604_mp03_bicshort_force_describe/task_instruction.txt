@@ -1,0 +1,3 @@
+Summarize the short-head biceps (BICshort) muscle force across the recruited elbow-flexor simulation. Use benchmark/datasets/r_elbowflexors.mot. Use one group with an empty key. Use columns BICshort. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column BICshort; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp03_bicshort_force_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

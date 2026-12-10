@@ -1,0 +1,3 @@
+Reconstruct the empirical cumulative distribution of flipper length separately for each species.
+
+Read `input.csv` in the supplied dataset directory. Ignore rows where a grouping field or `flipper_length_mm` is blank. Compute the empirical cumulative distribution separately for `species`. For every distinct observed `flipper_length_mm` in each group, divide the number of observations at or below that value by the number of observations in that group. Sort by group then increasing numeric `flipper_length_mm`. Write `pred_results/result.json` as an array of objects with exactly the group keys, `flipper_length_mm`, and `cumulative_fraction`. Include the group keys as JSON strings. Use JSON numbers for measurement and fraction.

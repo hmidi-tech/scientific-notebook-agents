@@ -1,0 +1,3 @@
+Summarize docking ligand RMSD across the fingeRNAt RNA-puzzle-23 docking poses. Use benchmark/datasets/rmsd_sim.csv. Use one group with an empty key. Use columns RMSD Ligand. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column RMSD Ligand; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp02_rmsd_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

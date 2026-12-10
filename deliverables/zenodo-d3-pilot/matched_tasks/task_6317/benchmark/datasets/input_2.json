@@ -1,0 +1,1 @@
+{"test_size": 0.2, "categorical_features": ["season", "yr", "mnth", "holiday", "weekday", "workingday", "weathersit"], "temperature_grid": [0.15, 0.3, 0.45, 0.6, 0.75, 0.85]}

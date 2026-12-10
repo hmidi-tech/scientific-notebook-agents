@@ -1,0 +1,98 @@
+{
+  "MarketShare_US_siliconVSthinfilm.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/MarketShare_US_siliconVSthinfilm.csv",
+    "sha256": "214b7fb6af795c714fa749a179340f8f2a1a10fd76699e30f9c5bcb34d79ef95",
+    "bytes": 1480,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "MarketShare_global_c-SiVSthinfilm.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/MarketShare_global_c-SiVSthinfilm.csv",
+    "sha256": "5e36a14a440cf10b52a96f899bebfb3e00b58fbb912e58f0919856ff6fcad170",
+    "bytes": 845,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "PVInstalls_USA_AllSources.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/PVInstalls_USA_AllSources.csv",
+    "sha256": "12ca8a463db1f6a7f4c684b8af6f429031a30fe3d66ff00222ffdb0a50c1910b",
+    "bytes": 2222,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "PVInstalls_World_AllSources.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/PVInstalls_World_AllSources.csv",
+    "sha256": "892aef842adffa31b8513e414e40458da4f1220103e78d519aca984d576d623b",
+    "bytes": 1443,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "Wafer_thickness.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/Wafer_thickness.csv",
+    "sha256": "2862d4fae8fb79d3a8eb9c574a773a0f2bc5348b76f229b684733b19c9ece0ea",
+    "bytes": 1152,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "baseline_bifaciality_factor.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/baseline_bifaciality_factor.csv",
+    "sha256": "731582e3aed4e390f5d01fb1a1a62d475b806eeb9d9349beb30cb5d70648eff1",
+    "bytes": 905,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "baseline_modules_mass_US.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/baseline_modules_mass_US.csv",
+    "sha256": "06867d8a0204b717c1a6e3a80edb9fa3bd423acfd3573dedc0177e323bbed72e",
+    "bytes": 4788,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-copper-CED.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-copper-CED.csv",
+    "sha256": "d46430a5be6e489e7e65b9e3e01230645e8d0fb78aaf576a6f97ff4b71392f4d",
+    "bytes": 5857,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-copper-mining.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-copper-mining.csv",
+    "sha256": "10f9e99721c89385c9110bf0414eed8348c812ebf256d72014e2af0557f5aa0c",
+    "bytes": 4077,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-copper-recycle.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-copper-recycle.csv",
+    "sha256": "7bd483e80824e0cda8467851652b9ae6bf196b541bdaa115935ca29dd15977d2",
+    "bytes": 5514,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-copper-wireDraw.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-copper-wireDraw.csv",
+    "sha256": "4a01fa8aa0636c2484fc0c561dfaa549fad6f9ba324c58934fd6248c54db6b2c",
+    "bytes": 2458,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "kerf_loss_microns.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/kerf_loss_microns.csv",
+    "sha256": "567c25d70b73a5545b9e49118a1f15bebd6d7c87d4a381f62bd992a88b55b3de",
+    "bytes": 832,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "output_scaledmrktshr_mcSi_mono.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/output_scaledmrktshr_mcSi_mono.csv",
+    "sha256": "108807443ac433b4f51f9d538473f4e0e45557fbdaa425f9023bea38aba61dde",
+    "bytes": 1850,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "output_si_g_per_cell.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/output_si_g_per_cell.csv",
+    "sha256": "6af04d1e74e8d175c4ff61f7a491e5293bddecbec78d31fd2fa0ed2096d3b929",
+    "bytes": 987,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "utilization_g_perwafer.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/utilization_g_perwafer.csv",
+    "sha256": "22b9da8d50424a43e65144c957c0984f88ab19de60bf65b11c1f5a23199bce5b",
+    "bytes": 771,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "wafering_marketshare.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/wafering_marketshare.csv",
+    "sha256": "a9176d04d6107e0f13a69b902fb6051dc253e3a451b7a39ccddefd3a07195a33",
+    "bytes": 411,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  }
+}

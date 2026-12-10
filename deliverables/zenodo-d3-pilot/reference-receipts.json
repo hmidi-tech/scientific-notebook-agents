@@ -1,0 +1,64 @@
+{
+  "image": "sha256:1d6ee8820b5c473da505b7d376347b6e2e03654a234a99adb4ab217bf83e7d86",
+  "upstream_workflow": "NOT_RUN",
+  "tasks": [
+    {
+      "task": "task_6310",
+      "notebook_id": 6310,
+      "source": {
+        "id": 6310,
+        "source_url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/doc/source/examples/trustscore_iris.ipynb",
+        "source_status": "PINNED_VERIFIED",
+        "source_sha256": "e8351af8b7cf32b1d34debd393cb0c30f1ed83140426a59600fa267aa55f35dc",
+        "git_blob_sha1": "eff029e0124fafb72dc51d6c7fa0e045ac1800b4",
+        "bytes": 84772,
+        "license_status": "PINNED_VERIFIED",
+        "license_path": "LICENSE",
+        "license_sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "license_spdx": "Apache-2.0"
+      },
+      "file_sha256": {
+        "gold_program.py": "11cc0e1f28ecc8104a14aa89f877a951afae309a052538992f710597803c3d7f",
+        "benchmark/datasets/input_1.json": "999b6f6ef66fc0f5f766d02bba32fc779c4f3ab03f98826ca8f3b884da1e5faa",
+        "benchmark/datasets/input_2.json": "6da75ea3162d670f53b48e52bd8afdb4d97c5c86a12c82a2eea849de10cc971f"
+      },
+      "reference_status": "EXECUTED_TWICE_OFFLINE",
+      "output_filename": "iris_trust.json",
+      "output_rows": 9,
+      "output_json_sha256": "46458166f0e7c18280c92fb6ffa291e7aeebee45004c4fd8dfc1ee8633c14415",
+      "seconds": [
+        0.872,
+        0.805
+      ]
+    },
+    {
+      "task": "task_6317",
+      "notebook_id": 6317,
+      "source": {
+        "id": 6317,
+        "source_url": "https://raw.githubusercontent.com/SeldonIO/alibi/c7f2c051cce74f074291efaca1c540024ef38338/doc/source/examples/pdp_regression_bike.ipynb",
+        "source_status": "PINNED_VERIFIED",
+        "source_sha256": "41d40d0e00305bbafc9ba89baa6dfeaa8ebf54503cba1ee897763974133feb24",
+        "git_blob_sha1": "579227838bad18579bb3dd1940b59b6a5c99708f",
+        "bytes": 364661,
+        "license_status": "PINNED_VERIFIED",
+        "license_path": "LICENSE",
+        "license_sha256": "5fcfee3efb73ab11097bbbf67cacde0ecb1d9084edba9ebbfd1afa1593fbe240",
+        "license_spdx": "Apache-2.0"
+      },
+      "file_sha256": {
+        "gold_program.py": "d167f676e3daa9cc1b3847ce426533b31b15cff31f7419a3761eb5c564765793",
+        "benchmark/datasets/input_1.json": "bc7e0cfc963c0261f6ae419550ad7d9e846e67e0717638e9256c1c0c4733f472",
+        "benchmark/datasets/input_2.json": "10895c56a5edf509ebab94fd4a1186211e428d86cbf7713fbf833f305b555a73"
+      },
+      "reference_status": "EXECUTED_TWICE_OFFLINE",
+      "output_filename": "bike_temperature.json",
+      "output_rows": 6,
+      "output_json_sha256": "0552879aea10dd38abcffc5d258ed92771df1f04552e64fd0fad64f6de48534c",
+      "seconds": [
+        1.089,
+        0.993
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2158 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 58,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 58,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3365_diamond_price_tail_by_clarity",
+      "public_files_sha256": {
+        "task_instruction.txt": "df430fa95e20ee2bd1cfa7e1c72ee21276ca8736dab6af1c5201f381fb63bc6a",
+        "input_preview.txt": "e866e66666661cda86646a7253b56be8a9c6cd27e2b8c5b0688081b7e12fa5e7",
+        "datasets/input.csv": "f3ed4e1f5924c6ffad3831caa53e481d7781d38afd4e16e57af8e5622f67dfa0"
+      },
+      "fingerprint": "5fb6324874d653c7533d6ee4bd6db675619eaa882eddd16c595585714a98ab6a",
+      "source_notebook_id": 3365,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "price"
+        ],
+        "projection_sha256": "f3ed4e1f5924c6ffad3831caa53e481d7781d38afd4e16e57af8e5622f67dfa0",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3365_diamond_carat_tail_by_cut",
+      "public_files_sha256": {
+        "task_instruction.txt": "3b4ef930c7a2e08a89a39cc654927c7202f8e94d5577d7e5d0f56bf18bbd397a",
+        "input_preview.txt": "04d5ffc910af0009decb859a1ba37289e29fa8621e35832e1a968ad56bc00f23",
+        "datasets/input.csv": "c0905fd7e9cadcaa67df66f2c9baf9f88c98d25384214f09ba381b792d36a9e6"
+      },
+      "fingerprint": "bef3ddfacdecdcac9a8ae7047b9db9feece2ef049412fd71fdbd59281e221321",
+      "source_notebook_id": 3365,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "cut",
+          "carat"
+        ],
+        "projection_sha256": "c0905fd7e9cadcaa67df66f2c9baf9f88c98d25384214f09ba381b792d36a9e6",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3365_diamond_pooled_price_sample",
+      "public_files_sha256": {
+        "task_instruction.txt": "08926c240614a15a59d38b93d89ff5d3d3f286b48ed398c421bc9403024632a4",
+        "input_preview.txt": "3fbd4c62c0875927ab3d635d461685baa128a972aa890bdad9d69715d0fba8f8",
+        "datasets/input.csv": "9bb866f02f3f74d29ca043abaf8a27a0cf87d22fa3e372762c8070aa0ff4c276"
+      },
+      "fingerprint": "0cf086e3f80ae7f0ee982bd5a5e82e62c4e01c2b778ce61afb752ad756f9c4e9",
+      "source_notebook_id": 3365,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "price"
+        ],
+        "projection_sha256": "9bb866f02f3f74d29ca043abaf8a27a0cf87d22fa3e372762c8070aa0ff4c276",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3368_carat_price_slope_by_color",
+      "public_files_sha256": {
+        "task_instruction.txt": "35baa5bc37fa644fab344cf612f3853adb81fe9738c5e3e955db564c0556358e",
+        "input_preview.txt": "44761821047b8647bcb393fbc4ba547e8cf5e689802ae0d53433b744d497d6e0",
+        "datasets/input.csv": "4d5aabe05c2a57ed4b75a65c093dda319baf7758f547543e03cc5343d99192b4"
+      },
+      "fingerprint": "4642d1b21c3bc8161aeb25aa58c76efc16bc47bd3f899ff0f88785821dcd91ea",
+      "source_notebook_id": 3368,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color",
+          "carat",
+          "price"
+        ],
+        "projection_sha256": "4d5aabe05c2a57ed4b75a65c093dda319baf7758f547543e03cc5343d99192b4",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3368_color_facet_observation_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "d3e5c1fcbc33950aaf2cdc0d93a8683cde8ba83e3b1b036e6b1f59dc95026d77",
+        "input_preview.txt": "42aeaebac824968591c7a83e424b8ea2d330eea332d0570649cb7d06eb9984dd",
+        "datasets/input.csv": "bc9a86b31e92b8de9ff48243e35a4c1383cc29d5a24d594905b781568d3fba0f"
+      },
+      "fingerprint": "d8a49962a846d208971580a41a370e2c3bd693fa28dc8f48dd5fdda571921bbd",
+      "source_notebook_id": 3368,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color"
+        ],
+        "projection_sha256": "bc9a86b31e92b8de9ff48243e35a4c1383cc29d5a24d594905b781568d3fba0f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3368_color_facet_price_volatility",
+      "public_files_sha256": {
+        "task_instruction.txt": "cdeddfa772ffadd1123fa8abc111644a99ef38bdcbb63b250f90929940771eaf",
+        "input_preview.txt": "72362ca964f0395858fc9f44ed69f3429d35d8c3077b9cab355e41e0dc151cc0",
+        "datasets/input.csv": "f276ced2410c9139a29e43027cc8fc48ab0bb611c6fe0dbb98abdee8f866dc99"
+      },
+      "fingerprint": "1fd7a7d51b6788e17b1e468591646cb90e1dbc92fa4414e830f837e91b0fd9de",
+      "source_notebook_id": 3368,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color",
+          "price"
+        ],
+        "projection_sha256": "f276ced2410c9139a29e43027cc8fc48ab0bb611c6fe0dbb98abdee8f866dc99",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3375_diamond_cut_price_middle_half",
+      "public_files_sha256": {
+        "task_instruction.txt": "4ab27f263031aefc79c83a42af5b74301d6080479f9efb06b64153dadc500cf0",
+        "input_preview.txt": "aed63b9b6f0caf60c3b745bfd89b13b484b1f73bdb55ce227f844c0c4013c895",
+        "datasets/input.csv": "484dea585b20f8585ab3e947d349e4c480b3f8bc298650d61480200cdab1585b"
+      },
+      "fingerprint": "7388050d079f27e8cef07ab0ed1191a1aea5b51bcd6dd41a7dec52fbf41321e4",
+      "source_notebook_id": 3375,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "cut",
+          "price"
+        ],
+        "projection_sha256": "484dea585b20f8585ab3e947d349e4c480b3f8bc298650d61480200cdab1585b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3375_diamond_cut_price_value_total",
+      "public_files_sha256": {
+        "task_instruction.txt": "c4fa9060585b5d39d89043d4eabcfebee963c86dee769bf2c79464566d349799",
+        "input_preview.txt": "aed63b9b6f0caf60c3b745bfd89b13b484b1f73bdb55ce227f844c0c4013c895",
+        "datasets/input.csv": "484dea585b20f8585ab3e947d349e4c480b3f8bc298650d61480200cdab1585b"
+      },
+      "fingerprint": "fd57b54848c809f9c15aca84cb85569ed26cd4fc7069e6ec672cc3e25d96829f",
+      "source_notebook_id": 3375,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "cut",
+          "price"
+        ],
+        "projection_sha256": "484dea585b20f8585ab3e947d349e4c480b3f8bc298650d61480200cdab1585b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3376_carat_inference_sample_sizes",
+      "public_files_sha256": {
+        "task_instruction.txt": "6aa7928a76bd5c368335554bcbcb3316cc1c9dbf69e95a8d1930efffc100b1ea",
+        "input_preview.txt": "a2cb6b8e25d7fe78bc03155b914eef53f413f589372558a8d857fcbf70b0b4d6",
+        "datasets/input.csv": "d10f23775e8f6f68808df772a6b656a0161b756cb0349bebe99a9538d3dad500"
+      },
+      "fingerprint": "551cd5d9a5f0a7fc80934b9ec3c532cae1a0e03b88295612d25c5fbbb8021ccf",
+      "source_notebook_id": 3376,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "carat"
+        ],
+        "projection_sha256": "d10f23775e8f6f68808df772a6b656a0161b756cb0349bebe99a9538d3dad500",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3376_typical_carat_by_clarity",
+      "public_files_sha256": {
+        "task_instruction.txt": "e4d9a77d5abb3512d56fcf1ba623400ca49b68953a33e99e06b8f5f1696677a8",
+        "input_preview.txt": "a2cb6b8e25d7fe78bc03155b914eef53f413f589372558a8d857fcbf70b0b4d6",
+        "datasets/input.csv": "d10f23775e8f6f68808df772a6b656a0161b756cb0349bebe99a9538d3dad500"
+      },
+      "fingerprint": "75144da583fdd303676ce4508338e91b5b545cc2502d32f2d4ab5d6ed1a60cd3",
+      "source_notebook_id": 3376,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "carat"
+        ],
+        "projection_sha256": "d10f23775e8f6f68808df772a6b656a0161b756cb0349bebe99a9538d3dad500",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3377_diamond_price_baseline_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "df0a44da5110b0e8cd65c25ecc045f02bbb26722b98f6160b05becc67a39bf5e",
+        "input_preview.txt": "674b89647a82873704fd25fafe81a85e8b9517baba798e4c1ad3047cd99d9348",
+        "datasets/input.csv": "e53e1dc60d694033ee4971774c008397e17e25330bc3d69fcd6a4abaa335f608"
+      },
+      "fingerprint": "624a2875b15472cd56301c9d8a66aaa9e18b81b9828c810bc8d4bb5f20a3d6d8",
+      "source_notebook_id": 3377,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "carat",
+          "price"
+        ],
+        "projection_sha256": "e53e1dc60d694033ee4971774c008397e17e25330bc3d69fcd6a4abaa335f608",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3377_carat_price_association_by_clarity",
+      "public_files_sha256": {
+        "task_instruction.txt": "0709f7cf5813cb0121a1bfbd63b83c589eedd3f61948cf7f95464d9298089d6a",
+        "input_preview.txt": "feae08dbbca8f2c3ad0b14a462c78080d6c7401919ccc930d28c4f4f80b7f1e6",
+        "datasets/input.csv": "f33d841f0aa186892648a40794f21d816ed775711070feeb9afb10126f153619"
+      },
+      "fingerprint": "2e76f015adf98e6b86b18ea6998034aeaf35bf2e85b21c749040d48452378f8b",
+      "source_notebook_id": 3377,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "carat",
+          "price"
+        ],
+        "projection_sha256": "f33d841f0aa186892648a40794f21d816ed775711070feeb9afb10126f153619",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3385_grade_interaction_carat",
+      "public_files_sha256": {
+        "task_instruction.txt": "63228727f160d8b2a322e291850718f0241cf1814245eb8d0d95dafc16dfe763",
+        "input_preview.txt": "344b53c266115dc69f11a9b6ffef53e02c6c4e3ee0e2781aa560984e481b88ae",
+        "datasets/input.csv": "a831c4cf8422a2dfe5046fa8d16ace38afa8f36bcc78767d27f76456a1dc660f"
+      },
+      "fingerprint": "dcbbe17a75463c9c1910a06acfb713b4a39878a563f83382db8d9f1c8fd6d3c1",
+      "source_notebook_id": 3385,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "cut",
+          "carat"
+        ],
+        "projection_sha256": "a831c4cf8422a2dfe5046fa8d16ace38afa8f36bcc78767d27f76456a1dc660f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3385_grade_interaction_price",
+      "public_files_sha256": {
+        "task_instruction.txt": "5e55dd0c9615f6386f349a77a48c6454e9fafbaa96503ace21f7980875f8ff65",
+        "input_preview.txt": "cf18e318c424edf9658f16e5034419b845642adbbd22c59b3828321c496db472",
+        "datasets/input.csv": "669d8faa5bd9c7d4ec25b690ecdbc56bfa254a1942dd4115ac232f51d4de4f4d"
+      },
+      "fingerprint": "654849b5b942f3d9ff2413264d30a489325de8ac73adcab152da5f581421a382",
+      "source_notebook_id": 3385,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "cut",
+          "price"
+        ],
+        "projection_sha256": "669d8faa5bd9c7d4ec25b690ecdbc56bfa254a1942dd4115ac232f51d4de4f4d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3385_grade_interaction_price_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "a22bd379fc20f48a2ca19b445421dc594299180af5bc178452f37043c5b7f9d3",
+        "input_preview.txt": "ecce3fb8543ecd1bde4323beed9952a87f8e669981e52968bbf962556fb36094",
+        "datasets/input.csv": "25b2da53219fdb2c6e3dce7fe6a2cd0b8e629c250b68985e1c86dac32ef32ed6"
+      },
+      "fingerprint": "e4a800c22614c9bbd213343f3ff4cc90d47413545a477c9ab32d5a95338e7975",
+      "source_notebook_id": 3385,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "cut",
+          "carat",
+          "price"
+        ],
+        "projection_sha256": "25b2da53219fdb2c6e3dce7fe6a2cd0b8e629c250b68985e1c86dac32ef32ed6",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3388_diamond_clarity_carat_measurement_spread",
+      "public_files_sha256": {
+        "task_instruction.txt": "94a5cb2088afccb391031f252303e036b3ee7a979c47bd8a8a756c0f1841983f",
+        "input_preview.txt": "a2cb6b8e25d7fe78bc03155b914eef53f413f589372558a8d857fcbf70b0b4d6",
+        "datasets/input.csv": "d10f23775e8f6f68808df772a6b656a0161b756cb0349bebe99a9538d3dad500"
+      },
+      "fingerprint": "3095f12d169d272507d629dd61dcbf88bea31f8c0a36c1d35a4311f770868dbc",
+      "source_notebook_id": 3388,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "carat"
+        ],
+        "projection_sha256": "d10f23775e8f6f68808df772a6b656a0161b756cb0349bebe99a9538d3dad500",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3400_carat_dimension_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "5c09d009548efa501b4b8fc61bc1e1411ffc67a4da15ff460472b4b1a0370741",
+        "input_preview.txt": "65d85eaab3738c407ea4c0ef724651158aed9d0212bf7933195d2eede06ec74f",
+        "datasets/input.csv": "dc95fe81f39c934bf4a97e67b2c8721e3f31ba33b157aaabc3836af97c894860"
+      },
+      "fingerprint": "29d680619f91bfafc4e64de93b5ce239809552d2a6d256977a857fbbc9d5e089",
+      "source_notebook_id": 3400,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "carat",
+          "x"
+        ],
+        "projection_sha256": "dc95fe81f39c934bf4a97e67b2c8721e3f31ba33b157aaabc3836af97c894860",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3400_diamond_price_size_depth_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "32af1b651a62020e763f1e0768382b8f97e28c3486755505e9d59fb7ec31956a",
+        "input_preview.txt": "e1aedda5c207ff7bc550c92f744908a8abdd3712df4facf70ef1a8c0a717813e",
+        "datasets/input.csv": "dd074e03446910da7353ccef8332e58464df18cc4ff2e71e92bc4d0554076860"
+      },
+      "fingerprint": "6628e6a37c499574a0e21e0e8f453c1fbce1e8f9e8994a4cec8282e6adcd0ee5",
+      "source_notebook_id": 3400,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "depth",
+          "price"
+        ],
+        "projection_sha256": "dd074e03446910da7353ccef8332e58464df18cc4ff2e71e92bc4d0554076860",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3406_relative_depth_clarity_profile",
+      "public_files_sha256": {
+        "task_instruction.txt": "85b41c7384e229454c9feff41796c9f8f30b1a5a55ee2ac8dc2b92fc0dedcac1",
+        "input_preview.txt": "d8dae4a9f91174e4a624479351ea81ee65b0036f97200088b9174533688a614e",
+        "datasets/input.csv": "3437e5402b5d8935dc319f0b27140abf61357049e5f1925744257195881adc49"
+      },
+      "fingerprint": "1035d2a82602a04495b3b1bdc88d48f033ff28c24397ff1381a6c5d17798e22f",
+      "source_notebook_id": 3406,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "depth"
+        ],
+        "projection_sha256": "3437e5402b5d8935dc319f0b27140abf61357049e5f1925744257195881adc49",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3406_diamond_cut_face_width_distribution",
+      "public_files_sha256": {
+        "task_instruction.txt": "0f6b26bf5326200254504aff5e488f7fdb83c2ee4b59fd02ce84088b90a6732e",
+        "input_preview.txt": "3ea2c128c300db1bf918168f218867fe5966fb3e54e37bdbee49644670d0a3a6",
+        "datasets/input.csv": "7fe7cc9c3097cc58e88fc74f4ba65fdec7bd0b7eff9de56ffb2fcbf7bf56d29d"
+      },
+      "fingerprint": "2ee3ca0d99d398a31b2b7749e898f46f10e885fed8d8d42dcba4497419777b06",
+      "source_notebook_id": 3406,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "cut",
+          "table"
+        ],
+        "projection_sha256": "7fe7cc9c3097cc58e88fc74f4ba65fdec7bd0b7eff9de56ffb2fcbf7bf56d29d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3406_widest_stones_by_cut",
+      "public_files_sha256": {
+        "task_instruction.txt": "e229cad9df6000ae0a935bcfb9db00b35f7752d2b2d81ebd94fadd7b92333fa3",
+        "input_preview.txt": "4ad8da48595c8c688b41be771d7d7980c20c658ee387d184ec96acc10e551635",
+        "datasets/input.csv": "82b07f30c4156268449390546abf80ad0d40da9c63cc437d4f06f6baf509b04a"
+      },
+      "fingerprint": "decf07eca8e05e47a355f89b4b52e84bd2329421e1b6c5fe3d3d9239449af06b",
+      "source_notebook_id": 3406,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "cut",
+          "y"
+        ],
+        "projection_sha256": "82b07f30c4156268449390546abf80ad0d40da9c63cc437d4f06f6baf509b04a",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3406_diamond_thickness_reporting",
+      "public_files_sha256": {
+        "task_instruction.txt": "ea1b6e80d627c1cb988e8916d7c4e41feb002b537f3b5e0dfa208ab570dfbb86",
+        "input_preview.txt": "9246285e6886727e567f9144679cd6cfe92d0d5d41283a2dfd4aa3491874b71c",
+        "datasets/input.csv": "f324bed0fda246cb0fbb0c5c443b92f667c566cea3f19dc16b4cda6d6faf0a92"
+      },
+      "fingerprint": "3c1db22dd700bf74dd5c5d890cfa6a4c134e8846d9b0ea0f8ec14cff9283e562",
+      "source_notebook_id": 3406,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "clarity",
+          "z"
+        ],
+        "projection_sha256": "f324bed0fda246cb0fbb0c5c443b92f667c566cea3f19dc16b4cda6d6faf0a92",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3431_diamond_price_size_association_by_cut",
+      "public_files_sha256": {
+        "task_instruction.txt": "6a52728f8bd51b6e32d49aab110a3b4363d489659da90309a1c0cac6d5dc2708",
+        "input_preview.txt": "1cbcd84a161024156bd325067f16f19c3da35fd42ed315360c17cb90cb40925f",
+        "datasets/input.csv": "4fb33518d72cec2d61b7c767e7fa7923f81c4472a6eec91e5a8cd1a0823865b6"
+      },
+      "fingerprint": "90e6bcaadb322b2681977260c0d8e0c711300b331bfd3ce221cb2632e9133362",
+      "source_notebook_id": 3431,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "cut",
+          "carat",
+          "price"
+        ],
+        "projection_sha256": "4fb33518d72cec2d61b7c767e7fa7923f81c4472a6eec91e5a8cd1a0823865b6",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3431_depth_variation_by_color",
+      "public_files_sha256": {
+        "task_instruction.txt": "dfaf229554c1a40452458a0e9cab85065a887f000aa9db6c1a42706a263fcea9",
+        "input_preview.txt": "416ba661c26253493eca2d6a5575ee6bc397c112360b74cd1629a6c82d535c04",
+        "datasets/input.csv": "b25bb0f7a4597666988c14bb219b8c54cc716dad07a05498fdb3214e38a2205e"
+      },
+      "fingerprint": "372cca64c9e3cc51efb778dbfd990ced925bc4b1ac1164f30f38500e98d0b883",
+      "source_notebook_id": 3431,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color",
+          "table",
+          "price"
+        ],
+        "projection_sha256": "b25bb0f7a4597666988c14bb219b8c54cc716dad07a05498fdb3214e38a2205e",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3443_diamond_carat_by_color",
+      "public_files_sha256": {
+        "task_instruction.txt": "c55cc8219bb0dd512740c5d78e5b4da16b124e081973ecaae80c45804e92ad43",
+        "input_preview.txt": "4e3a035d3a1ede89e63b3189cc4e4a122baacaf25e4752d1a01a752adb58e1aa",
+        "datasets/input.csv": "9e5e149b9b81ac57bd813ca306b86b7f50ec84ef1c2e46fed6b52d2c79473bb7"
+      },
+      "fingerprint": "c45c1a87dc2f07eb27ad4aff4482bf161b27eb8ad920c84dfb8bbc571253d1e1",
+      "source_notebook_id": 3443,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color",
+          "carat"
+        ],
+        "projection_sha256": "9e5e149b9b81ac57bd813ca306b86b7f50ec84ef1c2e46fed6b52d2c79473bb7",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3443_diamond_width_length_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "e119253122fef0c358d2b39cd5072d955a82d8cdbc53b2d648ad41de83d3fb48",
+        "input_preview.txt": "7905be960e713858350ab64074bf7d842691af4fa0afe909c694fc1612a196ea",
+        "datasets/input.csv": "fd0a6fc133158504a9aa83b905f136acb984340c62bc3517b8f151bd9601af3b"
+      },
+      "fingerprint": "478d4254bb72cfc22a14d2c890dfb8217bcdf8f908dfcda2ba0e7ee407b22269",
+      "source_notebook_id": 3443,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "x",
+          "y"
+        ],
+        "projection_sha256": "fd0a6fc133158504a9aa83b905f136acb984340c62bc3517b8f151bd9601af3b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_938_vehicle_weight_engine_size_by_origin",
+      "public_files_sha256": {
+        "task_instruction.txt": "df8609b94f4a67bb7937f3dc30d8b358e2a33eac183dbf7fb7bd7a62761c3c3e",
+        "input_preview.txt": "6b6c1996e38654449a98115369363930a9c225496781437924af56e47cf6f583",
+        "datasets/input.csv": "db6668682863849273243d01f83400918b6d558efb07125f82a1fa128cf9f9ba"
+      },
+      "fingerprint": "a10148254ba05ae30be170cab0a803607ce2e4f98971e35d1d38b33b5b6f82d1",
+      "source_notebook_id": 938,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "weight",
+          "displ"
+        ],
+        "projection_sha256": "db6668682863849273243d01f83400918b6d558efb07125f82a1fa128cf9f9ba",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_938_horsepower_accel_fit_by_cylinders",
+      "public_files_sha256": {
+        "task_instruction.txt": "c0c187d1f4e86113c0ab485d9144ad65d6f7ab8b2fcb22caf77b9610e840d1f4",
+        "input_preview.txt": "14f900480856d43d1c4eb9a5f7ccaa2e9ac13bd3a266ad2a623337937a917707",
+        "datasets/input.csv": "ed37e79d3f349cf3f169538f9f90655c343239c5e712ebb57020a1b6a47665ef"
+      },
+      "fingerprint": "ccb41b5349a1837a47b6da665f25400c31e7ac78bfe9e19e702448bb790030ab",
+      "source_notebook_id": 938,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "hp",
+          "accel"
+        ],
+        "projection_sha256": "ed37e79d3f349cf3f169538f9f90655c343239c5e712ebb57020a1b6a47665ef",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_938_vehicle_displacement_observed_bounds",
+      "public_files_sha256": {
+        "task_instruction.txt": "de16e59aef098e015e4b74095a762797ffba16e739fdfc8aa0c321b0ae44f7d9",
+        "input_preview.txt": "6f471077c8c9627d77b1e8b569a642c1c6d77fa18d7aa44f19ebd1ae7f087b8e",
+        "datasets/input.csv": "0aad2bacabc40dfe39a8316bd1eacd97410918ea596538d7738e368d0e37e569"
+      },
+      "fingerprint": "1c9ebc7c2b70c8a48e75069848a61ecd7a4a4aacfcf05ab9093616254b507469",
+      "source_notebook_id": 938,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "displ"
+        ],
+        "projection_sha256": "0aad2bacabc40dfe39a8316bd1eacd97410918ea596538d7738e368d0e37e569",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_938_year_origin_engine_size_change",
+      "public_files_sha256": {
+        "task_instruction.txt": "d47abb2c12a903c623d5757ab90303ffd97bb335149f896e4fa102f9f46e0ff9",
+        "input_preview.txt": "e6137f96a2cdf5d6477a06d762a866bd3aaac3dbb37aa0f954c6c3d7e2f5e0ae",
+        "datasets/input.csv": "0204375d09cef1aa8cbf5c1abacbf8fc219dc812bf7e2c86963d174c1d0ed872"
+      },
+      "fingerprint": "fc7205310a738ecd046ba20db65e64d6e04a793da0fb2416afad52f9b53866e8",
+      "source_notebook_id": 938,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "origin",
+          "displ"
+        ],
+        "projection_sha256": "0204375d09cef1aa8cbf5c1abacbf8fc219dc812bf7e2c86963d174c1d0ed872",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_938_horsepower_size_fit_by_cylinders",
+      "public_files_sha256": {
+        "task_instruction.txt": "b88782276cc2ebd810f3a6a7582ecb9e801b354b65504d7d64c7957a80bda6fc",
+        "input_preview.txt": "ea7ccc45d7582c3a2fc667a3718a6f12ad1dd0a242edb1af2470247aba65691f",
+        "datasets/input.csv": "f176b22eb590b5a1f81e11dc76b59c9fe02f5e903ea2cbcde92860bd7a7e49de"
+      },
+      "fingerprint": "5f6a51869e7f59669afb696cefdb5c2414f39d693cdec1aec18bae355d289d36",
+      "source_notebook_id": 938,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "displ",
+          "hp"
+        ],
+        "projection_sha256": "f176b22eb590b5a1f81e11dc76b59c9fe02f5e903ea2cbcde92860bd7a7e49de",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_988_vehicle_weight_year_on_year",
+      "public_files_sha256": {
+        "task_instruction.txt": "59187260bdb5833a7665b6a19884e0a8f4feb8cb461e1518f57765c332685490",
+        "input_preview.txt": "9ffd651e3aa8ee12d46eb4201b1d4d0d80e1e5cbfbca5145b0d0a72d0d072958",
+        "datasets/input.csv": "ebed8d941ff6fac9d0b1a29afcb28e0d57f0db36cec267adc6a713ef306c7d66"
+      },
+      "fingerprint": "be09bf9df78362747ad0d31b74ce89a83ff678d2207fa0730092988040fb50b3",
+      "source_notebook_id": 988,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "weight"
+        ],
+        "projection_sha256": "ebed8d941ff6fac9d0b1a29afcb28e0d57f0db36cec267adc6a713ef306c7d66",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_988_fuel_efficiency_model_year_overlap",
+      "public_files_sha256": {
+        "task_instruction.txt": "9b49e29e253eb1c24d133449587677561604d8ebae5f06f94728d4424b666ecc",
+        "input_preview.txt": "022b2bc269cc74d22d8969fa7584bedcc6d828b4bd89567f278803cabf7c6deb",
+        "datasets/input.csv": "382fdd016b9c1f27c70c58891b27b82bc6518b56b3bd4b2938def61df9e95941"
+      },
+      "fingerprint": "ee552cf0bfd37ef3038b86de7a32add88bf9335ecc3f9a950876f50e75dc1b4c",
+      "source_notebook_id": 988,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "origin"
+        ],
+        "projection_sha256": "382fdd016b9c1f27c70c58891b27b82bc6518b56b3bd4b2938def61df9e95941",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20429_annual_mpg_robust_spread",
+      "public_files_sha256": {
+        "task_instruction.txt": "a42cb6b0eda74fb98a13ce5e7b814ee8b65e9ac88e0538d913293885bd0837c3",
+        "input_preview.txt": "9686a15f5d6821de86643daaee6b64eb41406ac59fea3d3f75ed0b4169cf61af",
+        "datasets/input.csv": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3"
+      },
+      "fingerprint": "5abbe38bda766a253024b8f6f0d95aae2dfb1a1e1ed3eb79258cbe629a20acb3",
+      "source_notebook_id": 20429,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "mpg"
+        ],
+        "projection_sha256": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20429_annual_mpg_feasible_range",
+      "public_files_sha256": {
+        "task_instruction.txt": "1381da63d80e5cb11e8df9b73e9b4086cf464194ecf1048511043e0e7b8e57be",
+        "input_preview.txt": "9686a15f5d6821de86643daaee6b64eb41406ac59fea3d3f75ed0b4169cf61af",
+        "datasets/input.csv": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3"
+      },
+      "fingerprint": "c77e2eba6f53a7430d863b64969c8dd140f15e72d2c190c44f2667731f1a4143",
+      "source_notebook_id": 20429,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "mpg"
+        ],
+        "projection_sha256": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20445_cylinder_fuel_ecdf",
+      "public_files_sha256": {
+        "task_instruction.txt": "977b267397e52ce05abbae8d8b646c0787b83e26b9415fc33c33b7996201eeff",
+        "input_preview.txt": "30ca717a16a27c7a30415e54f4cdff4a7319f3a5233cc589662d77bfe038c964",
+        "datasets/input.csv": "0806f0f69bf75727bfce16bf228c9f7ba075cd4055d5f360448776590a694ea8"
+      },
+      "fingerprint": "0121ada3eefff57f4189eef906e60b7da783eca15b89f967b501eabd31041ff1",
+      "source_notebook_id": 20445,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "mpg"
+        ],
+        "projection_sha256": "0806f0f69bf75727bfce16bf228c9f7ba075cd4055d5f360448776590a694ea8",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20445_mpg_acceleration_cylinder_tradeoff",
+      "public_files_sha256": {
+        "task_instruction.txt": "be0a45f269d91f60f1b5b13a8a3bc20b40b332303da521fcc069d8cff7339083",
+        "input_preview.txt": "8529228e1af4fd5252f2b1228aaa78df2976ad72ae08a6af6e4c650d742b7155",
+        "datasets/input.csv": "2829996d868de6ebfb5ed59a6e940d6f482f81bca52c93cbec6f65be8901b985"
+      },
+      "fingerprint": "e586547625d958f1f1950c142d78baa270a60872e69c1dc712c167961dfa5eb4",
+      "source_notebook_id": 20445,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "mpg",
+          "accel"
+        ],
+        "projection_sha256": "2829996d868de6ebfb5ed59a6e940d6f482f81bca52c93cbec6f65be8901b985",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20461_fuel_economy_cylinder_origin_iqr",
+      "public_files_sha256": {
+        "task_instruction.txt": "928ed46def1bcfb6e0fc0c4dda3c35912f43e076b2d587e25c5c2b2c1eac8b1d",
+        "input_preview.txt": "d6fba20679200dbe41f036d88823969d7ed8a3c5533cc5db23ebd7dc49cbb90d",
+        "datasets/input.csv": "cc6df93bf4a2f5f37c10f8c31247f31982da8dcdacf82e8ed96146df7227ed2d"
+      },
+      "fingerprint": "bb5777cb89ce70610fd0233a0ca2c8588cc8c0e6e26f9314e3b9e0009faab08e",
+      "source_notebook_id": 20461,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "origin",
+          "mpg"
+        ],
+        "projection_sha256": "cc6df93bf4a2f5f37c10f8c31247f31982da8dcdacf82e8ed96146df7227ed2d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20461_cylinder_origin_mass_distributions",
+      "public_files_sha256": {
+        "task_instruction.txt": "bc1001901b52c7d57c0fd135d2ee29fd5b34a7cdbfdd91464c9b5c506d45f38e",
+        "input_preview.txt": "3c0623250138081a00edee7eed1d38f3ddeb5a536fbab374eada6d5021531240",
+        "datasets/input.csv": "fc5086a702b04805777543a18813441ef51dc282f9705a4cc3a6939ce368b325"
+      },
+      "fingerprint": "82de43176f90c79130925638a7ed34c179b7e9a9c4837205acb5df196b5efa85",
+      "source_notebook_id": 20461,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "origin",
+          "weight"
+        ],
+        "projection_sha256": "fc5086a702b04805777543a18813441ef51dc282f9705a4cc3a6939ce368b325",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_956_iris_sepal_association_species",
+      "public_files_sha256": {
+        "task_instruction.txt": "7d5dcdaa8d510fbd2554efc49e66aa32f8620c93e2ab51d5f4315e1c88372d79",
+        "input_preview.txt": "5fe86dfdf0e12d598fd6f718dd57334fc095e92154618de765a10f2d60ea0cb6",
+        "datasets/input.csv": "a503a8c4b991253b23e1497560b28264cb1d71e4f49d5028cdd57abb8330a633"
+      },
+      "fingerprint": "cbc553a71975a2347c9f3a40c22bb42f7e48eafb0706fd0cf9e591b74b310205",
+      "source_notebook_id": 956,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "sepal_length",
+          "sepal_width"
+        ],
+        "projection_sha256": "a503a8c4b991253b23e1497560b28264cb1d71e4f49d5028cdd57abb8330a633",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_956_iris_allometry_species",
+      "public_files_sha256": {
+        "task_instruction.txt": "07aa250df6d3bf6aa9a03ef250e2b49484ebd92e3f80e8bd4d4d079ad0681634",
+        "input_preview.txt": "2aa520cb0ae05e90e44f5542a01c435acfb770ed94f724c3fe591c97fbf3a95e",
+        "datasets/input.csv": "096407228e586fcc6144b673d079faed456bc3001302084a7b24bda22dbba1be"
+      },
+      "fingerprint": "ec669ccf8d584bec069b3a17036cda313c158f5c434b0b6340a9ef80059105ae",
+      "source_notebook_id": 956,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "sepal_length",
+          "petal_length"
+        ],
+        "projection_sha256": "096407228e586fcc6144b673d079faed456bc3001302084a7b24bda22dbba1be",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20435_iris_petal_length_to_sepal_width",
+      "public_files_sha256": {
+        "task_instruction.txt": "f2871537bda9dacd6866200da6d2c910aff56c0b24561db6647342add08c1d7d",
+        "input_preview.txt": "f53dba85e92acf135f46945309f44afc4e2bf149b5fdcc8747f5599d1565447c",
+        "datasets/input.csv": "3b2ba17e4fe53c2122fed4e05c0787467aa7b3d694900fa14cb7e32276ee36bd"
+      },
+      "fingerprint": "6ce25679fcb4b65530996b78c263d97b45b3271af3a357afcb50d7833833ad6f",
+      "source_notebook_id": 20435,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "petal_length",
+          "sepal_width"
+        ],
+        "projection_sha256": "3b2ba17e4fe53c2122fed4e05c0787467aa7b3d694900fa14cb7e32276ee36bd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20435_iris_sepal_bounds",
+      "public_files_sha256": {
+        "task_instruction.txt": "d594968af57815919417c4215fccea597f5c29dac0ee6b380045b9d7b7ab6bba",
+        "input_preview.txt": "5fe86dfdf0e12d598fd6f718dd57334fc095e92154618de765a10f2d60ea0cb6",
+        "datasets/input.csv": "a503a8c4b991253b23e1497560b28264cb1d71e4f49d5028cdd57abb8330a633"
+      },
+      "fingerprint": "a92b85daea25f052085845fb8e880f6c7356f379fa18087478a00e39b1ec181d",
+      "source_notebook_id": 20435,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "sepal_length",
+          "sepal_width"
+        ],
+        "projection_sha256": "a503a8c4b991253b23e1497560b28264cb1d71e4f49d5028cdd57abb8330a633",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20436_iris_pooled_length_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "a45262868514d1fc8e3221beb72576d0256a72d9af7fbc902ee7ea064602dc53",
+        "input_preview.txt": "15a19f3a92f2bbe5346468354a9d2f4b337c1112f5d153cd01fa9b16c2cdf3b8",
+        "datasets/input.csv": "f71cd25f57f525564fbf30a80d496a3025be1c2f863cd4c26417305db5f85a10"
+      },
+      "fingerprint": "e9f313e1989fdc968c4b64b61ee65b5f9e28c059b9d9d1497c4fb5ddbdfbbca4",
+      "source_notebook_id": 20436,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "petal_length",
+          "sepal_length"
+        ],
+        "projection_sha256": "f71cd25f57f525564fbf30a80d496a3025be1c2f863cd4c26417305db5f85a10",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20436_iris_pooled_sepal_width_ecdf",
+      "public_files_sha256": {
+        "task_instruction.txt": "a1382c09def96815dd7e6b41f8d0a1bc2f18bbda314fb45a4ce5c53d086e2687",
+        "input_preview.txt": "9092ee8446efd346fdeb2c6d685cbff6e5bf82f4cf73a91c761bdf139ffe18d9",
+        "datasets/input.csv": "aa903ac20fcbc1310fba9662e393f860575995ec3d6d7f77ed27abaf7c91cdba"
+      },
+      "fingerprint": "d2c8afdb47d63c4155b35bbbecc190b720185cd3d5a553407b30295727db2b1a",
+      "source_notebook_id": 20436,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "sepal_width"
+        ],
+        "projection_sha256": "aa903ac20fcbc1310fba9662e393f860575995ec3d6d7f77ed27abaf7c91cdba",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20452_iris_petals_species_width_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "abdb57a7adf9c257938f40c3bccfff29fc8123e670f7c292ba5270b9a1995625",
+        "input_preview.txt": "905fc5c2699bba48fb60700186b0979b418f200c19babea685e16d53823cab72",
+        "datasets/input.csv": "56c394d0b6d8e7eea360fce4e6f65c8461750f2aea16ce166afe2b262ee260dd"
+      },
+      "fingerprint": "7098be756aae20db1c65e037bf74e0e134b75266193117d9f7608d4e8bcebf21",
+      "source_notebook_id": 20452,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "petal_length",
+          "petal_width"
+        ],
+        "projection_sha256": "56c394d0b6d8e7eea360fce4e6f65c8461750f2aea16ce166afe2b262ee260dd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20452_iris_petals_support_overlap",
+      "public_files_sha256": {
+        "task_instruction.txt": "fd24ab151a0e48890de027d8ae4c4725903ebf7bd74e83744f0ae33c72d1da78",
+        "input_preview.txt": "905fc5c2699bba48fb60700186b0979b418f200c19babea685e16d53823cab72",
+        "datasets/input.csv": "56c394d0b6d8e7eea360fce4e6f65c8461750f2aea16ce166afe2b262ee260dd"
+      },
+      "fingerprint": "e2ee23b00ec08d1ff5bf1d652b29862e5d91cae239fc7d7eb74beef9ca817368",
+      "source_notebook_id": 20452,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "petal_length",
+          "petal_width"
+        ],
+        "projection_sha256": "56c394d0b6d8e7eea360fce4e6f65c8461750f2aea16ce166afe2b262ee260dd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20467_iris_species_petal_width_ecdf",
+      "public_files_sha256": {
+        "task_instruction.txt": "5743e00e994ce1ae0132e1a6c26797f37f466b4bb298fd1ab7de6f1bec940533",
+        "input_preview.txt": "1ef7553ce9568d52d6789d52c4e32925169aebdfafe7c097a897df6d466d09bd",
+        "datasets/input.csv": "56483e2524530b030447b2a47b6e1dc5871f2997d320090b40adb3f465bc83fe"
+      },
+      "fingerprint": "f4b13f797fe644a8d0933e41fda410d922527b1f09363e9aa1c882ae5ca1262c",
+      "source_notebook_id": 20467,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "petal_width"
+        ],
+        "projection_sha256": "56483e2524530b030447b2a47b6e1dc5871f2997d320090b40adb3f465bc83fe",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20467_iris_sepal_width_variability",
+      "public_files_sha256": {
+        "task_instruction.txt": "291c02ef962c025e52c0adabd84910dcd496c857d7665e6f254c53d784ad103d",
+        "input_preview.txt": "1115fcd4352cb412ea4399ee69af8e31b0b1b369d6761bf9bcc342830e73c482",
+        "datasets/input.csv": "e38170e7eac763553083ddba472a03d06707a34180f1115a3b892ea87dd4f0b1"
+      },
+      "fingerprint": "cc626d4afe81c0f32207925a753783d8c0a45fb4e56b0d86c1e4cadf947872ce",
+      "source_notebook_id": 20467,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "sepal_width"
+        ],
+        "projection_sha256": "e38170e7eac763553083ddba472a03d06707a34180f1115a3b892ea87dd4f0b1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3373_quartet_linear_coefficients",
+      "public_files_sha256": {
+        "task_instruction.txt": "ac69cb2d24fc44a9f8602fcc8011779c3a9f28b779ce31ad4422781e35f526a0",
+        "input_preview.txt": "f5ab0a934f61bb52ba45c146cd7ee24472bb055286613a5b6f519e24569e90a1",
+        "datasets/input.csv": "e3be10a4bb63c9bf557639d93cd8f9487e1fe0d0bd7b238c2aecab37d5ebd988"
+      },
+      "fingerprint": "75d02f0cc8d6c7515460750a125ea9581ca8e46713c94fa89d5c1497c90b8550",
+      "source_notebook_id": 3373,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#anscombe",
+        "attribution": "Francis J. Anscombe (1973), Graphs in Statistical Analysis, The American Statistician 27(1), 17–21.",
+        "sha256": "9ff7c3f3ee93e2cf0d8317b4680e6e46a05a0bbecb8bb1995b91767a683559bc",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+            "sha256": "a74d8c6be5e61ffad24fa65bc88df5fc87446d6ee64258aa39fd49db9fa12aec"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "dataset",
+          "x",
+          "y"
+        ],
+        "projection_sha256": "e3be10a4bb63c9bf557639d93cd8f9487e1fe0d0bd7b238c2aecab37d5ebd988",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3373_quartet_x_shape_audit",
+      "public_files_sha256": {
+        "task_instruction.txt": "c764d7de807711619d2fa79e215a9304da50b3268e0deafafa93e35bae5574e8",
+        "input_preview.txt": "da86be111fb8062ec309edd50cac0c40efd345da5b09d7bf9d2250c08baa2c01",
+        "datasets/input.csv": "d41c994ed9b99e328158aa4b62921694291255fedbea2ed123699fd7a2ddf5dd"
+      },
+      "fingerprint": "08fb127a2d520561acd87b0d4d6dac334a466f6943f5d923941b682b980f8339",
+      "source_notebook_id": 3373,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#anscombe",
+        "attribution": "Francis J. Anscombe (1973), Graphs in Statistical Analysis, The American Statistician 27(1), 17–21.",
+        "sha256": "9ff7c3f3ee93e2cf0d8317b4680e6e46a05a0bbecb8bb1995b91767a683559bc",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+            "sha256": "a74d8c6be5e61ffad24fa65bc88df5fc87446d6ee64258aa39fd49db9fa12aec"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "dataset",
+          "x"
+        ],
+        "projection_sha256": "d41c994ed9b99e328158aa4b62921694291255fedbea2ed123699fd7a2ddf5dd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3447_quartet_correlation_vs_shape",
+      "public_files_sha256": {
+        "task_instruction.txt": "d37ebea3e8ac03399903c0b883e58350346bc8a7c18d2c2154e11beffe8fb0b5",
+        "input_preview.txt": "f5ab0a934f61bb52ba45c146cd7ee24472bb055286613a5b6f519e24569e90a1",
+        "datasets/input.csv": "e3be10a4bb63c9bf557639d93cd8f9487e1fe0d0bd7b238c2aecab37d5ebd988"
+      },
+      "fingerprint": "799f3157be766d75d924d1c2a33c74b6d5acd9ef611ef9efcc9c85bc009351d4",
+      "source_notebook_id": 3447,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#anscombe",
+        "attribution": "Francis J. Anscombe (1973), Graphs in Statistical Analysis, The American Statistician 27(1), 17–21.",
+        "sha256": "9ff7c3f3ee93e2cf0d8317b4680e6e46a05a0bbecb8bb1995b91767a683559bc",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+            "sha256": "a74d8c6be5e61ffad24fa65bc88df5fc87446d6ee64258aa39fd49db9fa12aec"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "dataset",
+          "x",
+          "y"
+        ],
+        "projection_sha256": "e3be10a4bb63c9bf557639d93cd8f9487e1fe0d0bd7b238c2aecab37d5ebd988",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3447_quartet_outcome_support",
+      "public_files_sha256": {
+        "task_instruction.txt": "f94edd35f0c4c7de15507f32d9c3bd7e53dd2827c2bf3e372a10b7d97489a49d",
+        "input_preview.txt": "0b97854edbb63fd374fce3651dad06d4633cc3c8aaad2056f15c0e7835b264f8",
+        "datasets/input.csv": "2f585efed8d18c80ba97fe8c9252701d5838bcf9fec123262ff6439b81a07719"
+      },
+      "fingerprint": "e4d339345560c6a1e1e26a12a0c8a0e37445061da1922c31d28f025edae1ec78",
+      "source_notebook_id": 3447,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#anscombe",
+        "attribution": "Francis J. Anscombe (1973), Graphs in Statistical Analysis, The American Statistician 27(1), 17–21.",
+        "sha256": "9ff7c3f3ee93e2cf0d8317b4680e6e46a05a0bbecb8bb1995b91767a683559bc",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+            "sha256": "a74d8c6be5e61ffad24fa65bc88df5fc87446d6ee64258aa39fd49db9fa12aec"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "dataset",
+          "y"
+        ],
+        "projection_sha256": "2f585efed8d18c80ba97fe8c9252701d5838bcf9fec123262ff6439b81a07719",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_997_monthly_price_summaries",
+      "public_files_sha256": {
+        "task_instruction.txt": "9a48ba5fbf49ed22bb3e6bcd17e14666a02dc5875a7c16227d1b6c54090a6bd5",
+        "input_preview.txt": "7b408237997c8ba55fee80bc2d505f6b6f3c2b006b6c2a255aab3540a0dacd45",
+        "datasets/input.csv": "7a120f734f5058248626950c20c46c26cd8c7cf50120af16a7cbda8caf5c4dee"
+      },
+      "fingerprint": "26586094f6c4ea894cfb47848123af929f5e3df3b4faf858159cf4da733b7630",
+      "source_notebook_id": 997,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "month",
+          "close"
+        ],
+        "projection_sha256": "7a120f734f5058248626950c20c46c26cd8c7cf50120af16a7cbda8caf5c4dee",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_997_yearly_trading_volume_totals",
+      "public_files_sha256": {
+        "task_instruction.txt": "8e72ec5ecd08feb5a124c312e3ae94361ced218bf873c6ae89dc06f02e4f6792",
+        "input_preview.txt": "126a794b4ff58e6a98172cfa3f91e41df4b5b580fc5f50db64ae3586e0578654",
+        "datasets/input.csv": "0534dec6104ab4706f4d7d0616b3eb2a039990a74137fec83ddc43336f24d4a2"
+      },
+      "fingerprint": "96c5481c36ed8a70ef8e3cbdc673684c340c3bfde7ae277be19690ba6ee38aa0",
+      "source_notebook_id": 997,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "year",
+          "volume"
+        ],
+        "projection_sha256": "0534dec6104ab4706f4d7d0616b3eb2a039990a74137fec83ddc43336f24d4a2",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20432_stock_adjusted_price_support",
+      "public_files_sha256": {
+        "task_instruction.txt": "61deaf5a1346bf2d824bacb99b774ad4bd34f9373e69b8bb1f5a6b031206637a",
+        "input_preview.txt": "8d9174944c49569d6aafdb1a41539d625f69ca2cfe9141f4da51f9b153e265dd",
+        "datasets/input.csv": "8d73f2d27e128fd06d54ab8b57521b747d778034fc397805aba9bb5adceb5311"
+      },
+      "fingerprint": "e0c8dcfd6a0a124b8dbf3fd08951fea1826e04d4173e8e3a8619353517abcbc6",
+      "source_notebook_id": 20432,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "year",
+          "adjusted_close"
+        ],
+        "projection_sha256": "8d73f2d27e128fd06d54ab8b57521b747d778034fc397805aba9bb5adceb5311",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20432_volume_close_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "38fdf7aa5c6914c70280757a32275393c892b5e78ce0316d996fcac7d87f9aa8",
+        "input_preview.txt": "2fdde1d35167b9f982c1cd474e50cc1cd5cfd5c727f622ad05f19682ba7f17b1",
+        "datasets/input.csv": "50614f4395d881a02d627e4c1f1b7cf257fbf08d752b98f7d4c67d3c3be594d9"
+      },
+      "fingerprint": "c71b83d6853820ce076b1f570e028f114d6964d5db97529a49df5df3ee4e476c",
+      "source_notebook_id": 20432,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "year",
+          "volume",
+          "close"
+        ],
+        "projection_sha256": "50614f4395d881a02d627e4c1f1b7cf257fbf08d752b98f7d4c67d3c3be594d9",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20446_aapl_prices_dispersion_by_year",
+      "public_files_sha256": {
+        "task_instruction.txt": "1043b57b1435078ef8e46ea8c23dc00b72b44e208d30ae3f459793c6e8d80b46",
+        "input_preview.txt": "88339d18ab767209bf6c0054d215dbebbeebdd55075fc48de404bb1d942002e4",
+        "datasets/input.csv": "da5f0a71221efbca661997bd9edb023d5140d2586f362b36c098989b7a86f121"
+      },
+      "fingerprint": "f7b16f090ba83089af1a73b24eb5256584e8c53f0d1ceb27f4cd464def200c16",
+      "source_notebook_id": 20446,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "year",
+          "close"
+        ],
+        "projection_sha256": "da5f0a71221efbca661997bd9edb023d5140d2586f362b36c098989b7a86f121",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8884,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [],
+  "notebook_task_counts": {
+    "938": {
+      "previous": 0,
+      "new": 5,
+      "total": 5
+    },
+    "956": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "988": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "997": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "3365": {
+      "previous": 0,
+      "new": 3,
+      "total": 3
+    },
+    "3368": {
+      "previous": 2,
+      "new": 3,
+      "total": 5
+    },
+    "3373": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "3375": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "3376": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "3377": {
+      "previous": 4,
+      "new": 2,
+      "total": 6
+    },
+    "3385": {
+      "previous": 0,
+      "new": 3,
+      "total": 3
+    },
+    "3388": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3400": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "3406": {
+      "previous": 0,
+      "new": 4,
+      "total": 4
+    },
+    "3431": {
+      "previous": 2,
+      "new": 2,
+      "total": 4
+    },
+    "3443": {
+      "previous": 2,
+      "new": 2,
+      "total": 4
+    },
+    "3447": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20429": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20432": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20435": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20436": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20445": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20446": {
+      "previous": 0,
+      "new": 1,
+      "total": 1
+    },
+    "20452": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20461": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    },
+    "20467": {
+      "previous": 0,
+      "new": 2,
+      "total": 2
+    }
+  }
+}

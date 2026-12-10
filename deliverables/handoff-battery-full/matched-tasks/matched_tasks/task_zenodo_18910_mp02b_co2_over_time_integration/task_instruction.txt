@@ -1,0 +1,3 @@
+Integrate headspace CO2 percentage over elapsed time (trapezoidal) for the carboxecoli 5% CO2 respirometry run. Use benchmark/datasets/resp.csv. Use one group with an empty key. Use columns time_s, CO2 %. Report the trapezoidal integral of the second column over the first, in file order in that order.
+
+Write pred_results/mp02b_co2_over_time_integration.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

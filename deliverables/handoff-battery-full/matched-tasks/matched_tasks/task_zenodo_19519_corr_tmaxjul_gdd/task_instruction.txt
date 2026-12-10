@@ -1,0 +1,3 @@
+Compute Pearson's correlation between July maximum temperature and the season-sum growing degree days for the csdl 250-point grid weather sample. Use benchmark/datasets/weather.csv. Use one group with an empty key. Use columns tmax_jul_2018, GDD_ss_2018. Report Pearson's sample correlation coefficient in that order.
+
+Write pred_results/corr_tmaxjul_gdd.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

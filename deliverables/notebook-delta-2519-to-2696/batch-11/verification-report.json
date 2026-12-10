@@ -1,0 +1,365 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 10,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 10,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3727_wave16_3727_101_maximum_median_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "0bce43f823cc22d9b61f556d57892e865105f97669c7095b874e7b90dbac5175",
+        "input_preview.txt": "5da451a2c1244a36030b6c95db916fbda3ec1c47b13b0de9c0e0626a4162ddbd",
+        "datasets/input.csv": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614"
+      },
+      "fingerprint": "d12ab4b5958d23f59a124c4a776e9b35bccafbf5d6c3a6a7908245b40a68b204",
+      "source_notebook_id": 3727,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age"
+        ],
+        "projection_sha256": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3733_wave16_3733_102_median_range_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "3904bf5fa037d9d41a6e9d89827a2678050836197a5ee75d96ffb3f297a4ac1b",
+        "input_preview.txt": "bf7edc6ff2c357db3e6aa9f8b80703b35f038e4c973975d224f1a8f0e925433b",
+        "datasets/input.csv": "71056706079a338e7f82e04d04d129ca46a0639fe34ea1af86fe3a79485ba709"
+      },
+      "fingerprint": "ffeb47f08182245b698d952535605af57a8863582b98415329afc8c226950c78",
+      "source_notebook_id": 3733,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "hours-per-week"
+        ],
+        "projection_sha256": "71056706079a338e7f82e04d04d129ca46a0639fe34ea1af86fe3a79485ba709",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3751_wave16_3751_103_median_sum_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "d1ddfc22e12974adac2dc44c6f7189138f835bf868123e4744632dc3b7d88c50",
+        "input_preview.txt": "c2f0cab4d9ae85f447205aec585d272788f6a394c1da6a69ef5d387c7f4d4039",
+        "datasets/input.csv": "860dfd20cc6732da13f84733f5beac2f26b320da825caa5865e7eed924979058"
+      },
+      "fingerprint": "288f0f8f33b4cb7284b4a6bc99b1daaa78a6cefd2f9865826cb652f4158ea524",
+      "source_notebook_id": 3751,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "capital-gain"
+        ],
+        "projection_sha256": "860dfd20cc6732da13f84733f5beac2f26b320da825caa5865e7eed924979058",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3768_wave16_3768_104_mean_median_sample_stdev",
+      "public_files_sha256": {
+        "task_instruction.txt": "139f98290f1aa2b4413857905a6f6d56985d5d09e479292f3448eda04069d84a",
+        "input_preview.txt": "1c19b2d1651fd4d838b1a918cd4bb35e8821bccf504d8a8c7f194fbc1f5886c8",
+        "datasets/input.csv": "78069b4a46a2e182546d0a1ec6388d81793de5dc9c7dbbbbecb0e38f5b51392d"
+      },
+      "fingerprint": "f910a367652d319fbdf93e02ee5f5d17735be5b6cdd09c8b5ec2a459a3c10091",
+      "source_notebook_id": 3768,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age",
+          "hours-per-week"
+        ],
+        "projection_sha256": "78069b4a46a2e182546d0a1ec6388d81793de5dc9c7dbbbbecb0e38f5b51392d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3769_wave16_3769_105_mean_median_minimum",
+      "public_files_sha256": {
+        "task_instruction.txt": "c7474cdd088f4248936261577bd450670d6977dee6beac6bf094bac4f5c4cae3",
+        "input_preview.txt": "e526923149eba6f279bc9dfa79b2e7145926ed10841caca95d1d046fcba53804",
+        "datasets/input.csv": "c198b089e1f0c6fc65bead6a98bea2a96bd62fd6d912affc98a5938e9f156e90"
+      },
+      "fingerprint": "dfcd5f5b87e83be57d8b6558cd6aa46f30ad03824e3a8fdf9585c7b02c4fb24e",
+      "source_notebook_id": 3769,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "education-num",
+          "hours-per-week"
+        ],
+        "projection_sha256": "c198b089e1f0c6fc65bead6a98bea2a96bd62fd6d912affc98a5938e9f156e90",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3772_wave16_3772_106_median_nonzero_count_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "6a000b0427712256622ad0cc0f85bf7be520bf2036e23649f5df04e3dbbd1499",
+        "input_preview.txt": "5da451a2c1244a36030b6c95db916fbda3ec1c47b13b0de9c0e0626a4162ddbd",
+        "datasets/input.csv": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614"
+      },
+      "fingerprint": "389a0b12991baafae30d2809678b988f5aa0088db72c80182cf960a96cfb57c0",
+      "source_notebook_id": 3772,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age"
+        ],
+        "projection_sha256": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3777_wave16_3777_107_mean_minimum_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "850670a630bca93f46c5e009273ad09412f91483565d04ab73b3dafd25a06705",
+        "input_preview.txt": "353c3ab257ceddd52df1587c888d27999dfd1792596c7813cab37aefb4a3e21c",
+        "datasets/input.csv": "c3f7557d5fd7d0f9cbcb498c77a439d1da1760122c81b25de1dbb02c4d8fa3e1"
+      },
+      "fingerprint": "a55801558e37374c0b1ca1a31fc36eaec43298ca9cbbb3a672fbcf4e00f11f33",
+      "source_notebook_id": 3777,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "relationship",
+          "income",
+          "hours-per-week"
+        ],
+        "projection_sha256": "c3f7557d5fd7d0f9cbcb498c77a439d1da1760122c81b25de1dbb02c4d8fa3e1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3778_wave16_3778_108_maximum_mean_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "26023a4adcefd1f7f42918337e467deb61995ea0204898011cb9b10c7a4f7853",
+        "input_preview.txt": "c511d03b7e1ff86bcb7874431cea286f9d4d9a04b66fee12079e99306f4bb745",
+        "datasets/input.csv": "55554940afa3a91d3e991db15c6bd41c4d57fa4619a94ed135dadfb858d4ad4f"
+      },
+      "fingerprint": "f55d0d68e5ceb2fca3e4dbecfeefb154f7ed109782573f849975ba9aa9d4f3bc",
+      "source_notebook_id": 3778,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "education-num",
+          "income",
+          "capital-loss"
+        ],
+        "projection_sha256": "55554940afa3a91d3e991db15c6bd41c4d57fa4619a94ed135dadfb858d4ad4f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20429_wave16_20429_109_median_missing_count_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "e9b90c61d0e06c3fcc58ca3867d7320a2d631761ae64b05a906d2c9e7a026600",
+        "input_preview.txt": "9686a15f5d6821de86643daaee6b64eb41406ac59fea3d3f75ed0b4169cf61af",
+        "datasets/input.csv": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3"
+      },
+      "fingerprint": "a8a8e89333cf54618a112433c563b9ee0e762a1e0dc89b921f694e2c709f7699",
+      "source_notebook_id": 20429,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "mpg"
+        ],
+        "projection_sha256": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_wave16_20431_110_mean_mean_sample_stdev",
+      "public_files_sha256": {
+        "task_instruction.txt": "1a07897467559b6d005afb8481d032cc9d5500e569f9b27291e34a509c8f2550",
+        "input_preview.txt": "e3bd92c39caa53ef4c7280e67988edd7afd76d2cff4be1f29ee25bc2929d5232",
+        "datasets/input.csv": "017dbf41df837da20161fedace4433e1d7a3184ccfb757f6e81632b387d57bbd"
+      },
+      "fingerprint": "796e1a7ed64830798de22cb49c8b835128e01323b7f17e7fdcaa0b59de1139d8",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "civilian_labor_force",
+          "unemployment_rate"
+        ],
+        "projection_sha256": "017dbf41df837da20161fedace4433e1d7a3184ccfb757f6e81632b387d57bbd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [],
+  "notebook_task_counts": {
+    "3727": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3733": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3751": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3768": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3769": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3772": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3777": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3778": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "20429": {
+      "previous": 3,
+      "new": 1,
+      "total": 4
+    },
+    "20431": {
+      "previous": 6,
+      "new": 1,
+      "total": 7
+    }
+  }
+}

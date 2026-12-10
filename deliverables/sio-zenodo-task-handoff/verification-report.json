@@ -1,0 +1,459 @@
+{
+  "requested_minimum": 1000,
+  "verified_tasks": 18,
+  "remaining": 982,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 18,
+  "source_package_sha256": "1fd598da4a5a1658c3a4238f0e5a389d81757f8c25fc2b16a221edea5a30492f",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3366_penguin_island_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "51ce9bbd50b6ca26433ad8e9c805f0c210705017f3ebc59d944391c616ad3aa4",
+        "input_preview.txt": "de39ee1a10574908d30466387e9fecc9a5597ebca9ccf87cdc502cfbb7f20fa2",
+        "datasets/input.csv": "1a4cefc14937bcce386dfee5bfd1700124f4256f259d4267e69479cf0b95e8a8"
+      },
+      "fingerprint": "b8f187c3eecec24944f0dbeb11ea5d2decc0c802c13f03ff0fc4bcf0f7ee342f",
+      "source_notebook_id": 3366,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "island"
+        ],
+        "projection_sha256": "1a4cefc14937bcce386dfee5bfd1700124f4256f259d4267e69479cf0b95e8a8",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3415_penguin_species_sex_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "1b80ed4a5c427abbb59781025531031d6287559b8553d1706617d94c76cd0803",
+        "input_preview.txt": "061649e0b2d8bf44e533ddce29fdf6305028a94ef58bb0e24fb67c118e8f3549",
+        "datasets/input.csv": "225854cedd47b5895879c11c979a6ba4ec6f7518318f507245da43be3b8f9a29"
+      },
+      "fingerprint": "bb3297e231c94d38d740ae45d90f636045f224fcaf346dd525e9ac3f90f536ad",
+      "source_notebook_id": 3415,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "sex"
+        ],
+        "projection_sha256": "225854cedd47b5895879c11c979a6ba4ec6f7518318f507245da43be3b8f9a29",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3398_penguin_island_mass",
+      "public_files_sha256": {
+        "task_instruction.txt": "58c5e298230c7ab28cfe5e732b3a125c33c29e7208bb82614dbcfa5b0784f23c",
+        "input_preview.txt": "49278c64d655b80a53324dceb655184edf983070ddc4fdb90301843c2c9cc39b",
+        "datasets/input.csv": "fd7887bf1da076a0669d84ee88c899574ac7cad56d887f3d8893fa96d154c0ad"
+      },
+      "fingerprint": "a9ac88ae19d79db526cca8ea726c5877c2d3760c2c327419f80ea36421a44d5c",
+      "source_notebook_id": 3398,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "island",
+          "body_mass_g"
+        ],
+        "projection_sha256": "fd7887bf1da076a0669d84ee88c899574ac7cad56d887f3d8893fa96d154c0ad",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3398_penguin_island_sex_mass",
+      "public_files_sha256": {
+        "task_instruction.txt": "3c11cd74b9b45687594be3831ce5922904fbc9faa5fe0bb80555eb1931a1e02d",
+        "input_preview.txt": "edfafc0533f7d1965333576d470ea5288c1e2fca8dfa3de56c7f4faff96ec336",
+        "datasets/input.csv": "1efa2283d4279c47adadfebc000f263471807bf1cd69a1845e4f075f302240a2"
+      },
+      "fingerprint": "4ab56cf7eb2580b7a1c33d588cef5afa067c2d83fd8cd42dba3bf2093c4fce09",
+      "source_notebook_id": 3398,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "island",
+          "sex",
+          "body_mass_g"
+        ],
+        "projection_sha256": "1efa2283d4279c47adadfebc000f263471807bf1cd69a1845e4f075f302240a2",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3415_penguin_species_sex_mass",
+      "public_files_sha256": {
+        "task_instruction.txt": "1e49fba23dad1a3e51ba4a2540e5c742d96723a0c741a3efc98d78bc009bbc68",
+        "input_preview.txt": "033cac6177faf8c66084ab19d880f2ca5fccbe301574c93de8991efd3d494ea9",
+        "datasets/input.csv": "29e390cc1d5fae36c6423b5878e6c0bdb4829a48e97b310105001c2b02924421"
+      },
+      "fingerprint": "a52ef85d3a0bb57ea243303c9b314329f6396e24ed19bacc2cbea34f6ed97155",
+      "source_notebook_id": 3415,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "sex",
+          "body_mass_g"
+        ],
+        "projection_sha256": "29e390cc1d5fae36c6423b5878e6c0bdb4829a48e97b310105001c2b02924421",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3432_penguin_species_sex_bill_depth",
+      "public_files_sha256": {
+        "task_instruction.txt": "8f2dee66715d503f266f864ad1ffdb18c30d8f3b8003b2d8273f05f6707a99fb",
+        "input_preview.txt": "85309b4cffbb8ff13ad53a2a1d7ea8ee8619df6901f5c7ef0592bf66795211da",
+        "datasets/input.csv": "f53a5a3c15ade4bb22e23b5302b70420c812b832d79431337792cfffdd7a8695"
+      },
+      "fingerprint": "96eada60aac247ff8017f82544b394ccd1b5cf23c4cae7ac6171ef1892182540",
+      "source_notebook_id": 3432,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "sex",
+          "bill_depth_mm"
+        ],
+        "projection_sha256": "f53a5a3c15ade4bb22e23b5302b70420c812b832d79431337792cfffdd7a8695",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7903_dataverse_environment_success",
+      "public_files_sha256": {
+        "task_instruction.txt": "edeb31ed934940071187a74b871dfe04eabcc9546651ec51b95269e2aec588b4",
+        "input_preview.txt": "33abec7327a61fa17fbca3323c73bf0b95d1f19bda6ac5177be07631815e9521",
+        "datasets/input.csv": "9106a4b32b5c18764d222575f240f478cbe7eda3f14c947ce73702d518c5ef6b"
+      },
+      "fingerprint": "8f9314981dbf16c77516b6d8ac1305745651f26d1ed17496df84618dd5e477b4",
+      "source_notebook_id": 7903,
+      "dataset": {
+        "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "success"
+        ],
+        "projection_sha256": "9106a4b32b5c18764d222575f240f478cbe7eda3f14c947ce73702d518c5ef6b",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7903_dataverse_no_environment_success",
+      "public_files_sha256": {
+        "task_instruction.txt": "b37c43910f66b6d3dcb93bfbcc984a17a5acad9618a93030e1eec75de5366772",
+        "input_preview.txt": "33abec7327a61fa17fbca3323c73bf0b95d1f19bda6ac5177be07631815e9521",
+        "datasets/input.csv": "7c1794b3252a289ec3fce5efe2354717fc9c67a05dc51903103fad96fb1c0f41"
+      },
+      "fingerprint": "6112ad1a0c45487e320a0e9afe3a9633cd5002bf6dc1fd60e335482709c94dbf",
+      "source_notebook_id": 7903,
+      "dataset": {
+        "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "success"
+        ],
+        "projection_sha256": "7c1794b3252a289ec3fce5efe2354717fc9c67a05dc51903103fad96fb1c0f41",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_dataverse_code_size",
+      "public_files_sha256": {
+        "task_instruction.txt": "01b8c22e31e0734df681d0d392d3e2dad9abb14e9194c86296c6312b97a426b7",
+        "input_preview.txt": "ef5958cba73c5bd83fee36d1985b4db7f82979f18f1754ddb551a357c5590423",
+        "datasets/input.csv": "fdeefef27579407665ca35bf5eef430784766c08e82ab1ad897f4efe270cfbad"
+      },
+      "fingerprint": "e85eee286bbff66f081e010554bf70f32e9721c8f6370d24a273cb534c180ec4",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "total_lines"
+        ],
+        "projection_sha256": "fdeefef27579407665ca35bf5eef430784766c08e82ab1ad897f4efe270cfbad",
+        "excluded_malformed_numeric_rows": 5
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_dataverse_code_encodings",
+      "public_files_sha256": {
+        "task_instruction.txt": "408c78e37931f3c824e423890d856c6c99699fbd7d55916abdf2fd063d2606e7",
+        "input_preview.txt": "d2123c2f41af11823cbff767c9b91c4cb5081c286870964a3bb803de22c623c7",
+        "datasets/input.csv": "af7c6081ec5873e699ed71f592c5b0b403e61dbba8ac7f3107af4cf33675dd51"
+      },
+      "fingerprint": "56bd5029af25430cafffc9600e312db95fe104771ee592841670bd4e2b70c1c7",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "encoding"
+        ],
+        "projection_sha256": "af7c6081ec5873e699ed71f592c5b0b403e61dbba8ac7f3107af4cf33675dd51",
+        "excluded_malformed_numeric_rows": 5
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_dataverse_code_structure",
+      "public_files_sha256": {
+        "task_instruction.txt": "4aa7fe76cac4ad2e7868e0fb0a66fade42f90ce31260a52ac4d1537a73f059fb",
+        "input_preview.txt": "e0241f090408657f9040c96b0acb708e6f784e8ca4b523321e0dd9bb34bfe462",
+        "datasets/input.csv": "39f7367c0606385c62bb952355ac4ba2dd669a94a21bb92ff92f7e6b4ba9f536"
+      },
+      "fingerprint": "cd0104d9d80bda6c954b30e268588da731cc1262cf46a8be71b6e15af1c19546",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "func_no",
+          "class_no"
+        ],
+        "projection_sha256": "39f7367c0606385c62bb952355ac4ba2dd669a94a21bb92ff92f7e6b4ba9f536",
+        "excluded_malformed_numeric_rows": 5
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_dataverse_code_testing",
+      "public_files_sha256": {
+        "task_instruction.txt": "095139edfc5a85b969b92e57ab6b4e3a4b3e4d95950f406389823363a083b2cd",
+        "input_preview.txt": "861bd16412304907644b7b3b459578967f329f5f574d391a3dbfae155077719c",
+        "datasets/input.csv": "e0c859e82ecfcc29d3f6b8d05502141ebd53b03e154f67e56832ea90b6d0617c"
+      },
+      "fingerprint": "b297475608f082b7f48da322b5f35900bb530e45b918df40abec2e5263d9e766",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "test_no"
+        ],
+        "projection_sha256": "e0c859e82ecfcc29d3f6b8d05502141ebd53b03e154f67e56832ea90b6d0617c",
+        "excluded_malformed_numeric_rows": 5
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3390_mpg_weight_acceleration_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "920e54bde21bf8ab2ab6bbec59c46e1be91bf14c1ca9dae5deddc3e8cb91e960",
+        "input_preview.txt": "6076d1f747d193d13fcca2abdeaf962458baad7d76dea7c2eeb9d687529d2a1d",
+        "datasets/input.csv": "3dbb78228e8f22edf768c1c73923a82b11dc3411216cd3fc23a8efa84fdb6305"
+      },
+      "fingerprint": "02f454bfe46fa92df99fbb31ea250cf3e68a2aa91de89be548f3853f9099859a",
+      "source_notebook_id": 3390,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "weight",
+          "acceleration"
+        ],
+        "projection_sha256": "3dbb78228e8f22edf768c1c73923a82b11dc3411216cd3fc23a8efa84fdb6305",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3390_mpg_weight_horsepower_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "88237c3cb3f164297839c12ef73b7a60a5f40ac6f7714d673e0cc2591bfe1b71",
+        "input_preview.txt": "a62d4a1428553e40e196d13372a44f735a0ea836d7b1029bc6f99f937007c360",
+        "datasets/input.csv": "585f99b3809137bd4a931285909d69b3c6906c1eee75dd59901fe00785fc6912"
+      },
+      "fingerprint": "0da26432448ce1d7d6718f83559366fb5fd2193b6ea0feca7b0a27c756e7b0de",
+      "source_notebook_id": 3390,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "weight",
+          "horsepower"
+        ],
+        "projection_sha256": "585f99b3809137bd4a931285909d69b3c6906c1eee75dd59901fe00785fc6912",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3411_mpg_weight_displacement_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "95bd1b3a9b55747519a3d58a30f45f02ca831d9b5c9058eb09df0b5361951963",
+        "input_preview.txt": "df4a392e6c80cd60581b2f371f05aebac01abbd6b49d281627c765ece3a0761e",
+        "datasets/input.csv": "dfb319d01f0083b8a4bdf8dfa00f39f88515983dacbf46da389ad4e07b2b6e69"
+      },
+      "fingerprint": "87fd60544eaa99c6678ff739cdfae66ec751de96758b30a1851d369aa1e95dbf",
+      "source_notebook_id": 3411,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "weight",
+          "displacement"
+        ],
+        "projection_sha256": "dfb319d01f0083b8a4bdf8dfa00f39f88515983dacbf46da389ad4e07b2b6e69",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3411_mpg_horsepower_efficiency_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "730e759546aa42bf88cc71e072299ff10af269eadb281aa8e649f27a4d1d8c73",
+        "input_preview.txt": "309338b60c92612193c7ac545f60c1820ca4c88fd4156f7cb013f980ff5d5c06",
+        "datasets/input.csv": "2959f9b3d7962aca1974d600b23d96494d1c09cc67edb97440e5f72880c0bae0"
+      },
+      "fingerprint": "99a5bbeffb1d01c3813ba43249716a17a931b2f6efddf39d39e009f91d220447",
+      "source_notebook_id": 3411,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "horsepower",
+          "mpg"
+        ],
+        "projection_sha256": "2959f9b3d7962aca1974d600b23d96494d1c09cc67edb97440e5f72880c0bae0",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3392_penguin_bill_dimensions_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "2c21bfbd149e2a1ea7be17f0826b95a56d982bd664fbd1a3ad97cff6c382128f",
+        "input_preview.txt": "b9e89a1e37fb7f6acc2337d65ee01452bb9346a2b048790442bdaf6c3e6a5850",
+        "datasets/input.csv": "0f3a85ce114ae0bb5cfba342af133a623b90f6c0c2e88fe4cc02508f850f72c9"
+      },
+      "fingerprint": "1f3b86d868f5abddbda0d4e018ea3e5e34e9018399fbfa82f573da0a707d88c8",
+      "source_notebook_id": 3392,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "bill_length_mm",
+          "bill_depth_mm"
+        ],
+        "projection_sha256": "0f3a85ce114ae0bb5cfba342af133a623b90f6c0c2e88fe4cc02508f850f72c9",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3392_penguin_bill_dimensions_species_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "ed659fb8f3e6bde6f503d57956ecee513768fc803906251447ecf13370daad1e",
+        "input_preview.txt": "e72397fd9955a947c7297f044228fc1dd3ecc8dc71f474441ee815897c31f38d",
+        "datasets/input.csv": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c"
+      },
+      "fingerprint": "a1a9cc2a0fe01f6b16510d6f8dd007fa30bfe6e592422f1285715bd8fa78ffbf",
+      "source_notebook_id": 3392,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "bill_length_mm",
+          "bill_depth_mm"
+        ],
+        "projection_sha256": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+        "excluded_malformed_numeric_rows": 0
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": []
+}

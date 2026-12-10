@@ -1,0 +1,9 @@
+Recompute the mean bill depth for each species and sex group.
+
+Read `input.csv` from the supplied dataset directory. Write `pred_results/result.json` as an array with one object per retained group.
+
+Group by `species`, `sex`. Include those keys in each output object as strings. Drop a row from grouping if any of its group values is blank. Sort rows lexicographically by the group fields in the stated order.
+
+Use exactly the required keys and write counts as JSON integers. Write JSON null for a mean or median with zero observations or sample standard deviation with fewer than two observations.
+
+- `bill_depth_mm_mean` for `bill_depth_mm`. Take the arithmetic mean of the nonblank numeric values.

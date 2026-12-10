@@ -1,0 +1,259 @@
+{
+  "datasets": {
+    "source_20492_dataset_2": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "origin_city": [
+          "New York"
+        ]
+      }
+    },
+    "source_20483_dataset_2": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "source_956_dataset_3": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_938_dataset_3": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_20461_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_988_dataset_3": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_3364_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3362_dataset_3": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_997_dataset_3": {
+      "path": "inputs/bokeh-reviewed/stocks.csv"
+    },
+    "source_20467_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_20461_121_mean_range_count",
+      "source": 20461,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20461_dataset_2",
+      "group": [
+        "cyl",
+        "origin"
+      ],
+      "statistics": {
+        "mpg": [
+          "mean",
+          "range"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20461, compute the arithmetic mean and range of `mpg` and the number of records grouped by `cyl` and `origin`. Return one row per distinct `cyl` and `origin` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20467_122_range_sample_stdev_count",
+      "source": 20467,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20467_dataset_2",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "petal_width": [
+          "range",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20467, compute the range and sample standard deviation of `petal_width` and the number of records grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20483_123_sample_stdev_sum_count",
+      "source": 20483,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_20483_dataset_2",
+      "group": [
+        "origin_city"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "sample_stdev",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20483, compute the sample standard deviation and sum of `destination_lat` and the number of records grouped by `origin_city`. Return one row per distinct `origin_city` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20492_124_mean_range_sample_stdev",
+      "source": 20492,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_20492_dataset_2",
+      "group": [
+        "destination_city"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "mean"
+        ],
+        "destination_lon": [
+          "range",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20492, compute the arithmetic mean of `destination_lat` and the range and sample standard deviation of `destination_lon` grouped by `destination_city`. Return one row per distinct `destination_city` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_938_125_nonzero_count_sample_stdev_count",
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "dataset": "source_938_dataset_3",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "weight": [
+          "nonzero_count",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 938, compute the nonzero-value count and sample standard deviation of `weight` and the number of records grouped by `origin`. Return one row per distinct `origin` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_956_126_missing_count_sample_stdev_count",
+      "source": 956,
+      "cells": [
+        5
+      ],
+      "dataset": "source_956_dataset_3",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "missing_count",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 956, compute the missing-value count and sample standard deviation of `sepal_length` and the number of records grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_988_127_iqr_minimum_count",
+      "source": 988,
+      "cells": [
+        1
+      ],
+      "dataset": "source_988_dataset_3",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "weight": [
+          "iqr",
+          "minimum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 988, compute the interquartile range and minimum of `weight` and the number of records grouped by `yr`. Return one row per distinct `yr` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_997_128_mean_sum_count",
+      "source": 997,
+      "cells": [
+        2
+      ],
+      "dataset": "source_997_dataset_3",
+      "group": [
+        "ticker",
+        "month"
+      ],
+      "statistics": {
+        "close": [
+          "mean",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 997, compute the arithmetic mean and sum of `close` and the number of records grouped by `ticker` and `month`. Return one row per distinct `ticker` and `month` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3362_129_iqr_mean_count",
+      "source": 3362,
+      "cells": [
+        9
+      ],
+      "dataset": "source_3362_dataset_3",
+      "group": [],
+      "statistics": {
+        "cylinders": [
+          "iqr",
+          "mean"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3362, compute the interquartile range and arithmetic mean of `cylinders` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3364_130_mean_nonzero_count_count",
+      "source": 3364,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3364_dataset_3",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "mean",
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3364, compute the arithmetic mean and nonzero-value count of `body_mass_g` and the number of records grouped by `species` and `sex`. Return one row per distinct `species` and `sex` group, with the group keys and requested statistics."
+    }
+  ]
+}

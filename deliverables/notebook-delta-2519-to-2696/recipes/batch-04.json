@@ -1,0 +1,259 @@
+{
+  "datasets": {
+    "source_3438_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3435_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3421_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3733_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3429_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3447_dataset_1": {
+      "path": "inputs/bokeh-reviewed/anscombe.csv"
+    },
+    "source_3424_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3727_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3443_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3431_dataset_1": {
+      "path": "inputs/seaborn/iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3421_031_median_minimum",
+      "source": 3421,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3421_dataset_1",
+      "group": [],
+      "statistics": {
+        "flipper_length_mm": [
+          "median",
+          "minimum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3421, compute the median and minimum of `flipper_length_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3424_032_sample_stdev_sum",
+      "source": 3424,
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "source_3424_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "sample_stdev",
+          "sum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3424, compute the sample standard deviation and sum of `bill_length_mm` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3429_033_nonzero_count_sample_stdev",
+      "source": 3429,
+      "cells": [
+        4
+      ],
+      "dataset": "source_3429_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "nonzero_count",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3429, compute the nonzero-value count and sample standard deviation of `bill_depth_mm` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3431_034_maximum_median",
+      "source": 3431,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3431_dataset_1",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "maximum",
+          "median"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 3431, compute the maximum and median of `sepal_length` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3435_035_median_range",
+      "source": 3435,
+      "cells": [
+        10
+      ],
+      "dataset": "source_3435_dataset_1",
+      "group": [],
+      "statistics": {
+        "flipper_length_mm": [
+          "median",
+          "range"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3435, compute the median and range of `flipper_length_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3438_036_missing_count_sample_stdev",
+      "source": 3438,
+      "cells": [
+        22
+      ],
+      "dataset": "source_3438_dataset_1",
+      "group": [
+        "sex"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "missing_count",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3438, compute the missing-value count and sample standard deviation of `flipper_length_mm` grouped by `sex`. Return one row per distinct `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3443_037_median_sum",
+      "source": 3443,
+      "cells": [
+        50
+      ],
+      "dataset": "source_3443_dataset_1",
+      "group": [],
+      "statistics": {
+        "x": [
+          "median",
+          "sum"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3443, compute the median and sum of `x` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3447_038_iqr_minimum",
+      "source": 3447,
+      "cells": [
+        14
+      ],
+      "dataset": "source_3447_dataset_1",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {
+        "x": [
+          "iqr",
+          "minimum"
+        ]
+      },
+      "question": "For the Anscombe's quartet observations used by notebook 3447, compute the interquartile range and minimum of `x` grouped by `dataset`. Return one row per distinct `dataset` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3727_039_iqr_maximum",
+      "source": 3727,
+      "cells": [
+        3
+      ],
+      "dataset": "source_3727_dataset_1",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "age": [
+          "iqr",
+          "maximum"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3727, compute the interquartile range and maximum of `age` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3733_040_iqr_sum",
+      "source": 3733,
+      "cells": [
+        3
+      ],
+      "dataset": "source_3733_dataset_1",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "hours-per-week": [
+          "iqr",
+          "sum"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3733, compute the interquartile range and sum of `hours-per-week` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    }
+  ]
+}

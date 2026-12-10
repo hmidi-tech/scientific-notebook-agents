@@ -1,0 +1,3 @@
+Compute Pearson's correlation between endpoint OD600 and endpoint pH across the carboxecoli culture measurements (figure 4 source data). Use benchmark/datasets/endpoint_ph.csv. Use one group with an empty key. Use columns OD600, pH. Report Pearson's sample correlation coefficient in that order.
+
+Write pred_results/corr_od600_ph.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

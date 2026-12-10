@@ -1,0 +1,13 @@
+{
+  "tag": "sna-track-b-python-recovery:shap-inputs-20261208",
+  "image_id": "sha256:04f56860764d032095d134996d90f27932e700da5788a39719be033bbbc3f575",
+  "input": {
+    "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+    "upstream": "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+    "bytes": 3974305,
+    "verification": "All nonempty rows match the UCI source release in order"
+  }
+}

@@ -1,0 +1,3 @@
+Summarize the curated bacterial culture growth temperature across the modulome-workflow run-metadata table. Use benchmark/datasets/curated.csv. Use one group with an empty key. Use columns temperature. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column temperature; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp03b_growth_temperature_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

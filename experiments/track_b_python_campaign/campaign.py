@@ -228,9 +228,11 @@ def magic(node):
     return tuple(arg.value for arg in call.args)
 
 
-def review_cells(rows, allowed):
+def review_cells(
+    rows, allowed, *, approved_magics=ALLOWED_MAGICS, max_cells=75, max_source_bytes=128_000,
+):
     cells, omitted, modules, changed = [], [], set(), []
-    if len(rows) > 75 or sum(len(source or "") for _, source in rows) > 128_000:
+    if len(rows) > max_cells or sum(len(source or "") for _, source in rows) > max_source_bytes:
         return {"screen": "NOT_RUN_SOURCE_BUDGET"}
     for index, archived_source in rows:
         source = archived_source or ""
@@ -244,7 +246,7 @@ def review_cells(rows, allowed):
                and re.fullmatch(r"install [-.a-zA-Z0-9 _=<>]+", command[1]) for node in tree.body):
             omitted.append(index)
             continue
-        approved = {id(node.value) for node in tree.body if magic(node) in ALLOWED_MAGICS}
+        approved = {id(node.value) for node in tree.body if magic(node) in approved_magics}
         display_magics = [statement for statement in tree.body
                           if magic(statement) in {("matplotlib", "notebook"),
                                                   ("matplotlib", "widget")}]
@@ -371,12 +373,15 @@ def majority(executed, cells):
     return len(executed) >= 2 and len(executed) * 2 > len(cells)
 
 
-def attempt(row, cells, image, label):
+def attempt(
+    row, cells, image, label, *, output_root=RAW, reviewed_changes=(), local_data=None,
+    cell_seconds=None, container_seconds=None, runtime_limits=None,
+):
     notebook = row["id"]
-    destination = RAW / "attempts" / label / f"{notebook}.json"
+    destination = output_root / "attempts" / label / f"{notebook}.json"
     if destination.exists():
         return
-    changes = []
+    changes = list(reviewed_changes)
     replacements = {
         "compatibility": (PANEL_COMPATIBILITY.get(notebook),),
         "panel-api": PANEL_STYLES.get(notebook, ()),
@@ -395,20 +400,29 @@ def attempt(row, cells, image, label):
     worker = (PILOT / "headless.py").read_text()
     if files:
         worker += (HERE / "offline_inputs.py").read_text()
-    seconds = 24 if label == "timeout-retry" else 12
+    extra_files = {}
+    if local_data:
+        worker += (HERE / "local_data.py").read_text()
+        for name, content in local_data.items():
+            extra_files[name] = base64.b64encode(content).decode("ascii")
+            input_hashes[name] = hashlib.sha256(content).hexdigest()
+    seconds = cell_seconds if cell_seconds is not None else (24 if label == "timeout-retry" else 12)
     payload = {
         "mode": "repair",
-        "inputs": {"cells": cells, "files": files, "cell_seconds": seconds,
+        "inputs": {"cells": cells, "files": files, "local_data": extra_files, "cell_seconds": seconds,
                    "allow_errors": label == "partial"},
         "source": worker,
     }
-    first = isolated_run(image, payload)
+    limits = dict(runtime_limits or {})
+    if container_seconds is not None:
+        limits["container_seconds"] = container_seconds
+    first = isolated_run(image, payload, **limits)
     runs = [first]
     if complete(first, cells) or (
         label == "partial" and first["status"] == "EXECUTED"
         and majority(first["executed_cells"], cells)
     ):
-        runs.append(isolated_run(image, payload))
+        runs.append(isolated_run(image, payload, **limits))
     passed = len(runs) == 2 and all(complete(run, cells) for run in runs)
     shared_cells = set.intersection(*(set(run.get("executed_cells", [])) for run in runs))
     partial = label == "partial" and len(runs) == 2 and (
@@ -426,13 +440,14 @@ def attempt(row, cells, image, label):
         "dataset_sha256": input_hashes,
         "compatibility_changes": changes,
         "cell_seconds": seconds,
+        **limits,
         "status": status,
         "selected_code_cells": len(cells),
         "passed_in_all_attempts": sorted(shared_cells),
         "runs": runs,
     }
     if passed:
-        dump(RAW / "recovered-code" / label / f"{notebook}.json", cells, compact=True)
+        dump(output_root / "recovered-code" / label / f"{notebook}.json", cells, compact=True)
     dump(destination, output, compact=True)
     messages = [run.get("errors") or run["status"] for run in runs]
     print(notebook, status, messages, flush=True)

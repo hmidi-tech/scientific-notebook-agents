@@ -1,0 +1,5 @@
+Recompute charge and signed discharge capacities for measured battery cell 169.
+
+Read the gzip-compressed input.csv.gz from the supplied dataset directory. Use step values 1, 2 for charge and 3 for discharge. In each phase, preserve measurement order and use all selected rows, regardless of the recorded cycle. compute the trapezoidal integral of current_a over time_s. Divide each signed integral by 3.6 to obtain mAh. Preserve the discharge sign and do not round the values.
+
+Write pred_results/result.json as a one-element array containing an object with exactly two numeric keys, charge_mah and signed_discharge_mah.

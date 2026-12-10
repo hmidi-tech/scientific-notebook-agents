@@ -1,0 +1,1402 @@
+{
+  "verified_tasks": 47,
+  "tasks": [
+    {
+      "task_id": "task_zenodo_8276087_cell106_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "f99ba6b85295cc6391ee8048d2551b7a4c1d2955706e4fa6ac6ec672ea7ac54a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "48f7bdae62c927decaa1d2e12bc7c94382eba8d6f263fa2862d6ed54aa04efdf"
+      },
+      "fingerprint": "f0db4022929924eaeb9b4e7909bca7bee251f5f22103282d71db0f1fd9eea208",
+      "source_notebook_id": 1008276087067,
+      "dataset": {
+        "bytes": 44039820,
+        "md5": "e9bb43ff4f4b140050f8feab51acfae3",
+        "sha256": "2c0b4745465687c4c61276b15c025ecf65d71d352b01c671c5e44a16fa98ddd1",
+        "url": "https://zenodo.org/records/8276087/files/2023-01-19_Katarina_pulsed_05-1s_formation_C3D5_Cell106_Channel_52_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "f47fbcafe7836a78ae765a39e307905b3f45a29f7d26d0f63e60708d5ce100fa",
+        "archive_sha256": "48f7bdae62c927decaa1d2e12bc7c94382eba8d6f263fa2862d6ed54aa04efdf"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell112_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "086c5116c810e1abb0873e5b5a7586af80fccf8425b9fe107820b92022c07bfe",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "83efb737f67f7235d343b75d7d798e6e992f86ae3242ef8340415b51a69a5469"
+      },
+      "fingerprint": "a005fab445fa030cb2e553f691468f94e65062ff8d2ccc6c3e8f1742abb0c34c",
+      "source_notebook_id": 1008276087068,
+      "dataset": {
+        "bytes": 38476809,
+        "md5": "4aa0b09bbf981abdee96875815683ad5",
+        "sha256": "8800db005f635b8b0ba55cf84cf1030488f84c36cedf8aef11c8752e095677ef",
+        "url": "https://zenodo.org/records/8276087/files/2023-01-27_Katarina_pulsed_05-1s_formation_C3D5_Cell112_Channel_59_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "9df28e4425332aa67c9a24aea47780ef3609bd55a135e913c0e96848986ad22b",
+        "archive_sha256": "83efb737f67f7235d343b75d7d798e6e992f86ae3242ef8340415b51a69a5469"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell119_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "92f8ab533f2f0345b57363904e7b0931d9cd4da09f0eadde6a4fccd438a69683",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "a70b5bd70a2dc5e2e5ab253917bf2238baa977fda5f692f6f5a88f6d508bf0a1"
+      },
+      "fingerprint": "0afee2730d41ad31fd1e798779bfd681842736771bbf926aa2874fcf1c099e0f",
+      "source_notebook_id": 1008276087070,
+      "dataset": {
+        "bytes": 43635911,
+        "md5": "9a82f5b4d20384d1896916435f9e9c26",
+        "sha256": "c9e1408d52cba4315ba8ef6d9ac6d4b655d95e1307a02bb5a68b39e0ccfce6af",
+        "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell119_Channel_47_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "cb582b85374909c5794813c1f3ab360bfc9dd575d51253bfd9619846142ed2d9",
+        "archive_sha256": "a70b5bd70a2dc5e2e5ab253917bf2238baa977fda5f692f6f5a88f6d508bf0a1"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell123_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "60d7af54e40bb12b564cdb6308964fafa11cd967e3edd531c9b5e59da0794379",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "e249f024ec84abc221434898eef543f7fb6cd299868d44ad5098f0577ece2452"
+      },
+      "fingerprint": "1f2a27ba0b50fe8669d3e5635b0d147d3177ff9a106be74afade7470b1aeab3e",
+      "source_notebook_id": 1008276087071,
+      "dataset": {
+        "bytes": 29501308,
+        "md5": "7fcd063b040f574f4a7ec62eeec0c25b",
+        "sha256": "eb80c388b8cf48f551ce1bfe338e9f08c2e2c4455e25cd4efe7b280f3c903086",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_05-1s_formation_C2D2_Cell123_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "907f58cc0e35a312e7dc8631ca103ddab40fe1f9ed4c7d358525151f55fb2302",
+        "archive_sha256": "e249f024ec84abc221434898eef543f7fb6cd299868d44ad5098f0577ece2452"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell124_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "e6df3c6a1b712d32d55df32e99e6937496a33d7155686de5d6016a654d0b5b4c",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "5899470896c63381e34e8809cec02daf52eefda26555b917ac2aaaffde5763d4"
+      },
+      "fingerprint": "a1e2a23116dc50c8de7d801c6677cc2170aa0a2837b187eab729b371b57875f9",
+      "source_notebook_id": 1008276087072,
+      "dataset": {
+        "bytes": 30702342,
+        "md5": "0094f926317ad2476b99e6fb9075d210",
+        "sha256": "1173c27b12c9093b117828040e75a2d9eda279d6e8035ff167c4d294ca130e7c",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D2_Cell124_Channel_54_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "c38cb4ebe7caca22c887ed47a6b06572619ab1f6532b9b79eb8882210a4ee422",
+        "archive_sha256": "5899470896c63381e34e8809cec02daf52eefda26555b917ac2aaaffde5763d4"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell125_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "533b21324cbb3ff8561bd580f85e370c674ca208dfc194a775e15a3beaad1fe2",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "19ebb13c7236af164449e76a0c4a344f19789ec72bf30b57ec14483131c88153"
+      },
+      "fingerprint": "faf65ba26e981fc14700833bf991c8a1acfb8661fc3422d4cf6478caa12bd464",
+      "source_notebook_id": 1008276087073,
+      "dataset": {
+        "bytes": 107602651,
+        "md5": "ff9880608a432ce6acd29ac765362bae",
+        "sha256": "206807a9488d9158ba972f6891820211d0c1ce853c72f0f258c711b477f3cc65",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_025-075s_formation_C5D5_Cell125_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "e052443d640dfa52fae487c15c93589b8fc4adb3592cbf5786cd94c7dbcf3ecd",
+        "archive_sha256": "19ebb13c7236af164449e76a0c4a344f19789ec72bf30b57ec14483131c88153"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell127_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "71e0904713f8f699a6296624dcd300cc05ec043cb26b51566020e02c1809b9f3",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "399bae477a2d98cbf8ff30b7596e213684b8452d70dc545a7fb15daf14291f5c"
+      },
+      "fingerprint": "52611a6d11e852fc8ae2bc1c64a458e271fe1708ad91302d4a3ac20e3de8eae2",
+      "source_notebook_id": 1008276087074,
+      "dataset": {
+        "bytes": 39088873,
+        "md5": "2c250796510a935384e4d22eac8bc0b0",
+        "sha256": "27bd67f5fd0bbcea973bf750bb670f43f397b149fc63c587c75939703ea48667",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell127_Channel_56_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "b13388bd0e883024b872a6bd2310ce7001c69f8e760f6a7f6b54721356800670",
+        "archive_sha256": "399bae477a2d98cbf8ff30b7596e213684b8452d70dc545a7fb15daf14291f5c"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell128_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "bcbef902e50747e1915bcd5a2fe593001c37b5c39137af2b05371ef11f05167c",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "e076a0ba95e88c561dfb11f031d0c257a92e77711616a59822e3c9a342697749"
+      },
+      "fingerprint": "b16da9d37e9aeca79a61d50beb68d51fd6b9a29a2a4624325b631f3ef4f98b62",
+      "source_notebook_id": 1008276087075,
+      "dataset": {
+        "bytes": 28212945,
+        "md5": "005d320c6b9ffed9f31be721db7b74bb",
+        "sha256": "e0d4c354ea009c49a8a52021e7f699decbbb1ff9ebd91263203615632fa1e064",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell128_Channel_57_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "1e5f8502f104e00a3ba23ac5cfaa38b330607490688573496a95646cc26e6383",
+        "archive_sha256": "e076a0ba95e88c561dfb11f031d0c257a92e77711616a59822e3c9a342697749"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell129_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "c73e239c4c5d5d2c478e500ff97ecdd7b23912136a81cc97209391900399d3e8",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "28da4c64782a652f708fde7123045d73f09dae1a9519fa4224619e4e6647d56a"
+      },
+      "fingerprint": "926cb69f84a74d8dd3b08aa36b113fd9c1268352aae7aa1618116b5e21750f1c",
+      "source_notebook_id": 1008276087076,
+      "dataset": {
+        "bytes": 42737576,
+        "md5": "4e14c7d10caea265195add8972c1c81f",
+        "sha256": "c077a8caa641a3873deef5b58c8983ef97d92869b556c560eec1377289f52378",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell129_Channel_58_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "8593955b3ea425e79b9ecab0b85017e73138194c7f077577363270f481050d88",
+        "archive_sha256": "28da4c64782a652f708fde7123045d73f09dae1a9519fa4224619e4e6647d56a"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell130_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "8e9b5449776bda3a3cbab2d17fd37dc9aa4124f74610003231595efdf0cc3cf4",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "9acfe555d437636e95ebf4c7e70d9d63d9092f90c2e59e11979e5711c350ccec"
+      },
+      "fingerprint": "f115a95452874b3f08a0e865ba96a51e23d806842ea871836a7591b86385b4af",
+      "source_notebook_id": 1008276087077,
+      "dataset": {
+        "bytes": 44780209,
+        "md5": "c84c6c782fe8f9cb9d63fdf66e5209b5",
+        "sha256": "6cf2b5fd68601c8629b86752d31519b0ed4bb9d41aa7972f4066c27273362cf3",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell130_Channel_59_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "922f68ed8b4f0e07cfe6c7084314fca82fdd44d12ea655ce45d892027968a974",
+        "archive_sha256": "9acfe555d437636e95ebf4c7e70d9d63d9092f90c2e59e11979e5711c350ccec"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell132_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "db32e46693e4b66a5fc7835ce0c9ab213853238c90ff3fb5279dd715fedf0074",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "e5a962452776ff2ea10f383de1c2d9757fd4e0f422f20086d8e10cdbbd0b90f2"
+      },
+      "fingerprint": "436732d222745bcde91b97e6bf00314ddb68035d028cdc2e2a89f93a21df40a5",
+      "source_notebook_id": 1008276087078,
+      "dataset": {
+        "bytes": 37996324,
+        "md5": "66da7e0e633bfdfd1895421b50f2b205",
+        "sha256": "a4ca90a8c55c02a2ca74acb442cecb0196855a3fa9c5cb0e3cf29839a364e34e",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D4_Cell132_Channel_61_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "78f3bc99d837fbff6facf6cffc7e7dd3cd06e47dd7e5eaff3831a052d4b5f1f9",
+        "archive_sha256": "e5a962452776ff2ea10f383de1c2d9757fd4e0f422f20086d8e10cdbbd0b90f2"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell133_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "0d86f038938956e92f573216e31ae63e42214e67d86a4fc804087adb4b27a397",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "d22789c6e58af940ddad3462213e870b4f6c6083d604af50aece758436af4cc2"
+      },
+      "fingerprint": "bd6ba6dbf605e6b6636ae5f4430a6326de76f4c6a94704969b490b74b2e45bec",
+      "source_notebook_id": 1008276087079,
+      "dataset": {
+        "bytes": 24260306,
+        "md5": "523b89f41dc0317be5c0e42ef643ac83",
+        "sha256": "aafcf3544252da22d3b33ae7ceaf2475da75fb8decc5741374f3853f6a55d84e",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell133_Channel_62_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "af774879546c51544290c0c6af9bf8f9f12ba54a9fc369f32f356ade891f4197",
+        "archive_sha256": "d22789c6e58af940ddad3462213e870b4f6c6083d604af50aece758436af4cc2"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell134_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "5ac8bbf3bea63dcf32b9b019cb886fc5d4c077d6b71f825489169ae2c4898b5a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "a63af125ed740e6f593e6e033d7b8569aca9a61bbc79e89be9dbffc76a524fdf"
+      },
+      "fingerprint": "ec94d42029c9e388d0b47b62624e17e2261c00dee19f2a0dd00484e01716d707",
+      "source_notebook_id": 1008276087080,
+      "dataset": {
+        "bytes": 22955230,
+        "md5": "a1564f3a5b78d1a6b5d46db531cd7de4",
+        "sha256": "283e9e8eee22bf7d2c3e8539af494a25fcc077989936939bb16de3ca5d566780",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell134_Channel_63_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "4f2423947f0da5525ad78ae0e47d0ac3c7bfb3f9bad297a3325030ef45c1dfb5",
+        "archive_sha256": "a63af125ed740e6f593e6e033d7b8569aca9a61bbc79e89be9dbffc76a524fdf"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell136_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "f70f22059b07ec6cc945456a6e4c70c1dce0a8032c86897545728593c0ed9b68",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "d35bcdb6daeea933d70b193cf08df8c19c2c985535c24a48b3a7596831d4295f"
+      },
+      "fingerprint": "1ced732e5368fa81126d5ca65863501dcb91fa49617fba0b280082285223aa82",
+      "source_notebook_id": 1008276087081,
+      "dataset": {
+        "bytes": 36593026,
+        "md5": "cf15bc9fc399ede551f7e7aa9bb1d5b0",
+        "sha256": "4b7cfcfe0503ea472830678a186f385fd244cdabfda459d74884231991837ae0",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_1-3s_formation_C2D4_Cell136_Channel_50_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "f58987b7e7c0a3634b09066e0765ac98ed29b18edb68b11ec2fccb7e18ee1cfb",
+        "archive_sha256": "d35bcdb6daeea933d70b193cf08df8c19c2c985535c24a48b3a7596831d4295f"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell140_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "fb66841daac2492818a8a038de6f2ee30c79dac729ebdc1f280f607c9d091cb8",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "0ae755a673ad29b66a498c7ee352fecc843f185bc99871f933c3f9e5fee4d033"
+      },
+      "fingerprint": "ee5fa46be7f00c947e4a60bda535399d0860fdbff43b4a98ba194b2a21628d51",
+      "source_notebook_id": 1008276087082,
+      "dataset": {
+        "bytes": 100040325,
+        "md5": "55ef0d90b859f378e88ada6dea657717",
+        "sha256": "77bbdb5ea87c75a5a3b6938abadaa740bfbefe56a4d20a287d6d4c78b6084b13",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell140_Channel_51_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "023ee017d56206d5bf67a0c2813c26544e9825e53855c7be36ee13de4e00942e",
+        "archive_sha256": "0ae755a673ad29b66a498c7ee352fecc843f185bc99871f933c3f9e5fee4d033"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell141_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "d07d6b912562679484b458389d70b9ba1b71dbff12a9dcde9bf67ecdb0f5da9b",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "c92c18002c9c6a157658cdcc909d36ab6ca717ccfcefc62e0fd7363311fd031e"
+      },
+      "fingerprint": "2e23732fc96ae789660831867ae79018a817611e1529d2b686d560bf40587fd1",
+      "source_notebook_id": 1008276087083,
+      "dataset": {
+        "bytes": 45310713,
+        "md5": "2da1495f64f311f5a33b75cfbc3e5ee4",
+        "sha256": "7e30f8ecdac30500b05458b79f31cba9164be37c3513e28363c08c844291cc5e",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D5_Cell141_Channel_52_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "8a1639211c532a13d91f8d478a7ae85fe589a1d912ff537eb4d63a22cbc75208",
+        "archive_sha256": "c92c18002c9c6a157658cdcc909d36ab6ca717ccfcefc62e0fd7363311fd031e"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell142_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "a30872a0a799c65cbb71692dd2b38b5b093f44fa2406297925464ede116f5d5a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "e0a2435f978b36355ebaf00d02b433094b4f874233185f8ab49f4ad0bd4ae8c9"
+      },
+      "fingerprint": "92ce1eea18cd3ab4ed8535cda9706eaabc0fe6076c35a9ec1a848a9c8933e9bc",
+      "source_notebook_id": 1008276087084,
+      "dataset": {
+        "bytes": 38043344,
+        "md5": "66d65d39e67aecfcd4d3bf8bffeef5c5",
+        "sha256": "bd4fdc525d5a8d76afbe3564d404349dec53a5b9bda0649d404fc849cfc193d0",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D4_Cell142_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "7fe02ee0b2b958f14204d8500841f17b923ee7bf76cffa417e9ab7eb0d05beb9",
+        "archive_sha256": "e0a2435f978b36355ebaf00d02b433094b4f874233185f8ab49f4ad0bd4ae8c9"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell148_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "a4f0c2281070de6a098c2e2470b1b6627b4d3b2302b9d98078db1f8cceb58de8",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "34d26f61994dc80de18c4a2068035fe548ac975df64644c3d11a72c89893b2ec"
+      },
+      "fingerprint": "3b92216254f470f5949533c5139d6a0584d801a3966bd520f9f2bf57fdeba173",
+      "source_notebook_id": 1008276087085,
+      "dataset": {
+        "bytes": 99516018,
+        "md5": "c5402623d1e633df6f27f383fb827723",
+        "sha256": "f7aa87cd66ce8bee67e828556db70ad9fdd2ba8db088de3b346d695f122c9577",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell148_Channel_59_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "419b759757722e6114a875915d14bd1a4d2bdc8310b1c7e6962dfbab21b0555d",
+        "archive_sha256": "34d26f61994dc80de18c4a2068035fe548ac975df64644c3d11a72c89893b2ec"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell149_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "d4ab0605f00f3e79ba06e7f4f96ea23967b2149bc1873084a394278adf23ac17",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "43701f32b3e1caaf7ad5c9f8d4b4a585719ae4af3fa1744f4b3e3dfbbb923128"
+      },
+      "fingerprint": "be802ff9cc21fa4d6174dc62eb90509ca4396f95c09e33f0471df3bc62f7042a",
+      "source_notebook_id": 1008276087086,
+      "dataset": {
+        "bytes": 36438155,
+        "md5": "0dab8cd4e679ea057cf3689647912f42",
+        "sha256": "75681e7d4cdfdb654ed77fce9031106d2afa4f24019de48b1ab49c45ef56d846",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell149_Channel_60_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "e20790abcf96497fd9329b8a0517b232c25cd34bfef7b542fb719cd88eefe4e8",
+        "archive_sha256": "43701f32b3e1caaf7ad5c9f8d4b4a585719ae4af3fa1744f4b3e3dfbbb923128"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell150_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "97d6da4003c12f5c1085eda4ee9f7f9c412e7def28ba19d758b5a79d48d1e991",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "93a5269819c3ccf07df6905ec5cc0a6fb37d8c67f2066175997b33ea97c2346d"
+      },
+      "fingerprint": "834dd7a12b86f35905b009acb216ce1a1272c0d391bf843812337aa26b31c657",
+      "source_notebook_id": 1008276087087,
+      "dataset": {
+        "bytes": 37018780,
+        "md5": "5b378d020715e369af1c9de7f4e59795",
+        "sha256": "9a6b805787b6fdd9e04d70cdc6ff70bcf03aef1e32e6b478441d045f746a6d94",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell150_Channel_61_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "76172cab61e22169b75bff2233d5312d6034a5cb4218162c961013cf50c9d01d",
+        "archive_sha256": "93a5269819c3ccf07df6905ec5cc0a6fb37d8c67f2066175997b33ea97c2346d"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell151_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "09c1c773216790b2a8a8ff398c1a4e891ae16cb79abe31980884a22166c6a69a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "246b1b9ae57bd701abb5e8f0be4f04b83d8a451d2678b0fe8ee5344c8c3b137e"
+      },
+      "fingerprint": "dd47bd787283cba467f93d44a341cddc2d30d37c52640b588d14a9ac9eec58b0",
+      "source_notebook_id": 1008276087088,
+      "dataset": {
+        "bytes": 30589242,
+        "md5": "b11065affb678b8191d66969be2f1b7c",
+        "sha256": "fd22cd88d37cf08750436169a157d20ca6d5b8e3988539e04dda33279ffa17a6",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D2_Cell151_Channel_62_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "e9d8d9adc16744403233b89ac9139a4d29b1db880fe068c76c2bb6d620484507",
+        "archive_sha256": "246b1b9ae57bd701abb5e8f0be4f04b83d8a451d2678b0fe8ee5344c8c3b137e"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell153_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "ceadb853c8eef4124ee3e8ab855e324f26320ce80affa2457373f856303ddd47",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "b200fa6b50d2a9f3a55a2d0b7d086a7ca2607ecd8345129fb497eff70dc30dca"
+      },
+      "fingerprint": "b69f7fac53eebd1434b5e8faa5bf1d47cf842b23e158674c06652d0f9a6cfbcf",
+      "source_notebook_id": 1008276087089,
+      "dataset": {
+        "bytes": 22893883,
+        "md5": "ebcd7b336462544d95865116b57d488f",
+        "sha256": "23388193ac3053ad7a7df32ab9a98d19ee2a05fffdbb7d76d3643308740b47fe",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell153_Channel_49_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "7a71993240aafcc0cc6c93758a4ae38ffaf9d87d87f14b0cac785707a7aa4b82",
+        "archive_sha256": "b200fa6b50d2a9f3a55a2d0b7d086a7ca2607ecd8345129fb497eff70dc30dca"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell154_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "30fc9c8572783dfb536694a71680fff7253278a35ea8755c7e1e7e6c319d969a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "40585472f89a881a55571f26f8dd9ffbb90b0bda3f61f02b213fc43094e2061c"
+      },
+      "fingerprint": "68ee115c71755e088289a74f14acbb61ae5abb1b0292971889314e57312ca63e",
+      "source_notebook_id": 1008276087090,
+      "dataset": {
+        "bytes": 28446825,
+        "md5": "889117cf718d94d2b65bc6443a78a281",
+        "sha256": "a9bdef97b182cb21f103e5b5c61d9f89f790b1f720ec02990388c09847205274",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-1s_formation_C3D5_Cell154_Channel_50_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "205c16a6a2a96c7a5d60750a9f04897a68be15ac85abe434de308b5bb6e66a53",
+        "archive_sha256": "40585472f89a881a55571f26f8dd9ffbb90b0bda3f61f02b213fc43094e2061c"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell155_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "23a88c93247bcce1f614d5afd13aa5b70cf860e2afa77906f65de88469d59b16",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "495fa3962efab5fce8a7b34dfd26f14e0abe594c20871f0c0338200a137d2eaa"
+      },
+      "fingerprint": "a5b5e80ffa60dfa94d439ee7990ad1f52767b24eb44681bf18be3cfef36d69b3",
+      "source_notebook_id": 1008276087091,
+      "dataset": {
+        "bytes": 23628502,
+        "md5": "00e035949b44046e9507c26c2b65770d",
+        "sha256": "2f756d2e0294dae9efc980aa7b078549afe21712c758da9780c400005790e88e",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell155_Channel_51_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "4af302d611cfb41f8dcef39ddd62c4d475afcdfe00b88a0f6063937c2e25aabc",
+        "archive_sha256": "495fa3962efab5fce8a7b34dfd26f14e0abe594c20871f0c0338200a137d2eaa"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell156_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "aaf54aa18fef238110571bccb37e8ff35e8e80290c5f9fea0e6f61290a818b80",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "933850bd4d707996ea199a548cffaeb8eec5ee0633e70dc2aac2af8e309ccc83"
+      },
+      "fingerprint": "e5a4e923555d5ceec489442c8f7e92f0289a914361c918f55351bd27eada8198",
+      "source_notebook_id": 1008276087092,
+      "dataset": {
+        "bytes": 37826432,
+        "md5": "43569fa2ad2803ecfa3caa986dd9181f",
+        "sha256": "3362d1fa4ff217e7e417be7090e097c075f83c52b88301ac29e3f07bf38c7fb8",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-3s_formation_C2D4_Cell156_Channel_52_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "02e9b59eaad8471ef385309016b6a3a422b56312a24d30c52753a6666b329c51",
+        "archive_sha256": "933850bd4d707996ea199a548cffaeb8eec5ee0633e70dc2aac2af8e309ccc83"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell157_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "217f100f5632ae47dd2325300dbc30598521f47d8a874afbcd5c75ba2d6f917a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "764bcc3f1bd54ae9f865aaf091297fa69c7cd47da5ffbb45d1a162603fd5ffaa"
+      },
+      "fingerprint": "669efc6adbca9e96fed29d7fb0550d0787207783184894c44311edd77f612644",
+      "source_notebook_id": 1008276087093,
+      "dataset": {
+        "bytes": 49691291,
+        "md5": "2ac197491088ffaebca94e57489d2014",
+        "sha256": "9ad6659897d48b4956075f76417a3c03b15076e0555d0aa06d530ce6a0a2d675",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_025-075s_formation_C2D2_Cell157_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "d5faebeb6bab212feb5b018f533cd79b96949da913ee1bae99532f4ebd24afb0",
+        "archive_sha256": "764bcc3f1bd54ae9f865aaf091297fa69c7cd47da5ffbb45d1a162603fd5ffaa"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell159_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "a20568d554c76e898a0d0eed533acf25d1f18e92c60f414bf35e5e80479dc2ad",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "b4543777663f44fab2fe1a24c77ac1221265505097809f7aa2960e4b043f48c8"
+      },
+      "fingerprint": "6824a80b429b6b28383353fe4c8ab3fab8762129dfea7d2e006944387d5988e7",
+      "source_notebook_id": 1008276087094,
+      "dataset": {
+        "bytes": 21190857,
+        "md5": "c73ede6038c5a6bd6aac3f515fba37dd",
+        "sha256": "35cb554ed81152e8ff00e5a8c7392b4999140d901db1e9b86b645dac1a8510df",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell159_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "82a421f28ba8578b1930cf30d3e2fa00a9656038b34b92f6c81836525172a4af",
+        "archive_sha256": "b4543777663f44fab2fe1a24c77ac1221265505097809f7aa2960e4b043f48c8"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell161_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "4c1d55078e72f4750e116c1d2a04b8798e9025e3510a19c465d018fcfe646f21",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "66f248ec1da7e0277f9ece061e4df503e034934ab9faebc6cb3881471594d469"
+      },
+      "fingerprint": "6a1a16d5e4aee62418f13a7820656e3eac8b46a34d214046822450f8e45e729d",
+      "source_notebook_id": 1008276087095,
+      "dataset": {
+        "bytes": 49828077,
+        "md5": "18ba421fb99c793f291f62f17b0d57f1",
+        "sha256": "216f593eef6e6297d5c34ae495bb8ecaac3b082a4052b1cbeaa5556959c09188",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell161_Channel_49_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "6e485c39333c5f88da404cb9f54b8808c1f18a82d238172e3b3ab575466488ff",
+        "archive_sha256": "66f248ec1da7e0277f9ece061e4df503e034934ab9faebc6cb3881471594d469"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell162_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "2c103b237a9a8bda872bb88581e7a7a940ea925cb6accabf5bd8f52af16f46e8",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "34fb8332fef5d7ddf24e22f236ba9a82548aba8cef3aed8851e8f19ac2652f2a"
+      },
+      "fingerprint": "d74bc960d663042cfe550cb1030dca5b70ed3d170180d48a043bf4744bb7f1d8",
+      "source_notebook_id": 1008276087096,
+      "dataset": {
+        "bytes": 48807255,
+        "md5": "cc420e9436d755f3229a6b4a9ded8dd5",
+        "sha256": "685f14e2f796aa5af19a348472ffa7c96f9b5afc45eda7ada7a42761e3819df5",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell162_Channel_50_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "73ef85081598b9dad74addb16f5224a8fef01e03e8ee5bfe52cf657a3c285de4",
+        "archive_sha256": "34fb8332fef5d7ddf24e22f236ba9a82548aba8cef3aed8851e8f19ac2652f2a"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell163_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "7ed04f38b4a89b68361d40e900db75d9c375b4fcc3244bfd83761a1944932570",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "4b8ee35016d866ee469531ebb0d53a21515751c3e8753251dd572c6f3c71af95"
+      },
+      "fingerprint": "bec1e689da7cc95274e7fca696a1f6543569194278ecf78c82130927aa396e7b",
+      "source_notebook_id": 1008276087097,
+      "dataset": {
+        "bytes": 29446361,
+        "md5": "18f9cbe499e581eb2403c34bff40fd2b",
+        "sha256": "929f5ec16878270368841eef5215acd046f2b1f47e6110f6cf809aee458f28c4",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell163_Channel_51_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "e6807ed2dbfd630102919dbbf9992f56048647b50d7e6af96fda6b05c1239d0e",
+        "archive_sha256": "4b8ee35016d866ee469531ebb0d53a21515751c3e8753251dd572c6f3c71af95"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell165_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "ef0a70c479b075ceb8952e09b2767e103c9d3a9187dac1ff6132d657a52d740c",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "295e5847358129bcf393afc8d7a5850934805a74af8b95c04828cbf15bfe3e27"
+      },
+      "fingerprint": "0d55e654b54227240e024558e5c9e713488ed24a093441d776b654e700eebc2f",
+      "source_notebook_id": 1008276087098,
+      "dataset": {
+        "bytes": 30313048,
+        "md5": "4419a669c144615a720c254bcc98b9d0",
+        "sha256": "ebcd901545ac77f3f5dae1cecc83d0102d4c3cc7c1b578f7ddc86c6d018e9ad2",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell165_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "a5f58c518d5929de26e8c00c5595fc6e9944b83da7bf675da32a89b15ff3c312",
+        "archive_sha256": "295e5847358129bcf393afc8d7a5850934805a74af8b95c04828cbf15bfe3e27"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell167_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "3bbd100815c39633a4f2ef767b3cc2a4fd2e414fa1852bbfd7df638eae6de4a2",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "0b2c4f121b917b4d6d28907b44f236fe34bff18f0be8d3edb621bc1cfe811c42"
+      },
+      "fingerprint": "26d5d69cdc30500b9192743ddbb44e6749b6dd7d1f1b69b57e801df5f2db4b77",
+      "source_notebook_id": 1008276087099,
+      "dataset": {
+        "bytes": 35410023,
+        "md5": "22ca3ec07c4bf23d6176d522b93c9910",
+        "sha256": "4a59a73948c659de13f079f20803438bafddd07604f2b1e1afe61b6c1cd51f86",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_2-2s_formation_C4D8_Cell167_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "24621e91361c22d6e05afe8dfb88cbcf28a2d3c2ff505f323a810d103fcd6cd6",
+        "archive_sha256": "0b2c4f121b917b4d6d28907b44f236fe34bff18f0be8d3edb621bc1cfe811c42"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell170_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "35a1e2d93485a210b9a7fd54cea77f0e2801cb63c8cd0593666b53862822ee83",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "88aaa31c4982478017c2d64970072ec98183086969c0b733d8e128feb48ac799"
+      },
+      "fingerprint": "6be438d34d2faaaefcef8c2537b2c71af9d00fb06bc738bf8abba031bb0d5261",
+      "source_notebook_id": 1008276087102,
+      "dataset": {
+        "bytes": 27503955,
+        "md5": "9efb3d0c3c0b322cbf3d6385adca9c8e",
+        "sha256": "b70b9dde88ce68f9c45f340b4544765a57b25e7b7064d19101c22ba2a70e8d33",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_1-1s_formation_C3D5_Cell170_Channel_58_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "189c4888b5c094fffcd4209b969d36f4bf9e60763e37faac6da754adc563ef3f",
+        "archive_sha256": "88aaa31c4982478017c2d64970072ec98183086969c0b733d8e128feb48ac799"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell171_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "09e07cd87fe12113e51b9c255f9cb44a2a2c4a8bb0ad52c1660acc1d395743b1",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "d2538540035d3a27b10c9b3a167ca690713e74ecfdfdf2b8d213f508f081d97c"
+      },
+      "fingerprint": "136d6d59c752f17baa76a1dd886390fe30e344a9ee21ae6cdab6ab2ceeaefb43",
+      "source_notebook_id": 1008276087103,
+      "dataset": {
+        "bytes": 29942121,
+        "md5": "bed89a379aaaba26b7c09cea9db57526",
+        "sha256": "eb2137632c132115ef27ec3ac4c0a562af4cef9344a7ba6e9699ad407e0a8d5f",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell171_Channel_59_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "dd43b2e874813f049ef6237b688dfd0d1d8d445839e9775615e28b1cbaf483fa",
+        "archive_sha256": "d2538540035d3a27b10c9b3a167ca690713e74ecfdfdf2b8d213f508f081d97c"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell172_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "89276ee0cb45db0e39024ef0a724918c0be2d5603eee1f6d498e8bafb4289873",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "23db0d1785044621ba99a15fb16cf73a1afc6f57e67ee33ba08dbaed5ca7ca73"
+      },
+      "fingerprint": "2c4e67cfa24fe0a3abdce9faccc160fbb55f857a3e80d170e6a0f86e0b377711",
+      "source_notebook_id": 1008276087104,
+      "dataset": {
+        "bytes": 27890830,
+        "md5": "de9fe9240e5aa0e304e36334c1e23c95",
+        "sha256": "56404d4be61f1ab52cb9a3a3e3c79b38b94bf255ade546be0c0897eac0651e99",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell172_Channel_60_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "90ddb6e461b82ace6ffcfbbd9119914d49801daf2006c00a5fe34b17419567a0",
+        "archive_sha256": "23db0d1785044621ba99a15fb16cf73a1afc6f57e67ee33ba08dbaed5ca7ca73"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell177_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "baff9d5ec99d0c25c4ea04af4b536ee807b60f90304e73095078d7349d04b4e1",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "fc8927e7b6fe706125a72133ffe5ebb28d0c224cc788b60a3c0586746d47314b"
+      },
+      "fingerprint": "7f629f7da0f00b3c72a86d8745791cc6ed778afdb1f88d6c50b593498dfb39cc",
+      "source_notebook_id": 1008276087105,
+      "dataset": {
+        "bytes": 46847313,
+        "md5": "8f43783dc77c056bc5f15911a2673c8d",
+        "sha256": "2a33416e12ba4b1736c085bc103c8394509dad4c4ad84c563bb64cb49b247f1d",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_025-075s_formation_C2D2_Cell177_Channel_49_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "94cee2abf58fd0627afc9c4d0103a98a1fcb0021c6e1a984bd18666de744cd9a",
+        "archive_sha256": "fc8927e7b6fe706125a72133ffe5ebb28d0c224cc788b60a3c0586746d47314b"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell178_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "de6c212e0da2081c7a5b17d04ed1463bd157bcdb95024135ffe4932fec7e6433",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "81f9c5ace99b9e5964d21823ecb305e06249654d19c94e65ba57438df553c759"
+      },
+      "fingerprint": "82e45b00ef8526d462b5e6ba1765906f4740f34fd068b931b2de87b4a578d13f",
+      "source_notebook_id": 1008276087106,
+      "dataset": {
+        "bytes": 36634087,
+        "md5": "bf60520513670ab0b4c88e5211be28af",
+        "sha256": "13342f4e5511eed665282d6e5737c5d115ce4dbac9b129ce5e73a7008ed1ccf0",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-4s_formation_C5D10_Cell178_Channel_50_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "f7b844c784c322ae09937fddf05e9b6c2ad63de5e4307cc42f88f7f894a53be7",
+        "archive_sha256": "81f9c5ace99b9e5964d21823ecb305e06249654d19c94e65ba57438df553c759"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell179_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "156987cfce9428c533114c071a16756cd1f435ac90c5a841a07d27901056a525",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "6621709ab0d847f8c883eb422d72161c0e058e2c8b8c788124498755e2cfcd30"
+      },
+      "fingerprint": "aa54a61d1f50e54e312b4796a6a5131f46e90bfb09846b3e9f155bf449ec0826",
+      "source_notebook_id": 1008276087107,
+      "dataset": {
+        "bytes": 28646460,
+        "md5": "970e1982a9cf02a876d3b2d709aa2793",
+        "sha256": "7250c7b7997a08c2b2d224b4e0963aba91b3ed82c7f258fe3d4b35ce1dd89c43",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-1s_formation_C3D5_Cell179_Channel_51_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "655ab70f047aac7556e3429fa99059ddd2f5cadfcbe0ef731dcfd0b18cc25a2e",
+        "archive_sha256": "6621709ab0d847f8c883eb422d72161c0e058e2c8b8c788124498755e2cfcd30"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell180_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "6dbafce068fec075b90f35aeb13622a7343ba4457aa558ea633bb0b40b1d637a",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "fb58ebad737285f7ed548a06cf13a66cd73fc5238e6be3b3c6c5f0631e2e5703"
+      },
+      "fingerprint": "75f82d7eb6fcadb1a22a03652326af6fc1f5fbfb5fde40f95a4b54a41ebc6fd8",
+      "source_notebook_id": 1008276087108,
+      "dataset": {
+        "bytes": 23915767,
+        "md5": "583eaababfcb4fdd406ecba836364247",
+        "sha256": "ecef658e4ab4cd7ee4634cfd731dc9c676701904e02079c7ec494216e7aa74a0",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D1_Cell180_Channel_52_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "d34b3b5c92aa82bdbae9cbe341153ebae0f6af55016019f17162a3653822af50",
+        "archive_sha256": "fb58ebad737285f7ed548a06cf13a66cd73fc5238e6be3b3c6c5f0631e2e5703"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell181_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "29dafd282583a245b3fb0cfc74ee451a2e1311862d9581b08c9973f8ee6e286e",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "5b14edb549a0ea98457235d664c73a83bda3762f8af37075eb699046faf90f5f"
+      },
+      "fingerprint": "5b37042cdbcad81361d72de302f8380bab6d0fe0e06bff2d9665467615201202",
+      "source_notebook_id": 1008276087109,
+      "dataset": {
+        "bytes": 23172993,
+        "md5": "9035cddaf42ed04a46f31d91244526b5",
+        "sha256": "dc27c68a90c43d93f5653bab8e68efda1a58a6bdfaecdf79d43c037395a8a5cc",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-2s_formation_C4D3_Cell181_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "e36c0f2450d6741e7822e71ead65d5fc87914003ef039ef9bf11c6eba3bc1085",
+        "archive_sha256": "5b14edb549a0ea98457235d664c73a83bda3762f8af37075eb699046faf90f5f"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell182_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "5ba9aab66d046d376a6b9e05f40c929c549227ce9db7d4162f84ccecf6908df7",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "f03b9d89f54ccdfd49bb5ce57b9bb2c45e1f4f8912fcdff964c62f8f3d1ad112"
+      },
+      "fingerprint": "0cbd1ec161db23252c3580e855edbcce1348034260b0407619abc4e55eb8ee1f",
+      "source_notebook_id": 1008276087110,
+      "dataset": {
+        "bytes": 12213782,
+        "md5": "7317abfb2663f285f1f45362dc3301f1",
+        "sha256": "dadfa8337af725fa30817def0d44fc1f08d3cfd24f55c36a25f51948ec0ddb9d",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell182_Channel_54_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "6abaecbefa520698c0c0f7f679823c95fdfc11beb67bbe31497e43cf454ac41c",
+        "archive_sha256": "f03b9d89f54ccdfd49bb5ce57b9bb2c45e1f4f8912fcdff964c62f8f3d1ad112"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell183_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "0157697e024cce9b876bb55169b6f035acf2bcc2a62a94ed70950248a1495696",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "dc9d7652f6b779163c14afda83764dcf8697a6eef2d74b19421757e1d8fc2aba"
+      },
+      "fingerprint": "fd75a1c8f76d90da8da243ebe7ca2398db659e76bb5a3665a318a5a41d54d22b",
+      "source_notebook_id": 1008276087111,
+      "dataset": {
+        "bytes": 31916941,
+        "md5": "f6cd920ccc565daf4fecf29859892b01",
+        "sha256": "373bc67398c8ffb974550aa3388885741922b70dea3aa30dcaf8b3172fc935b0",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D2_Cell183_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "3368dfe001a6416aa0cca2b557a12b7a2d168a82ee2c72e107df6583cc808173",
+        "archive_sha256": "dc9d7652f6b779163c14afda83764dcf8697a6eef2d74b19421757e1d8fc2aba"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell185_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "8e742f96b586b83b881965e7214dfa05c5313fba5f7f4465f96235d7cf2efc5b",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "19a4525ee2d646ec706deaf8062db34ccb159370442dccf64cf9089c95a62c19"
+      },
+      "fingerprint": "963107077483de1b9965415586c47f8cae6ba5c69406b5c5274227247bfaadf4",
+      "source_notebook_id": 1008276087112,
+      "dataset": {
+        "bytes": 11673475,
+        "md5": "31411f4d8970f94e5806f8252cd9929e",
+        "sha256": "43fc21177fde554cddca631be91844bcfcffc030590469b0e2129a5f8ac96ce2",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell185_Channel_57_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "eff49c3c79c52e271b9bbee44b0a0251cad3802861e97a1bfa5322f69258b515",
+        "archive_sha256": "19a4525ee2d646ec706deaf8062db34ccb159370442dccf64cf9089c95a62c19"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell187_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "3422af36f700d4460e8947da1f1338eb756e80abf87f88eb58cd8edf07c6180c",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "9c214bd5999ce8b530037b9fa475bdfae128224389d764175f4fa2b2432be0ec"
+      },
+      "fingerprint": "eaf2d7562b58249d572afca1c80f843714039ea8ae4b63a3d05a9185501f4783",
+      "source_notebook_id": 1008276087113,
+      "dataset": {
+        "bytes": 19077457,
+        "md5": "7daf8917cdc7fc8e112f7660aedc7b3e",
+        "sha256": "1e71d1a350d41cd6d3a6353db6cf1c274148e81110444852000e580a961dc607",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-1s_formation_C1D1_Cell187_Channel_59_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "7e5bdf8e2f2b7d2c48e239f7570030a494d047d9dfb38fd9ebee6ee0e8f8b43e",
+        "archive_sha256": "9c214bd5999ce8b530037b9fa475bdfae128224389d764175f4fa2b2432be0ec"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell189_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "59b6a7f203d6f28ddd765e78129f9ea6ff002eff28d265bc6230f7c093d4a0e8",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "f26b30dd5268187573c8c84f4d1af6284c57922ff26fdf53e5ac170807efd902"
+      },
+      "fingerprint": "6d7b9b0292654a2eb0b67f65391ca33fcdadd8c1755aa89e649da82bed4af657",
+      "source_notebook_id": 1008276087114,
+      "dataset": {
+        "bytes": 11574008,
+        "md5": "fa49571bbd2829c1130c758f4e696bbe",
+        "sha256": "04e271bfab57df90c6cb71f43e6d706793e6077186c6c25486478ae70f5fd6f5",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell189_Channel_61_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "3611247f478298e2fb1d9cb43f6b216c2558fb1c47f25e7164154cddae7ce1e3",
+        "archive_sha256": "f26b30dd5268187573c8c84f4d1af6284c57922ff26fdf53e5ac170807efd902"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell191_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "7e6cf198c7aea6a5ea99ab4fa766087e8a45c7412947b91bb71412511e549fed",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "68ac4a883106c2b3fa7d79d3f34c4ab54cf1caf86a6e55929b351aa5753942cb"
+      },
+      "fingerprint": "05d71f9aebc5282c8b7e87abb364ecc35c472ec37b8a5fb8e681586c2b105817",
+      "source_notebook_id": 1008276087115,
+      "dataset": {
+        "bytes": 115944505,
+        "md5": "1642e9b356c410ed04c404bfda75b395",
+        "sha256": "e27b96853781f41c45d6d05571920060bfd6c3fc7fe2071e37833a6f7cf36f71",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell191_Channel_63_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "0cb57855f690a5aca9af8dfc2e7b913884231700a244d74130409dc1d7186b9b",
+        "archive_sha256": "68ac4a883106c2b3fa7d79d3f34c4ab54cf1caf86a6e55929b351aa5753942cb"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell192_discharge_voltage_drops",
+      "public_files_sha256": {
+        "task_instruction.txt": "c8d297e1eead95a8d56972426fc9accc7a8010d28970bf8ef9612df84b650867",
+        "input_preview.txt": "1d962e989e457294d5640b41e845b45944c61e078b5445bbc105649a7e1c755f",
+        "datasets/input.csv.gz": "b280ea9e76e4bdad34fd709acf7db6d29ecd9c2f3a0323b9bf8f5106123c7e79"
+      },
+      "fingerprint": "5a66ee9e6ff23e43425c50a0059e4eca51216d5f30da7a5d91ba37f12d8852b4",
+      "source_notebook_id": 1008276087116,
+      "dataset": {
+        "bytes": 115343056,
+        "md5": "a839ea520b310e03e915f844b1c527ca",
+        "sha256": "19c5287ba1a38c3553c77304e89604d229bdbcb1c4ae5fa8a12a01ed76a1d1bd",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell192_Channel_64_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "current_a",
+          "previous_current_a",
+          "voltage_v"
+        ],
+        "projection_sha256": "d576daa1c5ab36b9ff625ca9759dfc1f699df85032cd1d5c4d91085889cdd2d6",
+        "archive_sha256": "b280ea9e76e4bdad34fd709acf7db6d29ecd9c2f3a0323b9bf8f5106123c7e79"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "Cell114_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell168_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell169_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell228_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell229_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell230_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell232_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    },
+    {
+      "source": "Cell237_formation.ipynb",
+      "reason": "No matching reviewed archived pulse calculation"
+    }
+  ]
+}

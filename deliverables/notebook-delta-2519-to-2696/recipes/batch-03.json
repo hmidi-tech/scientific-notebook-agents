@@ -1,0 +1,212 @@
+{
+  "datasets": {
+    "source_3398_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3400_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3409_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3413_dataset_1": {
+      "path": "inputs/seaborn/iris.csv"
+    },
+    "source_3406_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3393_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3399_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3419_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3392_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3416_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3392_021_mean_range",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "source_3392_dataset_1",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean",
+          "range"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3392, compute the arithmetic mean and range of `bill_length_mm` grouped by `species` and `sex`. Return one row per distinct `species` and `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3393_022_median_nonzero_count",
+      "source": 3393,
+      "cells": [
+        14
+      ],
+      "dataset": "source_3393_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "median",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3393, compute the median and nonzero-value count of `flipper_length_mm` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3398_023_median_missing_count",
+      "source": 3398,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3398_dataset_1",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "median",
+          "missing_count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3398, compute the median and missing-value count of `body_mass_g` grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3399_024_minimum_sample_stdev",
+      "source": 3399,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3399_dataset_1",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "minimum",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3399, compute the minimum and sample standard deviation of `bill_depth_mm` grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3400_025_mean_nonzero_count",
+      "source": 3400,
+      "cells": [
+        11
+      ],
+      "dataset": "source_3400_dataset_1",
+      "group": [],
+      "statistics": {
+        "carat": [
+          "mean",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3400, compute the arithmetic mean and nonzero-value count of `carat` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3406_026_maximum_sample_stdev",
+      "source": 3406,
+      "cells": [
+        4
+      ],
+      "dataset": "source_3406_dataset_1",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "table": [
+          "maximum",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3406, compute the maximum and sample standard deviation of `table` grouped by `cut`. Return one row per distinct `cut` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3409_027_mean_sum",
+      "source": 3409,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3409_dataset_1",
+      "group": [
+        "island",
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean",
+          "sum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3409, compute the arithmetic mean and sum of `bill_length_mm` grouped by `island` and `species`. Return one row per distinct `island` and `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3413_028_mean_missing_count",
+      "source": 3413,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3413_dataset_1",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "mean",
+          "missing_count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 3413, compute the arithmetic mean and missing-value count of `sepal_length` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3416_029_iqr_median",
+      "source": 3416,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3416_dataset_1",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "iqr",
+          "median"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3416, compute the interquartile range and median of `bill_length_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3419_030_range_sample_stdev",
+      "source": 3419,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3419_dataset_1",
+      "group": [
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "range",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3419, compute the range and sample standard deviation of `bill_length_mm` grouped by `sex`. Return one row per distinct `sex` group, with the group keys and requested statistics."
+    }
+  ]
+}

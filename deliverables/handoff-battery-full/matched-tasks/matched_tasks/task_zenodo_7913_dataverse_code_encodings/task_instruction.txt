@@ -1,0 +1,9 @@
+Reconstruct the four most frequently detected source encodings in the archived R files.
+
+Read `input.csv` from the supplied dataset directory. Write `pred_results/result.json` as an array with one object per retained group.
+
+Group by `encoding`. Include those keys in each output object as strings. Drop a row from grouping if any of its group values is blank. Keep the top 4 rows by count descending, breaking ties by ascending group values.
+
+Use exactly the required keys and write counts as JSON integers. Write JSON null for a mean or median with zero observations or sample standard deviation with fewer than two observations.
+
+- `count`. Count all rows in the group.

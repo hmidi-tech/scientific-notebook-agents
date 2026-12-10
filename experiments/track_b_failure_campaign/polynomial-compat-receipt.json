@@ -1,0 +1,9 @@
+{
+  "tag": "sna-track-b-python-recovery:polynomial-compat-20261207",
+  "image_id": "sha256:d036176ae84a41965192bd5860adb1a3dd7beba1454ad29e4b21a34cc5c11b16",
+  "compatibility": {
+    "archived_source_sha256": "aca6a451a1aa84433e11adc7bc3b5af216c6f499db3a91de6443214b6ca43e69",
+    "patched_source_sha256": "3d3453995fce5ba8d9f583aa1e991e0eb048b6a2a4588459a7d5db113c09e376",
+    "change": "Removed the obsolete normalize=False keyword while retaining fit_intercept=False."
+  }
+}

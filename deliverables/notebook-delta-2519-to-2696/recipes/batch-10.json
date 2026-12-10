@@ -1,0 +1,237 @@
+{
+  "datasets": {
+    "source_3419_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3421_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3438_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3435_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3443_dataset_2": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3429_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3424_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3431_dataset_2": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3447_dataset_2": {
+      "path": "inputs/bokeh-reviewed/anscombe.csv"
+    },
+    "source_3416_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3416_091_mean_nonzero_count",
+      "source": 3416,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3416_dataset_2",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "mean"
+        ],
+        "flipper_length_mm": [
+          "nonzero_count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3416, compute the arithmetic mean of `bill_length_mm` and the nonzero-value count of `flipper_length_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3419_092_mean_mean_sample_stdev",
+      "source": 3419,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3419_dataset_2",
+      "group": [
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean"
+        ],
+        "bill_depth_mm": [
+          "mean",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3419, compute the arithmetic mean of `bill_length_mm` and the arithmetic mean and sample standard deviation of `bill_depth_mm` grouped by `sex`. Return one row per distinct `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3421_093_mean_sample_stdev_count",
+      "source": 3421,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3421_dataset_2",
+      "group": [],
+      "statistics": {
+        "flipper_length_mm": [
+          "mean",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3421, compute the arithmetic mean and sample standard deviation of `flipper_length_mm` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3424_094_mean_mean_minimum",
+      "source": 3424,
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "source_3424_dataset_2",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean"
+        ],
+        "bill_depth_mm": [
+          "mean",
+          "minimum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3424, compute the arithmetic mean of `bill_length_mm` and the arithmetic mean and minimum of `bill_depth_mm` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3429_095_mean_mean_range",
+      "source": 3429,
+      "cells": [
+        4
+      ],
+      "dataset": "source_3429_dataset_2",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean"
+        ],
+        "body_mass_g": [
+          "mean",
+          "range"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3429, compute the arithmetic mean of `bill_length_mm` and the arithmetic mean and range of `body_mass_g` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3431_096_mean_mean_sum",
+      "source": 3431,
+      "cells": [
+        22
+      ],
+      "dataset": "source_3431_dataset_2",
+      "group": [
+        "color"
+      ],
+      "statistics": {
+        "table": [
+          "mean"
+        ],
+        "price": [
+          "mean",
+          "sum"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3431, compute the arithmetic mean of `table` and the arithmetic mean and sum of `price` grouped by `color`. Return one row per distinct `color` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3435_097_mean_missing_count",
+      "source": 3435,
+      "cells": [
+        10
+      ],
+      "dataset": "source_3435_dataset_2",
+      "group": [],
+      "statistics": {
+        "flipper_length_mm": [
+          "mean"
+        ],
+        "bill_length_mm": [
+          "missing_count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3435, compute the arithmetic mean of `flipper_length_mm` and the missing-value count of `bill_length_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3438_098_mean_mean_nonzero_count",
+      "source": 3438,
+      "cells": [
+        22
+      ],
+      "dataset": "source_3438_dataset_2",
+      "group": [
+        "sex"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "mean"
+        ],
+        "bill_length_mm": [
+          "mean",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3438, compute the arithmetic mean of `flipper_length_mm` and the arithmetic mean and nonzero-value count of `bill_length_mm` grouped by `sex`. Return one row per distinct `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3443_099_mean_mean_median",
+      "source": 3443,
+      "cells": [
+        50
+      ],
+      "dataset": "source_3443_dataset_2",
+      "group": [],
+      "statistics": {
+        "x": [
+          "mean"
+        ],
+        "y": [
+          "mean",
+          "median"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3443, compute the arithmetic mean of `x` and the arithmetic mean and median of `y` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3447_100_mean_mean_missing_count",
+      "source": 3447,
+      "cells": [
+        14
+      ],
+      "dataset": "source_3447_dataset_2",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {
+        "x": [
+          "mean"
+        ],
+        "y": [
+          "mean",
+          "missing_count"
+        ]
+      },
+      "question": "For the Anscombe's quartet observations used by notebook 3447, compute the arithmetic mean of `x` and the arithmetic mean and missing-value count of `y` grouped by `dataset`. Return one row per distinct `dataset` group, with the group keys and requested statistics."
+    }
+  ]
+}

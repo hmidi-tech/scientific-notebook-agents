@@ -1,0 +1,91 @@
+{
+  "dataset": "https://doi.org/10.7910/DVN/UZLXSZ",
+  "license": "CC0-1.0",
+  "source_revision": "9c9611631751de4c1ea0e86d0e6791d121ae42b0",
+  "files": {
+    "run_log_r32_env.csv": {
+      "path": "analysis/data/run_log_r32_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/run_log_r32_env.csv",
+      "git_blob_sha1": "190243233c7169adbd541ee9363230075ea4beff",
+      "sha256": "7bb04b216f1c5dd92aa322a445fbd78a3408a7877d25721ef9e89e8ccd3ec5d8",
+      "bytes": 529358
+    },
+    "run_log_r36_env.csv": {
+      "path": "analysis/data/run_log_r36_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/run_log_r36_env.csv",
+      "git_blob_sha1": "40456da64c6b4b4d3a4d34b8f0ee2c9b54bf4246",
+      "sha256": "ca31cbec2ec51afcb72dbe267aef0e18c9ad3ee7ac7f345a7d8900e93b01e74a",
+      "bytes": 680653
+    },
+    "run_log_r40_no_env.csv": {
+      "path": "analysis/data/run_log_r40_no_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/run_log_r40_no_env.csv",
+      "git_blob_sha1": "08b9f0083a2983d840533439417bdb101fbf1e6d",
+      "sha256": "3317354108d444b0808122537bf72031082f55a3648fd33b30d9be7cafce2a2e",
+      "bytes": 775789
+    },
+    "run_log_r32_no_env.csv": {
+      "path": "analysis/data/run_log_r32_no_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/run_log_r32_no_env.csv",
+      "git_blob_sha1": "4c7f3e7d4ad9bf71774be09aa995f02c61dcfcf4",
+      "sha256": "4926cc683e019956f19e99ebcd37a1f4d482a3dbb323b882553cc98136cf05c7",
+      "bytes": 777132
+    },
+    "readability_metrics.csv": {
+      "path": "analysis/data/readability_metrics.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+      "git_blob_sha1": "512beeccc8236c35047a13f342133237c9987f57",
+      "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+      "bytes": 1497126
+    },
+    "run_log_r40_env.csv": {
+      "path": "analysis/data/run_log_r40_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/run_log_r40_env.csv",
+      "git_blob_sha1": "3e58535d71fc1741895e35821d9cb427fa2e6adb",
+      "sha256": "e5b6679e8698101c00683efa6e91a805268c68662dd91dc736c7d2533bbb6318",
+      "bytes": 546011
+    },
+    "metadata_merged.csv": {
+      "path": "analysis/data/metadata_merged.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+      "git_blob_sha1": "5ef1039a08f3107e9560295678582bd5e3efe578",
+      "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+      "bytes": 219731
+    },
+    "aggregate_results_env.csv": {
+      "path": "analysis/data/aggregate_results_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+      "git_blob_sha1": "f70eae7342cf5a6bf99e0611e1e8459bfa3e10ca",
+      "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+      "bytes": 1614995
+    },
+    "dataset_level.csv": {
+      "path": "analysis/data/dataset_level.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/dataset_level.csv",
+      "git_blob_sha1": "cce5c2eb435152eaaded218258bcc7a4dfb3802f",
+      "sha256": "492140a94bbaf15aa66d04b940ee7ea572db3f6118035cefdefe7cc27112f4aa",
+      "bytes": 1139084
+    },
+    "rfile_stats.csv": {
+      "path": "analysis/data/rfile_stats.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+      "git_blob_sha1": "c9ff65c5a949fa906cfc2bc50318e36dc7ffb402",
+      "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+      "bytes": 538583
+    },
+    "run_log_r36_no_env.csv": {
+      "path": "analysis/data/run_log_r36_no_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/run_log_r36_no_env.csv",
+      "git_blob_sha1": "fb70e6dc6c977ed7b26418852a4c425d29ab975f",
+      "sha256": "7ce385598b7cfb759bb7d96553e5ad3c3f1426d775705322ca23dd5b23b40641",
+      "bytes": 437230
+    },
+    "aggregate_results_no_env.csv": {
+      "path": "analysis/data/aggregate_results_no_env.csv",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+      "git_blob_sha1": "9d524e39b81bfa73f733ac61706d10f8909c2f50",
+      "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+      "bytes": 1760102
+    }
+  }
+}

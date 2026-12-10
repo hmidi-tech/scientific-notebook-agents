@@ -1,0 +1,9 @@
+Compute the average partial dependence of a daily bike-rental model on normalized temperature.
+
+Read benchmark/datasets/input_1.json for the feature column names, daily feature rows and aligned rental counts. Read benchmark/datasets/input_2.json for the test fraction, categorical columns and temperature grid.
+
+Use a random train-test split with random state 0. Fit preprocessing on the training rows only. One-hot encode the categorical columns, ignoring unknown levels, and standardize the other columns to zero mean and unit population variance. Concatenate the categorical features first in the configured order, followed by the numerical features in input column order. Fit a random forest regressor with 100 trees, random state 0, and the other default scikit-learn settings.
+
+For each temperature in the grid, replace the training rows' normalized temperature with that value, preserve all other features, predict rentals using the fitted pipeline, and take the arithmetic mean over those predictions.
+
+Write pred_results/bike_temperature.json as an array in the given grid order. Each object must contain normalized_temperature and mean_predicted_rentals.

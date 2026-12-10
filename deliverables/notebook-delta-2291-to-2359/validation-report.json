@@ -1,0 +1,2027 @@
+{
+  "target": 2000,
+  "verified_tasks": 68,
+  "remaining_to_target": 1932,
+  "source_notebooks": 31,
+  "maximum_total_for_represented_notebooks": 10,
+  "cumulative_tasks_by_notebook": {
+    "1008276087069": 7,
+    "1008276087100": 7,
+    "1008276087101": 7,
+    "1008276087117": 7,
+    "1008276087118": 7,
+    "1008276087119": 7,
+    "1008276087121": 7,
+    "1008276087122": 7,
+    "1008276087123": 7,
+    "1008276087124": 7,
+    "1008276087125": 7,
+    "7903": 5,
+    "7906": 10,
+    "7910": 5,
+    "7912": 5,
+    "7913": 8,
+    "8027": 1,
+    "8028": 2,
+    "8029": 1,
+    "8030": 2,
+    "8031": 1,
+    "8032": 1,
+    "8034": 1,
+    "8035": 1,
+    "8037": 1,
+    "8039": 1,
+    "8040": 1,
+    "8041": 1,
+    "8043": 2,
+    "8044": 1,
+    "8046": 1
+  },
+  "upstream_d3_workflow": "NOT_RUN",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_8276087_cell114_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "64f0900c8af19bebab2c8e732ad28d827933e58afd0285604267a46d356ba532",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "c42383adab5c500b9c91a6f52a4cf86fe77656b6b02ee7a75df101cf682fe8bf"
+      },
+      "fingerprint": "ce61aa26ca7a830c128ef3de9dfa47d63759fcd6acfe8c24e22e7a47a57386c7",
+      "source_notebook_id": 1008276087069,
+      "dataset": {
+        "bytes": 1330457,
+        "md5": "61370bb959df8c76659f29f655c4fe8b",
+        "sha256": "b89c7b426043e40f9859a2e9660e128042306d082119e01171d29ffbccd3b1f7",
+        "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell114_Channel_46_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 10636,
+        "projection_sha256": "db6f01871d950ee70f0b2fd042e011d12013488c75b8a1c99b043848f76ae785",
+        "archive_sha256": "c42383adab5c500b9c91a6f52a4cf86fe77656b6b02ee7a75df101cf682fe8bf"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell114_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "74f0c6fb88890bd724980d1817505416d7debc164c6ba3f34927fed3aa56313f",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "03ec35de4d9d8a703fcfbc9df8a68fe41367b592aebe659bcb4c61c6af8c351b"
+      },
+      "fingerprint": "c64f143d4259f0bc10c81948e259f73793dadbecbd871a7abd883287fde2a48d",
+      "source_notebook_id": 1008276087069,
+      "dataset": {
+        "bytes": 1330457,
+        "md5": "61370bb959df8c76659f29f655c4fe8b",
+        "sha256": "b89c7b426043e40f9859a2e9660e128042306d082119e01171d29ffbccd3b1f7",
+        "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell114_Channel_46_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 10636,
+        "projection_sha256": "cb76925e9772c9a78829a03e452291233e2a48ea3c282e59187b49d8c5723739",
+        "archive_sha256": "03ec35de4d9d8a703fcfbc9df8a68fe41367b592aebe659bcb4c61c6af8c351b"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "04b6f9f7d80b6038634c733133038b753b35ed23357908b533873575c68cc7c2",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "b066e8bd8cb2dfbd6073d940c660fe6e3c6207bb4656f954e4ce17a3d364f3bd"
+      },
+      "fingerprint": "01b7ee8b1e18f3c722d7ec09eb63433f8aeaf5752b94f7e4031405ac78caaa4c",
+      "source_notebook_id": 1008276087100,
+      "dataset": {
+        "bytes": 1447988,
+        "md5": "e0c123873de38e0235420fc4e2ad42c9",
+        "sha256": "b2e2f8f7ccc7e06ff152b47d25ac884da8a3ef03f380460dbff625a24246a6f8",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-14_Katarina_CCCCVformation_C20D20_Cell168_Channel_56_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 11561,
+        "projection_sha256": "629ddcddc546484e4335bb0b74be6108cf3fb0e823917feb380c30fe82bd8c33",
+        "archive_sha256": "b066e8bd8cb2dfbd6073d940c660fe6e3c6207bb4656f954e4ce17a3d364f3bd"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "bc9aeb0fec741ee9dd9b2b74d6d9b348e89da144793000190e00875956763b99",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "45afb6edac78aaa992434e0711b3730244739c9275e277bd67efd85f207261d8"
+      },
+      "fingerprint": "29cb1a0038fdae1075a20b310ffb9896b93400ec7fcf3728c8159445aabd2b8a",
+      "source_notebook_id": 1008276087100,
+      "dataset": {
+        "bytes": 1447988,
+        "md5": "e0c123873de38e0235420fc4e2ad42c9",
+        "sha256": "b2e2f8f7ccc7e06ff152b47d25ac884da8a3ef03f380460dbff625a24246a6f8",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-14_Katarina_CCCCVformation_C20D20_Cell168_Channel_56_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 11561,
+        "projection_sha256": "ca4a39bd711d30715da7a01fcc8e9652e1db7453dd4e58eb7327ef6009b19305",
+        "archive_sha256": "45afb6edac78aaa992434e0711b3730244739c9275e277bd67efd85f207261d8"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "610b7643ae83cae2ba428cc9fb13032dde2fd957ceef476b8e10def65aa8da27",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "2914d27fe72d42b5e097793730c219f95b82d7ae049245662c34d14e76dd4e12"
+      },
+      "fingerprint": "d7af33937d983b041cf3c826283301358a6182108908520f0aa16b679166dd6e",
+      "source_notebook_id": 1008276087101,
+      "dataset": {
+        "bytes": 1493344,
+        "md5": "67086bc250860ca500b88b7133d387f7",
+        "sha256": "06a41977f35723544e3022ce11217ecc4be926d6fe6ee034269748e90b872b1f",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_CCCVformation_C20D20_Cell169_Channel_57_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 11927,
+        "projection_sha256": "229f03259eb669b650c8039ac5acdda38ca7811aeff24d1e88f2e280e7efb8d3",
+        "archive_sha256": "2914d27fe72d42b5e097793730c219f95b82d7ae049245662c34d14e76dd4e12"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "71d80603f2279ee0bfb38da05e97791e848ec17bb7173f9ecf3c7562535738da",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "cd2d2a4e9ede90bf6fbad81cc6954a4c882e08b953893784081828c92c0eda08"
+      },
+      "fingerprint": "d20082280a509182b30e2e294495ca7c7e99e6130e32ad911cc989c1a9858e43",
+      "source_notebook_id": 1008276087101,
+      "dataset": {
+        "bytes": 1493344,
+        "md5": "67086bc250860ca500b88b7133d387f7",
+        "sha256": "06a41977f35723544e3022ce11217ecc4be926d6fe6ee034269748e90b872b1f",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_CCCVformation_C20D20_Cell169_Channel_57_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 11927,
+        "projection_sha256": "91ab5a28034a9e8c624137d8a8b57ebf115ef120cbc2cfb9ed4eae154a10761d",
+        "archive_sha256": "cd2d2a4e9ede90bf6fbad81cc6954a4c882e08b953893784081828c92c0eda08"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "05051458faf856c70ea8fb84f39e1c688d1a6aa2b005700fcdb10e8dc184ecd5",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "a0e4cfb7fec2871be337cd8cb09e0226a24fb73e7591773fbc3f5b3611e4e537"
+      },
+      "fingerprint": "1954f72edb2a447b49163b336a93f0ef617c6a21de28a6020e39144b8e3d3fc3",
+      "source_notebook_id": 1008276087117,
+      "dataset": {
+        "bytes": 73185843,
+        "md5": "9570fa39cf07631cddbe31e84065153c",
+        "sha256": "f25b77afacc599d98e8314f3136652b6cf7b6f940fa4dafcb3a26fb1aacf6301",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-23_Katarina_pulsed_025-075s_Li_plating_C5_Cell217_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 524513,
+        "projection_sha256": "7d16a536f93805884ff3262d62234532705ce7a835332b7a9f53bb9b33bf7470",
+        "archive_sha256": "a0e4cfb7fec2871be337cd8cb09e0226a24fb73e7591773fbc3f5b3611e4e537"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "f41b6842822b63fbd9e3724d72474f6fdf63c45e9cb142a0f9ea353fc2cba1e5",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "874bbb7ce66038626d19aa676438d898473154e8deb6dfcc73f363efed101f8a"
+      },
+      "fingerprint": "7b3270ae01a9ba18f14225fd2a97cc0a62cec76783627b803dd7c96c87af6ff0",
+      "source_notebook_id": 1008276087117,
+      "dataset": {
+        "bytes": 73185843,
+        "md5": "9570fa39cf07631cddbe31e84065153c",
+        "sha256": "f25b77afacc599d98e8314f3136652b6cf7b6f940fa4dafcb3a26fb1aacf6301",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-23_Katarina_pulsed_025-075s_Li_plating_C5_Cell217_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 524513,
+        "projection_sha256": "3f6c84484f84d032aeb770b9b482856f16a3e1e681a34ad79f5ce638848ad8ad",
+        "archive_sha256": "874bbb7ce66038626d19aa676438d898473154e8deb6dfcc73f363efed101f8a"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_energy_counter_resets",
+      "public_files_sha256": {
+        "task_instruction.txt": "9871d9f08b87df7bfc7c8f4977e8db1f2a5576e9e8c9bbfc84fba9e42e24e148",
+        "input_preview.txt": "95de6c920128e8aa71ae76296f1435782ce974bf2e7d591caf569325018d40b2",
+        "datasets/input.csv.gz": "ed6cfd2088c4f3d704be2d74d900e43643a65d28e918a00cc2bef54bf7f82eba"
+      },
+      "fingerprint": "03b3799d4c95939002d2605cfe0c990cdb04b1db5b60f82d4b11df714bd3dc0e",
+      "source_notebook_id": 1008276087117,
+      "dataset": {
+        "bytes": 73185843,
+        "md5": "9570fa39cf07631cddbe31e84065153c",
+        "sha256": "f25b77afacc599d98e8314f3136652b6cf7b6f940fa4dafcb3a26fb1aacf6301",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-23_Katarina_pulsed_025-075s_Li_plating_C5_Cell217_Channel_55_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "charge_10uwh",
+          "discharge_10uwh"
+        ],
+        "source_samples": 524513,
+        "projection_sha256": "d9178e082101b89b4996aa34335b1e062d69f6129078410b6e11e9abf99e5e86",
+        "archive_sha256": "ed6cfd2088c4f3d704be2d74d900e43643a65d28e918a00cc2bef54bf7f82eba"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "3f9ee5b3aebbd4c5d1a857079023127c4d61c6bac2b7082e58bebc28f740778f",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "1f3d4d9b32fd6d2f0d4011de051520be157c9ed7843b6d82a4d90bdefad07a16"
+      },
+      "fingerprint": "88c6619db8b6fe95ffecf84f4448e932f917cbb2abe8f15f0aba29d15bd92d0e",
+      "source_notebook_id": 1008276087118,
+      "dataset": {
+        "bytes": 1124369,
+        "md5": "b62752c2889f93ee00eb9db36aca657c",
+        "sha256": "72439440c42cdf13665d5b6ddd15b9009754860930643898d8fd427401cfbdbd",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-23_Katarina_CCCV_C5_Cell223_Channel_61_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 8500,
+        "projection_sha256": "c37b139bccb358b743301fdc9080219ce4c9e6e23e27c217739b5384505328f4",
+        "archive_sha256": "1f3d4d9b32fd6d2f0d4011de051520be157c9ed7843b6d82a4d90bdefad07a16"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "bf634850df98f3450b021e033f19559d3ead5115c8c3051cf0c51a3d4bc3cb2c",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "589de8be930ac5cab81e685fc0b53273d040674c5abf4a94ef49a113232ffd0f"
+      },
+      "fingerprint": "632442e8be7b10e5d13de0564ebf1c951c47317be8ca5d027ba23f9342c241d7",
+      "source_notebook_id": 1008276087118,
+      "dataset": {
+        "bytes": 1124369,
+        "md5": "b62752c2889f93ee00eb9db36aca657c",
+        "sha256": "72439440c42cdf13665d5b6ddd15b9009754860930643898d8fd427401cfbdbd",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-23_Katarina_CCCV_C5_Cell223_Channel_61_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 8500,
+        "projection_sha256": "9f5045e643ceed3742f08010acabff0f1de0555ebe2bfd9a9a1c5377ca2cbeb8",
+        "archive_sha256": "589de8be930ac5cab81e685fc0b53273d040674c5abf4a94ef49a113232ffd0f"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_energy_counter_resets",
+      "public_files_sha256": {
+        "task_instruction.txt": "bb1dc865a9223ebb153e1df5682a3b71d4bac4535bd6a8d4e6e3f7e4c4919fa5",
+        "input_preview.txt": "95de6c920128e8aa71ae76296f1435782ce974bf2e7d591caf569325018d40b2",
+        "datasets/input.csv.gz": "dbc3492b25d4dbd8bfd28ec113903b0050b18bb503c7ec4a505347f40b7f9b68"
+      },
+      "fingerprint": "104b5f0b43ef9d76a2ace034ef2d87096b14917c311cb3483f1fa4fcbb0728db",
+      "source_notebook_id": 1008276087118,
+      "dataset": {
+        "bytes": 1124369,
+        "md5": "b62752c2889f93ee00eb9db36aca657c",
+        "sha256": "72439440c42cdf13665d5b6ddd15b9009754860930643898d8fd427401cfbdbd",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-23_Katarina_CCCV_C5_Cell223_Channel_61_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "charge_10uwh",
+          "discharge_10uwh"
+        ],
+        "source_samples": 8500,
+        "projection_sha256": "d273dba53e30f4dee0df24c4d1354fdd50c7980be492cd7c6760de88b62bf31f",
+        "archive_sha256": "dbc3492b25d4dbd8bfd28ec113903b0050b18bb503c7ec4a505347f40b7f9b68"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "a0f41939a33455d3af25074576d4772d9da3c9b7a704c754fa66f23c3f07b83d",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "3263acf4e3811aaaecd78a870c5625b4d38f05ec323b7848943f3c7a15711d29"
+      },
+      "fingerprint": "e909d4d6b8237e94972abc4a5125ea1e511fba2c2d24be2adf37ad2f3a4a4a03",
+      "source_notebook_id": 1008276087119,
+      "dataset": {
+        "bytes": 36473996,
+        "md5": "f5de45fe5fdde684decd835a083efb05",
+        "sha256": "8ca43ce02a62af17b9d05da811bec44211ca725977cd26532668c3fc5aae8bae",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-22_Katarina_pulsed_025-075s_Li_plating_C2_Cell224_Channel_62_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 262929,
+        "projection_sha256": "296e1b1f7af6c4cfeec208035ca82a480dd8b1ce31b4cb51d49cb2459933a303",
+        "archive_sha256": "3263acf4e3811aaaecd78a870c5625b4d38f05ec323b7848943f3c7a15711d29"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "1544d1391d38e1400359ce791a42b1a9bb03bef5918c3f9e5364290a9217e255",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "b7a5d5051356eaae93150f261b1f8fba89c80a4ca3cfd6c8958f4396362b5eec"
+      },
+      "fingerprint": "4319f31084bbaaecfac53f232b6b3ee5f34097546a18978906b5f5a184569f77",
+      "source_notebook_id": 1008276087119,
+      "dataset": {
+        "bytes": 36473996,
+        "md5": "f5de45fe5fdde684decd835a083efb05",
+        "sha256": "8ca43ce02a62af17b9d05da811bec44211ca725977cd26532668c3fc5aae8bae",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-22_Katarina_pulsed_025-075s_Li_plating_C2_Cell224_Channel_62_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 262929,
+        "projection_sha256": "a8e22e6d662498de2d56a05381e8ef546cfff1ef567647fe188561c5b63bd548",
+        "archive_sha256": "b7a5d5051356eaae93150f261b1f8fba89c80a4ca3cfd6c8958f4396362b5eec"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_energy_counter_resets",
+      "public_files_sha256": {
+        "task_instruction.txt": "aa2159e55badd70f1994164f7f8fa44e5978ed0709486e6847a5ec5b8ca1fa0a",
+        "input_preview.txt": "95de6c920128e8aa71ae76296f1435782ce974bf2e7d591caf569325018d40b2",
+        "datasets/input.csv.gz": "cea582e14b0d5a433c8f7f40947ce648ead0c552614be4370b44d52911ab6856"
+      },
+      "fingerprint": "c6f1c238ead40dbee655090bc33c71c78891f4769c40b130c9db5e1acd6cdb2a",
+      "source_notebook_id": 1008276087119,
+      "dataset": {
+        "bytes": 36473996,
+        "md5": "f5de45fe5fdde684decd835a083efb05",
+        "sha256": "8ca43ce02a62af17b9d05da811bec44211ca725977cd26532668c3fc5aae8bae",
+        "url": "https://zenodo.org/records/8276087/files/2023-05-22_Katarina_pulsed_025-075s_Li_plating_C2_Cell224_Channel_62_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "charge_10uwh",
+          "discharge_10uwh"
+        ],
+        "source_samples": 262929,
+        "projection_sha256": "a1489f1c5d41389dfe97807b35a2865da14a50293df18a7c3e7f3a9a11f4addf",
+        "archive_sha256": "cea582e14b0d5a433c8f7f40947ce648ead0c552614be4370b44d52911ab6856"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "e80a552ec6001a6eca00ecb798fe2998782392bed638d9ce13e051de997d9fe5",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "806717195e47e2fc4b5078482f679c2415ae0bff59d86d19ebd081828970b254"
+      },
+      "fingerprint": "665f01ca1e2ce9b6087a12de349665b85abd7da683201126cf5f3b19de693555",
+      "source_notebook_id": 1008276087121,
+      "dataset": {
+        "bytes": 87684039,
+        "md5": "ac0295d79bd78f732687d63cd1b8dd41",
+        "sha256": "6453f95b6ae5ef7fac416ab12aba224b629da55816bb0bbb50a78b70a590124f",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_pulsed_1-2s_formation_C8D8_Cell228_Channel_33_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 638508,
+        "projection_sha256": "7fb87b47fcdf52514463708de1465ce8a930d29f671984cc405c05c6101dba55",
+        "archive_sha256": "806717195e47e2fc4b5078482f679c2415ae0bff59d86d19ebd081828970b254"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "a3ff091070c0f095a129f3451e109aee1533ba68155f518202b1430ebcde3844",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "c409e339f66b1ad0aac03c39975695d17d65749275ea5903295ebaa8df8b7d13"
+      },
+      "fingerprint": "7a2968085773cba8b27933dcdcd4bdcac423fb82cb0c416b2cf278d3bd55db98",
+      "source_notebook_id": 1008276087121,
+      "dataset": {
+        "bytes": 87684039,
+        "md5": "ac0295d79bd78f732687d63cd1b8dd41",
+        "sha256": "6453f95b6ae5ef7fac416ab12aba224b629da55816bb0bbb50a78b70a590124f",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_pulsed_1-2s_formation_C8D8_Cell228_Channel_33_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 638508,
+        "projection_sha256": "e228344a99da10f709719d16649d0a30b3681db9a070a97bcef21c7b790446f5",
+        "archive_sha256": "c409e339f66b1ad0aac03c39975695d17d65749275ea5903295ebaa8df8b7d13"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "8dcff85e20819213cc50c4df28d61080ce567406e344bb268533f10c48b2a24c",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "771cb82099006ec29c40ee1bd2a24d3a6960c289b08053f6a55005137acae4a6"
+      },
+      "fingerprint": "35a6ea1a848651646ee1ae718bf7642a9541be098f35258d4b93d926b36123ba",
+      "source_notebook_id": 1008276087122,
+      "dataset": {
+        "bytes": 353669,
+        "md5": "542ab096e6727b2127899d5ec9e62299",
+        "sha256": "b67293d1ae55a4aeee0f91ec4bf95956a852ccf8320f31883a73a65500e6c388",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell229_Channel_32_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 2512,
+        "projection_sha256": "da3b816a38feb064c995fe6c2a5dd4791dc28dde045880f6d6d1a5a230fe0969",
+        "archive_sha256": "771cb82099006ec29c40ee1bd2a24d3a6960c289b08053f6a55005137acae4a6"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "4cba029312b12415d38e590b205f237e41092c43147822ba2e4847e7a37a4c6c",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "b17a76ed624eb6a3cdbb058930e4f0465beb3c0194cd0776b5a6a1dda882c25c"
+      },
+      "fingerprint": "168e0c66badb87ad6932ffb28eccdb7cea057495c5861a4951217aa95f12a783",
+      "source_notebook_id": 1008276087122,
+      "dataset": {
+        "bytes": 353669,
+        "md5": "542ab096e6727b2127899d5ec9e62299",
+        "sha256": "b67293d1ae55a4aeee0f91ec4bf95956a852ccf8320f31883a73a65500e6c388",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell229_Channel_32_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 2512,
+        "projection_sha256": "7305b4b47a95c68376e04bc55d01fb072dbd6d22d10f0f515f6899132feb24d2",
+        "archive_sha256": "b17a76ed624eb6a3cdbb058930e4f0465beb3c0194cd0776b5a6a1dda882c25c"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "ab948f63349528b1ad5c466a476b5a66061b75398548cbcbb444b4b3ed6e920c",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "aba926388a76f8f73695bcf2cee6ec8acccc3999b2d8afd31b3f5bc3bf080adf"
+      },
+      "fingerprint": "24a08f163086b65e682690477f2be2e365122d4e736013042e7b84774b2790b1",
+      "source_notebook_id": 1008276087123,
+      "dataset": {
+        "bytes": 368524,
+        "md5": "2241dd1551304726a700266b994ee0ba",
+        "sha256": "81aee33d748b9a32e47e82192d1becca2e7ec40624fbb8cfb1fbd1a01d278d75",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell230_Channel_46_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 2614,
+        "projection_sha256": "9c007929f02e4cd436bd2c1ea8229a392b205f5526b15dfbb0daf1b46ad03315",
+        "archive_sha256": "aba926388a76f8f73695bcf2cee6ec8acccc3999b2d8afd31b3f5bc3bf080adf"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "4c425fbbb98322404a5b48b162aa78c80d706bd21c43cd79fb5bb55e034410ba",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "fccaea878f5986744f6ec6d37acdba428f3af96a2eb8a1d7ffec32ba1f2848f5"
+      },
+      "fingerprint": "4affd3f2f73e4b8529c9bd517de380c798b09b5a4c6e6d0b3d941a0c18b9b9d3",
+      "source_notebook_id": 1008276087123,
+      "dataset": {
+        "bytes": 368524,
+        "md5": "2241dd1551304726a700266b994ee0ba",
+        "sha256": "81aee33d748b9a32e47e82192d1becca2e7ec40624fbb8cfb1fbd1a01d278d75",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell230_Channel_46_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 2614,
+        "projection_sha256": "d35d492ff901d25148a35386328a8f9067574237a94a92c4c59cddc3d5343c39",
+        "archive_sha256": "fccaea878f5986744f6ec6d37acdba428f3af96a2eb8a1d7ffec32ba1f2848f5"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "5e4253a64a2db2a6bdfe37a84c7262c728b9e3cd30cc376800cc0a04f2c03aa3",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "a7d7926d2be6c596932191bc5bf9dac9294ee0dd5163c1ca21899bd5d662f8ca"
+      },
+      "fingerprint": "03c65dcff93ffb998df1aba460183d3b6f5582c19a62b93c8660c845c0487d90",
+      "source_notebook_id": 1008276087124,
+      "dataset": {
+        "bytes": 82392956,
+        "md5": "53f35a833c14b4b38cdf3c04012bc9f0",
+        "sha256": "037686da4d343f648992bc70ecd34fb6b69dcf68c61656b503804f0ef42e5f68",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_pulsed_1-2s_formation_C8D8_Cell232_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 603868,
+        "projection_sha256": "f276eb4e7ddddcf9837983949dac66256add2dbd41c9a23d12bfccaadae1f8f2",
+        "archive_sha256": "a7d7926d2be6c596932191bc5bf9dac9294ee0dd5163c1ca21899bd5d662f8ca"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "cc10576c311edddbbac43eb873ddb4e28a08b6400f8390b03dff4102ccd2cb55",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "6b97696f2ca40903002e70e784e34e06ce38f3cebf68ba703ad01dea1b311cd0"
+      },
+      "fingerprint": "ec5a083ed774f19ccb7aba7adf51baf360d2a656088751a18d7745e3b683c8f1",
+      "source_notebook_id": 1008276087124,
+      "dataset": {
+        "bytes": 82392956,
+        "md5": "53f35a833c14b4b38cdf3c04012bc9f0",
+        "sha256": "037686da4d343f648992bc70ecd34fb6b69dcf68c61656b503804f0ef42e5f68",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_pulsed_1-2s_formation_C8D8_Cell232_Channel_53_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 603868,
+        "projection_sha256": "e62065f8e686709e92928de6b94c3f8b0469a205731d5d9cd401976d0ddc4263",
+        "archive_sha256": "6b97696f2ca40903002e70e784e34e06ce38f3cebf68ba703ad01dea1b311cd0"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_current_reversal",
+      "public_files_sha256": {
+        "task_instruction.txt": "0cb62ca527ee5fc6b51527d059694b262d89b7b1924be92900f33a80ddd1d6b5",
+        "input_preview.txt": "63de2ff9b5f0cd8dadeabf6d47ca82380ac440883600f1170ac19bc7aad67c37",
+        "datasets/input.csv.gz": "c65628d9d24580bdf55c7acbb1026d90ff855c02c8f1bdb7759db9a1c634bfed"
+      },
+      "fingerprint": "4e9af3c1b2042537c8dd31003ae6b46e84343c0e1b8801f41e7b4dc90198bfb6",
+      "source_notebook_id": 1008276087125,
+      "dataset": {
+        "bytes": 280693,
+        "md5": "c1a8ec8f2322aada16e77384a487fba1",
+        "sha256": "bfcff4bdd1e70def642badaed2bb5c6f4dcf057066f5ac4f1aebb516dfebbf0f",
+        "url": "https://zenodo.org/records/8276087/files/2023-14-8_Katarina_CCCV_formation_C5D5_Cell237_Channel_29_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "current_10ua"
+        ],
+        "source_samples": 1983,
+        "projection_sha256": "27bf7b23bc201020151c7a5f391562c4f533e24e1ee82b99c3d8c1dbe69ab0f8",
+        "archive_sha256": "c65628d9d24580bdf55c7acbb1026d90ff855c02c8f1bdb7759db9a1c634bfed"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_power_ramp",
+      "public_files_sha256": {
+        "task_instruction.txt": "ea36408419dad8b97044754022abbdf1797b836901b9e13601b8d899f5cd6762",
+        "input_preview.txt": "cbf6565a6b3c550e8d5637c57485baf6aacc013754844db88628b157380b2b12",
+        "datasets/input.csv.gz": "246f5aa73ef4617266e57018204adebfa7f0de64443f41b6976799097b35930d"
+      },
+      "fingerprint": "53aacce521cd438cdf56fcefaeebbd9595f07d51de6238bb0de9cca488c058a5",
+      "source_notebook_id": 1008276087125,
+      "dataset": {
+        "bytes": 280693,
+        "md5": "c1a8ec8f2322aada16e77384a487fba1",
+        "sha256": "bfcff4bdd1e70def642badaed2bb5c6f4dcf057066f5ac4f1aebb516dfebbf0f",
+        "url": "https://zenodo.org/records/8276087/files/2023-14-8_Katarina_CCCV_formation_C5D5_Cell237_Channel_29_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "cycle",
+          "step",
+          "time_ms",
+          "power_10uw"
+        ],
+        "source_samples": 1983,
+        "projection_sha256": "28024b0fa35a09634bf616920216934dc503aca3028b89590f8d31c363ed5ef8",
+        "archive_sha256": "246f5aa73ef4617266e57018204adebfa7f0de64443f41b6976799097b35930d"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS"
+    },
+    {
+      "task_id": "task_zenodo_7903_coverage",
+      "public_files_sha256": {
+        "task_instruction.txt": "785995600910aecba9cc11337c545a3ac0e1da22bb422ecd08e370ff781e83a5",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "710b529efab5364edcb7ad568b63e42404d0650b5c3ef3737e846d31e7c8b03e",
+      "source_notebook_id": 7903,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7903_paired_success",
+      "public_files_sha256": {
+        "task_instruction.txt": "bebb61cdc0dd1685f2d968b36c8445c9bbc138b88899a81243674ebb5c8a4185",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "c9ca9fe7535516187056f72968a4f5fb1bc93735da6154249d5f9b9a1b143d77",
+      "source_notebook_id": 7903,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7903_dataset_reach",
+      "public_files_sha256": {
+        "task_instruction.txt": "64ab975eb577af0d6f20e022f4ae9f04697f77b14100d690d0978f56d6e280ba",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "58e668bd45594a9d40489089683a3298401ce2ab4153f2b488cd7f84bb71ffce",
+      "source_notebook_id": 7903,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_matched_gain",
+      "public_files_sha256": {
+        "task_instruction.txt": "6b640ec56fbbfc19cbcc29de3fc8fe1aa9f7ba3245679531f0e063f246b2f5d3",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "4a71e8378695827a0f239971fe3a1b22d986426c27fdb1bea4649386320fe59a",
+      "source_notebook_id": 7912,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_coverage_gap",
+      "public_files_sha256": {
+        "task_instruction.txt": "2ac61dc6a9ec140811e06b4ceadbe095673120d932ed3fe84c008cc36fabd130",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "a3d1e6037043621dcdfd6b6f7cbe45592736c016bcca6fee81860fc63f6101f5",
+      "source_notebook_id": 7912,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7910_failure_transition",
+      "public_files_sha256": {
+        "task_instruction.txt": "4d6bff83d17e75b7b2f04349d711d31977c2f89481e076b825054498cbedefa4",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "72c11b2a4ecba51c42ed035fd26dc78f8f9a0ac9f356f8963ababe70a858e706",
+      "source_notebook_id": 7910,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7910_dependency_recovery",
+      "public_files_sha256": {
+        "task_instruction.txt": "d097adc85f3f2c64374cf4b9af72a1dc450398c5b349fe3d4e6d7d52eb422a4e",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "10ef1fca334d5962adb5cfa95bd26a9f734155795b4372eb4931eba5c88ca7dd",
+      "source_notebook_id": 7910,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7910_version_discordance",
+      "public_files_sha256": {
+        "task_instruction.txt": "e61abcbc9b7a259e1afd25ba26f4e5f419b355e9de888e9af0d8b3436c45d028",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "811fd18e1c46168bbc2c6f3bcc0ddd4a535b60f8dfa668c751253a9d36859e89",
+      "source_notebook_id": 7910,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7910_version_coverage",
+      "public_files_sha256": {
+        "task_instruction.txt": "dc2205bdcf168793d309e752f2b179916b4d37299b817d7918066ad575ce3f80",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "2801345632544f091bcec5389fa0f3671214179be639f4e8fa7313c68c035d1f",
+      "source_notebook_id": 7910,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7910_matched_version_rates",
+      "public_files_sha256": {
+        "task_instruction.txt": "2719963331e4a57d64fc2794f70f45693c7e8d03ad082020ccdf981087130e65",
+        "input_preview.txt": "db27cb2ac8825c8f1ef69297cdeea8b34142541c3728667d6267ff92714cc65e",
+        "datasets/runs.csv": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e"
+      },
+      "fingerprint": "2e395ac019cd25dda8eb5156a61f51ed4372b345edd0011f90eaba38cdcd01db",
+      "source_notebook_id": 7910,
+      "dataset": {
+        "sha256": "fa48927384c5e204830edb3a8fe12b9f10c809ee1eadaa6ac17558fe13263f5e",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "source_inputs": [
+          {
+            "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          },
+          {
+            "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+            "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+            "license": "CC0-1.0",
+            "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+          }
+        ],
+        "join": "Full outer join on DOI and script filename; metadata left join on DOI",
+        "projection": "Normalized outcomes, error categories, coverage flags and publication years"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8027_divider_load_power",
+      "public_files_sha256": {
+        "task_instruction.txt": "790c1966288214a43fb7d978ba69b8ab9f49967d5807df5652a2f3910365072d",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "0e24bda460b9638176bf59f001e0302b91a6e5b82c167dab535f6d82877982ba"
+      },
+      "fingerprint": "9ee1670940365e97856753a22e20e9999893034a17519c223a4b22292740e333",
+      "source_notebook_id": 8027,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "0e24bda460b9638176bf59f001e0302b91a6e5b82c167dab535f6d82877982ba",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8028_loaded_rc_response",
+      "public_files_sha256": {
+        "task_instruction.txt": "96ae07c2f25005a4e031d75d4b1e79383ebf0599af040918c075719c37968c89",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "dd4a48967dbd8683fea332daef821f03d6f06f7450cad62cc2db2c06aace5fff"
+      },
+      "fingerprint": "b50801f8d540161eda1586a0cd6f77f8f9b42e632b5c5efaec8da17dcbb8688d",
+      "source_notebook_id": 8028,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "dd4a48967dbd8683fea332daef821f03d6f06f7450cad62cc2db2c06aace5fff",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8028_loaded_rc_settling",
+      "public_files_sha256": {
+        "task_instruction.txt": "fa6098e5ccf9c8e0cfdd13e7bfaeffd670fdef71e848fcfe1675be993f3de838",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "67efd4c8a43c95f5f8062ac18c411f0c954c739103e8f368efbed2cda0dea91c"
+      },
+      "fingerprint": "4e9721d76ac14b315033cc4d434c1519129fa8cb772eb19cfe286babf3ea725e",
+      "source_notebook_id": 8028,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "67efd4c8a43c95f5f8062ac18c411f0c954c739103e8f368efbed2cda0dea91c",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8029_dependent_source_node_balance",
+      "public_files_sha256": {
+        "task_instruction.txt": "1839f903617b646ac5d07da38b254f16e4762a6606303c4bc71e36efa3411e48",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "0b1356fbd129724b70a696994f8f25a3fd8a040b4ddc0b8ebf89886b0fe18c0c"
+      },
+      "fingerprint": "baf6645d02bfd2078ba5e3e393479e1e2f92ab98bb2bc79d85d390fdbe2f7892",
+      "source_notebook_id": 8029,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "0b1356fbd129724b70a696994f8f25a3fd8a040b4ddc0b8ebf89886b0fe18c0c",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8030_rl_inductor_step_current",
+      "public_files_sha256": {
+        "task_instruction.txt": "545a7c0a1260f47117d9c1099d289eb6380d056882afb7086a9a38fcc48a4dcc",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "0b243eb2888898b8af4b7134a9f904f95cdf941d963a47856bbbb1120a3e0bd7"
+      },
+      "fingerprint": "fafb5c818dffd3c6b8183285399552e71ad5031cfc59d925331a034cbf8e2b2e",
+      "source_notebook_id": 8030,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "0b243eb2888898b8af4b7134a9f904f95cdf941d963a47856bbbb1120a3e0bd7",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8030_rl_current_rise_time",
+      "public_files_sha256": {
+        "task_instruction.txt": "503b3f29d24909c56adec85aec57d0959c05c3898d9ad6b3b2815f1eaabb6cb5",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "c44a874bfe155bfcaa02657f2825ee553543d83f60a1c4365a77e99b7ab55bde"
+      },
+      "fingerprint": "0dc538a506fc31b9c68a2674f2839f8fac155d04dcac44a9f400b038ec12a15c",
+      "source_notebook_id": 8030,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "c44a874bfe155bfcaa02657f2825ee553543d83f60a1c4365a77e99b7ab55bde",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8031_rl_resistor_response",
+      "public_files_sha256": {
+        "task_instruction.txt": "96ae07c2f25005a4e031d75d4b1e79383ebf0599af040918c075719c37968c89",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "00f85c322fbcd35ec94f774f883813cb082aaa363029220eeaaa6d760a092d7d"
+      },
+      "fingerprint": "90b1412f6d28269caf35104bed5509563689ba117ad5f79a0bd752eba8795f24",
+      "source_notebook_id": 8031,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "00f85c322fbcd35ec94f774f883813cb082aaa363029220eeaaa6d760a092d7d",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8032_buffered_loaded_rc_response",
+      "public_files_sha256": {
+        "task_instruction.txt": "96ae07c2f25005a4e031d75d4b1e79383ebf0599af040918c075719c37968c89",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "deabe1c5c38d2fef5d030539cebaf74d4726949e3775edde05bf427887e55306"
+      },
+      "fingerprint": "78effe83705515d2059bc1d059a966c3a6fb992129ae73bd74bb6457ea1292d1",
+      "source_notebook_id": 8032,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "deabe1c5c38d2fef5d030539cebaf74d4726949e3775edde05bf427887e55306",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8034_rlc_state_matrix",
+      "public_files_sha256": {
+        "task_instruction.txt": "ed04f79f9548eac0c8abc1e5770ff2d3841f429b83b4bd28a349799d219f29c2",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "606363ce8db86f3b287272ac18999e448d301dd8fb45c07082da6d59cf565d16"
+      },
+      "fingerprint": "1041bc8cd83bffe57ca96a5fab7df586535d77115851461f1462e75b4536d896",
+      "source_notebook_id": 8034,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "606363ce8db86f3b287272ac18999e448d301dd8fb45c07082da6d59cf565d16",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8035_rc_highpass_phasors",
+      "public_files_sha256": {
+        "task_instruction.txt": "96ae07c2f25005a4e031d75d4b1e79383ebf0599af040918c075719c37968c89",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "4424291fdeec9365565e685632caab47f1c243928fd2e23438864c84d3ffeacc"
+      },
+      "fingerprint": "f9c34ea95ac4cd1536b6be1468203dfc385af6a3739ed64eadf0b852bb6342e2",
+      "source_notebook_id": 8035,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "4424291fdeec9365565e685632caab47f1c243928fd2e23438864c84d3ffeacc",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8037_ignition_natural_modes",
+      "public_files_sha256": {
+        "task_instruction.txt": "96af0ab982e955828d99e2ffa0671b63d0dfe0ce132f354e44410afe9603b9a1",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "dc54fc3e430ee4e8ef16aca17a436d4afc01a3fd28fd7df098365f68ea4fd93b"
+      },
+      "fingerprint": "489ecfa98c2127a931fbb1946d443a72f1530f1d19f37647106eb09a8c2e04e8",
+      "source_notebook_id": 8037,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "dc54fc3e430ee4e8ef16aca17a436d4afc01a3fd28fd7df098365f68ea4fd93b",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8039_noninverting_finite_gain",
+      "public_files_sha256": {
+        "task_instruction.txt": "465cfca4ea830a53ed28081bec6a99f4ea4b47b91d97b8f3d894bffc561dd804",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "5ee115d1bc833400177d9530a8c2253f196b48114b9a5a50eceb82a8b3467547"
+      },
+      "fingerprint": "f0a9f1984abf52f40313a4cf4075e3c745bb069b8064eb7a15307966dd820afb",
+      "source_notebook_id": 8039,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "5ee115d1bc833400177d9530a8c2253f196b48114b9a5a50eceb82a8b3467547",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8040_source_contribution_balance",
+      "public_files_sha256": {
+        "task_instruction.txt": "15a6e170538aaf5234ae387438022ed8b22f650da638da8787dd95fe92cb9b4f",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "bccba66f91f40ddc75f09bf1c546ba30566b8d7fd6ecad896bbfc576d2fe415b"
+      },
+      "fingerprint": "52a185711a4cc050ce88128879873ce990cee97102ef0cf954f7d05d60ea831c",
+      "source_notebook_id": 8040,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "bccba66f91f40ddc75f09bf1c546ba30566b8d7fd6ecad896bbfc576d2fe415b",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8041_rl_inductor_phasors",
+      "public_files_sha256": {
+        "task_instruction.txt": "96ae07c2f25005a4e031d75d4b1e79383ebf0599af040918c075719c37968c89",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "7e57c97b852960366b073929ce305fe18457a4f6b1e42f8a82d329d797c4d119"
+      },
+      "fingerprint": "6b64db1eaa1e7b4683803ef06b4dd9e964e00da4f27c0303b219ca586ee926d0",
+      "source_notebook_id": 8041,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "7e57c97b852960366b073929ce305fe18457a4f6b1e42f8a82d329d797c4d119",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8043_precharged_rc_capacitor_voltage",
+      "public_files_sha256": {
+        "task_instruction.txt": "1307b0f3e11be8504d5b543bd300cccf8b44f41ec6b424572292240ff0a3273d",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "0f59a8c8216d48a4e3586b1f2149c010aeb7373c49b5cc2e9cb8a81d95696232"
+      },
+      "fingerprint": "9228ea03c4b132027de461205ec003064cee03e6c882d68ba1be86d10825be83",
+      "source_notebook_id": 8043,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "0f59a8c8216d48a4e3586b1f2149c010aeb7373c49b5cc2e9cb8a81d95696232",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8043_precharged_capacitor_energy",
+      "public_files_sha256": {
+        "task_instruction.txt": "2ff24c0f538550000747ec1c208635f6e24d26e8c24367249b8f6bf03d25bf67",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "c8f91240eea8fd76714836c61dfb1ea4a7705a9b9171adb7d44fcfda13cffa0a"
+      },
+      "fingerprint": "d7a698013a91ef606cce666253244c3695eaa093d15b81c930a69c71e07d12a5",
+      "source_notebook_id": 8043,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "c8f91240eea8fd76714836c61dfb1ea4a7705a9b9171adb7d44fcfda13cffa0a",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8044_unloaded_rc_frequency_response",
+      "public_files_sha256": {
+        "task_instruction.txt": "96ae07c2f25005a4e031d75d4b1e79383ebf0599af040918c075719c37968c89",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "341accf2278f41d94004a9f2b3aa63ece403f91a6d60a5cf8a93016450fbf472"
+      },
+      "fingerprint": "02a348c975eaa7d65570947e9cf5981a655b9268ad8bff3a352adbc2295dfd0b",
+      "source_notebook_id": 8044,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "341accf2278f41d94004a9f2b3aa63ece403f91a6d60a5cf8a93016450fbf472",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_8046_rc_step_voltage",
+      "public_files_sha256": {
+        "task_instruction.txt": "389781c2c258483a6a78380290983ee514f979364b344a8d165c0ff419864c8d",
+        "input_preview.txt": "4db4864c4b1c1ecdfb5b024b2e1bff8edafbcc263aa3d89d5bf0d1ad3c354f27",
+        "datasets/circuit.json": "c522ee5d543c6bdd45fcd7593a899916a8d914361011a3b470234685bfe21802"
+      },
+      "fingerprint": "3f352195f6cbd099653138c75584e4cb514857303082ccb1b359a42e24702800",
+      "source_notebook_id": 8046,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "c522ee5d543c6bdd45fcd7593a899916a8d914361011a3b470234685bfe21802",
+        "terms_url": "https://github.com/mph-/lcapy/blob/c26259f480ceb6faba1b1355fc261a986f56f98b/LICENCE",
+        "evidence_type": "SYNTHETIC_CIRCUIT_PARAMETERS"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY"
+    },
+    {
+      "task_id": "task_zenodo_7906_line_width_distribution",
+      "public_files_sha256": {
+        "task_instruction.txt": "20d32fcfa8ed1f025bda5f61ea58564853c7ad0ad7fa124931fbcaf99e142d17",
+        "input_preview.txt": "9c2fc37fb48debc2a28bdd01fd38bf0584a1cba1a3b05f1d849289a3c1ae7ef5",
+        "datasets/input.csv": "3dad12cafc4d0f40242a0ca581d03069f1d90574a3b9abf1dd215379da55d98c"
+      },
+      "fingerprint": "d2ec558cf4075eb964bec9d66ef3499b2427b9ae1e0f7d355558baa4e947e7c3",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_line_len",
+          "max_line_len"
+        ],
+        "projection_sha256": "3dad12cafc4d0f40242a0ca581d03069f1d90574a3b9abf1dd215379da55d98c",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_script_length_indentation_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "84a7cf55d8d39484d14a0db43eb2579a8c65b8b5c2b3091f3ec6f748d7a1dd40",
+        "input_preview.txt": "e49ef1f44e9704570df67be29f4efe40214858c27dfe41cb679c95afce6e5e96",
+        "datasets/input.csv": "0f96db49dd8c3ab904b1534e95533fe17d785d5b7e30123b2d8a8c59d9a51c60"
+      },
+      "fingerprint": "057d6059df0a0fad8fa9e87d2f2d3d1668bcafa6f1afbbe7d0c2db322293b550",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "line_no",
+          "max_indentation"
+        ],
+        "projection_sha256": "0f96db49dd8c3ab904b1534e95533fe17d785d5b7e30123b2d8a8c59d9a51c60",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_branch_and_loop_frequency",
+      "public_files_sha256": {
+        "task_instruction.txt": "9045759c99be8ae7003b6099ca9878c08b2cc003558f1b76e225f6cb6882a36c",
+        "input_preview.txt": "d673b2271c4d3be09d0027aab6604fa765c112866f73654133783c7e0e31ed6b",
+        "datasets/input.csv": "68d92f28353bcd8c5b4d546f577585a37459fa859fd3153053e5c6133a4392ac"
+      },
+      "fingerprint": "84163e4703970475ce431fc9a4741f8d948bf44519db4fe24ddddb383bcd1983",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_branches",
+          "avg_loops"
+        ],
+        "projection_sha256": "68d92f28353bcd8c5b4d546f577585a37459fa859fd3153053e5c6133a4392ac",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_variable_name_dispersion",
+      "public_files_sha256": {
+        "task_instruction.txt": "790dbac9b72dcd7811183e8b5aa4675e463f2f153444f39725717f5819191639",
+        "input_preview.txt": "da1bec11c0f26fadb7e9d6915e79282c8a80f895dd1178d630abf39efbb18755",
+        "datasets/input.csv": "91bb7f6e7f4ad386a077c3a91e105bb00305b714b5e6feae96978636ae2cdce8"
+      },
+      "fingerprint": "cb65223a213de2e14749525dfee9f02b4662b3f761cee2aa5f4596bc24ecb642",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_vars_len",
+          "max_vars_len"
+        ],
+        "projection_sha256": "91bb7f6e7f4ad386a077c3a91e105bb00305b714b5e6feae96978636ae2cdce8",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_operator_frequency_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "fad93f954aad22a5d6d2ed198a7c60f180407ec456afee16fa54e0e448f657b7",
+        "input_preview.txt": "a0d9f1d6f61aceec83db40cbd0bca303a652bbc853881bd2a215a02af1b431aa",
+        "datasets/input.csv": "4072c65a3af5fb706ede854026c67e5964babcd900edcb0bdabea2130bb7c778"
+      },
+      "fingerprint": "bbd69082c96fdd9d0c7d41275e76bcc0baf6fb9266669a401cd8f80802b3843f",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_arithmetic_operators",
+          "avg_comparison_operators"
+        ],
+        "projection_sha256": "4072c65a3af5fb706ede854026c67e5964babcd900edcb0bdabea2130bb7c778",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_numeric_literal_keyword_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "de7e1b72a2f26e639a206a6bfcc9f0afe367cc88bd2f60cd3d1f2a47062eca38",
+        "input_preview.txt": "dfb27061a7431e7ee70bcd54c0cc215cd2bf5e8f5cc5e791f18f9f85ed23a7d8",
+        "datasets/input.csv": "eba821f41f482c34585a2c48d4998556183e10df7d1c06a4dad2858c7630a2f4"
+      },
+      "fingerprint": "90551813ac5f174dad2d30bdef8a0ab5ea50a5a1fde47056e076ebafb5b3dd53",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_numbers",
+          "avg_keywords"
+        ],
+        "projection_sha256": "eba821f41f482c34585a2c48d4998556183e10df7d1c06a4dad2858c7630a2f4",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_variable_count_assignments_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "9406cbcd0e0dbe3d75ce5c5feb209d31c7efe654c15933544b142cc432036801",
+        "input_preview.txt": "37e6fe598e54596f67e6c78e722aef8f0bcae4720cf2a64ab41a931cf7c8f6b0",
+        "datasets/input.csv": "b4ebc0b7cd107995da74300bac9a901c7ae95b32ae58bdcd855e7ec79eb81b30"
+      },
+      "fingerprint": "b0e705e1dce826479aea99aac2b67d073b4bde225dcb06f56c961fa45e4211de",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_vars_count",
+          "avg_assignments"
+        ],
+        "projection_sha256": "b4ebc0b7cd107995da74300bac9a901c7ae95b32ae58bdcd855e7ec79eb81b30",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_indentation_intensity_fit",
+      "public_files_sha256": {
+        "task_instruction.txt": "e79c5a6a7932b3cd808790ead14b3094768e9a5b0137ed9143aff1870d268e4c",
+        "input_preview.txt": "018a56380884b9d19f08165ac54acd9b1ba621239fdbe4bb9aadc41d60def149",
+        "datasets/input.csv": "697562e4f2b3e17ab66e1de2a9a8bef73a9bcc527c8620380e500724cb74b7b2"
+      },
+      "fingerprint": "4ea35688d611d9f3e63765bca2dc317932a68e00529be12aa8d826b796db6eee",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_line_len",
+          "avg_indentation"
+        ],
+        "projection_sha256": "697562e4f2b3e17ab66e1de2a9a8bef73a9bcc527c8620380e500724cb74b7b2",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7906_style_missingness_audit",
+      "public_files_sha256": {
+        "task_instruction.txt": "ce635e282bd1a7545b02a728fc993526ecb72d7bf9b6600fb42ee443f599e9e2",
+        "input_preview.txt": "25222512535aad76b1de4c994ec4d18b8e7c07d48285f5242c7b396a1dd80fb1",
+        "datasets/input.csv": "e192d338ddd102ae7bc2b2e0a381f8372fd4beecc47702cd8b155fe0f9362b78"
+      },
+      "fingerprint": "86d5eda6cdc786df8772b5f81e27a61a0eb278ec554b6e56aafb50d825373d8e",
+      "source_notebook_id": 7906,
+      "dataset": {
+        "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "avg_indentation",
+          "avg_blank_lines"
+        ],
+        "projection_sha256": "e192d338ddd102ae7bc2b2e0a381f8372fd4beecc47702cd8b155fe0f9362b78",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_script_comments_size_by_encoding",
+      "public_files_sha256": {
+        "task_instruction.txt": "8edd2fb78c2fb6dfc34c1020afe59779b386b07b92c6114601d0b43fb5ce3d40",
+        "input_preview.txt": "a0aa2e86b6a2c96022b4d9344268faaf43113be91dbc94795e4eaef0f6c66a3f",
+        "datasets/input.csv": "132abec4aea17066713128b161cb6e1fdfd1435512ea17ca76aa53895e62c52c"
+      },
+      "fingerprint": "b46cfbb67e64d99cc5bd3053df30f562edef2754307bc471093435aa3e19a786",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "encoding",
+          "total_lines",
+          "comments_no"
+        ],
+        "projection_sha256": "132abec4aea17066713128b161cb6e1fdfd1435512ea17ca76aa53895e62c52c",
+        "excluded_malformed_numeric_rows": 5,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_dependency_load_by_encoding",
+      "public_files_sha256": {
+        "task_instruction.txt": "b092e8873ff8db377ca882a22bd21531a9c42d188d53b77135541c5b9991832c",
+        "input_preview.txt": "05ec9a5fa3dc15af358da1d941b94186c35e7cd52a5d10cde71d72afd8a1318c",
+        "datasets/input.csv": "a00892ea85827c236a6e482fbf26d79c7877094eb48252535e2bd94a4daaf9c1"
+      },
+      "fingerprint": "c60fe926d493a73a9e5d72ccf53ad1155ae4cdee933fec065ef860a4c8973de1",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "encoding",
+          "dep_no"
+        ],
+        "projection_sha256": "a00892ea85827c236a6e482fbf26d79c7877094eb48252535e2bd94a4daaf9c1",
+        "excluded_malformed_numeric_rows": 5,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_function_load_per_script",
+      "public_files_sha256": {
+        "task_instruction.txt": "f19cabfce4fc25b07326cfd727d630cba17f284e5a0b67137de2b4b5a64d94d3",
+        "input_preview.txt": "b28d88e4b8c639bc71f5e40b4cc72d60af62096ffbd9dc736ff49b31fee0c790",
+        "datasets/input.csv": "3d8a4ef630ef5a57f7776d1d8dff2ce29a5ac0e63198b40c5c35b8b756711b40"
+      },
+      "fingerprint": "06adc3f120cd8fd2531a0cd06eb0b14b259f07ba2bb5aea17918ad498c4551e7",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "total_lines",
+          "func_no"
+        ],
+        "projection_sha256": "3d8a4ef630ef5a57f7776d1d8dff2ce29a5ac0e63198b40c5c35b8b756711b40",
+        "excluded_malformed_numeric_rows": 5,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7913_tests_vs_dependencies",
+      "public_files_sha256": {
+        "task_instruction.txt": "3734dc9d6c47d8ab37b869c79b4e6cd82bd224197b87624b22ce160f8c433297",
+        "input_preview.txt": "f5c8fe50df827eef94d7cd21ab41bf961e6fb7ffe75060da8d9d928f1c7b9fa1",
+        "datasets/input.csv": "8e93d51f0739f592da70aa63ce2699a6147fe56142564a4d92212a17e30cd6ce"
+      },
+      "fingerprint": "a0e8699e621641ee8c604dd726c53eecb1e7a9c63cafb339c3277d78dced093e",
+      "source_notebook_id": 7913,
+      "dataset": {
+        "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "dep_no",
+          "test_no"
+        ],
+        "projection_sha256": "8e93d51f0739f592da70aa63ce2699a6147fe56142564a4d92212a17e30cd6ce",
+        "excluded_malformed_numeric_rows": 5,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7912_archive_file_count_trends",
+      "public_files_sha256": {
+        "task_instruction.txt": "e3bc022cda0d0ee1b33377386d3490ebb5434edb29e5dd43887c96297707b030",
+        "input_preview.txt": "65774626e81d22012c8cc13dfda900b870a1c65fb853714b49a5f5b4413c5689",
+        "datasets/input.csv": "41b513e4668666f36fb9e33dbf37aeec53d905496ec478c2df9337e9c62cde4f"
+      },
+      "fingerprint": "3fc14dc99522928958d33c1e743d8f448ae7acd807825e029b8e7f592996dae6",
+      "source_notebook_id": 7912,
+      "dataset": {
+        "sha256": "492140a94bbaf15aa66d04b940ee7ea572db3f6118035cefdefe7cc27112f4aa",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/dataset_level.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "publicationDate",
+          "files_count"
+        ],
+        "projection_sha256": "41b513e4668666f36fb9e33dbf37aeec53d905496ec478c2df9337e9c62cde4f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 170,
+        "supporting_input": {
+          "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+          "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+          "license": "CC0-1.0",
+          "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+        }
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_7912_workflow_metadata_and_test_indicators",
+      "public_files_sha256": {
+        "task_instruction.txt": "5911ac8f53ab1ba2f235a53985c459d355b397b5e7660dcb84efaf31b2bc10de",
+        "input_preview.txt": "8769883b764432ad8ed0134b462d99607f49d9b14bb6c958e333848216180fa9",
+        "datasets/input.csv": "892c80163b1dae53c94129f932cb6dae7877e0301f99d923ea7fd3f971ae0dd8"
+      },
+      "fingerprint": "9a8782148618d155de3100d1c1850013c9cc28c3f754b4abe18b6721b879135d",
+      "source_notebook_id": 7912,
+      "dataset": {
+        "sha256": "492140a94bbaf15aa66d04b940ee7ea572db3f6118035cefdefe7cc27112f4aa",
+        "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/dataset_level.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+        "projected_columns": [
+          "publicationDate",
+          "wflow_lib",
+          "test"
+        ],
+        "projection_sha256": "892c80163b1dae53c94129f932cb6dae7877e0301f99d923ea7fd3f971ae0dd8",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 170,
+        "supporting_input": {
+          "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+          "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+          "license": "CC0-1.0",
+          "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+        }
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ]
+}

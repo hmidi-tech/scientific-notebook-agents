@@ -1,0 +1,213 @@
+{
+  "datasets": {
+    "source_988_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_938_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_956_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_3365_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3362_dataset_1": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_3372_dataset_1": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_3368_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3366_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3364_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_997_dataset_1": {
+      "path": "inputs/bokeh-reviewed/stocks.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_938_001_mean_median",
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "dataset": "source_938_dataset_1",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {
+        "hp": [
+          "mean",
+          "median"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 938, compute the arithmetic mean and median of `hp` grouped by `cyl`. Return one row per distinct `cyl` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_956_002_iqr_mean",
+      "source": 956,
+      "cells": [
+        5
+      ],
+      "dataset": "source_956_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "iqr",
+          "mean"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 956, compute the interquartile range and arithmetic mean of `sepal_length` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_988_003_mean_minimum",
+      "source": 988,
+      "cells": [
+        1
+      ],
+      "dataset": "source_988_dataset_1",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "weight": [
+          "mean",
+          "minimum"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 988, compute the arithmetic mean and minimum of `weight` grouped by `yr`. Return one row per distinct `yr` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_997_004_iqr_mean",
+      "source": 997,
+      "cells": [
+        2
+      ],
+      "dataset": "source_997_dataset_1",
+      "group": [
+        "ticker",
+        "month"
+      ],
+      "statistics": {
+        "close": [
+          "iqr",
+          "mean"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 997, compute the interquartile range and arithmetic mean of `close` grouped by `ticker` and `month`. Return one row per distinct `ticker` and `month` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3362_005_mean_median",
+      "source": 3362,
+      "cells": [
+        7
+      ],
+      "dataset": "source_3362_dataset_1",
+      "group": [],
+      "statistics": {
+        "acceleration": [
+          "mean",
+          "median"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3362, compute the arithmetic mean and median of `acceleration` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3364_006_mean_minimum",
+      "source": 3364,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3364_dataset_1",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "mean",
+          "minimum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3364, compute the arithmetic mean and minimum of `body_mass_g` grouped by `species` and `sex`. Return one row per distinct `species` and `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3365_007_mean_sample_stdev",
+      "source": 3365,
+      "cells": [
+        3
+      ],
+      "dataset": "source_3365_dataset_1",
+      "group": [],
+      "statistics": {
+        "price": [
+          "mean",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3365, compute the arithmetic mean and sample standard deviation of `price` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3366_008_maximum_mean",
+      "source": 3366,
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "source_3366_dataset_1",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "maximum",
+          "mean"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3366, compute the maximum and arithmetic mean of `flipper_length_mm` grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3368_009_mean_sum",
+      "source": 3368,
+      "cells": [
+        13
+      ],
+      "dataset": "source_3368_dataset_1",
+      "group": [
+        "color"
+      ],
+      "statistics": {
+        "carat": [
+          "mean",
+          "sum"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3368, compute the arithmetic mean and sum of `carat` grouped by `color`. Return one row per distinct `color` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3372_010_iqr_mean",
+      "source": 3372,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3372_dataset_1",
+      "group": [],
+      "statistics": {
+        "horsepower": [
+          "iqr",
+          "mean"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3372, compute the interquartile range and arithmetic mean of `horsepower` for the full sample. Return one result row for the full sample with the requested statistics."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "tag": "sna-track-b-python-recovery:sentiment-assets-20261207",
+  "image_id": "sha256:0e1561903a4cd02f5eebc08cd43e95b7e0aac928e7b3ed6c18559d6214f0a498",
+  "base_image_id": "sha256:094f16745a407aad3f0a082614b07d1d05396a6c6465a42c24fa90fd0b04c1da",
+  "files": {
+    "reviews.txt": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/reviews.txt",
+      "sha256": "d7c2f21e5c8f5240859910ba5331b9baa88310aa978dbd8747ebd4ff6ebbefa6",
+      "bytes": 33678267,
+      "lines": 25000
+    },
+    "labels.txt": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/labels.txt",
+      "sha256": "301d18424e95957a000293f5d8393239451d7f54622a8f21613172aebe64ca06",
+      "bytes": 225000,
+      "lines": 25000
+    },
+    "sentiment_network.png": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/sentiment_network.png",
+      "sha256": "69e86481bb01f3615e6d7a14404149ca90e3a70a81d5bdbc73c05d683d9bf435",
+      "bytes": 26861
+    },
+    "sentiment_network_2.png": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/sentiment_network_2.png",
+      "sha256": "3b8940e9efae8ea7be8ea40a3e705e03ced6724bb2ad910c338ae2e0885a7fd3",
+      "bytes": 28250
+    },
+    "sentiment_network_pos.png": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/sentiment_network_pos.png",
+      "sha256": "c13a90ec9a3004254e652629a8f2e8c22a838c7ec5f8a1f2eb26169f958e6e23",
+      "bytes": 23537
+    },
+    "sentiment_network_sparse.png": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/sentiment_network_sparse.png",
+      "sha256": "aef9ba40d60274b346cb8eeca6f40f939d4b39b253772dc4d6272591ae7a9cf7",
+      "bytes": 31676
+    },
+    "sentiment_network_sparse_2.png": {
+      "url": "https://raw.githubusercontent.com/udacity/deep-learning/6d8bdf6596a1243cf95981ccc815e4ab49bf5cc8/sentiment-network/sentiment_network_sparse_2.png",
+      "sha256": "c462cc35249689c0acefb2476bb46b65e4fd0c044123e4eadcc759a9696a741c",
+      "bytes": 35174
+    }
+  },
+  "distribution": "Local execution only"
+}

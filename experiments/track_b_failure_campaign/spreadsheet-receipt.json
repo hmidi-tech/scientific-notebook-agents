@@ -1,0 +1,21 @@
+{
+  "tag": "sna-track-b-python-recovery:spreadsheet-20261208",
+  "image_id": "sha256:1f5371f0611190b527a6262e3f2cd4cfbf3fec5e477ca84228015cf161ca9beb",
+  "wheels": {
+    "openpyxl": {
+      "url": "https://files.pythonhosted.org/packages/c0/da/977ded879c29cbd04de313843e76868e6e13408a94ed6b987245dc7c8506/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "bytes": 250910
+    },
+    "et-xmlfile": {
+      "url": "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl",
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "bytes": 18059
+    }
+  },
+  "wheel_bytes": 268969,
+  "modules": [
+    "openpyxl",
+    "et_xmlfile"
+  ]
+}

@@ -1,0 +1,3 @@
+Summarize the protease-assay stability score across all designed NTF2-like proteins in the NTF2Analysis stability table (the score the notebook thresholds at 1.0 to call a design stable). Use benchmark/datasets/all_des_stability_scores.csv. Use one group with an empty key. Use columns stability_sc. Report count, arithmetic mean, sample standard deviation, minimum, maximum in that order. These five statistics describe the single column stability_sc; emit exactly five values per group row in the stated order.
+
+Write pred_results/mp05_design_stability_describe.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.

@@ -1,0 +1,247 @@
+{
+  "datasets": {
+    "source_3377_dataset_3": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_3378_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3385_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3373_dataset_3": {
+      "path": "inputs/bokeh-reviewed/anscombe.csv"
+    },
+    "source_3375_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3376_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3365_dataset_3": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3372_dataset_3": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_3366_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3368_dataset_3": {
+      "path": "inputs/seaborn/penguins.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3365_131_iqr_maximum_count",
+      "source": 3365,
+      "cells": [
+        5
+      ],
+      "dataset": "source_3365_dataset_3",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "price": [
+          "iqr",
+          "maximum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3365, compute the interquartile range and maximum of `price` and the number of records grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3366_132_iqr_range_count",
+      "source": 3366,
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "source_3366_dataset_3",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "iqr",
+          "range"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3366, compute the interquartile range and range of `flipper_length_mm` and the number of records grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3368_133_iqr_sum_count",
+      "source": 3368,
+      "cells": [
+        3
+      ],
+      "dataset": "source_3368_dataset_3",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "iqr",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3368, compute the interquartile range and sum of `bill_length_mm` and the number of records grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3372_134_iqr_nonzero_count_count",
+      "source": 3372,
+      "cells": [
+        10
+      ],
+      "dataset": "source_3372_dataset_3",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "horsepower": [
+          "iqr",
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3372, compute the interquartile range and nonzero-value count of `horsepower` and the number of records grouped by `origin`. Return one row per distinct `origin` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3373_135_iqr_missing_count_count",
+      "source": 3373,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3373_dataset_3",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {
+        "x": [
+          "iqr",
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Anscombe's quartet observations used by notebook 3373, compute the interquartile range and missing-value count of `x` and the number of records grouped by `dataset`. Return one row per distinct `dataset` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3375_136_minimum_range_count",
+      "source": 3375,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3375_dataset_3",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "price": [
+          "minimum",
+          "range"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3375, compute the minimum and range of `price` and the number of records grouped by `cut`. Return one row per distinct `cut` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3376_137_minimum_sum_count",
+      "source": 3376,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3376_dataset_3",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "minimum",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3376, compute the minimum and sum of `carat` and the number of records grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3377_138_minimum_nonzero_count_count",
+      "source": 3377,
+      "cells": [
+        0,
+        2
+      ],
+      "dataset": "source_3377_dataset_3",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "model_year": [
+          "minimum",
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3377, compute the minimum and nonzero-value count of `model_year` and the number of records grouped by `origin`. Return one row per distinct `origin` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3378_139_mean_minimum_count",
+      "source": 3378,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3378_dataset_3",
+      "group": [],
+      "statistics": {
+        "bill_depth_mm": [
+          "mean",
+          "minimum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3378, compute the arithmetic mean and minimum of `bill_depth_mm` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3385_140_mean_missing_count_count",
+      "source": 3385,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3385_dataset_3",
+      "group": [
+        "clarity",
+        "cut"
+      ],
+      "statistics": {
+        "price": [
+          "mean",
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3385, compute the arithmetic mean and missing-value count of `price` and the number of records grouped by `clarity` and `cut`. Return one row per distinct `clarity` and `cut` group, with the group keys and requested statistics."
+    }
+  ]
+}

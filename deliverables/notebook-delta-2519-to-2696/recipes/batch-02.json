@@ -1,0 +1,209 @@
+{
+  "datasets": {
+    "source_3375_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3385_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3388_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3377_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3389_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3391_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3373_dataset_1": {
+      "path": "inputs/bokeh-reviewed/anscombe.csv"
+    },
+    "source_3376_dataset_1": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3390_dataset_1": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_3378_dataset_1": {
+      "path": "inputs/seaborn/penguins.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3373_011_mean_nonzero_count",
+      "source": 3373,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3373_dataset_1",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {
+        "x": [
+          "mean",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the Anscombe's quartet observations used by notebook 3373, compute the arithmetic mean and nonzero-value count of `x` grouped by `dataset`. Return one row per distinct `dataset` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3375_012_mean_missing_count",
+      "source": 3375,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3375_dataset_1",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "price": [
+          "mean",
+          "missing_count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3375, compute the arithmetic mean and missing-value count of `price` grouped by `cut`. Return one row per distinct `cut` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3376_013_median_minimum",
+      "source": 3376,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3376_dataset_1",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "median",
+          "minimum"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3376, compute the median and minimum of `carat` grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3377_014_mean_minimum",
+      "source": 3377,
+      "cells": [
+        14
+      ],
+      "dataset": "source_3377_dataset_1",
+      "group": [],
+      "statistics": {
+        "carat": [
+          "mean",
+          "minimum"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3377, compute the arithmetic mean and minimum of `carat` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3378_015_maximum_mean",
+      "source": 3378,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3378_dataset_1",
+      "group": [],
+      "statistics": {
+        "bill_depth_mm": [
+          "maximum",
+          "mean"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3378, compute the maximum and arithmetic mean of `bill_depth_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3385_016_maximum_mean",
+      "source": 3385,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3385_dataset_1",
+      "group": [
+        "clarity",
+        "cut"
+      ],
+      "statistics": {
+        "carat": [
+          "maximum",
+          "mean"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3385, compute the maximum and arithmetic mean of `carat` grouped by `clarity` and `cut`. Return one row per distinct `clarity` and `cut` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3388_017_median_range",
+      "source": 3388,
+      "cells": [
+        4
+      ],
+      "dataset": "source_3388_dataset_1",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "median",
+          "range"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3388, compute the median and range of `carat` grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3389_018_median_sum",
+      "source": 3389,
+      "cells": [
+        12
+      ],
+      "dataset": "source_3389_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "median",
+          "sum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3389, compute the median and sum of `bill_depth_mm` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3390_019_mean_range",
+      "source": 3390,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3390_dataset_1",
+      "group": [],
+      "statistics": {
+        "displacement": [
+          "mean",
+          "range"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3390, compute the arithmetic mean and range of `displacement` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3391_020_mean_sum",
+      "source": 3391,
+      "cells": [
+        2
+      ],
+      "dataset": "source_3391_dataset_1",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "mean",
+          "sum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3391, compute the arithmetic mean and sum of `bill_length_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    }
+  ]
+}

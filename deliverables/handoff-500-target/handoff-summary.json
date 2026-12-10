@@ -1,0 +1,37 @@
+{
+  "team_ledger_sha256": "43265e1c0fa278879c693f35a2a7169a2f8d6c05faf29d1340c6f09b6fdfda9f",
+  "team_final_accepted": 114,
+  "team_accepted_inputs_in_solver_zip": 108,
+  "track_b_reference_and_evaluator_validated": 405,
+  "local_batch_task_counts": {
+    "track_b_recovered": 24,
+    "battery_formation": 381
+  },
+  "battery_task_families": {
+    "signed_capacities": 55,
+    "charge_voltage_drops": 47,
+    "discharge_voltage_drops": 47,
+    "capacity_by_voltage": 58,
+    "clock_consistency": 58,
+    "energy_flow": 58,
+    "voltage_exposure": 58
+  },
+  "new_analyses_of_published_measurements": 232,
+  "source_logs_for_new_analyses": 58,
+  "distinct_locally_validated_source_notebooks": 72,
+  "track_b_independent_model_solver": "NOT_RUN",
+  "solver_task_directories": 513,
+  "solver_zip": "513-matched-tasks.zip",
+  "input_recovery_notebooks": 692,
+  "historical_notebook_references": 879,
+  "local_recovery_coverage": {
+    "REVIEW_COMPUTATION_AND_PIN_INPUTS": 603,
+    "REVIEW_COMPUTATION_WITH_BUNDLED_INPUTS": 27,
+    "REVIEW_RECORDED_INPUTS_AND_RIGHTS": 48,
+    "TASK_ALREADY_MAPPED": 14
+  },
+  "local_recoveries_with_static_operation_hints": 160,
+  "team_review_only_specifications": 1165,
+  "solver_directory_target": 500,
+  "gap_to_solver_directory_target": 0
+}

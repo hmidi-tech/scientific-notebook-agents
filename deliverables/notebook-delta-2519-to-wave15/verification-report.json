@@ -1,0 +1,422 @@
+{
+  "requested_minimum": 33,
+  "verified_tasks": 0,
+  "remaining": 33,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 101,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [],
+  "unresolved": [
+    {
+      "id": "county_labor_force_distribution",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'inputs/local-surveys/us_county_data.csv'"
+    },
+    {
+      "id": "county_unemployment_income_fit",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'inputs/local-surveys/us_county_data.csv'"
+    },
+    {
+      "id": "county_unemployment_by_state",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'inputs/local-surveys/us_county_data.csv'"
+    },
+    {
+      "id": "state_unemployment_color_scale_distribution",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'inputs/local-surveys/US_Unemployment_Oct2012.csv'"
+    },
+    {
+      "id": "state_unemployment_baseline_spread",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'inputs/local-surveys/US_Unemployment_Oct2012.csv'"
+    },
+    {
+      "id": "task_zenodo_3435_island_bill_length_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3393_penguin_island_species_bill_spread",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3377_mpg_model_year_weight_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_auto_weight_by_cylinder",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_acceleration_distribution_by_cylinder",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3362_model_year_fuel_economy_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3429_irislike_pairplot_species_size_means",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_dataverse_file_size_annual_distribution",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_rfile_comment_dependency_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3362_displacement_horsepower_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3362_acceleration_horsepower_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3362_efficiency_cylinder_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3364_sex_species_mass_medians",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3368_bill_measurement_correlation_species",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3368_bill_aspect_fit_island",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3372_power_economy_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3372_horsepower_origins_robust_spread",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3372_horsepower_origin_missingness",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3377_mass_acceleration_association_origin",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3377_mass_acceleration_fit_cylinders",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3378_bill_depth_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3388_body_mass_middle_half",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3389_mass_flipper_association_by_species",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3389_bill_depth_flipper_association_by_species",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3389_body_mass_pooled_marginal_distribution",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_economy_weight_linear_baseline",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_displacement_economy_linear_baseline",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_weight_horsepower_unweighted_baseline",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3391_bill_pooled_marginal_spread",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3392_bill_allometry_sex_species_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3392_bill_measurement_coverage_in_facets",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3393_flipper_dispersion_by_species",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3398_island_mass_dispersion",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3398_island_mass_middle_half",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3399_mass_sex_species_standard_deviation",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3399_bill_range_measurement_coverage",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3409_bill_length_species_island_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3413_iris_feature_scaling_ranges",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3413_iris_standardization_parameters",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3413_iris_species_baseline_dimensions",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3416_bill_flipper_pooled_predictors",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3419_bill_measurement_correlation_sex",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3421_flipper_robust_bandwidth_inputs",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3429_bill_depth_mass_species_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3429_bill_length_mass_species_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3431_iris_marginal_robust_spread",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3435_flipper_bill_pooled_linear_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3438_bill_flipper_by_sex_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3443_flipper_ecdf_sex",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_annual_package_breadth",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_annual_archive_footprint",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_libraries_vs_dataset_size",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_line_width_distribution",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_script_length_indentation_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_branch_and_loop_frequency",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_variable_name_dispersion",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_operator_frequency_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_numeric_literal_keyword_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_variable_count_assignments_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_indentation_intensity_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_style_missingness_audit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_comment_whitespace_association",
+      "status": "CAP_REACHED",
+      "source_notebook_id": 7906
+    },
+    {
+      "id": "task_zenodo_7913_script_comments_size_by_encoding",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_dependency_load_by_encoding",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_function_load_per_script",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_tests_vs_dependencies",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_archive_file_count_trends",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_workflow_metadata_and_test_indicators",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20448_regional_longevity_typical",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20448_fertility_and_longevity_by_cohort",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20448_regional_longevity_observation_coverage",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20448_population_represented_by_regional_year",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20448_longevity_linear_change_by_country",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20448_country_longevity_spread_over_time",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_986_shelf_temperature_monthly_distribution",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_986_shelf_temperature_daily_spread",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_986_shelf_temperature_hour_profile",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_986_shelf_temperature_cadence_coverage",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_986_shelf_monthly_dispersion",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20431_texas_unemployment_tail",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20431_texas_size_rate_association",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20431_texas_jobless_totals",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20431_texas_county_rate_dispersion",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20441_state_county_unemployment_dispersion",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20441_state_labor_market_counts",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20441_state_county_labor_force_range",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20441_state_size_unemployment_associations",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20442_alaska_outbound_service_counts",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20442_alaska_arrival_elevation_profile",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20442_alaska_northsouth_coverage",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20449_top_airports_by_route_carrier_rows",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20449_carrier_service_latitude_span",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20449_route_carrier_competition_counts",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20453_nyc_inbound_carrier_market",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20453_nyc_outbound_altitude_comparison",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_20453_nyc_network_longitudinal_span",
+      "status": "DUPLICATE"
+    }
+  ],
+  "notebook_task_counts": {}
+}

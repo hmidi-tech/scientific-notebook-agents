@@ -1,0 +1,1720 @@
+{
+  "report_version": 1,
+  "status": "LOCAL_REFERENCE_AND_EVALUATOR_VALIDATION_COMPLETE",
+  "baseline": {
+    "reported_task_count": 2428,
+    "source_report": "deliverables/diverse-notebook-additions-09/validation-report.json",
+    "baseline_revalidated_in_this_run": false
+  },
+  "new_additions": {
+    "validated_task_count": 12,
+    "task_archive": "new-notebook-d3gym-creation.zip",
+    "task_archive_sha256": "5edf24eaa289036dabda666653bb253020222f79d890964e591fa4f2e6671ff0",
+    "task_archive_bytes": 74946,
+    "unique_source_notebook_count": 11,
+    "total_tasks_after_additions_by_report_arithmetic": 2440,
+    "remaining_to_4000_by_report_arithmetic": 1560,
+    "remaining_to_5000_by_report_arithmetic": 2560,
+    "max_cumulative_tasks_for_notebooks_in_this_delta": 7,
+    "cumulative_tasks_by_source_notebook": {
+      "3362": 7,
+      "3366": 2,
+      "3372": 5,
+      "3384": 2,
+      "3391": 4,
+      "3393": 4,
+      "3413": 5,
+      "3421": 2,
+      "3424": 1,
+      "3429": 4,
+      "3435": 3
+    }
+  },
+  "validation_protocol": {
+    "reference_runs_per_task": 2,
+    "reference_execution": "Docker, isolated worker, network disabled",
+    "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+    "independent_decimal_oracle": "PASS for every accepted task",
+    "evaluator_positive_and_negative_controls": "PASS for every accepted task",
+    "upstream_d3_gym_stages": "NOT_RUN",
+    "independent_model_solver": "NOT_RUN",
+    "orchestrator_python": "3.11.18; project declares Python >=3.12; host lacked a 3.12 interpreter",
+    "reference_container_python": "3.12.16"
+  },
+  "excluded_attempts": [
+    {
+      "recipe_file": "experiments/zenodo_task_handoff/diverse_recipes_wave10.json",
+      "attempted": 58,
+      "validated": 0,
+      "status": "BLOCKED_MISSING_INPUTS",
+      "failure_counts_by_missing_path": {
+        "'inputs/bokeh-reviewed/diamonds.csv'": 26,
+        "'inputs/bokeh-reviewed/bokeh_autompg.csv'": 13,
+        "'inputs/bokeh-reviewed/bokeh_iris.csv'": 10,
+        "'inputs/bokeh-reviewed/anscombe.csv'": 4,
+        "'inputs/bokeh-reviewed/stocks.csv'": 5
+      },
+      "candidates": [
+        {
+          "candidate_task_id": "task_zenodo_3365_diamond_price_tail_by_clarity",
+          "source_notebook_id": 3365,
+          "recipe_id": "diamond_price_tail_by_clarity",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3365_diamond_carat_tail_by_cut",
+          "source_notebook_id": 3365,
+          "recipe_id": "diamond_carat_tail_by_cut",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3365_diamond_pooled_price_sample",
+          "source_notebook_id": 3365,
+          "recipe_id": "diamond_pooled_price_sample",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3368_carat_price_slope_by_color",
+          "source_notebook_id": 3368,
+          "recipe_id": "carat_price_slope_by_color",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3368_color_facet_observation_counts",
+          "source_notebook_id": 3368,
+          "recipe_id": "color_facet_observation_counts",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3368_color_facet_price_volatility",
+          "source_notebook_id": 3368,
+          "recipe_id": "color_facet_price_volatility",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3375_diamond_cut_price_middle_half",
+          "source_notebook_id": 3375,
+          "recipe_id": "diamond_cut_price_middle_half",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3375_diamond_cut_price_value_total",
+          "source_notebook_id": 3375,
+          "recipe_id": "diamond_cut_price_value_total",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3376_carat_inference_sample_sizes",
+          "source_notebook_id": 3376,
+          "recipe_id": "carat_inference_sample_sizes",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3376_typical_carat_by_clarity",
+          "source_notebook_id": 3376,
+          "recipe_id": "typical_carat_by_clarity",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3377_diamond_price_baseline_fit",
+          "source_notebook_id": 3377,
+          "recipe_id": "diamond_price_baseline_fit",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3377_carat_price_association_by_clarity",
+          "source_notebook_id": 3377,
+          "recipe_id": "carat_price_association_by_clarity",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3385_grade_interaction_carat",
+          "source_notebook_id": 3385,
+          "recipe_id": "grade_interaction_carat",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3385_grade_interaction_price",
+          "source_notebook_id": 3385,
+          "recipe_id": "grade_interaction_price",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3385_grade_interaction_price_fit",
+          "source_notebook_id": 3385,
+          "recipe_id": "grade_interaction_price_fit",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3388_diamond_clarity_carat_measurement_spread",
+          "source_notebook_id": 3388,
+          "recipe_id": "diamond_clarity_carat_measurement_spread",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3400_carat_dimension_association",
+          "source_notebook_id": 3400,
+          "recipe_id": "carat_dimension_association",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3400_diamond_price_size_depth_association",
+          "source_notebook_id": 3400,
+          "recipe_id": "diamond_price_size_depth_association",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3406_relative_depth_clarity_profile",
+          "source_notebook_id": 3406,
+          "recipe_id": "relative_depth_clarity_profile",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3406_diamond_cut_face_width_distribution",
+          "source_notebook_id": 3406,
+          "recipe_id": "diamond_cut_face_width_distribution",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3406_widest_stones_by_cut",
+          "source_notebook_id": 3406,
+          "recipe_id": "widest_stones_by_cut",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3406_diamond_thickness_reporting",
+          "source_notebook_id": 3406,
+          "recipe_id": "diamond_thickness_reporting",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3431_diamond_price_size_association_by_cut",
+          "source_notebook_id": 3431,
+          "recipe_id": "diamond_price_size_association_by_cut",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3431_depth_variation_by_color",
+          "source_notebook_id": 3431,
+          "recipe_id": "depth_variation_by_color",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3443_diamond_carat_by_color",
+          "source_notebook_id": 3443,
+          "recipe_id": "diamond_carat_by_color",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3443_diamond_width_length_fit",
+          "source_notebook_id": 3443,
+          "recipe_id": "diamond_width_length_fit",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/diamonds.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_938_vehicle_weight_engine_size_by_origin",
+          "source_notebook_id": 938,
+          "recipe_id": "vehicle_weight_engine_size_by_origin",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_938_horsepower_accel_fit_by_cylinders",
+          "source_notebook_id": 938,
+          "recipe_id": "horsepower_accel_fit_by_cylinders",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_938_vehicle_displacement_observed_bounds",
+          "source_notebook_id": 938,
+          "recipe_id": "vehicle_displacement_observed_bounds",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_938_year_origin_engine_size_change",
+          "source_notebook_id": 938,
+          "recipe_id": "year_origin_engine_size_change",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_938_horsepower_size_fit_by_cylinders",
+          "source_notebook_id": 938,
+          "recipe_id": "horsepower_size_fit_by_cylinders",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_988_vehicle_weight_year_on_year",
+          "source_notebook_id": 988,
+          "recipe_id": "vehicle_weight_year_on_year",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_988_fuel_efficiency_model_year_overlap",
+          "source_notebook_id": 988,
+          "recipe_id": "fuel_efficiency_model_year_overlap",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20429_annual_mpg_robust_spread",
+          "source_notebook_id": 20429,
+          "recipe_id": "annual_mpg_robust_spread",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20429_annual_mpg_feasible_range",
+          "source_notebook_id": 20429,
+          "recipe_id": "annual_mpg_feasible_range",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20445_cylinder_fuel_ecdf",
+          "source_notebook_id": 20445,
+          "recipe_id": "cylinder_fuel_ecdf",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20445_mpg_acceleration_cylinder_tradeoff",
+          "source_notebook_id": 20445,
+          "recipe_id": "mpg_acceleration_cylinder_tradeoff",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20461_fuel_economy_cylinder_origin_iqr",
+          "source_notebook_id": 20461,
+          "recipe_id": "fuel_economy_cylinder_origin_iqr",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20461_cylinder_origin_mass_distributions",
+          "source_notebook_id": 20461,
+          "recipe_id": "cylinder_origin_mass_distributions",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_autompg.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_956_iris_sepal_association_species",
+          "source_notebook_id": 956,
+          "recipe_id": "iris_sepal_association_species",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_956_iris_allometry_species",
+          "source_notebook_id": 956,
+          "recipe_id": "iris_allometry_species",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20435_iris_petal_length_to_sepal_width",
+          "source_notebook_id": 20435,
+          "recipe_id": "iris_petal_length_to_sepal_width",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20435_iris_sepal_bounds",
+          "source_notebook_id": 20435,
+          "recipe_id": "iris_sepal_bounds",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20436_iris_pooled_length_association",
+          "source_notebook_id": 20436,
+          "recipe_id": "iris_pooled_length_association",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20436_iris_pooled_sepal_width_ecdf",
+          "source_notebook_id": 20436,
+          "recipe_id": "iris_pooled_sepal_width_ecdf",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20452_iris_petals_species_width_fit",
+          "source_notebook_id": 20452,
+          "recipe_id": "iris_petals_species_width_fit",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20452_iris_petals_support_overlap",
+          "source_notebook_id": 20452,
+          "recipe_id": "iris_petals_support_overlap",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20467_iris_species_petal_width_ecdf",
+          "source_notebook_id": 20467,
+          "recipe_id": "iris_species_petal_width_ecdf",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20467_iris_sepal_width_variability",
+          "source_notebook_id": 20467,
+          "recipe_id": "iris_sepal_width_variability",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/bokeh_iris.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3373_quartet_linear_coefficients",
+          "source_notebook_id": 3373,
+          "recipe_id": "quartet_linear_coefficients",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/anscombe.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3373_quartet_x_shape_audit",
+          "source_notebook_id": 3373,
+          "recipe_id": "quartet_x_shape_audit",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/anscombe.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3447_quartet_correlation_vs_shape",
+          "source_notebook_id": 3447,
+          "recipe_id": "quartet_correlation_vs_shape",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/anscombe.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3447_quartet_outcome_support",
+          "source_notebook_id": 3447,
+          "recipe_id": "quartet_outcome_support",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/anscombe.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_997_monthly_price_summaries",
+          "source_notebook_id": 997,
+          "recipe_id": "monthly_price_summaries",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/stocks.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_997_yearly_trading_volume_totals",
+          "source_notebook_id": 997,
+          "recipe_id": "yearly_trading_volume_totals",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/stocks.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20432_stock_adjusted_price_support",
+          "source_notebook_id": 20432,
+          "recipe_id": "stock_adjusted_price_support",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/stocks.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20432_volume_close_association",
+          "source_notebook_id": 20432,
+          "recipe_id": "volume_close_association",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/stocks.csv'",
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_20446_aapl_prices_dispersion_by_year",
+          "source_notebook_id": 20446,
+          "recipe_id": "aapl_prices_dispersion_by_year",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'inputs/bokeh-reviewed/stocks.csv'",
+          "validated_in_final_delta": false
+        }
+      ]
+    },
+    {
+      "recipe_file": "experiments/zenodo_task_handoff/recipes.json",
+      "attempted": 24,
+      "validated": 0,
+      "status": "EXCLUDED_AS_DUPLICATES",
+      "excluded_status_counts": {
+        "DUPLICATE": 24
+      },
+      "candidates": [
+        {
+          "candidate_task_id": "task_zenodo_3366_penguin_island_counts",
+          "source_notebook_id": 3366,
+          "recipe_id": "penguin_island_counts",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3415_penguin_species_sex_counts",
+          "source_notebook_id": 3415,
+          "recipe_id": "penguin_species_sex_counts",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3398_penguin_island_mass",
+          "source_notebook_id": 3398,
+          "recipe_id": "penguin_island_mass",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3398_penguin_island_sex_mass",
+          "source_notebook_id": 3398,
+          "recipe_id": "penguin_island_sex_mass",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3415_penguin_species_sex_mass",
+          "source_notebook_id": 3415,
+          "recipe_id": "penguin_species_sex_mass",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3432_penguin_species_sex_bill_depth",
+          "source_notebook_id": 3432,
+          "recipe_id": "penguin_species_sex_bill_depth",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7903_dataverse_environment_success",
+          "source_notebook_id": 7903,
+          "recipe_id": "dataverse_environment_success",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7903_dataverse_no_environment_success",
+          "source_notebook_id": 7903,
+          "recipe_id": "dataverse_no_environment_success",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7913_dataverse_code_size",
+          "source_notebook_id": 7913,
+          "recipe_id": "dataverse_code_size",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7913_dataverse_code_encodings",
+          "source_notebook_id": 7913,
+          "recipe_id": "dataverse_code_encodings",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7913_dataverse_code_structure",
+          "source_notebook_id": 7913,
+          "recipe_id": "dataverse_code_structure",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7913_dataverse_code_testing",
+          "source_notebook_id": 7913,
+          "recipe_id": "dataverse_code_testing",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3390_mpg_weight_acceleration_fit",
+          "source_notebook_id": 3390,
+          "recipe_id": "mpg_weight_acceleration_fit",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3390_mpg_weight_horsepower_fit",
+          "source_notebook_id": 3390,
+          "recipe_id": "mpg_weight_horsepower_fit",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3411_mpg_weight_displacement_fit",
+          "source_notebook_id": 3411,
+          "recipe_id": "mpg_weight_displacement_fit",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3411_mpg_horsepower_efficiency_fit",
+          "source_notebook_id": 3411,
+          "recipe_id": "mpg_horsepower_efficiency_fit",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3392_penguin_bill_dimensions_fit",
+          "source_notebook_id": 3392,
+          "recipe_id": "penguin_bill_dimensions_fit",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3392_penguin_bill_dimensions_species_fit",
+          "source_notebook_id": 3392,
+          "recipe_id": "penguin_bill_dimensions_species_fit",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3378_penguin_flipper_ecdf",
+          "source_notebook_id": 3378,
+          "recipe_id": "penguin_flipper_ecdf",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3378_penguin_species_bill_ecdf",
+          "source_notebook_id": 3378,
+          "recipe_id": "penguin_species_bill_ecdf",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3443_penguin_species_flipper_ecdf",
+          "source_notebook_id": 3443,
+          "recipe_id": "penguin_species_flipper_ecdf",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_3377_mpg_common_cylinder_counts",
+          "source_notebook_id": 3377,
+          "recipe_id": "mpg_common_cylinder_counts",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7912_dataverse_yearly_dataset_composition",
+          "source_notebook_id": 7912,
+          "recipe_id": "dataverse_yearly_dataset_composition",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        },
+        {
+          "candidate_task_id": "task_zenodo_7906_dataverse_short_variable_names",
+          "source_notebook_id": 7906,
+          "recipe_id": "dataverse_short_variable_names",
+          "status": "DUPLICATE",
+          "reason": null,
+          "validated_in_final_delta": false
+        }
+      ]
+    },
+    {
+      "recipe_file": "experiments/zenodo_task_handoff/diverse_recipes_wave11.json",
+      "attempt": "superseded cell-index attempt",
+      "unresolved_recipe_ids": [
+        "penguin_species_mass_middle_half",
+        "penguin_pooled_bill_measurement_correlation",
+        "penguin_flipper_missingness_by_species",
+        "penguin_bill_measurement_completeness",
+        "penguin_bill_length_flipper_association_by_species",
+        "penguin_flipper_middle_half_by_species_and_sex",
+        "mpg_origin_horsepower_efficiency_regression"
+      ],
+      "cause": "The first recipe used displayed cell ordinals rather than the archived cell IDs.",
+      "resolution": "Recipes were updated to archived cell IDs; the corrected run validated all nine tasks.",
+      "candidates": [
+        {
+          "candidate_task_id": "task_zenodo_3384_penguin_species_mass_middle_half",
+          "source_notebook_id": 3384,
+          "recipe_id": "penguin_species_mass_middle_half",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-1'",
+          "validated_in_final_delta": true
+        },
+        {
+          "candidate_task_id": "task_zenodo_3391_penguin_pooled_bill_measurement_correlation",
+          "source_notebook_id": 3391,
+          "recipe_id": "penguin_pooled_bill_measurement_correlation",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-1'",
+          "validated_in_final_delta": true
+        },
+        {
+          "candidate_task_id": "task_zenodo_3393_penguin_flipper_missingness_by_species",
+          "source_notebook_id": 3393,
+          "recipe_id": "penguin_flipper_missingness_by_species",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-1'",
+          "validated_in_final_delta": true
+        },
+        {
+          "candidate_task_id": "task_zenodo_3424_penguin_bill_measurement_completeness",
+          "source_notebook_id": 3424,
+          "recipe_id": "penguin_bill_measurement_completeness",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-1'",
+          "validated_in_final_delta": true
+        },
+        {
+          "candidate_task_id": "task_zenodo_3429_penguin_bill_length_flipper_association_by_species",
+          "source_notebook_id": 3429,
+          "recipe_id": "penguin_bill_length_flipper_association_by_species",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-1'",
+          "validated_in_final_delta": true
+        },
+        {
+          "candidate_task_id": "task_zenodo_3435_penguin_flipper_middle_half_by_species_and_sex",
+          "source_notebook_id": 3435,
+          "recipe_id": "penguin_flipper_middle_half_by_species_and_sex",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-11'",
+          "validated_in_final_delta": true
+        },
+        {
+          "candidate_task_id": "task_zenodo_3372_mpg_origin_horsepower_efficiency_regression",
+          "source_notebook_id": 3372,
+          "recipe_id": "mpg_origin_horsepower_efficiency_regression",
+          "status": "INPUT_CHECK_FAILED",
+          "reason": "'archived-1'",
+          "validated_in_final_delta": true
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3366_penguin_island_flipper_robust_spread",
+      "source_notebook_id": 3366,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/objects.Hist.ipynb",
+      "source_notebook_sha256": "e72a164f07baa99b13f54c40ff62ecedd20ebb0946198470f14e2d2b71f179e3",
+      "source_cells_sha256": {
+        "archived-2": "92edaeff6ddb7a8107e10277509f13306f4070d08077f1d52182fa5a71340ae9",
+        "archived-6": "9029d254c9f86db91fa6a113cac69104223f4845359357b63aeb33643c0b1025"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "01678125b377b3057f05972d073994092f5fd2d6d59950d7048ffefac2df754b",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "island",
+        "flipper_length_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "abc37cc6145460907e7b1abd5accf404ea8f5b2c0888c1bcae26f8ca8842bae7",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "01678125b377b3057f05972d073994092f5fd2d6d59950d7048ffefac2df754b",
+        "input_preview.txt": "eb56a293ca7dcf3f7d355b239233265db9c3bb910326b58175eb64b2fc526d91",
+        "task_instruction.txt": "26bbb3f46aa6f62c9d1fe35c1820159e3a87a79a288efeb648402a7e351e59d2",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "0679d70dade2e592f733ae4eb886c3bd9f5d44d0da64e55b073b63b27e5ce676",
+        "provenance.json": "eea5f04e2cb1d4cfb37122b86be92749cbca316919987ea345c55f31c040462b"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "bc8d9d57e9e8763aa01792cb6cfc1ff62c680d51760e2764d172f915b84c6591",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3384_penguin_species_mass_middle_half",
+      "source_notebook_id": 3384,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/objects.Jitter.ipynb",
+      "source_notebook_sha256": "2c5321bd09d8e14c38bead465abbaf8738e7697b78ac0a347550c76c9eed621d",
+      "source_cells_sha256": {
+        "archived-2": "90b378e2c81ce942daeaa8c15e49e8063b789b0d595dd245b28035469c65bfc8",
+        "archived-4": "e3755b415e26e4ecc20bf6049e058f7c6218dfc727bbea1772cc4fab9f24d875"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "bce7663e18a386cb0fb3d99ab7713892514e173b8a19ec1e3ce48279af2ea8fe",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "body_mass_g"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "36771932c5be48594a361b509ad1e2f9498d955bcc5ae8868c845f82a5d9ea89",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "bce7663e18a386cb0fb3d99ab7713892514e173b8a19ec1e3ce48279af2ea8fe",
+        "input_preview.txt": "2d9c71d641e71b4b3b3f600770821d305dce98a5108ed98febd221f7e8c9a3a5",
+        "task_instruction.txt": "dcd52552ef4f80a904887f8b4bf737279761602c10b971e7b59ea89f03b76311",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "767c26fe058454d837b8b1ee4609dcf99fbb0901faf0435f149c2080b34e4d3b",
+        "provenance.json": "2b6ddcea30de5425fe49cb50997973f91e9eb365f559668048fdbf432dfcac40"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "366667a419402c7f88791b875af2856d1d309f499c9126851ed97c37b9c72510",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3391_penguin_pooled_bill_measurement_correlation",
+      "source_notebook_id": 3391,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/JointGrid.ipynb",
+      "source_notebook_sha256": "322d71c07a28ee331d95765423b4054ed006442b28131e29f506400a91061265",
+      "source_cells_sha256": {
+        "archived-2": "41f38a42c634a75b50ed1d2457c6307800b13b1a015fe137576ca4482b6873db",
+        "archived-4": "fbd8b068f3d805e7ecf810d1a7bbaad87575688aabc0e186b16a69b3eb406f55"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "0f3a85ce114ae0bb5cfba342af133a623b90f6c0c2e88fe4cc02508f850f72c9",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "1c4bf3850b44cdfcec607c912d1a4028122de5341d42e9264ccacdf4aa2ac356",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "0f3a85ce114ae0bb5cfba342af133a623b90f6c0c2e88fe4cc02508f850f72c9",
+        "input_preview.txt": "b9e89a1e37fb7f6acc2337d65ee01452bb9346a2b048790442bdaf6c3e6a5850",
+        "task_instruction.txt": "005089d38b65c59ae14d600791f40f1e99f51b496d21dd6ecb1165a1c733f681",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "d09ead52bcfdfaeed05edc0f713429dbc8007abac42dd531b938a533b669f417",
+        "provenance.json": "8c7a5de12d700623efa63f5981dfae9d264af2e05765a2ee36cc04f0caac16af"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "55edc2eeebc167ae28de070824ca3a6511c65c00f9615ed51e454b2fa46cd947",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3393_penguin_flipper_missingness_by_species",
+      "source_notebook_id": 3393,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/histplot.ipynb",
+      "source_notebook_sha256": "2f2983968f835c3b10306be2a293d19fee5d43035f2f94db7777a076fd51afb9",
+      "source_cells_sha256": {
+        "archived-2": "d3642d46401d66a2246c5ed250f9b0c2a05ad8af10fd1d71b891d45bf94b159e",
+        "archived-14": "88967b780982c13b12ebd031f01be3a7fd460c79fe69a5fcddb8b1c243f01d8b",
+        "archived-16": "25f05d3af40c6097f9ff2c0719d335c051d7ef4b1941f026883e5522f3fccf18"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "fede850115c8f92923d2e50e046d26d5adeaf0d861859ecdd381af72b62142f8",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "flipper_length_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "e369a56f18c6e0189c9352edc6ee31fcb1e8c373aa144cc7f5217da649ec9d47",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "fede850115c8f92923d2e50e046d26d5adeaf0d861859ecdd381af72b62142f8",
+        "input_preview.txt": "316a5017dcf41518288e97a3880af0df8dcb14d330c74c0e2451bb1ea6736dfc",
+        "task_instruction.txt": "e7901bfa78c886ba933b1c18cdf4c701006f66a791b229480293392d947dcce7",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "83123c739765293f8fbd591976c636da5ad166cdb8e159096877759634c7b73f",
+        "provenance.json": "a8b954b5d557a4cfe41524e3f4448b66b3cedbb17c5a68171066baf2b5f65362"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "64a3beeea38f82daa486e9ca87beeccd94c852983ee36ddf5f0b03f8866f8a13",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3424_penguin_bill_measurement_completeness",
+      "source_notebook_id": 3424,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/jointplot.ipynb",
+      "source_notebook_sha256": "76071a8173cdf44429ec23d63863461037197fb0bfd761079e42c0eea54528cb",
+      "source_cells_sha256": {
+        "archived-2": "96c2be5417b8d8649cb5237095a543b3dc7117d0fe29ff2acee112e337a151cc",
+        "archived-4": "731c9d3afbc0b62247ea2fe6138cd01f3fe5b50525a471d85ad4c1a31089142d"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "bill_length_mm",
+        "bill_depth_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "ce28d1ce286e5540b1ae8e85179fcfdd674dfafa41b718ef1826454249da611b",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+        "input_preview.txt": "e72397fd9955a947c7297f044228fc1dd3ecc8dc71f474441ee815897c31f38d",
+        "task_instruction.txt": "ca1d9337113411dd14b15f0cc6b38b4e723c387715315b9748e48c8ca5c7f4b3",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "493450979646d310e59dc3ee37ad55e7f52aa4a321fb760f8ea9af8524457934",
+        "provenance.json": "0091454c35b740eec92b9ab5fff5b50d738e32e7b3091964bbc572ea3b19cac7"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "fe76b375cd41da46c55830a4ad11241bc7b80a43ebac1cb09d945aae1a750153",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3429_penguin_bill_length_flipper_association_by_species",
+      "source_notebook_id": 3429,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/pairplot.ipynb",
+      "source_notebook_sha256": "dc02d1cc7522b3f95459ffa5f27ab1d70036827f7ff179eba1ca22e1e40b99a3",
+      "source_cells_sha256": {
+        "archived-2": "3b120664a3c8382694b287c73aa7b8c584345301f696291c88deb66f2621085c",
+        "archived-4": "d8f97408115b70bf9eaf49f9d47d38e18bc2aa2daeb54acfb19fb7d2698ff30f",
+        "archived-16": "473a7904921c922ad17ca9c13b6f5b27e5e2d78a94e1385e425333a0f8408e75"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "54459fbc278f9c693b1a301a3455f01286c652d150486605d3071f77e8b39390",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "bill_length_mm",
+        "flipper_length_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "582fda55ff1f8af8070e7b69d5334f3707b8ee27e1b85aea2109b3d0308aa6c2",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "54459fbc278f9c693b1a301a3455f01286c652d150486605d3071f77e8b39390",
+        "input_preview.txt": "4e64731960b59ac0f9eb8ebcb01a9329aeea84474b35736fdf123fa2e2cce75e",
+        "task_instruction.txt": "99f69882a3dfd6b9f7dd15865f28ac96ab4e7e26dd84211576f1a416fdec3789",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "7187427c0b900d5ccc44fca0eec0860b21472feef9a527f32b1e4384fd2921d2",
+        "provenance.json": "1945594faa831bf46da631e6fc3f8d74ce612c119391a0643f39782426af0b64"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "a9e1b5cce6e77853cabaa8428e91dec8a619dd3cdffd71cc3396d6cd6fe60f9e",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3435_penguin_flipper_middle_half_by_species_and_sex",
+      "source_notebook_id": 3435,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/displot.ipynb",
+      "source_notebook_sha256": "1a1422b48a488273b4746220c01ae92914b87a8b6eb8646ad4bf69d2c452eb6a",
+      "source_cells_sha256": {
+        "archived-16": "42b18627d4912f35cbee67066e9ddfc8f633be4f448a29f8c0b862ea2c982025",
+        "archived-20": "31791f7a03da8e516120d483f7097ba2c2b05efc8d9f649136c878daba60a7cc",
+        "archived-22": "6cefb19286b12f149ef0fcf151d5e95951bfe26ba1bd709cd0743260dc6d5167"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "04cf57a189f8094d867a9da8a4fae5c80f70a4516fe41864a1530c3cbc59f9d3",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "sex",
+        "flipper_length_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "93f75ba14963c87c145860ea714348f9dd96e3d1b21168e92e69326cd388fd71",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "04cf57a189f8094d867a9da8a4fae5c80f70a4516fe41864a1530c3cbc59f9d3",
+        "input_preview.txt": "b719a7ee90195d96b32de22844d9b6d43292db8e2905b260e3644d2e75bb45f5",
+        "task_instruction.txt": "36ae2704869df5008800684f733d8b882a6f32f2a76c83f623938e7719692a9f",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "2e24078d15ba02e9987a3b3d8e23b31315ffe3d69fdb9abf2d9c9e7c6185bafd",
+        "provenance.json": "c17d3a22a8c362f3cc07d42d849ada6fb1153c482eb64d2d47bf2b4ec5596959"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "f278c7d22df888601004660a63148c332eeb60468259ffe77b8bd9a8120eefbf",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3372_mpg_origin_horsepower_efficiency_regression",
+      "source_notebook_id": 3372,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/objects.Dots.ipynb",
+      "source_notebook_sha256": "d7594d38b40eb450d167d9c3bad5059cffc4e479a76fba08ad7f780e896d3b3f",
+      "source_cells_sha256": {
+        "archived-2": "99791fb34d19f605c4130e2d508ac24ddb4bae819a941b98055bfd1147280b8b",
+        "archived-4": "1e7440521d62067b3afddf3fd9613fc1a94af93bc84f5030b0b448218200f9e6"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC-BY-4.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+      "dataset_terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+      "source_dataset_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+      "projected_dataset_sha256": "decbcfe3a14c64fb752d6635fbc4dcb5455d721c47c8f7a41cb4b04f3cae78f1",
+      "projected_dataset_rows": 398,
+      "projected_columns": [
+        "origin",
+        "horsepower",
+        "mpg"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "e22cae6ab72986f1000d649c96bdf7735ea3ecda24c80c9c59ec8de2334a2b09",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "decbcfe3a14c64fb752d6635fbc4dcb5455d721c47c8f7a41cb4b04f3cae78f1",
+        "input_preview.txt": "4ccf1e97d35d12a6d6ffd5b85bb48b8ebbf3002f1c3ea19db70ccafcc883c481",
+        "task_instruction.txt": "a9a897a98564b9084ebab10346a5710eba39a3b39c1b73f32f4a468c69036f17",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "ecf92dc5992866a428a89ae61eeb44339bbe10b47cd46afb3b0fa2d8e261e6ee",
+        "provenance.json": "5c509602e5dcd521de4d93b010a0e8e5cee8493c3ba70bd211c9d8223dd55283"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "071d4c58ab632ceba3eb285a944936a3b65c6471aa85a125eff6ac96c419ede6",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3362_mpg_origin_weight_acceleration_regression",
+      "source_notebook_id": 3362,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/objects.Plot.pair.ipynb",
+      "source_notebook_sha256": "bc54230fe701ee1ea1a3af2f9d453b6d3ce337b7008ddfc0da875504d67e97a9",
+      "source_cells_sha256": {
+        "archived-5": "86a745786936ef08a82eb54d7ed8e54ed034b30c6e26f80c00fce79cf7d0de20"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC-BY-4.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+      "dataset_terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+      "source_dataset_sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+      "projected_dataset_sha256": "fb8976a20ade3537a03deba59c6f1c8ac311677d91fb825a0743ad7521b11a75",
+      "projected_dataset_rows": 398,
+      "projected_columns": [
+        "origin",
+        "weight",
+        "acceleration"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "522b8fe32b4bdd74a82aab3dc263afbd1f4da49182aa377c201471f4ba5067a5",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "fb8976a20ade3537a03deba59c6f1c8ac311677d91fb825a0743ad7521b11a75",
+        "input_preview.txt": "fee422c00782b6bace0261b5e4b54b10ff8014e5116415070a09ccd0bfe75a18",
+        "task_instruction.txt": "ae2e4ab2118f1387c25211fe1dc54453c0f0adf87515b4f431940c36d51f3d9d",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "8ee40b497f64a695ebd21fe1e3956a4feb4f79c2d9f88d6414a61cc39262f2fa",
+        "provenance.json": "1609fe0d6336aa6bc52ce96abbf9ab47c95eeb0184427b5f5e8be4040b592d43"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "30319d759d119e2a35fd66b488e1874d3cac294300e92737858fd12f87477d8c",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3413_iris_petal_measurement_association_by_species",
+      "source_notebook_id": 3413,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/clustermap.ipynb",
+      "source_notebook_sha256": "ab7826b3e0da906135b0d4e98af765f2ef9e41b72b256da9106d6383d728379b",
+      "source_cells_sha256": {
+        "archived-2": "0b9d3abe2b3788de3133e8dcf899d7e32baeaa18b4fc0dc0d6141b91e1502ec6",
+        "archived-6": "7b50a9c74b5b8ed540e892c8c188375713b4c6bd2efe72ab6f1a8800df506cfa",
+        "archived-10": "8674168507b44ec9746539b41025e427f7b9fd2afa3289bbdc507fd3985aac38"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC-BY-4.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/iris.csv",
+      "dataset_terms_url": "https://archive.ics.uci.edu/dataset/53/iris",
+      "source_dataset_sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+      "projected_dataset_sha256": "56c394d0b6d8e7eea360fce4e6f65c8461750f2aea16ce166afe2b262ee260dd",
+      "projected_dataset_rows": 150,
+      "projected_columns": [
+        "species",
+        "petal_length",
+        "petal_width"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "7dd75825e5ef631026ceae8b4c4e1cbc8507f275b3208438292c524911eb0562",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "56c394d0b6d8e7eea360fce4e6f65c8461750f2aea16ce166afe2b262ee260dd",
+        "input_preview.txt": "905fc5c2699bba48fb60700186b0979b418f200c19babea685e16d53823cab72",
+        "task_instruction.txt": "e17c4c50c283e6e9d02017194eb93063df1f01e0b908719a439881c1f6534531",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "f128ad9751a1f133a666afed10b6cef9581bc56b21cdf593a9b726509de614c3",
+        "provenance.json": "7d1fe43a936504f5e0059ef188c9ddabe4d55b9ae0c83125f004b6a7fe2fd7e3"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "6a270a029cffb60372fdbad935c2dd75518b4d13c2bf80b539232e54939c5792",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3391_penguin_bill_measurement_centers_by_species",
+      "source_notebook_id": 3391,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/JointGrid.ipynb",
+      "source_notebook_sha256": "322d71c07a28ee331d95765423b4054ed006442b28131e29f506400a91061265",
+      "source_cells_sha256": {
+        "archived-2": "41f38a42c634a75b50ed1d2457c6307800b13b1a015fe137576ca4482b6873db",
+        "archived-16": "42468605960b5aa0ebe4ae7815219e63d7f44099351dd170c2549ef3140d6577"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "bill_length_mm",
+        "bill_depth_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "b5a23a4ee362de97c0edf7d6f7baa461ba111b5135dccdbed7199d9b95e0e4df",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+        "input_preview.txt": "e72397fd9955a947c7297f044228fc1dd3ecc8dc71f474441ee815897c31f38d",
+        "task_instruction.txt": "663a7d95352311db66c2e3d26ebff840a80a4a98f97c4a9604d0744914afa7a8",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "39a50afbcb8e112c6af591cc9e12fe89c5f6b0c88a8d971fafbbb888a3d79be4",
+        "provenance.json": "dc4a9e14c93d64278a7f2de48834b2cbf4913f9f4fa91587482524a7f27b0834"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "0117f397bbef08b75b044ec9445b76a9371cd369f920586ce77bb51c64f4c7f7",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3421_penguin_species_flipper_robust_spread",
+      "source_notebook_id": 3421,
+      "source_repository_url": "https://github.com/mwaskom/seaborn/tree/f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_revision": "f9827a3ae2a998aeeb97d1931ae03f8a3f7109c2",
+      "source_notebook_path": "doc/_docstrings/objects.KDE.ipynb",
+      "source_notebook_sha256": "52ab31c9b4be2353d956200c19588ba22bbde3b66a12f7d2a4e9256efdf03df8",
+      "source_cells_sha256": {
+        "archived-2": "1908429092213c90d952791d757a747116c8bcf56a4da5388a6bb5ddf7398be8",
+        "archived-16": "0392890baea54b0a9f9f3f6049a345ad66d921b580f78653c9a473e0ef0aaf83",
+        "archived-18": "47c6d0e4aeda8c67321392fa910caae9ce464f7a06724a1fb2cb7eff3c4dfd74"
+      },
+      "source_code_license_notice_sha256": {
+        "LICENSE.md": "0874bfc01308833385b2f5ca62205525739f6a57b8688afea1b078d0f845d6d4"
+      },
+      "dataset_license": "CC0-1.0",
+      "dataset_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+      "dataset_terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+      "source_dataset_sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+      "projected_dataset_sha256": "fede850115c8f92923d2e50e046d26d5adeaf0d861859ecdd381af72b62142f8",
+      "projected_dataset_rows": 344,
+      "projected_columns": [
+        "species",
+        "flipper_length_mm"
+      ],
+      "excluded_malformed_numeric_rows": 0,
+      "excluded_by_scope": 0,
+      "task_fingerprint_sha256": "c8144acd76a6040cf01ad1bdfca6697149a3f5c06b65f16332898b6e52f63a73",
+      "packaged_task_file_sha256": {
+        "benchmark/datasets/input.csv": "fede850115c8f92923d2e50e046d26d5adeaf0d861859ecdd381af72b62142f8",
+        "input_preview.txt": "316a5017dcf41518288e97a3880af0df8dcb14d330c74c0e2451bb1ea6736dfc",
+        "task_instruction.txt": "ec235687110218362e5a9bee0eb7e6e43c79eadbea38539f11fe6bd8f5493533",
+        "gold_program.py": "fb6d271e62f90007f8b4f42a40270dc5a2b574b07ae2b59f866523ea1d2a4fd0",
+        "computation.json": "7190829b3a59ccb66f7e2a5c5aecae3413b03c0629f5cbbf22a058f6b1764c84",
+        "provenance.json": "07eae597c5dde9828e9209b5734a2c641d94ec5894953aed0d21ba9ffedbb1a3"
+      },
+      "evaluator_script_sha256": "6c37ec3b063b4523c319d59aed868381ee3c9a5eaefce74e905d7399e4f88e49",
+      "verification_receipt_sha256": "bbd5b1b676bc6d2a87ea1117605638d38002e4c91f6093419cc2f4dfba28677a",
+      "docker_image_digest": "sha256:9963420192d9ff219290bfeacb6176df2b28138990b2dcbe4d9a63361b4a4d7f",
+      "reference_runs": [
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        },
+        {
+          "status": "CHECKED",
+          "controls_matched_expected": {
+            "independent_oracle": true,
+            "incorrect_value": true,
+            "missing_row": true,
+            "extra_row": true,
+            "invalid_json": true,
+            "nonfinite_json": true,
+            "duplicate_key": true,
+            "missing_file": true,
+            "incorrect_number": true,
+            "out_of_order": true,
+            "generated_reference": true
+          }
+        }
+      ],
+      "local_validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_solver": "NOT_RUN",
+      "upstream_d3_gym_workflow": "NOT_RUN"
+    }
+  ]
+}

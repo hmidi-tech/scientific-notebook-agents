@@ -1,0 +1,550 @@
+{
+  "datasets": {
+    "gap": {
+      "path": "inputs/bokeh-reviewed/gapminder.csv",
+      "include_values": {
+        "region": [
+          "South Asia",
+          "East Asia & Pacific"
+        ]
+      }
+    },
+    "sst": {
+      "path": "inputs/bokeh-reviewed/sst.csv"
+    },
+    "texas": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv",
+      "include_values": {
+        "state": [
+          "48"
+        ]
+      }
+    },
+    "counties": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv"
+    },
+    "routes": {
+      "path": "inputs/bokeh-reviewed/routes.csv"
+    },
+    "alaska": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "nyc_out": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "origin": [
+          "JFK",
+          "LGA"
+        ]
+      }
+    },
+    "nyc_in": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "destination": [
+          "JFK",
+          "LGA"
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "regional_longevity_typical",
+      "dataset": "gap",
+      "question": "Compare typical country life expectancy and dispersion in the two plotted regions each year. Give each country equal weight.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {
+        "life_expectancy": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "fertility_and_longevity_by_cohort",
+      "dataset": "gap",
+      "question": "Extend the regional longevity comparison by measuring the association between fertility and life expectancy across countries in each region and year.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {},
+      "correlation": [
+        "fertility",
+        "life_expectancy"
+      ]
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "regional_longevity_observation_coverage",
+      "dataset": "gap",
+      "question": "Audit country coverage in the longevity curves. Return the number of country rows and the number with missing life expectancy for each regional year.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "life_expectancy": [
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "population_represented_by_regional_year",
+      "dataset": "gap",
+      "question": "Evenly weighted country curves do not describe how many residents are represented. Compute the summed population of the countries in each regional year.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {
+        "population": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "longevity_linear_change_by_country",
+      "dataset": "gap",
+      "question": "Fit a descriptive linear change in life expectancy in years per calendar year for each country. Group country histories by the supplied region and country.",
+      "group": [
+        "region",
+        "country"
+      ],
+      "statistics": {},
+      "regression": [
+        "year",
+        "life_expectancy"
+      ]
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "country_longevity_spread_over_time",
+      "dataset": "gap",
+      "question": "Identify the historical within-country range of life expectancy in these two regions.",
+      "group": [
+        "region",
+        "country"
+      ],
+      "statistics": {
+        "life_expectancy": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_monthly_distribution",
+      "dataset": "sst",
+      "question": "Compare typical shelf water temperatures and robust spread by calendar year and month in the historical record.",
+      "group": [
+        "year_month"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_daily_spread",
+      "dataset": "sst",
+      "question": "Compare observed within-day temperature changes by calculating the range for each UTC date. A day with a single observation has zero range.",
+      "group": [
+        "day"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_hour_profile",
+      "dataset": "sst",
+      "question": "Calculate the pooled mean and sample standard deviation of temperature by UTC hour, including both half-hour readings when present.",
+      "group": [
+        "hour"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_cadence_coverage",
+      "dataset": "sst",
+      "question": "Audit the number of valid half-hour readings actually available per calendar day. Do not infer missing samples.",
+      "group": [
+        "day"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_monthly_dispersion",
+      "dataset": "sst",
+      "question": "Compare seasonal temperature dispersion using the interquartile range by calendar month number across both years.",
+      "group": [
+        "month"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_unemployment_tail",
+      "dataset": "texas",
+      "question": "Recover the full empirical distribution of 2009 Texas county unemployment rates, giving counties equal weight.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "unemployment_rate"
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_size_rate_association",
+      "dataset": "texas",
+      "question": "Quantify the association between county labor-force size and reported unemployment rate in the Texas map.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "civilian_labor_force",
+        "unemployment_rate"
+      ]
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_jobless_totals",
+      "dataset": "texas",
+      "question": "Recover the total civilian labor force and unemployed population across the included Texas counties.",
+      "group": [],
+      "statistics": {
+        "civilian_labor_force": [
+          "sum"
+        ],
+        "unemployed": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_county_rate_dispersion",
+      "dataset": "texas",
+      "question": "Summarize the Texas county unemployment rate distribution with a median, sample standard deviation, and range.",
+      "group": [],
+      "statistics": {
+        "unemployment_rate": [
+          "median",
+          "sample_stdev",
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_county_unemployment_dispersion",
+      "dataset": "counties",
+      "question": "Compare the typical county unemployment rate and variability within each state or territory. Use the reported 2009 rates and weight each county equally.",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "unemployment_rate": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_labor_market_counts",
+      "dataset": "counties",
+      "question": "Summarize how many workers were employed and unemployed in the counties represented in each state or territory.",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "employed": [
+          "sum"
+        ],
+        "unemployed": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_county_labor_force_range",
+      "dataset": "counties",
+      "question": "Compare the range of county labor-force sizes across geographic reporting groups.",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "civilian_labor_force": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_size_unemployment_associations",
+      "dataset": "counties",
+      "question": "Measure whether larger county labor markets tended to have higher unemployment rates within each state or territory.",
+      "group": [
+        "state"
+      ],
+      "statistics": {},
+      "correlation": [
+        "civilian_labor_force",
+        "unemployment_rate"
+      ]
+    },
+    {
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "id": "alaska_outbound_service_counts",
+      "dataset": "alaska",
+      "question": "Count distinct Alaska Airlines directional services by origin in the July 2026 snapshot. Counts refer to listed connections.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "id": "alaska_arrival_elevation_profile",
+      "dataset": "alaska",
+      "question": "Summarize destination airport elevation across Alaska Airlines services from each origin. Weight each listed directional service equally.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "id": "alaska_northsouth_coverage",
+      "dataset": "alaska",
+      "question": "Determine the latitude range of Alaska Airlines destinations available directly from each source airport.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "id": "top_airports_by_route_carrier_rows",
+      "dataset": "routes",
+      "question": "Recover the top twenty departure airports by number of listed carrier-directional routes. Multiple carriers on the same route count separately.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 20
+    },
+    {
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "id": "carrier_service_latitude_span",
+      "dataset": "routes",
+      "question": "Compare the geographical span of carrier destination networks using the minimum-to-maximum latitude range across their listed inbound destinations.",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "id": "route_carrier_competition_counts",
+      "dataset": "routes",
+      "question": "Find the 30 directional airport pairs served by the most distinct carriers in the July route table.",
+      "group": [
+        "origin",
+        "destination"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 30
+    },
+    {
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "id": "nyc_inbound_carrier_market",
+      "dataset": "nyc_in",
+      "question": "Compare carrier presence in the JFK and LaGuardia inbound networks. Count listed inbound services for each airport and carrier.",
+      "group": [
+        "destination",
+        "carrier"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "id": "nyc_outbound_altitude_comparison",
+      "dataset": "nyc_out",
+      "question": "For each New York airport and carrier, compare the typical field elevation among the carrier's direct destination airports.",
+      "group": [
+        "origin",
+        "carrier"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "median"
+        ]
+      }
+    },
+    {
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "id": "nyc_network_longitudinal_span",
+      "dataset": "nyc_out",
+      "question": "Quantify the longitudinal spread of the direct destination network at each New York airport.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_lon": [
+          "range"
+        ]
+      }
+    }
+  ]
+}

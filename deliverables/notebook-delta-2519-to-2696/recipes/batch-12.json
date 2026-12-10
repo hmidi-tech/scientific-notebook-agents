@@ -1,0 +1,261 @@
+{
+  "datasets": {
+    "source_20432_dataset_2": {
+      "path": "inputs/bokeh-reviewed/stocks.csv"
+    },
+    "source_20449_dataset_2": {
+      "path": "inputs/bokeh-reviewed/routes.csv"
+    },
+    "source_20445_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_20435_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_20453_dataset_2": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "origin_city": [
+          "New York"
+        ]
+      }
+    },
+    "source_20441_dataset_2": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv"
+    },
+    "source_20446_dataset_2": {
+      "path": "inputs/bokeh-reviewed/stocks.csv",
+      "include_values": {
+        "ticker": [
+          "AAPL"
+        ]
+      }
+    },
+    "source_20442_dataset_2": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "source_20452_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_20436_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_20432_111_mean_minimum",
+      "source": 20432,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20432_dataset_2",
+      "group": [
+        "ticker",
+        "year"
+      ],
+      "statistics": {
+        "volume": [
+          "mean"
+        ],
+        "close": [
+          "minimum"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 20432, compute the arithmetic mean of `volume` and the minimum of `close` grouped by `ticker` and `year`. Return one row per distinct `ticker` and `year` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20435_112_mean_median_range",
+      "source": 20435,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20435_dataset_2",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "mean"
+        ],
+        "sepal_width": [
+          "median",
+          "range"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20435, compute the arithmetic mean of `sepal_length` and the median and range of `sepal_width` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20436_113_mean_mean_minimum",
+      "source": 20436,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20436_dataset_2",
+      "group": [],
+      "statistics": {
+        "petal_length": [
+          "mean"
+        ],
+        "sepal_length": [
+          "mean",
+          "minimum"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20436, compute the arithmetic mean of `petal_length` and the arithmetic mean and minimum of `sepal_length` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_20441_114_mean_median_sum",
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20441_dataset_2",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "civilian_labor_force": [
+          "mean"
+        ],
+        "unemployment_rate": [
+          "median",
+          "sum"
+        ]
+      },
+      "question": "For the county unemployment observations used by notebook 20441, compute the arithmetic mean of `civilian_labor_force` and the median and sum of `unemployment_rate` grouped by `state`. Return one row per distinct `state` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20442_115_mean_median_nonzero_count",
+      "source": 20442,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_20442_dataset_2",
+      "group": [
+        "origin_city"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "mean"
+        ],
+        "destination_lon": [
+          "median",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20442, compute the arithmetic mean of `destination_lat` and the median and nonzero-value count of `destination_lon` grouped by `origin_city`. Return one row per distinct `origin_city` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20445_116_mean_median_missing_count",
+      "source": 20445,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20445_dataset_2",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {
+        "mpg": [
+          "mean"
+        ],
+        "accel": [
+          "median",
+          "missing_count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20445, compute the arithmetic mean of `mpg` and the median and missing-value count of `accel` grouped by `cyl`. Return one row per distinct `cyl` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20446_117_iqr_sample_stdev_count",
+      "source": 20446,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20446_dataset_2",
+      "group": [
+        "year"
+      ],
+      "statistics": {
+        "close": [
+          "iqr",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 20446, compute the interquartile range and sample standard deviation of `close` and the number of records grouped by `year`. Return one row per distinct `year` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20449_118_minimum_sample_stdev_count",
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20449_dataset_2",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "minimum",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20449, compute the minimum and sample standard deviation of `destination_lat` and the number of records grouped by `carrier`. Return one row per distinct `carrier` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20452_119_mean_minimum_sample_stdev",
+      "source": 20452,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20452_dataset_2",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "petal_length": [
+          "mean"
+        ],
+        "petal_width": [
+          "minimum",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20452, compute the arithmetic mean of `petal_length` and the minimum and sample standard deviation of `petal_width` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20453_120_maximum_sample_stdev_count",
+      "source": 20453,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_20453_dataset_2",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "maximum",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20453, compute the maximum and sample standard deviation of `destination_alt_ft` and the number of records grouped by `carrier`. Return one row per distinct `carrier` group, with the group keys and requested statistics."
+    }
+  ]
+}

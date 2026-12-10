@@ -1,0 +1,302 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "mpg": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "dataset_years": {
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv",
+      "join": {
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv",
+        "key": "doi",
+        "column": "publicationDate",
+        "first_year": 2015
+      }
+    },
+    "rfiles": {
+      "path": "inputs/dataverse/analysis/data/rfile_stats.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "encoding",
+        "total_lines"
+      ],
+      "required_integer_columns": [
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "total_lines"
+      ]
+    },
+    "county": {
+      "path": "inputs/local-surveys/us_county_data.csv"
+    },
+    "state": {
+      "path": "inputs/local-surveys/US_Unemployment_Oct2012.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "county_labor_force_distribution",
+      "source": 24585,
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "county",
+      "question": "Audit the distribution of county labor-force counts shown in the map setup. Report the county-level median and sample standard deviation for each state, including DC.",
+      "group": [
+        "State"
+      ],
+      "statistics": {
+        "Civilian_labor_force_2011": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "county_unemployment_income_fit",
+      "source": 24585,
+      "cells": [
+        2
+      ],
+      "dataset": "county",
+      "question": "Extend the notebook\u2019s county labor-market analysis by fitting unemployment rate against median household income within each state. Use the county rows only.",
+      "group": [
+        "State"
+      ],
+      "statistics": {},
+      "regression": [
+        "Median_Household_Income_2011",
+        "Unemployment_rate_2011"
+      ]
+    },
+    {
+      "id": "county_unemployment_by_state",
+      "source": 24585,
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "county",
+      "question": "Summarize the distribution of county unemployment rates within each state. Treat counties equally, regardless of the size of their labor force.",
+      "group": [
+        "State"
+      ],
+      "statistics": {
+        "Unemployment_rate_2011": [
+          "mean",
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "state_unemployment_color_scale_distribution",
+      "source": 24599,
+      "cells": [
+        16,
+        18,
+        33
+      ],
+      "dataset": "state",
+      "question": "Calculate the empirical cumulative distribution of state unemployment values underlying the map\u2019s color scale. Include every row in the supplied snapshot.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "Unemployment"
+    },
+    {
+      "id": "state_unemployment_baseline_spread",
+      "source": 24602,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "state",
+      "question": "Quantify the center and dispersion of the unemployment rates used to color the map. Treat each row equally.",
+      "group": [],
+      "statistics": {
+        "Unemployment": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "island_bill_length_ecdf",
+      "source": 3435,
+      "cells": [
+        2,
+        16
+      ],
+      "dataset": "penguins",
+      "question": "Use an empirical cumulative distribution to compare the displayed bill lengths across islands.",
+      "group": [
+        "island"
+      ],
+      "statistics": {},
+      "ecdf": "bill_length_mm"
+    },
+    {
+      "id": "penguin_island_species_bill_spread",
+      "source": 3393,
+      "cells": [
+        2,
+        22
+      ],
+      "dataset": "penguins",
+      "question": "For each island in the notebook comparison, quantify the dispersion of observed penguin bill lengths.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "mpg_model_year_weight_fit",
+      "source": 3377,
+      "cells": [
+        0,
+        2
+      ],
+      "dataset": "mpg",
+      "question": "Investigate how vehicle weight changes with model year in the plotting dataset. Return a separate linear fit for each origin.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {},
+      "regression": [
+        "model_year",
+        "weight"
+      ]
+    },
+    {
+      "id": "auto_weight_by_cylinder",
+      "source": 3390,
+      "cells": [
+        0,
+        16
+      ],
+      "dataset": "mpg",
+      "question": "Summarize the vehicle weights shown in the cylinder categories with a median and sample standard deviation.",
+      "group": [
+        "cylinders"
+      ],
+      "statistics": {
+        "weight": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "acceleration_distribution_by_cylinder",
+      "source": 3390,
+      "cells": [
+        0,
+        18
+      ],
+      "dataset": "mpg",
+      "question": "Summarize the observed acceleration times behind the notebook\u2019s estimates by cylinder count.",
+      "group": [
+        "cylinders"
+      ],
+      "statistics": {
+        "acceleration": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "model_year_fuel_economy_ecdf",
+      "source": 3362,
+      "cells": [
+        1,
+        15
+      ],
+      "dataset": "mpg",
+      "question": "Extend the automobile comparison by tracing how the empirical distribution of mileage changes across model years.",
+      "group": [
+        "model_year"
+      ],
+      "statistics": {},
+      "ecdf": "mpg"
+    },
+    {
+      "id": "irislike_pairplot_species_size_means",
+      "source": 3429,
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the species-level centers of the body mass and flipper length variables shown in the pair plot.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "mean"
+        ],
+        "body_mass_g": [
+          "mean"
+        ]
+      }
+    },
+    {
+      "id": "dataverse_file_size_annual_distribution",
+      "source": 7912,
+      "cells": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "dataset": "dataset_years",
+      "question": "Quantify changes in the dispersion of dataset sizes by publication year for the same joined datasets as in the notebook.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "sizeMB": [
+          "sample_stdev"
+        ],
+        "files_count": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "rfile_comment_dependency_fit",
+      "source": 7913,
+      "cells": [
+        2,
+        19,
+        25
+      ],
+      "dataset": "rfiles",
+      "question": "Check whether R files with more dependencies also contain more comment lines. Fit one line for the source-file sample.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "dep_no",
+        "comments_no"
+      ]
+    }
+  ]
+}

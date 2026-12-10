@@ -1,0 +1,116 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 2,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 9,
+  "source_package_sha256": "1fd598da4a5a1658c3a4238f0e5a389d81757f8c25fc2b16a221edea5a30492f",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3366_penguin_island_flipper_robust_spread",
+      "public_files_sha256": {
+        "task_instruction.txt": "26bbb3f46aa6f62c9d1fe35c1820159e3a87a79a288efeb648402a7e351e59d2",
+        "input_preview.txt": "eb56a293ca7dcf3f7d355b239233265db9c3bb910326b58175eb64b2fc526d91",
+        "datasets/input.csv": "01678125b377b3057f05972d073994092f5fd2d6d59950d7048ffefac2df754b"
+      },
+      "fingerprint": "abc37cc6145460907e7b1abd5accf404ea8f5b2c0888c1bcae26f8ca8842bae7",
+      "source_notebook_id": 3366,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "island",
+          "flipper_length_mm"
+        ],
+        "projection_sha256": "01678125b377b3057f05972d073994092f5fd2d6d59950d7048ffefac2df754b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3362_mpg_origin_weight_acceleration_regression",
+      "public_files_sha256": {
+        "task_instruction.txt": "ae2e4ab2118f1387c25211fe1dc54453c0f0adf87515b4f431940c36d51f3d9d",
+        "input_preview.txt": "fee422c00782b6bace0261b5e4b54b10ff8014e5116415070a09ccd0bfe75a18",
+        "datasets/input.csv": "fb8976a20ade3537a03deba59c6f1c8ac311677d91fb825a0743ad7521b11a75"
+      },
+      "fingerprint": "522b8fe32b4bdd74a82aab3dc263afbd1f4da49182aa377c201471f4ba5067a5",
+      "source_notebook_id": 3362,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "origin",
+          "weight",
+          "acceleration"
+        ],
+        "projection_sha256": "fb8976a20ade3537a03deba59c6f1c8ac311677d91fb825a0743ad7521b11a75",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "penguin_species_mass_middle_half",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-1'"
+    },
+    {
+      "id": "penguin_pooled_bill_measurement_correlation",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-1'"
+    },
+    {
+      "id": "penguin_flipper_missingness_by_species",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-1'"
+    },
+    {
+      "id": "penguin_bill_measurement_completeness",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-1'"
+    },
+    {
+      "id": "penguin_bill_length_flipper_association_by_species",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-1'"
+    },
+    {
+      "id": "penguin_flipper_middle_half_by_species_and_sex",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-11'"
+    },
+    {
+      "id": "mpg_origin_horsepower_efficiency_regression",
+      "status": "INPUT_CHECK_FAILED",
+      "reason": "'archived-1'"
+    }
+  ],
+  "notebook_task_counts": {
+    "3362": {
+      "previous": 6,
+      "new": 1,
+      "total": 7
+    },
+    "3366": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    }
+  }
+}

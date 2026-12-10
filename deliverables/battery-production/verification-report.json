@@ -1,0 +1,371 @@
+{
+  "verified_tasks": 6,
+  "tasks": [
+    {
+      "task_id": "task_zenodo_8276087_cell114_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "6f74b5ce9499abd54fce75b7fc8508bed7ec07b242d14eb1cbd0de2c3023c7c5",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv.gz": "3b77e05b6ee8e2afb333f3c7ea2e53a41bf211f475319f1d7b6060ae829da886"
+      },
+      "fingerprint": "1b038e11f5e7ce293fc8d0b76dc231952805f433f0405da3e9e3305dc7e62268",
+      "source_notebook_id": 1008276087069,
+      "dataset": {
+        "bytes": 1330457,
+        "md5": "61370bb959df8c76659f29f655c4fe8b",
+        "sha256": "b89c7b426043e40f9859a2e9660e128042306d082119e01171d29ffbccd3b1f7",
+        "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell114_Channel_46_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "dbecb559c3c57539694467a0e89756a73887a2798c2111d50a309477c763f5cc",
+        "archive_sha256": "3b77e05b6ee8e2afb333f3c7ea2e53a41bf211f475319f1d7b6060ae829da886"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "b9372e3015ffa7a2b5e4235f12d2d0117b1660102b5e2511b9011f484c9f36db",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv.gz": "411ff7ca2b826ed17dab712079bc426833ff9982e92f8e5f4cfe435957c63744"
+      },
+      "fingerprint": "c8b809e67fb282859879d9a5acad62af83e7505cef2f86d8b544182c54946f74",
+      "source_notebook_id": 1008276087100,
+      "dataset": {
+        "bytes": 1447988,
+        "md5": "e0c123873de38e0235420fc4e2ad42c9",
+        "sha256": "b2e2f8f7ccc7e06ff152b47d25ac884da8a3ef03f380460dbff625a24246a6f8",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-14_Katarina_CCCCVformation_C20D20_Cell168_Channel_56_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "93c2bef476d484e3a55bae89a24653759e6efec31ebd0df6b1a4125bfe6c1f61",
+        "archive_sha256": "411ff7ca2b826ed17dab712079bc426833ff9982e92f8e5f4cfe435957c63744"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "fa3c11a1f2bd7d688c2a884315decc394efeca7262fbaf381f79d13839246a95",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv.gz": "115f1521b532e975c42b4c7ebee2149be47b97464cf934a7e0185d3bc7c9f8d4"
+      },
+      "fingerprint": "193307738fd164cad4b55adf9b96c8dbf3114a8c3587980059d830a8d494051d",
+      "source_notebook_id": 1008276087101,
+      "dataset": {
+        "bytes": 1493344,
+        "md5": "67086bc250860ca500b88b7133d387f7",
+        "sha256": "06a41977f35723544e3022ce11217ecc4be926d6fe6ee034269748e90b872b1f",
+        "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_CCCVformation_C20D20_Cell169_Channel_57_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "c42b7245f5fed34c0ebdc7a56776c897fb4098c6dfe3975fb44b25bbd9ccfd64",
+        "archive_sha256": "115f1521b532e975c42b4c7ebee2149be47b97464cf934a7e0185d3bc7c9f8d4"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "9146843489bd154f289006fcec1b0780199d7434ed256263e6c2b2aaf560e846",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv.gz": "ff17f2ad078e34482895e9f7fc9a639db30e22e8a9fc547880c49c667a0d8a48"
+      },
+      "fingerprint": "09d51231dece8fc1d96959babc72599f2d8e8ca8bc6ae0151f780ba849bfa5fe",
+      "source_notebook_id": 1008276087122,
+      "dataset": {
+        "bytes": 353669,
+        "md5": "542ab096e6727b2127899d5ec9e62299",
+        "sha256": "b67293d1ae55a4aeee0f91ec4bf95956a852ccf8320f31883a73a65500e6c388",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell229_Channel_32_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "28cec9e19d30f1ce9121bf71baa67979c91b7432c868462b0d3e7e47a11a3722",
+        "archive_sha256": "ff17f2ad078e34482895e9f7fc9a639db30e22e8a9fc547880c49c667a0d8a48"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "35fe856a03b0e6c1c0c7ffae4e34d4b00aade91f38cc1745f9c928ad3cbb89f6",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv.gz": "452fd8d5e5ad00915036bb45577db26ad1abede24561bdf6e0a4d481f937698d"
+      },
+      "fingerprint": "c898bc014bf7ff56f85068ba58fe54405ffff556f012019e8d85813afbd4a443",
+      "source_notebook_id": 1008276087123,
+      "dataset": {
+        "bytes": 368524,
+        "md5": "2241dd1551304726a700266b994ee0ba",
+        "sha256": "81aee33d748b9a32e47e82192d1becca2e7ec40624fbb8cfb1fbd1a01d278d75",
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell230_Channel_46_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "95a4a1f6442b6a3a588823065edc10514914da41785273123251f673f878f5c9",
+        "archive_sha256": "452fd8d5e5ad00915036bb45577db26ad1abede24561bdf6e0a4d481f937698d"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "73eb660da39b844c5d2b960deaee1d1bd7a321ae559ffb1e51ea4c9feff291f4",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv.gz": "f5f775215f257b1985ca381a023f0ac6d6546385196267093b86f62b7da61564"
+      },
+      "fingerprint": "9b264bb70fc5f1e02fb1076a7b76744bb38e0cf673ebd6e040cb60c71c7a9385",
+      "source_notebook_id": 1008276087125,
+      "dataset": {
+        "bytes": 280693,
+        "md5": "c1a8ec8f2322aada16e77384a487fba1",
+        "sha256": "bfcff4bdd1e70def642badaed2bb5c6f4dcf057066f5ac4f1aebb516dfebbf0f",
+        "url": "https://zenodo.org/records/8276087/files/2023-14-8_Katarina_CCCV_formation_C5D5_Cell237_Channel_29_Wb_1.CSV?download=1",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "d35dbb5f013522caf6bfa964e7536609fd75d5b673cae6cf460d17a3694f1ae4",
+        "archive_sha256": "f5f775215f257b1985ca381a023f0ac6d6546385196267093b86f62b7da61564"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "Cell106_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell112_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell119_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell123_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell124_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell125_formation.ipynb",
+      "reason": "not enough values to unpack (expected 1, got 0)"
+    },
+    {
+      "source": "Cell127_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell128_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell129_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell130_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell132_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell133_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell134_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell136_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell140_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell141_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell142_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell148_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell149_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell150_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell151_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell153_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell154_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell155_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell156_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell157_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell159_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell161_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell162_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell163_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell165_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell167_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell170_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell171_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell172_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell177_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell178_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell179_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell180_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell181_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell182_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell183_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell185_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell187_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell189_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell191_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell192_formation.ipynb",
+      "reason": "not enough values to unpack (expected 1, got 0)"
+    },
+    {
+      "source": "Cell228_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    },
+    {
+      "source": "Cell232_formation.ipynb",
+      "reason": "The reviewed recipe expects one complete charge/discharge cycle"
+    }
+  ]
+}

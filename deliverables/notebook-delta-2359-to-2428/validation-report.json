@@ -1,0 +1,2297 @@
+{
+  "target": 2000,
+  "verified_tasks": 69,
+  "remaining_to_target": 1931,
+  "source_notebooks": 18,
+  "maximum_total_for_represented_notebooks": 10,
+  "cumulative_tasks_by_notebook": {
+    "20337": 2,
+    "20431": 5,
+    "20441": 7,
+    "20442": 5,
+    "20448": 10,
+    "20449": 6,
+    "20453": 6,
+    "20465": 5,
+    "21909": 2,
+    "21921": 1,
+    "21923": 1,
+    "21928": 2,
+    "21934": 2,
+    "21937": 1,
+    "4864": 1,
+    "4865": 2,
+    "4866": 1,
+    "986": 10
+  },
+  "upstream_d3_workflow": "NOT_RUN",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_20448_regional_longevity_typical",
+      "public_files_sha256": {
+        "task_instruction.txt": "8c666214d639074c5a3de7231907a77c6c39b26b53abddf2072944c59228c520",
+        "input_preview.txt": "e65e4ca45eb75eebe1e6c54d84369caf784cbf0508b3f5465bf1f7d434024afc",
+        "datasets/input.csv": "f98548c54cbb992a93fa1573e63302adb153520060ec3ba4b1670d961c4036b9"
+      },
+      "fingerprint": "e1343b7548d3e03ccf3190a98db248ea4198beec143862e7527aff1dcbb79da8",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "region",
+          "year",
+          "life_expectancy"
+        ],
+        "projection_sha256": "f98548c54cbb992a93fa1573e63302adb153520060ec3ba4b1670d961c4036b9",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 9500,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20448_fertility_and_longevity_by_cohort",
+      "public_files_sha256": {
+        "task_instruction.txt": "439661cf28118880e872dcf1614ff5ebe60942ad88dc6c047df3e17ea8ac09c7",
+        "input_preview.txt": "408c67508d97bd03cb665124886129ebd9635406069c824c6c38e7bd19e425cb",
+        "datasets/input.csv": "e076f18dc5747aaa4d78dbb60e0291f108f2bafc187d1eaa944fbaeada7a9683"
+      },
+      "fingerprint": "5576d8db599e9653418fba7395b302f8c25712e2874470e677d659bc2beea1aa",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "region",
+          "year",
+          "fertility",
+          "life_expectancy"
+        ],
+        "projection_sha256": "e076f18dc5747aaa4d78dbb60e0291f108f2bafc187d1eaa944fbaeada7a9683",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 9500,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20448_regional_longevity_observation_coverage",
+      "public_files_sha256": {
+        "task_instruction.txt": "53099d0d22dc0a0f23d893c1aca75603ac81fa192af8a25c6e7158f4ad25d6e8",
+        "input_preview.txt": "e65e4ca45eb75eebe1e6c54d84369caf784cbf0508b3f5465bf1f7d434024afc",
+        "datasets/input.csv": "f98548c54cbb992a93fa1573e63302adb153520060ec3ba4b1670d961c4036b9"
+      },
+      "fingerprint": "9d7f4a364782fb49ed1b122d1fcedf77a6b032151473dc4fa3ae9b0f9a6b0222",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "region",
+          "year",
+          "life_expectancy"
+        ],
+        "projection_sha256": "f98548c54cbb992a93fa1573e63302adb153520060ec3ba4b1670d961c4036b9",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 9500,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20448_population_represented_by_regional_year",
+      "public_files_sha256": {
+        "task_instruction.txt": "2f671299009edf2a8e2b17f377d632f122e202365e66317ca1b0afa97a2107be",
+        "input_preview.txt": "12d34a5e8ad7b9051b877b239808b2aa8735b2e1dec10bb44a706c25216a1ce6",
+        "datasets/input.csv": "f190dd38a0305edd3800dec99b1b71e84ddd261565f3548ef34ea24068bb889d"
+      },
+      "fingerprint": "41077c14b15b9f06d17e24ffba2d2bbbe3ed2deae8e98fd7589531c5f4b2a78c",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "region",
+          "year",
+          "population"
+        ],
+        "projection_sha256": "f190dd38a0305edd3800dec99b1b71e84ddd261565f3548ef34ea24068bb889d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 9500,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20448_longevity_linear_change_by_country",
+      "public_files_sha256": {
+        "task_instruction.txt": "e0be72f4339f82e161fbecedd9e845651234eaeae4fda83c20693b888dd187ef",
+        "input_preview.txt": "15e2c539bb91ee50fc56abf9d664355e3e0e96d26ff61f0653a124248dbcac83",
+        "datasets/input.csv": "e16c4fd9e7287a972fe5682ac5b11e2dba1ea496fa2f3831e47087292c75094c"
+      },
+      "fingerprint": "70d449f469365c265b26d7875168986e1714f5886d37ddeb0c55bd3ebe2f354c",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "region",
+          "country",
+          "year",
+          "life_expectancy"
+        ],
+        "projection_sha256": "e16c4fd9e7287a972fe5682ac5b11e2dba1ea496fa2f3831e47087292c75094c",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 9500,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20448_country_longevity_spread_over_time",
+      "public_files_sha256": {
+        "task_instruction.txt": "ac3c2f5ef1522e9f6cec45af229c0732acef87c7b9c823a19f81c1f8fa6dc5b0",
+        "input_preview.txt": "a490ecc18be1dfe70bec5c27d45027d4c06fa26538d6d2652693e738121d6c9a",
+        "datasets/input.csv": "4941aef91c4071b1bd105504c58ed6fb4b4b9e7fc71ba2bbbc1d717e4302f494"
+      },
+      "fingerprint": "b281fb8c3a712ee5794407914ed8b9365e45095f198fc9907fa98e0082bb275a",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "region",
+          "country",
+          "life_expectancy"
+        ],
+        "projection_sha256": "4941aef91c4071b1bd105504c58ed6fb4b4b9e7fc71ba2bbbc1d717e4302f494",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 9500,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_monthly_distribution",
+      "public_files_sha256": {
+        "task_instruction.txt": "0bd61d572752f7c1fcebba962d619a8daf0822a0378c5c4e03b7d57c31defa03",
+        "input_preview.txt": "b1c7c36070348dd6a42e09526e8affaf4dde0ddc901901ba09c928a04518e1cb",
+        "datasets/input.csv": "17a9fb777d6120491a6b319d04ed65fea0b7d12189f46c3aff9cc346c5ed7664"
+      },
+      "fingerprint": "8e26ad7bb37afb2f91454ae6816f09a57e2e300b258892b150d322ac07c70a95",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+        "projected_columns": [
+          "year_month",
+          "temperature_c"
+        ],
+        "projection_sha256": "17a9fb777d6120491a6b319d04ed65fea0b7d12189f46c3aff9cc346c5ed7664",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_daily_spread",
+      "public_files_sha256": {
+        "task_instruction.txt": "c2aaebc473a4a3e701a82e334c9a9df09e1a5666c49a245173e91479c2576de0",
+        "input_preview.txt": "e16f6b484e91bdd5265d49699a44b5f9104e4f37ba4065a12c0fcdcddfade9dd",
+        "datasets/input.csv": "e8fa24cf545a7a7d77b16ceed0d1b0cbf2fe9a46c6e97bd9b7ffb98a0147890a"
+      },
+      "fingerprint": "76e2973738d7ec4f1293a97c260e8659606503c978baade4cd93832fecd4d726",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+        "projected_columns": [
+          "day",
+          "temperature_c"
+        ],
+        "projection_sha256": "e8fa24cf545a7a7d77b16ceed0d1b0cbf2fe9a46c6e97bd9b7ffb98a0147890a",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_hour_profile",
+      "public_files_sha256": {
+        "task_instruction.txt": "708859a9e3462871f55ad287493266e3218586b7c015e9968f2575ff6862826d",
+        "input_preview.txt": "d2cb57ec6f17e36f76c7ab7ce6a8f9a91211058b8bebc1a6721b05d4237b4e15",
+        "datasets/input.csv": "c36ef41cd1855c07c28bf430ef013c2794d28a0b3356641f89e5e4ecfd86b5d3"
+      },
+      "fingerprint": "bb5fac53b671e3a162c59a91c4e49cd31eca3ee51c8a6b1c49be327a0fa6e844",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+        "projected_columns": [
+          "hour",
+          "temperature_c"
+        ],
+        "projection_sha256": "c36ef41cd1855c07c28bf430ef013c2794d28a0b3356641f89e5e4ecfd86b5d3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_cadence_coverage",
+      "public_files_sha256": {
+        "task_instruction.txt": "ae7136ea6acd7f4dc5abce814e73f0d47739ada74fca605ac3e30a3190dfdbef",
+        "input_preview.txt": "9c13244aea5a6728ef2dab56a5d4459e00e704d9edf67ab1ef3de457df5895fd",
+        "datasets/input.csv": "d11a718b0d0d238f13b83858a933cbd87534ec1a66b503aab6713e06f5ff8664"
+      },
+      "fingerprint": "3883ad1a22670f54f8a7ec457a77be9572d7d19ea23c4b3f295d0b42e470e43f",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+        "projected_columns": [
+          "day"
+        ],
+        "projection_sha256": "d11a718b0d0d238f13b83858a933cbd87534ec1a66b503aab6713e06f5ff8664",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_monthly_dispersion",
+      "public_files_sha256": {
+        "task_instruction.txt": "7979ee8be87733fecdefe0bb7b66cc34eb08c758f4ae08108f92ed5cc39e7d5d",
+        "input_preview.txt": "571182194f27ec96a7843ce2f7298d0e6b1694f83801682c6c639c882b4ba926",
+        "datasets/input.csv": "32833f9a7888a04bf552d80b1160344509ef73aeb4c883172a4613d6d818b74a"
+      },
+      "fingerprint": "83213f98b1199a7bc153c6cac6a7871084d4c7265031ed9e73d82531b3526140",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information.",
+        "projected_columns": [
+          "month",
+          "temperature_c"
+        ],
+        "projection_sha256": "32833f9a7888a04bf552d80b1160344509ef73aeb4c883172a4613d6d818b74a",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_unemployment_tail",
+      "public_files_sha256": {
+        "task_instruction.txt": "8fc723080878f0fad3325f74ca04964d6ccd856447d9ccd5fb2d2ca019d3a870",
+        "input_preview.txt": "c6819e57d1b1d75b25eada0ee983a6422eacf17a8c03f1b1c18509af6a9181ff",
+        "datasets/input.csv": "8c940530d90f4477a2e090b56b0275cc1d02e503d1d9e4c46b54f0b4417805c3"
+      },
+      "fingerprint": "bee6b5fd63e26ec9b77a2e02f26e99fa46d7da82280bab4ce59133d08b14d9b0",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "unemployment_rate"
+        ],
+        "projection_sha256": "8c940530d90f4477a2e090b56b0275cc1d02e503d1d9e4c46b54f0b4417805c3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_size_rate_association",
+      "public_files_sha256": {
+        "task_instruction.txt": "99a0c0ff3dc87afe6b2535118bd455131b0e2ec4f6e5be942fe134a077643ee5",
+        "input_preview.txt": "e3bd92c39caa53ef4c7280e67988edd7afd76d2cff4be1f29ee25bc2929d5232",
+        "datasets/input.csv": "017dbf41df837da20161fedace4433e1d7a3184ccfb757f6e81632b387d57bbd"
+      },
+      "fingerprint": "6bd257f41088fefed1f41601eac4841e21726e76e10bf0ead858704f4497b4e9",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "civilian_labor_force",
+          "unemployment_rate"
+        ],
+        "projection_sha256": "017dbf41df837da20161fedace4433e1d7a3184ccfb757f6e81632b387d57bbd",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_jobless_totals",
+      "public_files_sha256": {
+        "task_instruction.txt": "07e8fb846a0608362adea737739ca74f5187f2aaf1d7cb0f5406a0a7ccf559c6",
+        "input_preview.txt": "c1852624142c4c5cde28ddbb9ef6c98ca7bfa724d94cb78648a3fb121ed16983",
+        "datasets/input.csv": "ad20b43b7448da55c8299e4caae7da43b5baacef53059a3cc710beababf658b3"
+      },
+      "fingerprint": "9567c4d40d511934d5db1d1d8f12fab32c643f260b6e1dd6530d6e76b556791b",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "civilian_labor_force",
+          "unemployed"
+        ],
+        "projection_sha256": "ad20b43b7448da55c8299e4caae7da43b5baacef53059a3cc710beababf658b3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_county_rate_dispersion",
+      "public_files_sha256": {
+        "task_instruction.txt": "819d65d5d86ed648e080e81357f05110e2f1383bef7f5856127eeb3ccee2c4d9",
+        "input_preview.txt": "c6819e57d1b1d75b25eada0ee983a6422eacf17a8c03f1b1c18509af6a9181ff",
+        "datasets/input.csv": "8c940530d90f4477a2e090b56b0275cc1d02e503d1d9e4c46b54f0b4417805c3"
+      },
+      "fingerprint": "04f5f325c3475a01acdef4b8aad6a981e1d584ed0b0fcb17ed15a5b548f7f132",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "unemployment_rate"
+        ],
+        "projection_sha256": "8c940530d90f4477a2e090b56b0275cc1d02e503d1d9e4c46b54f0b4417805c3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_county_unemployment_dispersion",
+      "public_files_sha256": {
+        "task_instruction.txt": "a4ee90a37d526a967ea51222b8e126a26c5cb3af3fd436bdab80c4ecb22a7eb0",
+        "input_preview.txt": "ad7f90afa2f41081fc1669dea8b9cc2700e26caf91d8f725e487e7890a669a79",
+        "datasets/input.csv": "0d6a1107a1ac5a1ae1b407bb6a4319ab7fbc3ac38c281577ee79d0faca375f57"
+      },
+      "fingerprint": "f8cdb73bd13f7e53b6e2f35a28751390d4eec8ea0560cce3dbd99f2bdbb17aaa",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "state",
+          "unemployment_rate"
+        ],
+        "projection_sha256": "0d6a1107a1ac5a1ae1b407bb6a4319ab7fbc3ac38c281577ee79d0faca375f57",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_labor_market_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "88efdf3fbbfb29d339df761cb188f4259c13084e485dcbe1f44c37ba5bbace19",
+        "input_preview.txt": "638d02137a309508856fd8e411906ef4b0b6e663d0b3a436aef8d0ef336b22ac",
+        "datasets/input.csv": "3c51c7431fb613229ecda2b0252b5d5917d7b0b34cfdf4ceb102c325d1dfd50a"
+      },
+      "fingerprint": "7392b9010a569afcc6057390861b321104c0802df69dd1c8b76c5c3a3b8181d3",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "state",
+          "employed",
+          "unemployed"
+        ],
+        "projection_sha256": "3c51c7431fb613229ecda2b0252b5d5917d7b0b34cfdf4ceb102c325d1dfd50a",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_county_labor_force_range",
+      "public_files_sha256": {
+        "task_instruction.txt": "1a6a209913d57a887d85746b0cef52b1af50a9b1100b5fb65c84676e09133a5b",
+        "input_preview.txt": "bf9206bacad432392014abe088eb5a2aee0df8dbade7cf878fa0bc70b491dfff",
+        "datasets/input.csv": "bfd4501bdded23d4caea9df77f552d3c643cb79ed727d09b8ef3a5fc936aecce"
+      },
+      "fingerprint": "7d904faeade4a24fcf6ed02e865f5db83cb293f8c498df2e1887d0364a8fd15d",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "state",
+          "civilian_labor_force"
+        ],
+        "projection_sha256": "bfd4501bdded23d4caea9df77f552d3c643cb79ed727d09b8ef3a5fc936aecce",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_size_unemployment_associations",
+      "public_files_sha256": {
+        "task_instruction.txt": "69c266c1bf55344200cf1027a968fe4724840420bff920a4642f5581dc077900",
+        "input_preview.txt": "d4f5830acee1eca70d7c92f642786ad3af18cd2e4056fe7f11d68f1151cf8f55",
+        "datasets/input.csv": "cd8fc2f2578bb7cd98ab91eb6aab62042801b8d20b4ef9f04ff27df2ecafddca"
+      },
+      "fingerprint": "40a69e9bf95accae4936aee2538a77dd6eebf7950642ed16a32216500a4854c9",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "state",
+          "civilian_labor_force",
+          "unemployment_rate"
+        ],
+        "projection_sha256": "cd8fc2f2578bb7cd98ab91eb6aab62042801b8d20b4ef9f04ff27df2ecafddca",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_outbound_service_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "a069c1b15205e247531ceca5f457a12c29de64672036c11c82942c66512e8071",
+        "input_preview.txt": "244e79e4cd5a1099daa71941924b2be1c63140904e60b4a301ae1ec39410dbee",
+        "datasets/input.csv": "5b0eaf2f37928d087418c732d79cf7da1d981bebfc26b511d0fb3d913e068f80"
+      },
+      "fingerprint": "a24f81530d3bad724008cd6694af9fc6534a69f413dd083db55fb1ed269a7c0f",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin"
+        ],
+        "projection_sha256": "5b0eaf2f37928d087418c732d79cf7da1d981bebfc26b511d0fb3d913e068f80",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_arrival_elevation_profile",
+      "public_files_sha256": {
+        "task_instruction.txt": "8cab4c6f8ac4dacca6849a55ffea4c12cee8e299c7fc8764554a534cbd292a91",
+        "input_preview.txt": "222b33c5010b3e6c42c3262ec4eb6985a35a485c5e34ffd94b6b11177fa68834",
+        "datasets/input.csv": "c5d29ce822d6d74bb77e740c007769dbf80772304b49dff8e28288ed8fa0f656"
+      },
+      "fingerprint": "cc1d9683e52081d4867a50f12cb64845e74409ccc534da5245f33dec1775b4dc",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "destination_alt_ft"
+        ],
+        "projection_sha256": "c5d29ce822d6d74bb77e740c007769dbf80772304b49dff8e28288ed8fa0f656",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_northsouth_coverage",
+      "public_files_sha256": {
+        "task_instruction.txt": "faf88ad2356c3a1fa1b4f37ea0e43c8fee5da359cec6bc9c117e4214a38c38c8",
+        "input_preview.txt": "bc4f29dab1c03ec751459f34dc26390eab934cc64e1798739df6c9d9ea4a7dd5",
+        "datasets/input.csv": "adeb2e2b77fe7752275a81d84d1aba330c76da947201138e45f8b6f428134b96"
+      },
+      "fingerprint": "76476c9ee59e8d0dba84033fdf7f23d8b799281e72ed68cb487d65bf82437a9d",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "destination_lat"
+        ],
+        "projection_sha256": "adeb2e2b77fe7752275a81d84d1aba330c76da947201138e45f8b6f428134b96",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20449_top_airports_by_route_carrier_rows",
+      "public_files_sha256": {
+        "task_instruction.txt": "efa4da785797252a25fe40a26544340e9d53e4a5dace210fa245e9d5b02ca885",
+        "input_preview.txt": "244e79e4cd5a1099daa71941924b2be1c63140904e60b4a301ae1ec39410dbee",
+        "datasets/input.csv": "0225a1b19921737577b4dda958e9519fe57eb065bfa361636801001661cf901e"
+      },
+      "fingerprint": "867cccb347582105c3431b3dee9f5b43c968d8b8fa86c20c4a15aa677e65b0f9",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin"
+        ],
+        "projection_sha256": "0225a1b19921737577b4dda958e9519fe57eb065bfa361636801001661cf901e",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20449_carrier_service_latitude_span",
+      "public_files_sha256": {
+        "task_instruction.txt": "e642645e1bb74b8956e5427dda567d95a88c6109d2ffd2cd82c18a7c143a38dd",
+        "input_preview.txt": "66ea7500c6ae63b067e9d7917558a14e535ca7360ca801d3ed656889ce25a9e9",
+        "datasets/input.csv": "abe3ee0d12008068f323d09e1dbb69e3f95f4447ea9dff94d1fbf746780eb240"
+      },
+      "fingerprint": "e6fe4ad30d5abf1dae15a3c0e5d69b23243657de58d1ffed5484b844b8fe3919",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "carrier",
+          "destination_lat"
+        ],
+        "projection_sha256": "abe3ee0d12008068f323d09e1dbb69e3f95f4447ea9dff94d1fbf746780eb240",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20449_route_carrier_competition_counts",
+      "public_files_sha256": {
+        "task_instruction.txt": "6e8991af6663416dfc5750c1c6c4b84e7e19dc2cc24959d5801d686aa9d52a1d",
+        "input_preview.txt": "ecf6761824c1555a8d2f410364789355c9c7f2fee53bc0ea05444a00f4ad7c70",
+        "datasets/input.csv": "a59254741136a28f500f95cd3e354072af0251b1cccaf915b69265d148903189"
+      },
+      "fingerprint": "a23758549b7ece146c539494ae97e08da416b4c7075862bc863e0baf58e90564",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "destination"
+        ],
+        "projection_sha256": "a59254741136a28f500f95cd3e354072af0251b1cccaf915b69265d148903189",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_inbound_carrier_market",
+      "public_files_sha256": {
+        "task_instruction.txt": "70b148ab3fcabb1f8ed64eece85077e544b78be3392b828d59fd46225a19db5c",
+        "input_preview.txt": "0419fd2ab61b66499fa66067836d9bb23c7c62827162410a969332fd87104681",
+        "datasets/input.csv": "8f08a89f327dc02258c2238b94bbfe95ef941c1686e11e4aa8f54ff89974affa"
+      },
+      "fingerprint": "d093dac1f8bbb0b55464e6bba6d7ce8e6e30c9c15e78c31f648a4c92f11d2bd9",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "destination",
+          "carrier"
+        ],
+        "projection_sha256": "8f08a89f327dc02258c2238b94bbfe95ef941c1686e11e4aa8f54ff89974affa",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8950,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_outbound_altitude_comparison",
+      "public_files_sha256": {
+        "task_instruction.txt": "0a3206c186820357de9214983160a829bf352eb09068b28e5c57d6a18ca76cea",
+        "input_preview.txt": "12e97d95c9ddfabd12667b7097176dd45693b6914f36ce7766d7bd9030d89ef1",
+        "datasets/input.csv": "56c1cb410d5e58127810f790ab1bbf61d2fd3edbc2cedbd7f4af2116ec432464"
+      },
+      "fingerprint": "d009f9c5cc3aa702403a8e5e609783615367fc58ee6273ddadd81d6bbdca4316",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "carrier",
+          "destination_alt_ft"
+        ],
+        "projection_sha256": "56c1cb410d5e58127810f790ab1bbf61d2fd3edbc2cedbd7f4af2116ec432464",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8949,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_network_longitudinal_span",
+      "public_files_sha256": {
+        "task_instruction.txt": "46ba531fc8d53c4957215e08fc95cc292cb927cfb017fa4923c3abb331ac392e",
+        "input_preview.txt": "a472997600e037c11a741633ae3f05bfbf902dbbe2aa4e1b305b3f01cbf957b9",
+        "datasets/input.csv": "7b69999ac1bdf76bff73445ebde41a907d97df91e13dd60690f78d62aa019645"
+      },
+      "fingerprint": "b24d1c329d16cc3777ad595bb0942143161e42dbaea7ff6baff194f49bc8e560",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "destination_lon"
+        ],
+        "projection_sha256": "7b69999ac1bdf76bff73445ebde41a907d97df91e13dd60690f78d62aa019645",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8949,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20337_character_strength",
+      "public_files_sha256": {
+        "task_instruction.txt": "820646e11568202a3c4205e7d7e97d5c8fc3acb6441310fffb5a64b5e763b851",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "e2e092b27b65c08cc88cbb894ac91195e319d8e5d15d668cfac2723c046c1792",
+      "source_notebook_id": 20337,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_clustering",
+      "public_files_sha256": {
+        "task_instruction.txt": "9b628bcf7a07eb6163d93dad1010a443a0287298f0ab439b342b4edc7f12edec",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "79609d3a19b48ee5b1c66a0a54c0238da40e5cbf41cab732d33a42236b1acf6a",
+      "source_notebook_id": 20465,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_bridge_edges",
+      "public_files_sha256": {
+        "task_instruction.txt": "4351cb55d9cfa69120128ae972aa174a3a3546343930a1c66c54e91bdfa0d25a",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "d6c0659b563b1cb6ed337aec3af628c13596418dde892de1330bd5a31a91e0e6",
+      "source_notebook_id": 20465,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_articulation",
+      "public_files_sha256": {
+        "task_instruction.txt": "f50950ace184fd16963c3e17d7ef7d36bd8af1a558b24aa4633e526d2ceea93d",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "8648b69ee51c004b3442994e23c102d9898e95d550d2e09b69f99272ed1a2c32",
+      "source_notebook_id": 20465,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_path_distribution",
+      "public_files_sha256": {
+        "task_instruction.txt": "a9159030a7d32e4817107bffa328ebcb695910a801e6cd1a25cf589b0109ac9b",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "a6faaa2d0cb14559212cc1296bcea005d725d35028f3a0530263e4acbeae834f",
+      "source_notebook_id": 20465,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_three_core",
+      "public_files_sha256": {
+        "task_instruction.txt": "2bf472065c99dc0286a107fcf6d694c8d31a21076333d9e73cedb5265c05fce9",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "bc63a153892bb79998ffcae43ae0a3ff7f819da7541a272ac74c58f28c66ea3a",
+      "source_notebook_id": 20465,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20337_character_strongest_dyads",
+      "public_files_sha256": {
+        "task_instruction.txt": "31fe7e1ec63ac4f1f186c322486a4c81e586beeb96c77581149c04ae2fc9e03e",
+        "input_preview.txt": "05b6320f74151a73ee44e989ec86ef126982b7bf94333487c3dee0e494a78aaf",
+        "datasets/network.csv": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2"
+      },
+      "fingerprint": "1be6433dc8fecfbe8637de6e401e7b4893575fdc2564953d502d03fc926f39db",
+      "source_notebook_id": 20337,
+      "dataset": {
+        "license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+        "terms_url": "https://www-cs-faculty.stanford.edu/~knuth/sgb.html",
+        "attribution": "Derived from jean.dat, The Stanford GraphBase, Copyright 1993 Stanford University (Donald E. Knuth). This renamed JSON is not part of the Stanford GraphBase. Independent community grouping by Bokeh contributors.",
+        "sha256": "06b0b65eb89bef713fd8ae7cba64ce92d1e56a6cff6240d2298e46eb0e527fd2",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/les_mis.json",
+            "sha256": "df2f995fae7f07268f816528941ab9ef2344da957d4f7b5413e3a3606be44129"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The Stanford GraphBase is copyright 1993 by Stanford University\n\nThese files may be freely copied and distributed, provided that\nno changes whatsoever are made. All users are asked to help keep\nthe Stanford GraphBase sources consistent and ``uncorrupted,''\nidentical everywhere in the world. Changes are permissible only\nif the changed file is given a new name, different from the names of\nexisting files listed below, and only if the changed file is\nclearly identified as not being part of the Stanford GraphBase.\nThe author has tried his best to produce correct and useful programs,\nin order to help promote computer science research, but no warranty\nof any kind should be assumed.\n\n"
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20442_carrier_reciprocity",
+      "public_files_sha256": {
+        "task_instruction.txt": "1bf5361119ff652e3953454874ae3cc4ed7df8e3fa587ce51f53415fe127da89",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "420fe7efdf8e8a249afb5d90c8b9a1ae53a38add5dae7fa2597def7bc5fbd7ff",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_components",
+      "public_files_sha256": {
+        "task_instruction.txt": "c3a98b2a8dc2a444c4451d4bb95670866bded0e6b73b5605dc0b9694aa8ea974",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "0af0e10926ac4ed5c1ef09ee14c6583f68b6530e35cfd0e54094add31da5a240",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20449_airports_distinct_destinations",
+      "public_files_sha256": {
+        "task_instruction.txt": "543d88514cdb18bacb1bdced756f1180c176b1d5a68e9d242782ac1400357ef1",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "e05a14a3fa972724290ca9aef58959584ca6b87e3c9453ab23637786d11afeef",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20449_competitive_route_histogram",
+      "public_files_sha256": {
+        "task_instruction.txt": "90b46c17dc48f69717a197862b9e20358e05ba1840eaf4b4f1134b22bea51de0",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "f6c5b71917f21f83791deac50dcfb8018158fc3b5c1e942c2fc6e8f1b0a7111e",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20449_carrier_hub_concentration",
+      "public_files_sha256": {
+        "task_instruction.txt": "caa4bd3039301ac62961f7de905658dacdf064b20e3df001339c4277037cc201",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "56ef4f9c21fc6aac21a8141585ce0781685ad3c53b8a9bd015c4079b87a21730",
+      "source_notebook_id": 20449,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_two_leg_reach",
+      "public_files_sha256": {
+        "task_instruction.txt": "2ff43a5965353816ba49387b6aca7dff200b79ea111a34a0ec8a7c64b9d07e41",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "cdca5115acc397d1f2f55b8f841b5d72c6cc0ae9823ab16adf8b0241ab22a76b",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_destination_overlap",
+      "public_files_sha256": {
+        "task_instruction.txt": "8ebb587f0af0ff5f3e3848f38c684601f9823aa3f72dec59120fdc369395146f",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "9deda27d02b4fa64d8bee03fdfe9a479d847350386a47e17d2588195adfea3fb",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_great_circle_lengths",
+      "public_files_sha256": {
+        "task_instruction.txt": "fca377e8cd91e72fe8eabfa5477a64522983710b4262b858b6bc0005ef872f23",
+        "input_preview.txt": "4fdf8d411013caa076e1e01eb0463923317e8a483fb35678cb81623a7d1c2366",
+        "datasets/network.csv": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6"
+      },
+      "fingerprint": "ce837472902a3ffadc80c1eb522d9a5eecc78d0e1cd643fe7405d75a04203b4d",
+      "source_notebook_id": 20453,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20448_population_weighted_longevity",
+      "public_files_sha256": {
+        "task_instruction.txt": "298fa9935f058a3e8c267bccb463d14198337ad3583b6d1b6edc48d890302655",
+        "input_preview.txt": "4c703479f26ea88e08cd0e81be698a3dba876eccb58c28e5310c11919834cd78",
+        "datasets/panel.csv": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09"
+      },
+      "fingerprint": "024212ed0232838ad25bda13e3fb20386f3577a3f7369baebb82f3bf2ba825d5",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20448_paired_growth",
+      "public_files_sha256": {
+        "task_instruction.txt": "0f0eab102e937042e62593942122802242b1c7c516045145653535518a6ad878",
+        "input_preview.txt": "4c703479f26ea88e08cd0e81be698a3dba876eccb58c28e5310c11919834cd78",
+        "datasets/panel.csv": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09"
+      },
+      "fingerprint": "378528368280cfd3c714ccedc587a1eb3bf48e09c3f38633342fc88a1efe9788",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20448_population_standardized_gain",
+      "public_files_sha256": {
+        "task_instruction.txt": "0353c2a580f076ff049ffdaa88dd317b44f03e174cb4b0eed4272cd551009d52",
+        "input_preview.txt": "4c703479f26ea88e08cd0e81be698a3dba876eccb58c28e5310c11919834cd78",
+        "datasets/panel.csv": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09"
+      },
+      "fingerprint": "bba180afd7f926f3f3e02e3ca7d90337cb5b41734a9e43646c409ecc3675679b",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20448_converging_longevity",
+      "public_files_sha256": {
+        "task_instruction.txt": "5ef4589bb1b7bc4319746adad6e1f3f7a1e8c8d979feade350fec4a0893cec45",
+        "input_preview.txt": "4c703479f26ea88e08cd0e81be698a3dba876eccb58c28e5310c11919834cd78",
+        "datasets/panel.csv": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09"
+      },
+      "fingerprint": "3823a18bc685101bac5cd24acababcb9f17b30e3b8b2223c6ecad2898680e796",
+      "source_notebook_id": 20448,
+      "dataset": {
+        "license": "CC-BY-2.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#gapminder",
+        "attribution": "Gapminder.org and the original indicator providers where identified by Gapminder.",
+        "sha256": "499e58bd55fbba9bad531f9095f53c97c6345c07ca0f7929ec6117cc5382fb09",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder.csv.gz",
+            "sha256": "c5b17f285b8cb223385ef8ce16a44a3d0355aefff95ea4744259ab6ff559e367"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/gapminder_regions.csv",
+            "sha256": "90330b659a6d2aa10c34f9a7828b8b1c7cfe8873ca9b0dd9dcb8fccb3e4f2034"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_986_daily_peak_hour",
+      "public_files_sha256": {
+        "task_instruction.txt": "cc526a9a834122d1b71a57305502be83c810f7e6d5d482e59f8ec88b57917a3e",
+        "input_preview.txt": "af5e3a96ee39df64b31315ee9b4ba438a8d530f8d75fe77f15d379d1209eeabe",
+        "datasets/panel.csv": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54"
+      },
+      "fingerprint": "d9a3aab1d21f166c23acbb60fb20c1c9c2d75709e4758c5b6eca40c53a0cbf70",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_986_half_hour_gaps",
+      "public_files_sha256": {
+        "task_instruction.txt": "fe2b8c489d90b71171ed2067ac48ee46f3f9384e424780978d17254cff2fa447",
+        "input_preview.txt": "af5e3a96ee39df64b31315ee9b4ba438a8d530f8d75fe77f15d379d1209eeabe",
+        "datasets/panel.csv": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54"
+      },
+      "fingerprint": "5c8faaff8619bcbd714bab2161a3f5d63ca2b6fb06ae6b884169014e9847eea8",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_986_cold_run",
+      "public_files_sha256": {
+        "task_instruction.txt": "57bc772b5400bc4b8001693bedee46788d686215e6a320fcf1bdf817855f93b0",
+        "input_preview.txt": "af5e3a96ee39df64b31315ee9b4ba438a8d530f8d75fe77f15d379d1209eeabe",
+        "datasets/panel.csv": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54"
+      },
+      "fingerprint": "1e52c259e9e9ad393edea8a15dc028865ab3955ce1569a57f2808f4ab4fc337f",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_986_thermal_exposure",
+      "public_files_sha256": {
+        "task_instruction.txt": "4b7e06f585f713641e9e19e9f9317fb43c957e26ff2e46fada17fd8bc89214ce",
+        "input_preview.txt": "af5e3a96ee39df64b31315ee9b4ba438a8d530f8d75fe77f15d379d1209eeabe",
+        "datasets/panel.csv": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54"
+      },
+      "fingerprint": "da267df067d4c991396bbb078ec120ded0db4414a7d4dcd8ab87edd8baf4bfa0",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_986_sharp_temperature_changes",
+      "public_files_sha256": {
+        "task_instruction.txt": "5f93c61fd1c40570689c965e3f4701a0731821b165ebcfd11421c59ea7da958a",
+        "input_preview.txt": "af5e3a96ee39df64b31315ee9b4ba438a8d530f8d75fe77f15d379d1209eeabe",
+        "datasets/panel.csv": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54"
+      },
+      "fingerprint": "555f8516a8389e8f41a9f88aae8ef5f66a2243dcdb1f78b9eff2c98995997391",
+      "source_notebook_id": 986,
+      "dataset": {
+        "license": "LicenseRef-NERACOOS",
+        "terms_url": "https://data.neracoos.org/erddap/info/B01_ocean_agg/index.html",
+        "attribution": "NERACOOS, dataset B01_sbe37_all, historical sea surface temperature extract.",
+        "sha256": "5ef173dd7d60b6e2e6f1194f83ba49d3ec27deec62c1a8161af4ab39cd314f54",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/sea_surface_temperature.csv.gz",
+            "sha256": "529155ac773634b0dca439781a839487640db92e2bdb597e372a2b0ba0ffbff0"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "license_text": "The data may be used and redistributed for free but is not intended for legal use, since it may contain inaccuracies.\nNeither the data Contributor, University of Maine, IOOS, NOAA, State of Maine nor the United States Government, nor any of their employees or contractors, makes any warranty, express or implied, including warranties of merchantability and fitness for a particular purpose, or assumes any legal liability for the accuracy, completeness, or usefulness, of this information."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_weighted_rate",
+      "public_files_sha256": {
+        "task_instruction.txt": "1f0e38b8f717e6c0cd9d72c21bffb29a3179b23155941b83ba6cd8f3a609ab4c",
+        "input_preview.txt": "d9270848f0ac617c20d4d5280d2c3267d78e04ae8358b1278b20178921f3e438",
+        "datasets/panel.csv": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1"
+      },
+      "fingerprint": "a580984a94d84116663b0a5b44bb90b15a143fe1522e5fbdd7ee4401ff53c509",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20441_accounting_balance",
+      "public_files_sha256": {
+        "task_instruction.txt": "72518edfeb22552f125ebfc9e2f37ce2d75dce0ad57dc090a5bf1f3f05bb5265",
+        "input_preview.txt": "d9270848f0ac617c20d4d5280d2c3267d78e04ae8358b1278b20178921f3e438",
+        "datasets/panel.csv": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1"
+      },
+      "fingerprint": "661cc583aaaafae0fe15959e180ce399121a27612f7dbb85711e20ae38054a7d",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_largest_labor_market",
+      "public_files_sha256": {
+        "task_instruction.txt": "4a3219c7d856c1ff2f5904701261fb0e03773c20a73ce66e717a4dbcb93a7027",
+        "input_preview.txt": "d9270848f0ac617c20d4d5280d2c3267d78e04ae8358b1278b20178921f3e438",
+        "datasets/panel.csv": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1"
+      },
+      "fingerprint": "0065fdda9f19efdee9a547dcca3d5d517cc9bd6f1b69f8ccb937f6f7779c8898",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_jobless_concentration",
+      "public_files_sha256": {
+        "task_instruction.txt": "adb80633dfe9f0c36a8b18cb10f5925b67816e5e4079b20348e7db908e5fd6a3",
+        "input_preview.txt": "d9270848f0ac617c20d4d5280d2c3267d78e04ae8358b1278b20178921f3e438",
+        "datasets/panel.csv": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1"
+      },
+      "fingerprint": "5f328a4d9156e7ab9ebe29866f2c1b4207d5befe09afb378cf7daf326d98cca6",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample."
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN",
+      "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA"
+    },
+    {
+      "task_id": "task_zenodo_21928_beta_moments",
+      "public_files_sha256": {
+        "task_instruction.txt": "22d3acf0cb4ce8ff7484bcbdabac86eebef5e417b0661c302ad22bb31abf5598",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "ba6e94e69ba9cc0fa315fd3147599c9bf6f247528b6b70e5377144ced65b2e13"
+      },
+      "fingerprint": "4476c2a64372d0a593249e1547c6ee78158bdab1b6c4378f6a39eec69c214d23",
+      "source_notebook_id": 21928,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "ba6e94e69ba9cc0fa315fd3147599c9bf6f247528b6b70e5377144ced65b2e13",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21928_gamma_moments",
+      "public_files_sha256": {
+        "task_instruction.txt": "438c4cfa3dec8f4535d87bf176685df985095d0030864e51a0331176fbc53f58",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "812e59672fbf2e71af489f44782ad80e9a4c3867cb4587883952b92ee8d46295"
+      },
+      "fingerprint": "633331e7659ec49e88796704339c7e1076cc6adb8c18ce4b1c6f5c01aa71952e",
+      "source_notebook_id": 21928,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "812e59672fbf2e71af489f44782ad80e9a4c3867cb4587883952b92ee8d46295",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21934_rosenbrock_gradient",
+      "public_files_sha256": {
+        "task_instruction.txt": "b37a5a7f17be6a5f2e01d23358ffd5ad8396ae071c0e4ff0082d0c3d89e6d2e9",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "749c3939549a888dc4e786610f9889e528bda2649505ddbd90326a2f4bf1c094"
+      },
+      "fingerprint": "ff5a9c5e31eb9c8e8590466b8dac18a62ce581fcfe513c8609c410d82782f82b",
+      "source_notebook_id": 21934,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "749c3939549a888dc4e786610f9889e528bda2649505ddbd90326a2f4bf1c094",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21937_rosenbrock_hessian",
+      "public_files_sha256": {
+        "task_instruction.txt": "4d72dd0702997ffaa73e0145201e057c318a83c9c2978ea213695ea9da238410",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "749c3939549a888dc4e786610f9889e528bda2649505ddbd90326a2f4bf1c094"
+      },
+      "fingerprint": "91f28d7b7799304c92c8a92532e7244f24715dec02fd18c12a0b60afb25741bc",
+      "source_notebook_id": 21937,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "749c3939549a888dc4e786610f9889e528bda2649505ddbd90326a2f4bf1c094",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21909_lorenz_field",
+      "public_files_sha256": {
+        "task_instruction.txt": "205d3ae710b60154d92db184753588719b1db085bcef6805199c72ea625822f7",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "8889050d8a8f2e3d0dcff8c6b9122aeb6e7bb35c7a36183c89f1d304ff2f8ef8"
+      },
+      "fingerprint": "84944a51c2d3a6c701da0307cdf50cc880917355718064885f4f42365a65a249",
+      "source_notebook_id": 21909,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "8889050d8a8f2e3d0dcff8c6b9122aeb6e7bb35c7a36183c89f1d304ff2f8ef8",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21909_lorenz_equilibria",
+      "public_files_sha256": {
+        "task_instruction.txt": "e924e6dc4e0fc6dcc962d7e4958acac7f55c2353d7eb2e381bd62642d0fb481b",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "21f687790bf8f51b29527ce428af7f168e8e901ffe3722ae4dd9cf515e001318"
+      },
+      "fingerprint": "7e40d36088e1bafe620987e2f7111cca9191b5fb51083ee51db658d0cec49271",
+      "source_notebook_id": 21909,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "21f687790bf8f51b29527ce428af7f168e8e901ffe3722ae4dd9cf515e001318",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21921_oscillatory_expectation",
+      "public_files_sha256": {
+        "task_instruction.txt": "5c255ae63865f17cd966825f9dca95078f8d7c8ed39985ede7861cfa82887996",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "8265961ddd6451b490167049a4c70fe95a48fc09721f9cfd6be1dab911e5878f"
+      },
+      "fingerprint": "1c646f5e25c7c649892d866b2b3c6e1b1059e856733c8ca20198ddfbdbf64ab2",
+      "source_notebook_id": 21921,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "8265961ddd6451b490167049a4c70fe95a48fc09721f9cfd6be1dab911e5878f",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21923_ishigami_variance_parts",
+      "public_files_sha256": {
+        "task_instruction.txt": "388cd040799afb9a7351cf28c123b2efad54ef7aba37bd582ece3f5c4bee3037",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "a5d290bf5212a566786b5ea1ed366698fa20052f0010fd66dc20367de9c45566"
+      },
+      "fingerprint": "a90a332ba71e2e50b7ac1af0b0f53eeef44ddbc17ac19d6c21960f3ef9b3566d",
+      "source_notebook_id": 21923,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "a5d290bf5212a566786b5ea1ed366698fa20052f0010fd66dc20367de9c45566",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_4864_score_agreement",
+      "public_files_sha256": {
+        "task_instruction.txt": "5eaa8eaa851d0617e340ad02057df83e9a310105e811a5a9861f6cc77408e8e5",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "1441e344344f9c68af4304884ec831847c1b2baadffaffe94dcf03ce5e9286aa"
+      },
+      "fingerprint": "ef9f74173f1e01bceb45dd9151c021bd6bb6b4c8295cdffe0cc46671b4a157f7",
+      "source_notebook_id": 4864,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "1441e344344f9c68af4304884ec831847c1b2baadffaffe94dcf03ce5e9286aa",
+        "terms_url": "https://github.com/deepcharles/ruptures/blob/71c8e1e471d3d913e0f5aa098ef8adc0d64b44a5/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_4865_hausdorff_breakpoints",
+      "public_files_sha256": {
+        "task_instruction.txt": "12cefc256eab7a44206972c0f7d0ae13584018d626e154b69bf7d6857aacdb8d",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "3a392393a52201b0039a2984b2d3955cff6d0cf328097a12ec8a6d6df6c47461"
+      },
+      "fingerprint": "48d24d74b1474c9844dc5d15e5abb0e797fb606261d46c0734bbf1506b0f8eea",
+      "source_notebook_id": 4865,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "3a392393a52201b0039a2984b2d3955cff6d0cf328097a12ec8a6d6df6c47461",
+        "terms_url": "https://github.com/deepcharles/ruptures/blob/71c8e1e471d3d913e0f5aa098ef8adc0d64b44a5/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_4866_fixed_segmentation",
+      "public_files_sha256": {
+        "task_instruction.txt": "7c5f4e03bd07d3e7f22a4805a84c581c460fd8d11c1400102ae24f0c21b36479",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "97fbf477127b4560dee12abcaa279ab89847a659c78b46388759175bc2ceb7fd"
+      },
+      "fingerprint": "0a630d182a9943c7959d6d6a182091dbde8a0dfa906c44c823ab484e76379cd8",
+      "source_notebook_id": 4866,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "97fbf477127b4560dee12abcaa279ab89847a659c78b46388759175bc2ceb7fd",
+        "terms_url": "https://github.com/deepcharles/ruptures/blob/71c8e1e471d3d913e0f5aa098ef8adc0d64b44a5/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_4865_penalized_segmentation",
+      "public_files_sha256": {
+        "task_instruction.txt": "c0e943c8f0d64afd707c82bf097e7ebdca827a2ef0266ac427da6085293eff6a",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "c0c128d955f85128d6a68d0f9d58c85e6bf43382b6061d188d68e02a9f0d943e"
+      },
+      "fingerprint": "f8eb3d516a80bbd638526aed124797c8dd40b03978043cfaee6f82119af4d55e",
+      "source_notebook_id": 4865,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "c0c128d955f85128d6a68d0f9d58c85e6bf43382b6061d188d68e02a9f0d943e",
+        "terms_url": "https://github.com/deepcharles/ruptures/blob/71c8e1e471d3d913e0f5aa098ef8adc0d64b44a5/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_21934_latin_hypercube_audit",
+      "public_files_sha256": {
+        "task_instruction.txt": "41a2b98d7a5660f203077174a33a677d6e1f3faaef7c567e0e1fd049141ace3d",
+        "input_preview.txt": "c32e25a6bd63df029146d345a7645e5eef3389d7eb879457e3bbcc4c6dd68df5",
+        "datasets/model.json": "09bf19d973d13e427d039109897bc406ffeedf9c65e5ea910bfca2535d843d40"
+      },
+      "fingerprint": "9b8cc10d2dd4117bcd1ce203cfbf74c159042c91e13311300e287307e07fb509",
+      "source_notebook_id": 21934,
+      "dataset": {
+        "license": "SYNTHETIC",
+        "sha256": "09bf19d973d13e427d039109897bc406ffeedf9c65e5ea910bfca2535d843d40",
+        "terms_url": "https://github.com/konstantinweise/pygpc/blob/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "evidence_type": "SYNTHETIC_MODEL_CASE"
+      },
+      "evidence_type": "SYNTHETIC",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ]
+}

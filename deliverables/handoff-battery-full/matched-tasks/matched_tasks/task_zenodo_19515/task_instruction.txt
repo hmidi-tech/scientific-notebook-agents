@@ -1,0 +1,5 @@
+Compare mapped corn planted area in benchmark/datasets/csdl.csv to USDA NASS survey area in benchmark/datasets/nass.csv for 2018. For each survey row combine the integer state and county FIPS as 1000 × state + county. Drop rows with nonnumeric geographic codes or survey area. Survey Value may contain thousands separators and is in acres. Multiply acres by 4046.86 m²/acre and divide by one million. CSDL column 1 is corn area in square metres. Join the county key to CSDL masterid and divide mapped area by one million.
+
+For each state in lexicographic order, keyed by its two-digit STATEFP, return [matched_counties, average_mapped_minus_survey_area_km2, mean_squared_error_km4, R2]. Use R2=1−SSE/SST, with SST centred at the state mean of surveyed areas.
+
+Write pred_results/county_agreement.json as a JSON array. For each row use "key" as an array of strings and "values" as an array of finite numbers. Report values at full precision.

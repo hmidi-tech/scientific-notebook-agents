@@ -1,0 +1,33 @@
+short_name,condition,OD600
+CCMB1:pCB'+pCCM',10% CO2,2.915
+CCMB1:pCB'+pCCM',10% CO2,2.2
+CCMB1:pCB'+pCCM',10% CO2,2.075
+CCMB1:pCB'+pCCM',10% CO2,2.945
+CCMB1:pCB'+pCCM',10% CO2,2.965
+CCMB1:pCB'+pCCM',10% CO2,2.94
+CCMB1:pCB'+pCCM',10% CO2,2.805
+CCMB1:pCB'+pCCM',10% CO2,3.01
+CCMB1:p1A+pFA-sfGFP,10% CO2,2.57
+CCMB1:p1A+pFA-sfGFP,10% CO2,2.435
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,2.13
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,2.35
+CCMB1:p1A+pFA-sfGFP,10% CO2,3.075
+CCMB1:p1A+pFA-sfGFP,10% CO2,2.715
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,2.38
+CAfree:pFE-sfGFP+pFA-HCAII,10% CO2,2.29
+CCMB1:pCB'+pCCM',ambient,3.24
+CCMB1:pCB'+pCCM',ambient,3.595
+CCMB1:pCB'+pCCM',ambient,0.59
+CCMB1:pCB'+pCCM',ambient,2.97
+CCMB1:pCB'+pCCM',ambient,3.415
+CCMB1:pCB'+pCCM',ambient,3.375
+CCMB1:pCB'+pCCM',ambient,3.155
+CCMB1:pCB'+pCCM',ambient,3.085
+CCMB1:p1A+pFA-sfGFP,ambient,0.025
+CCMB1:p1A+pFA-sfGFP,ambient,0.085
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,2.21
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,2.395
+CCMB1:p1A+pFA-sfGFP,ambient,0.02
+CCMB1:p1A+pFA-sfGFP,ambient,0.035
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,2.595
+CAfree:pFE-sfGFP+pFA-HCAII,ambient,2.46

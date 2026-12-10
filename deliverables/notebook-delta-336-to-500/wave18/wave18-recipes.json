@@ -1,0 +1,2268 @@
+{
+  "datasets": {
+    "wave18_dataset_001": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_002": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_003": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_004": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_005": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_006": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_007": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_008": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_009": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_010": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_011": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_012": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_013": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_014": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_015": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_016": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_017": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_018": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_019": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_020": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_021": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_022": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_023": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_024": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_025": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_026": {
+      "join": {
+        "column": "publicationDate",
+        "first_year": 2015,
+        "key": "doi",
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv"
+      },
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv"
+    },
+    "wave18_dataset_027": {
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "encoding",
+        "total_lines"
+      ],
+      "path": "inputs/dataverse/analysis/data/rfile_stats.csv",
+      "required_integer_columns": [
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "total_lines"
+      ]
+    },
+    "wave18_dataset_028": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_029": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_030": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_031": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_032": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_033": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_034": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_035": {
+      "path": "inputs/seaborn/iris.csv"
+    },
+    "wave18_dataset_036": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_037": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_038": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_039": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_040": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_041": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_042": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_043": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_044": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_045": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_046": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_047": {
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "line_no",
+        "avg_line_len",
+        "max_line_len",
+        "avg_indentation",
+        "max_indentation",
+        "avg_numbers",
+        "avg_comments",
+        "max_numbers",
+        "avg_periods",
+        "avg_commas",
+        "avg_spaces",
+        "avg_parentheses",
+        "avg_arithmetic_operators",
+        "avg_comparison_operators",
+        "avg_assignments",
+        "avg_branches",
+        "avg_loops",
+        "avg_keywords",
+        "max_keywords",
+        "avg_blank_lines",
+        "max_occurrence_of_character",
+        "avg_vars_len",
+        "max_vars_len",
+        "avg_vars_count",
+        "max_vars_count",
+        "max_occurence_of_var",
+        "vars"
+      ],
+      "path": "inputs/dataverse/analysis/data/readability_metrics.csv",
+      "required_integer_columns": [
+        "line_no",
+        "max_line_len",
+        "max_indentation"
+      ]
+    },
+    "wave18_dataset_048": {
+      "join": {
+        "column": "publicationDate",
+        "first_year": 2015,
+        "key": "doi",
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv"
+      },
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv"
+    },
+    "wave18_dataset_049": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_050": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_051": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_052": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_053": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_054": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_055": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_056": {
+      "path": "inputs/seaborn/iris.csv"
+    },
+    "wave18_dataset_057": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_058": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_059": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_060": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_061": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_062": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_063": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_064": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_065": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_066": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_067": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_068": {
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "path": "inputs/shap/adult.data",
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "wave18_dataset_069": {
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "line_no",
+        "avg_line_len",
+        "max_line_len",
+        "avg_indentation",
+        "max_indentation",
+        "avg_numbers",
+        "avg_comments",
+        "max_numbers",
+        "avg_periods",
+        "avg_commas",
+        "avg_spaces",
+        "avg_parentheses",
+        "avg_arithmetic_operators",
+        "avg_comparison_operators",
+        "avg_assignments",
+        "avg_branches",
+        "avg_loops",
+        "avg_keywords",
+        "max_keywords",
+        "avg_blank_lines",
+        "max_occurrence_of_character",
+        "avg_vars_len",
+        "max_vars_len",
+        "avg_vars_count",
+        "max_vars_count",
+        "max_occurence_of_var",
+        "vars"
+      ],
+      "path": "inputs/dataverse/analysis/data/readability_metrics.csv",
+      "required_integer_columns": [
+        "line_no",
+        "max_line_len",
+        "max_indentation"
+      ]
+    },
+    "wave18_dataset_070": {
+      "join": {
+        "column": "publicationDate",
+        "first_year": 2015,
+        "key": "doi",
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv"
+      },
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv"
+    },
+    "wave18_dataset_071": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "wave18_dataset_072": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "wave18_dataset_073": {
+      "path": "inputs/seaborn/penguins.csv"
+    }
+  },
+  "tasks": [
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_001",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3389_01_maximum-range-sum",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3389, report the maximum, range, sum separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3389,
+      "statistics": {
+        "bill_depth_mm": [
+          "maximum",
+          "range",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_002",
+      "group": [],
+      "id": "wave18_3390_01_minimum-maximum-sum",
+      "question": "For `displacement` in the source dataset analyzed by notebook 3390, report the minimum, maximum, sum for the complete sample, treating each retained row as one observation.",
+      "source": 3390,
+      "statistics": {
+        "displacement": [
+          "minimum",
+          "maximum",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        10
+      ],
+      "dataset": "wave18_dataset_003",
+      "group": [],
+      "id": "wave18_3435_01_minimum-maximum-missing_count",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3435, report the minimum, maximum, number of missing measurements for the complete sample, treating each retained row as one observation. Also report the total number of retained observations.",
+      "source": 3435,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "flipper_length_mm": [
+          "minimum",
+          "maximum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2
+      ],
+      "dataset": "wave18_dataset_004",
+      "group": [],
+      "id": "wave18_3372_01_maximum-range-iqr",
+      "question": "For `horsepower` in the source dataset analyzed by notebook 3372, report the maximum, range, interquartile range for the complete sample, treating each retained row as one observation.",
+      "source": 3372,
+      "statistics": {
+        "horsepower": [
+          "maximum",
+          "range",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_005",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3389_02_minimum-range-sum",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3389, report the minimum, range, sum separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3389,
+      "statistics": {
+        "flipper_length_mm": [
+          "minimum",
+          "range",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        4
+      ],
+      "dataset": "wave18_dataset_006",
+      "group": [],
+      "id": "wave18_3390_02_maximum-nonzero_count-missing_count",
+      "question": "For `mpg` in the source dataset analyzed by notebook 3390, report the maximum, number of nonzero measurements, number of missing measurements for the complete sample, treating each retained row as one observation. Also report the total number of retained observations.",
+      "source": 3390,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "mpg": [
+          "maximum",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_007",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3399_01_range-iqr-sum",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3399, report the range, interquartile range, sum separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3399,
+      "statistics": {
+        "bill_depth_mm": [
+          "range",
+          "iqr",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        10
+      ],
+      "dataset": "wave18_dataset_008",
+      "group": [],
+      "id": "wave18_3435_02_minimum-maximum-nonzero_count",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3435, report the minimum, maximum, number of nonzero measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3435,
+      "statistics": {
+        "bill_length_mm": [
+          "minimum",
+          "maximum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "wave18_dataset_009",
+      "group": [
+        "origin"
+      ],
+      "id": "wave18_3372_02_minimum-sum-missing_count",
+      "question": "For `mpg` in the source dataset analyzed by notebook 3372, report the minimum, sum, number of missing measurements separately for each distinct combination of `origin`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3372,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "mpg": [
+          "minimum",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_010",
+      "group": [],
+      "id": "wave18_3389_03_range-sum-nonzero_count",
+      "question": "For `body_mass_g` in the source dataset analyzed by notebook 3389, report the range, sum, number of nonzero measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3389,
+      "statistics": {
+        "body_mass_g": [
+          "range",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_011",
+      "group": [],
+      "id": "wave18_3390_03_maximum-iqr-nonzero_count",
+      "question": "For `horsepower` in the source dataset analyzed by notebook 3390, report the maximum, interquartile range, number of nonzero measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3390,
+      "statistics": {
+        "horsepower": [
+          "maximum",
+          "iqr",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_012",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3399_02_minimum-iqr-missing_count",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3399, report the minimum, interquartile range, number of missing measurements separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3399,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "bill_length_mm": [
+          "minimum",
+          "iqr",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        16,
+        20,
+        22
+      ],
+      "dataset": "wave18_dataset_013",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "id": "wave18_3435_03_sample_stdev-maximum-range",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3435, report the sample standard deviation, maximum, range separately for each distinct combination of `species`, `sex`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3435,
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "maximum",
+          "range"
+        ]
+      }
+    },
+    {
+      "cells": [
+        10
+      ],
+      "dataset": "wave18_dataset_014",
+      "group": [
+        "origin"
+      ],
+      "id": "wave18_3372_03_iqr-sum-nonzero_count",
+      "question": "For `horsepower` in the source dataset analyzed by notebook 3372, report the interquartile range, sum, number of nonzero measurements separately for each distinct combination of `origin`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3372,
+      "statistics": {
+        "horsepower": [
+          "iqr",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        0,
+        18
+      ],
+      "dataset": "wave18_dataset_015",
+      "group": [
+        "cylinders"
+      ],
+      "id": "wave18_3390_04_sample_stdev-range-sum",
+      "question": "For `acceleration` in the source dataset analyzed by notebook 3390, report the sample standard deviation, range, sum separately for each distinct combination of `cylinders`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3390,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "acceleration": [
+          "sample_stdev",
+          "range",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2
+      ],
+      "dataset": "wave18_dataset_016",
+      "group": [],
+      "id": "wave18_3391_01_sample_stdev-maximum-iqr",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3391, report the sample standard deviation, maximum, interquartile range for the complete sample, treating each retained row as one observation.",
+      "source": 3391,
+      "statistics": {
+        "bill_length_mm": [
+          "sample_stdev",
+          "maximum",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_017",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3399_03_sample_stdev-sum-missing_count",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3399, report the sample standard deviation, sum, number of missing measurements separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3399,
+      "statistics": {
+        "bill_depth_mm": [
+          "sample_stdev",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        4
+      ],
+      "dataset": "wave18_dataset_018",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3429_01_sample_stdev-minimum-sum",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3429, report the sample standard deviation, minimum, sum separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3429,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "bill_depth_mm": [
+          "sample_stdev",
+          "minimum",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        22
+      ],
+      "dataset": "wave18_dataset_019",
+      "group": [
+        "sex"
+      ],
+      "id": "wave18_3438_01_sample_stdev-range-iqr",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3438, report the sample standard deviation, range, interquartile range separately for each distinct combination of `sex`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3438,
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "range",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_020",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3727_01_sample_stdev-nonzero_count-missing_count",
+      "question": "For `age` in the source dataset analyzed by notebook 3727, report the sample standard deviation, number of nonzero measurements, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3727,
+      "statistics": {
+        "age": [
+          "sample_stdev",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_021",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3733_01_sample_stdev-range-nonzero_count",
+      "question": "For `hours-per-week` in the source dataset analyzed by notebook 3733, report the sample standard deviation, range, number of nonzero measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3733,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "hours-per-week": [
+          "sample_stdev",
+          "range",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1
+      ],
+      "dataset": "wave18_dataset_022",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3751_01_sample_stdev-minimum-iqr",
+      "question": "For `capital-gain` in the source dataset analyzed by notebook 3751, report the sample standard deviation, minimum, interquartile range separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3751,
+      "statistics": {
+        "capital-gain": [
+          "sample_stdev",
+          "minimum",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_023",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3768_01_median-maximum-missing_count",
+      "question": "For `age` in the source dataset analyzed by notebook 3768, report the median, maximum, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3768,
+      "statistics": {
+        "age": [
+          "median",
+          "maximum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_024",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3769_01_sample_stdev-sum-nonzero_count",
+      "question": "For `education-num` in the source dataset analyzed by notebook 3769, report the sample standard deviation, sum, number of nonzero measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3769,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "education-num": [
+          "sample_stdev",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_025",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3772_01_median-maximum-range",
+      "question": "For `age` in the source dataset analyzed by notebook 3772, report the median, maximum, range separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3772,
+      "statistics": {
+        "age": [
+          "median",
+          "maximum",
+          "range"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_026",
+      "group": [
+        "publicationDate"
+      ],
+      "id": "wave18_7912_01_median-minimum-missing_count",
+      "question": "For `sizeMB` in the source dataset analyzed by notebook 7912, report the median, minimum, number of missing measurements separately for each distinct combination of `publicationDate`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 7912,
+      "statistics": {
+        "sizeMB": [
+          "median",
+          "minimum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        23
+      ],
+      "dataset": "wave18_dataset_027",
+      "group": [
+        "encoding"
+      ],
+      "id": "wave18_7913_01_median-minimum-range",
+      "question": "For `dep_no` in the source dataset analyzed by notebook 7913, report the median, minimum, range separately for each distinct combination of `encoding`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 7913,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "dep_no": [
+          "median",
+          "minimum",
+          "range"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "wave18_dataset_028",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3366_01_median-maximum-iqr",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3366, report the median, maximum, interquartile range separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3366,
+      "statistics": {
+        "flipper_length_mm": [
+          "median",
+          "maximum",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        10
+      ],
+      "dataset": "wave18_dataset_029",
+      "group": [
+        "origin"
+      ],
+      "id": "wave18_3372_04_median-range-missing_count",
+      "question": "For `horsepower` in the source dataset analyzed by notebook 3372, report the median, range, number of missing measurements separately for each distinct combination of `origin`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3372,
+      "statistics": {
+        "horsepower": [
+          "median",
+          "range",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        0,
+        16
+      ],
+      "dataset": "wave18_dataset_030",
+      "group": [
+        "cylinders"
+      ],
+      "id": "wave18_3390_05_median-maximum-nonzero_count",
+      "question": "For `weight` in the source dataset analyzed by notebook 3390, report the median, maximum, number of nonzero measurements separately for each distinct combination of `cylinders`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3390,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "weight": [
+          "median",
+          "maximum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "wave18_dataset_031",
+      "group": [],
+      "id": "wave18_3391_02_median-nonzero_count-missing_count",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3391, report the median, number of nonzero measurements, number of missing measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3391,
+      "statistics": {
+        "bill_depth_mm": [
+          "median",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        14
+      ],
+      "dataset": "wave18_dataset_032",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3393_01_median-sample_stdev-sum",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3393, report the median, sample standard deviation, sum separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3393,
+      "statistics": {
+        "flipper_length_mm": [
+          "median",
+          "sample_stdev",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_033",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3398_01_median-sample_stdev-iqr",
+      "question": "For `body_mass_g` in the source dataset analyzed by notebook 3398, report the median, sample standard deviation, interquartile range separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3398,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "body_mass_g": [
+          "median",
+          "sample_stdev",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_034",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3399_04_mean-maximum-range",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3399, report the arithmetic mean, maximum, range separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3399,
+      "statistics": {
+        "bill_length_mm": [
+          "mean",
+          "maximum",
+          "range"
+        ]
+      }
+    },
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_035",
+      "group": [],
+      "id": "wave18_3413_01_mean-minimum-maximum",
+      "question": "For `sepal_length` in the source dataset analyzed by notebook 3413, report the arithmetic mean, minimum, maximum for the complete sample, treating each retained row as one observation.",
+      "source": 3413,
+      "statistics": {
+        "sepal_length": [
+          "mean",
+          "minimum",
+          "maximum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_036",
+      "group": [
+        "sex"
+      ],
+      "id": "wave18_3419_01_mean-maximum-missing_count",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3419, report the arithmetic mean, maximum, number of missing measurements separately for each distinct combination of `sex`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3419,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "bill_length_mm": [
+          "mean",
+          "maximum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2
+      ],
+      "dataset": "wave18_dataset_037",
+      "group": [],
+      "id": "wave18_3421_01_mean-maximum-sum",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3421, report the arithmetic mean, maximum, sum for the complete sample, treating each retained row as one observation.",
+      "source": 3421,
+      "statistics": {
+        "flipper_length_mm": [
+          "mean",
+          "maximum",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "wave18_dataset_038",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3424_01_minimum-range-sum-missing_count",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3424, report the minimum, range, sum, number of missing measurements separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3424,
+      "statistics": {
+        "bill_length_mm": [
+          "minimum",
+          "range",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        4
+      ],
+      "dataset": "wave18_dataset_039",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3429_02_maximum-range-iqr-missing_count",
+      "question": "For `body_mass_g` in the source dataset analyzed by notebook 3429, report the maximum, range, interquartile range, number of missing measurements separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3429,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "body_mass_g": [
+          "maximum",
+          "range",
+          "iqr",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        22
+      ],
+      "dataset": "wave18_dataset_040",
+      "group": [
+        "sex"
+      ],
+      "id": "wave18_3438_02_minimum-range-iqr-sum",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3438, report the minimum, range, interquartile range, sum separately for each distinct combination of `sex`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3438,
+      "statistics": {
+        "bill_length_mm": [
+          "minimum",
+          "range",
+          "iqr",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_041",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3727_02_minimum-maximum-nonzero_count-missing_count",
+      "question": "For `age` in the source dataset analyzed by notebook 3727, report the minimum, maximum, number of nonzero measurements, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3727,
+      "statistics": {
+        "age": [
+          "minimum",
+          "maximum",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_042",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3733_02_maximum-range-iqr-sum",
+      "question": "For `hours-per-week` in the source dataset analyzed by notebook 3733, report the maximum, range, interquartile range, sum separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3733,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "hours-per-week": [
+          "maximum",
+          "range",
+          "iqr",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1
+      ],
+      "dataset": "wave18_dataset_043",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3751_02_minimum-range-sum-nonzero_count",
+      "question": "For `capital-gain` in the source dataset analyzed by notebook 3751, report the minimum, range, sum, number of nonzero measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3751,
+      "statistics": {
+        "capital-gain": [
+          "minimum",
+          "range",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_044",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3768_02_maximum-iqr-sum-missing_count",
+      "question": "For `hours-per-week` in the source dataset analyzed by notebook 3768, report the maximum, interquartile range, sum, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3768,
+      "statistics": {
+        "hours-per-week": [
+          "maximum",
+          "iqr",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_045",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3769_02_minimum-iqr-nonzero_count-missing_count",
+      "question": "For `hours-per-week` in the source dataset analyzed by notebook 3769, report the minimum, interquartile range, number of nonzero measurements, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3769,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "hours-per-week": [
+          "minimum",
+          "iqr",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_046",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3772_02_maximum-iqr-sum-nonzero_count",
+      "question": "For `age` in the source dataset analyzed by notebook 3772, report the maximum, interquartile range, sum, number of nonzero measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3772,
+      "statistics": {
+        "age": [
+          "maximum",
+          "iqr",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1
+      ],
+      "dataset": "wave18_dataset_047",
+      "group": [],
+      "id": "wave18_7906_01_range-iqr-nonzero_count-missing_count",
+      "question": "For `avg_branches` in the source dataset analyzed by notebook 7906, report the range, interquartile range, number of nonzero measurements, number of missing measurements for the complete sample, treating each retained row as one observation.",
+      "source": 7906,
+      "statistics": {
+        "avg_branches": [
+          "range",
+          "iqr",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_048",
+      "group": [
+        "publicationDate"
+      ],
+      "id": "wave18_7912_02_range-iqr-sum-nonzero_count",
+      "question": "For `unique_libs_no` in the source dataset analyzed by notebook 7912, report the range, interquartile range, sum, number of nonzero measurements separately for each distinct combination of `publicationDate`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 7912,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "unique_libs_no": [
+          "range",
+          "iqr",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        7
+      ],
+      "dataset": "wave18_dataset_049",
+      "group": [],
+      "id": "wave18_3362_01_sample_stdev-minimum-maximum-missing_count",
+      "question": "For `acceleration` in the source dataset analyzed by notebook 3362, report the sample standard deviation, minimum, maximum, number of missing measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3362,
+      "statistics": {
+        "acceleration": [
+          "sample_stdev",
+          "minimum",
+          "maximum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "wave18_dataset_050",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3366_02_sample_stdev-minimum-maximum-sum",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3366, report the sample standard deviation, minimum, maximum, sum separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3366,
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "minimum",
+          "maximum",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_051",
+      "group": [],
+      "id": "wave18_3378_01_sample_stdev-minimum-range-missing_count",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3378, report the sample standard deviation, minimum, range, number of missing measurements for the complete sample, treating each retained row as one observation. Also report the total number of retained observations.",
+      "source": 3378,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "bill_depth_mm": [
+          "sample_stdev",
+          "minimum",
+          "range",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        16
+      ],
+      "dataset": "wave18_dataset_052",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3391_03_sample_stdev-maximum-range-sum",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3391, report the sample standard deviation, maximum, range, sum separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3391,
+      "statistics": {
+        "bill_length_mm": [
+          "sample_stdev",
+          "maximum",
+          "range",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        14,
+        16
+      ],
+      "dataset": "wave18_dataset_053",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3393_02_sample_stdev-minimum-maximum-nonzero_count",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3393, report the sample standard deviation, minimum, maximum, number of nonzero measurements separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3393,
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "minimum",
+          "maximum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        22
+      ],
+      "dataset": "wave18_dataset_054",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3398_02_sample_stdev-minimum-nonzero_count-missing_count",
+      "question": "For `body_mass_g` in the source dataset analyzed by notebook 3398, report the sample standard deviation, minimum, number of nonzero measurements, number of missing measurements separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3398,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "body_mass_g": [
+          "sample_stdev",
+          "minimum",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2
+      ],
+      "dataset": "wave18_dataset_055",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "id": "wave18_3399_05_sample_stdev-maximum-range-iqr",
+      "question": "For `body_mass_g` in the source dataset analyzed by notebook 3399, report the sample standard deviation, maximum, range, interquartile range separately for each distinct combination of `species`, `sex`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3399,
+      "statistics": {
+        "body_mass_g": [
+          "sample_stdev",
+          "maximum",
+          "range",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        14
+      ],
+      "dataset": "wave18_dataset_056",
+      "group": [],
+      "id": "wave18_3413_02_sample_stdev-minimum-sum-missing_count",
+      "question": "For `sepal_width` in the source dataset analyzed by notebook 3413, report the sample standard deviation, minimum, sum, number of missing measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3413,
+      "statistics": {
+        "sepal_width": [
+          "sample_stdev",
+          "minimum",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        8
+      ],
+      "dataset": "wave18_dataset_057",
+      "group": [],
+      "id": "wave18_3416_01_sample_stdev-minimum-range-iqr",
+      "question": "For `bill_length_mm` in the source dataset analyzed by notebook 3416, report the sample standard deviation, minimum, range, interquartile range for the complete sample, treating each retained row as one observation. Also report the total number of retained observations.",
+      "source": 3416,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "bill_length_mm": [
+          "sample_stdev",
+          "minimum",
+          "range",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "cells": [
+        12
+      ],
+      "dataset": "wave18_dataset_058",
+      "group": [
+        "sex"
+      ],
+      "id": "wave18_3419_02_sample_stdev-maximum-nonzero_count-missing_count",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3419, report the sample standard deviation, maximum, number of nonzero measurements, number of missing measurements separately for each distinct combination of `sex`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3419,
+      "statistics": {
+        "bill_depth_mm": [
+          "sample_stdev",
+          "maximum",
+          "nonzero_count",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2
+      ],
+      "dataset": "wave18_dataset_059",
+      "group": [],
+      "id": "wave18_3421_02_sample_stdev-range-iqr-sum",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3421, report the sample standard deviation, range, interquartile range, sum for the complete sample, treating each retained row as one observation.",
+      "source": 3421,
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "range",
+          "iqr",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "wave18_dataset_060",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3424_02_sample_stdev-maximum-sum-missing_count",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3424, report the sample standard deviation, maximum, sum, number of missing measurements separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3424,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "bill_depth_mm": [
+          "sample_stdev",
+          "maximum",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "wave18_dataset_061",
+      "group": [
+        "species"
+      ],
+      "id": "wave18_3429_03_sample_stdev-minimum-range-nonzero_count",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3429, report the sample standard deviation, minimum, range, number of nonzero measurements separately for each distinct combination of `species`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3429,
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "minimum",
+          "range",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        22
+      ],
+      "dataset": "wave18_dataset_062",
+      "group": [
+        "sex"
+      ],
+      "id": "wave18_3438_03_median-iqr-sum-missing_count",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3438, report the median, interquartile range, sum, number of missing measurements separately for each distinct combination of `sex`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3438,
+      "statistics": {
+        "flipper_length_mm": [
+          "median",
+          "iqr",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_063",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3727_03_sample_stdev-minimum-iqr-nonzero_count",
+      "question": "For `age` in the source dataset analyzed by notebook 3727, report the sample standard deviation, minimum, interquartile range, number of nonzero measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3727,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "age": [
+          "sample_stdev",
+          "minimum",
+          "iqr",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        3
+      ],
+      "dataset": "wave18_dataset_064",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3733_03_median-maximum-range-missing_count",
+      "question": "For `hours-per-week` in the source dataset analyzed by notebook 3733, report the median, maximum, range, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3733,
+      "statistics": {
+        "hours-per-week": [
+          "median",
+          "maximum",
+          "range",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1
+      ],
+      "dataset": "wave18_dataset_065",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3751_03_sample_stdev-iqr-sum-nonzero_count",
+      "question": "For `capital-gain` in the source dataset analyzed by notebook 3751, report the sample standard deviation, interquartile range, sum, number of nonzero measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3751,
+      "statistics": {
+        "capital-gain": [
+          "sample_stdev",
+          "iqr",
+          "sum",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_066",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3768_03_median-maximum-range-sum",
+      "question": "For `age` in the source dataset analyzed by notebook 3768, report the median, maximum, range, sum separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3768,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "age": [
+          "median",
+          "maximum",
+          "range",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_067",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3769_03_median-minimum-maximum-missing_count",
+      "question": "For `education-num` in the source dataset analyzed by notebook 3769, report the median, minimum, maximum, number of missing measurements separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3769,
+      "statistics": {
+        "education-num": [
+          "median",
+          "minimum",
+          "maximum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "wave18_dataset_068",
+      "group": [
+        "income"
+      ],
+      "id": "wave18_3772_03_sample_stdev-minimum-iqr-sum",
+      "question": "For `age` in the source dataset analyzed by notebook 3772, report the sample standard deviation, minimum, interquartile range, sum separately for each distinct combination of `income`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 3772,
+      "statistics": {
+        "age": [
+          "sample_stdev",
+          "minimum",
+          "iqr",
+          "sum"
+        ]
+      }
+    },
+    {
+      "cells": [
+        1
+      ],
+      "dataset": "wave18_dataset_069",
+      "group": [],
+      "id": "wave18_7906_02_median-minimum-range-nonzero_count",
+      "question": "For `max_line_len` in the source dataset analyzed by notebook 7906, report the median, minimum, range, number of nonzero measurements for the complete sample, treating each retained row as one observation. Also report the total number of retained observations.",
+      "source": 7906,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "max_line_len": [
+          "median",
+          "minimum",
+          "range",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        7
+      ],
+      "dataset": "wave18_dataset_070",
+      "group": [
+        "publicationDate"
+      ],
+      "id": "wave18_7912_03_sample_stdev-maximum-iqr-missing_count",
+      "question": "For `files_count` in the source dataset analyzed by notebook 7912, report the sample standard deviation, maximum, interquartile range, number of missing measurements separately for each distinct combination of `publicationDate`. Use the supplied observations and retain the source group labels in the result.",
+      "source": 7912,
+      "statistics": {
+        "files_count": [
+          "sample_stdev",
+          "maximum",
+          "iqr",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        5
+      ],
+      "dataset": "wave18_dataset_071",
+      "group": [],
+      "id": "wave18_3362_02_sample_stdev-range-sum-missing_count",
+      "question": "For `horsepower` in the source dataset analyzed by notebook 3362, report the sample standard deviation, range, sum, number of missing measurements for the complete sample, treating each retained row as one observation.",
+      "source": 3362,
+      "statistics": {
+        "horsepower": [
+          "sample_stdev",
+          "range",
+          "sum",
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "wave18_dataset_072",
+      "group": [
+        "island"
+      ],
+      "id": "wave18_3366_03_median-maximum-iqr-nonzero_count",
+      "question": "For `flipper_length_mm` in the source dataset analyzed by notebook 3366, report the median, maximum, interquartile range, number of nonzero measurements separately for each distinct combination of `island`. Use the supplied observations and retain the source group labels in the result. Also report the number of retained observations in each group.",
+      "source": 3366,
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "flipper_length_mm": [
+          "median",
+          "maximum",
+          "iqr",
+          "nonzero_count"
+        ]
+      }
+    },
+    {
+      "cells": [
+        6
+      ],
+      "dataset": "wave18_dataset_073",
+      "group": [],
+      "id": "wave18_3378_02_median-minimum-range-sum",
+      "question": "For `bill_depth_mm` in the source dataset analyzed by notebook 3378, report the median, minimum, range, sum for the complete sample, treating each retained row as one observation.",
+      "source": 3378,
+      "statistics": {
+        "bill_depth_mm": [
+          "median",
+          "minimum",
+          "range",
+          "sum"
+        ]
+      }
+    }
+  ]
+}

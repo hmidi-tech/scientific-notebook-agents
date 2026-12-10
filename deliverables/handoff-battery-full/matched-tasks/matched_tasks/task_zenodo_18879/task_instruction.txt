@@ -1,0 +1,5 @@
+Compute daily solar production per square metre for the first three building IDs in lexicographic order among the meter columns in benchmark/datasets/solar.csv. The timestamp column is not a meter. Use January 1 through January 7, 2016, inclusive, as recorded in the file. Require one reading at each hour of each selected day. Use the sqm field in benchmark/datasets/metadata.csv, joined by building_id, as the floor area in square metres.
+
+For each building and day, sum the 24 hourly meter readings and divide by the building's floor area. Then min–max scale the seven daily area-normalized values within each building. Use zero as the scaled value for a building with a constant series.
+
+Write pred_results/solar_daily.json as a JSON array of 21 objects sorted by building ID and then date. Each object must contain "key": [building_id, "YYYY-MM-DD"] and "values": [daily_production_per_square_metre, scaled_daily_production]. Keep both values as finite JSON numbers. Use the input meter values as recorded.

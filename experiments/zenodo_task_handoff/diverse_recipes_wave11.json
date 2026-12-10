@@ -1,0 +1,110 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "mpg": {
+      "path": "inputs/seaborn/mpg.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "penguin_island_flipper_robust_spread",
+      "source": 3366,
+      "cells": [2, 6],
+      "dataset": "penguins",
+      "group": ["island"],
+      "statistics": {
+        "flipper_length_mm": ["median", "iqr"]
+      },
+      "question": "Compare the median flipper length and interquartile range across the island-specific distributions."
+    },
+    {
+      "id": "penguin_species_mass_middle_half",
+      "source": 3384,
+      "cells": [2, 4],
+      "dataset": "penguins",
+      "group": ["species"],
+      "statistics": {
+        "body_mass_g": ["median", "iqr"]
+      },
+      "question": "Summarize the median body mass and middle-half range for each species shown in the jittered comparison."
+    },
+    {
+      "id": "penguin_pooled_bill_measurement_correlation",
+      "source": 3391,
+      "cells": [2, 4],
+      "dataset": "penguins",
+      "group": [],
+      "statistics": {},
+      "correlation": ["bill_length_mm", "bill_depth_mm"],
+      "question": "Quantify the pooled linear association between bill length and bill depth in the joint scatter plot."
+    },
+    {
+      "id": "penguin_flipper_missingness_by_species",
+      "source": 3393,
+      "cells": [2, 14, 16],
+      "dataset": "penguins",
+      "group": ["species"],
+      "statistics": {
+        "*": ["count"],
+        "flipper_length_mm": ["missing_count"]
+      },
+      "question": "For each species in the flipper-length histograms, report the number of source records and the number with missing flipper length."
+    },
+    {
+      "id": "penguin_bill_measurement_completeness",
+      "source": 3424,
+      "cells": [2, 4],
+      "dataset": "penguins",
+      "group": ["species"],
+      "statistics": {
+        "*": ["count"],
+        "bill_length_mm": ["missing_count"],
+        "bill_depth_mm": ["missing_count"]
+      },
+      "question": "For each species in the bill-length versus bill-depth joint plots, report the record count and missing-value count for each bill measurement."
+    },
+    {
+      "id": "penguin_bill_length_flipper_association_by_species",
+      "source": 3429,
+      "cells": [2, 4, 16],
+      "dataset": "penguins",
+      "group": ["species"],
+      "statistics": {},
+      "correlation": ["bill_length_mm", "flipper_length_mm"],
+      "question": "Estimate the Pearson correlation between bill length and flipper length separately for each species in the pairwise comparison."
+    },
+    {
+      "id": "penguin_flipper_middle_half_by_species_and_sex",
+      "source": 3435,
+      "cells": [16, 20, 22],
+      "dataset": "penguins",
+      "group": ["species", "sex"],
+      "statistics": {
+        "flipper_length_mm": ["median", "iqr"]
+      },
+      "question": "Compare median flipper length and interquartile range across species and sex groups represented in the faceted distribution plots."
+    },
+    {
+      "id": "mpg_origin_horsepower_efficiency_regression",
+      "source": 3372,
+      "cells": [2, 4],
+      "dataset": "mpg",
+      "group": ["origin"],
+      "statistics": {},
+      "regression": ["horsepower", "mpg"],
+      "question": "Fit a separate ordinary least-squares line for fuel economy as a function of horsepower in each vehicle-origin group."
+    },
+    {
+      "id": "mpg_origin_weight_acceleration_regression",
+      "source": 3362,
+      "cells": [5],
+      "dataset": "mpg",
+      "group": ["origin"],
+      "statistics": {},
+      "regression": ["weight", "acceleration"],
+      "question": "Estimate the origin-specific ordinary least-squares relationship between vehicle weight and acceleration in the faceted pair plot."
+    }
+  ]
+}

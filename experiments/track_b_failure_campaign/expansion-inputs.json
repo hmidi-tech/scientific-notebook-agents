@@ -1,0 +1,32 @@
+{
+  "pastas/rain_260.csv": {
+    "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/doc/examples/data/rain_260.csv",
+    "sha256": "2593ab2139be1fa3c3f08057c0759d926fe601cc56c5b6a589c76085a301ba6b",
+    "bytes": 275061
+  },
+  "pastas/test_index.csv": {
+    "url": "https://raw.githubusercontent.com/pastas/pastas/730251140dab2392b88dc15050f6c2ed006bf4b9/doc/examples/data/test_index.csv",
+    "sha256": "284302fab9f9a8a74d5c5892e50a576e74d6fd0972a0d1abb9c1a0d2f02f3643",
+    "bytes": 113840
+  },
+  "bmc/3dPendulum.txt": {
+    "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/3dPendulum.txt",
+    "sha256": "bd36a6456b9f4813a493e1ef6b46e620a2c6a34d9881c9b128bcdae289db7965",
+    "bytes": 75683
+  },
+  "widgets/WidgetArch.png": {
+    "url": "https://raw.githubusercontent.com/jupyter-widgets/ipywidgets/511663a56324cea5324f49a65ebe25e2f1b04d87/ui-tests/tests/notebooks/WidgetArch.png",
+    "sha256": "10d9c0a2bee2d0a18683740a05f22cd694d68264063b2b4655f79def93720860",
+    "bytes": 23058
+  },
+  "bmc/postureData.txt": {
+    "url": "https://raw.githubusercontent.com/demotu/BMC/dfe65e2652874c735cd917144cfb3f20f1bdb70a/data/postureData.txt",
+    "sha256": "592b7945ce8fd87713ce5df3d2c3cee19f063f4bc707a35360e6c6b34391d370",
+    "bytes": 521497
+  },
+  "ga/demo.csv": {
+    "url": "https://raw.githubusercontent.com/bhattbhavesh91/GA_Sessions/7095c6a1f04bf88e40aaf38ce6a5154b3286fc42/pandas_session/demo.csv",
+    "bytes": 16338,
+    "sha256": "0cc475a7cb41bd5830e0056c344dc66d7e0337b35dbb49023a706dc88e7ac823"
+  }
+}

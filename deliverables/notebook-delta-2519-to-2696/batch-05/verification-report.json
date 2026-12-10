@@ -1,0 +1,381 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 10,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 10,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3751_wave16_3751_041_iqr_nonzero_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "86506df0dbd16e08bad49731cfb4d088aa5b48ddf11c71a0494cad6b0d16d022",
+        "input_preview.txt": "c2f0cab4d9ae85f447205aec585d272788f6a394c1da6a69ef5d387c7f4d4039",
+        "datasets/input.csv": "860dfd20cc6732da13f84733f5beac2f26b320da825caa5865e7eed924979058"
+      },
+      "fingerprint": "6667221b0540f5680b4ec238f314c2d15eb3daa43c670579fd950ad0f78514b3",
+      "source_notebook_id": 3751,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "capital-gain"
+        ],
+        "projection_sha256": "860dfd20cc6732da13f84733f5beac2f26b320da825caa5865e7eed924979058",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3768_wave16_3768_042_iqr_missing_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "54a241e97518c8079700428c4d27b431b78c4e4c3f95b3e76f4f5286a676f8c5",
+        "input_preview.txt": "5da451a2c1244a36030b6c95db916fbda3ec1c47b13b0de9c0e0626a4162ddbd",
+        "datasets/input.csv": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614"
+      },
+      "fingerprint": "c4591e60d556aaf816514354eb45f5705a1cc52b673dd14e249c5c0ddbcceaaf",
+      "source_notebook_id": 3768,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age"
+        ],
+        "projection_sha256": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3769_wave16_3769_043_maximum_minimum",
+      "public_files_sha256": {
+        "task_instruction.txt": "df1de8b5e5f642f6d99689966359695b4538b5e8c5ad3f23ee9560a22815bc96",
+        "input_preview.txt": "764e1833c1a6b0df7e9368fbf8e5f9da48e36b45e082ce33c224cad8f1c2a3e9",
+        "datasets/input.csv": "0eaf82b4f44230ba6b19b5a34053f6c104211bb8373137156dab208147c82083"
+      },
+      "fingerprint": "52472c40db9f4ba21a7edac98012bbc9b7dffc2f11003249ee58eafc2b321420",
+      "source_notebook_id": 3769,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "education-num"
+        ],
+        "projection_sha256": "0eaf82b4f44230ba6b19b5a34053f6c104211bb8373137156dab208147c82083",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3772_wave16_3772_044_minimum_range",
+      "public_files_sha256": {
+        "task_instruction.txt": "e341fcbf2edf4953feb3f22e59365bb74dd0d8eaa5eda3c61823079783654a32",
+        "input_preview.txt": "5da451a2c1244a36030b6c95db916fbda3ec1c47b13b0de9c0e0626a4162ddbd",
+        "datasets/input.csv": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614"
+      },
+      "fingerprint": "37fecceee6d0c476a265c838ecba6c3003410faa3c6a0409fefeef89f18e686b",
+      "source_notebook_id": 3772,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "income",
+          "age"
+        ],
+        "projection_sha256": "49b5f2d49cbabf3ceabf4925098fb67cfbd1695d6c2493a34f0860c420a18614",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3777_wave16_3777_045_mean_nonzero_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "41a538b59037de8665ed28e2bfe0d25219da4617537b0061ca20a0312dc631f6",
+        "input_preview.txt": "353c3ab257ceddd52df1587c888d27999dfd1792596c7813cab37aefb4a3e21c",
+        "datasets/input.csv": "c3f7557d5fd7d0f9cbcb498c77a439d1da1760122c81b25de1dbb02c4d8fa3e1"
+      },
+      "fingerprint": "ebe860e2d5a834d70d21dc7b40aaf38fb8349e7e0357d731774031cbe032aab5",
+      "source_notebook_id": 3777,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "relationship",
+          "income",
+          "hours-per-week"
+        ],
+        "projection_sha256": "c3f7557d5fd7d0f9cbcb498c77a439d1da1760122c81b25de1dbb02c4d8fa3e1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3778_wave16_3778_046_mean_missing_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "dfabec84cb1f744b383abed3856125a891eeb7a7bc3e57d8dde06e79ee13b007",
+        "input_preview.txt": "c511d03b7e1ff86bcb7874431cea286f9d4d9a04b66fee12079e99306f4bb745",
+        "datasets/input.csv": "55554940afa3a91d3e991db15c6bd41c4d57fa4619a94ed135dadfb858d4ad4f"
+      },
+      "fingerprint": "337707f996541ecf4ff8f52c788f87476029c2559de42e71e6fb23c121d9ed95",
+      "source_notebook_id": 3778,
+      "dataset": {
+        "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+        "url": "https://raw.githubusercontent.com/shap/shap/45b85c1837283fdaeed7440ec6365a886af4a333/data/adult.data",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/2/adult",
+        "projected_columns": [
+          "education-num",
+          "income",
+          "capital-loss"
+        ],
+        "projection_sha256": "55554940afa3a91d3e991db15c6bd41c4d57fa4619a94ed135dadfb858d4ad4f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20429_wave16_20429_047_minimum_sum",
+      "public_files_sha256": {
+        "task_instruction.txt": "3478283b684d3b17fdf2e556c053db02159aa9afbc07ad4da7bcf14115d64e8c",
+        "input_preview.txt": "9686a15f5d6821de86643daaee6b64eb41406ac59fea3d3f75ed0b4169cf61af",
+        "datasets/input.csv": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3"
+      },
+      "fingerprint": "f8be684370de6ef8bc326abe999b9626c091b32ceee8feda3fd5b2b70fe3d817",
+      "source_notebook_id": 20429,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "mpg"
+        ],
+        "projection_sha256": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_wave16_20431_048_median_nonzero_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "bcae5d429c7b7b6126c9961d611fb32264b7e8f3e6c9586c46376058590e40e4",
+        "input_preview.txt": "489a99f52e9e179c11b978626160e866100aa237a01f71d279e9642ff77f9429",
+        "datasets/input.csv": "67e2bafbc2346f01ba0d86994c7224d8576ef004b15c29bb290725629a274ee4"
+      },
+      "fingerprint": "b9a7186ac1cba923a0ea03b233089ec5cf29ca837022e232c8f555ad7c1fa235",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "civilian_labor_force"
+        ],
+        "projection_sha256": "67e2bafbc2346f01ba0d86994c7224d8576ef004b15c29bb290725629a274ee4",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20432_wave16_20432_049_median_sample_stdev",
+      "public_files_sha256": {
+        "task_instruction.txt": "b98555cc21a6d6c5a9010a205a5c1efe6820058a493181a1c8cefddee1c457e1",
+        "input_preview.txt": "126a794b4ff58e6a98172cfa3f91e41df4b5b580fc5f50db64ae3586e0578654",
+        "datasets/input.csv": "0534dec6104ab4706f4d7d0616b3eb2a039990a74137fec83ddc43336f24d4a2"
+      },
+      "fingerprint": "3ebd053e5e6bf9591daf7a48eae126d9b75385b8f761d3dd320d149b5472b221",
+      "source_notebook_id": 20432,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "year",
+          "volume"
+        ],
+        "projection_sha256": "0534dec6104ab4706f4d7d0616b3eb2a039990a74137fec83ddc43336f24d4a2",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20435_wave16_20435_050_minimum_nonzero_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "035b3e6335d60f027372c4cfb8b40fa991fae6952d3651230873cadfe29ca096",
+        "input_preview.txt": "2e7e6bc1757792ec238a494a892603f699a324259e1e10f0eb5d616c9dda73eb",
+        "datasets/input.csv": "e8efab4e5e6946c0df7d36dfcc6ebdb31a6d0ccb7638048c4c56abc988e86e1e"
+      },
+      "fingerprint": "05885798ac55680d74f5ce5e762aba976304f41ecdde5bf2485633172e7de9e2",
+      "source_notebook_id": 20435,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "petal_length"
+        ],
+        "projection_sha256": "e8efab4e5e6946c0df7d36dfcc6ebdb31a6d0ccb7638048c4c56abc988e86e1e",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [],
+  "notebook_task_counts": {
+    "3751": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3768": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3769": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3772": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3777": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3778": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "20429": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "20431": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    },
+    "20432": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "20435": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    }
+  }
+}

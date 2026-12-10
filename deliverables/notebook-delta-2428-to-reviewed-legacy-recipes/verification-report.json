@@ -1,0 +1,108 @@
+{
+  "requested_minimum": 24,
+  "verified_tasks": 0,
+  "remaining": 24,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 24,
+  "source_package_sha256": "1fd598da4a5a1658c3a4238f0e5a389d81757f8c25fc2b16a221edea5a30492f",
+  "tasks": [],
+  "unresolved": [
+    {
+      "id": "task_zenodo_3366_penguin_island_counts",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3415_penguin_species_sex_counts",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3398_penguin_island_mass",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3398_penguin_island_sex_mass",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3415_penguin_species_sex_mass",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3432_penguin_species_sex_bill_depth",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7903_dataverse_environment_success",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7903_dataverse_no_environment_success",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_dataverse_code_size",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_dataverse_code_encodings",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_dataverse_code_structure",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7913_dataverse_code_testing",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_mpg_weight_acceleration_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3390_mpg_weight_horsepower_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3411_mpg_weight_displacement_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3411_mpg_horsepower_efficiency_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3392_penguin_bill_dimensions_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3392_penguin_bill_dimensions_species_fit",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3378_penguin_flipper_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3378_penguin_species_bill_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3443_penguin_species_flipper_ecdf",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_3377_mpg_common_cylinder_counts",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7912_dataverse_yearly_dataset_composition",
+      "status": "DUPLICATE"
+    },
+    {
+      "id": "task_zenodo_7906_dataverse_short_variable_names",
+      "status": "DUPLICATE"
+    }
+  ],
+  "notebook_task_counts": {}
+}

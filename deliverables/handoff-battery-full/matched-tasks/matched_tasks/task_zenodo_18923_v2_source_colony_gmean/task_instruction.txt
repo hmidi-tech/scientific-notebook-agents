@@ -1,0 +1,3 @@
+Reproduce the anaerobic colony-count geometric means from the original notebook. Read the spreadsheet benchmark/datasets/anaerobic_colony_counts.xlsx. Group the rows jointly by (cond, short_name) — condition and strain together — and compute the geometric mean of CFU_od_ml within each joint group. A group that contains a zero measurement has geometric mean 0.0 (the source maps these zeros to NaN only for display; report 0.0). Exclude rows with a blank cond, short_name or CFU_od_ml; do not impute missing values.
+
+Write pred_results/source_18923_colony_gmean.json as a JSON array sorted lexicographically by [cond, short_name]. Each object has "key" ([cond, short_name]) and "values" ([geometric_mean_cfu_od_ml]). Preserve precision.

@@ -1,0 +1,384 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 10,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 10,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_938_wave16_938_001_mean_median",
+      "public_files_sha256": {
+        "task_instruction.txt": "f1d69670cf85bae6171d67eac51b4a76edb495f7641763c0ef486c233bd82dbf",
+        "input_preview.txt": "387fd849c2ee54c6b8de4af127d4599fd3dd15a83bbd335a9a06078284d606e2",
+        "datasets/input.csv": "94f20db4c0070c17a0028d1aa7b17f250c3d47800e182059e046cd654220ed05"
+      },
+      "fingerprint": "a1604a7737013c2ed5f89fc6557a057f825595163d5ba9ab5102a46270245b1f",
+      "source_notebook_id": 938,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "cyl",
+          "hp"
+        ],
+        "projection_sha256": "94f20db4c0070c17a0028d1aa7b17f250c3d47800e182059e046cd654220ed05",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_956_wave16_956_002_iqr_mean",
+      "public_files_sha256": {
+        "task_instruction.txt": "35ceb153400559158634385639bf8bff474853d14e30f239e0a334ee935b0f21",
+        "input_preview.txt": "6c5aa52ec5f615897adb2d31bc288334ecef5fd39b7ad574f3a03bf7ee8f03ca",
+        "datasets/input.csv": "df73bd7c967a7b202924aa9c9818cbe8ed0a631eb939d7e52de9e0edd36b0493"
+      },
+      "fingerprint": "beef83ca3954ebee2b192ab6eda8f576d4ca7b8d00b56d531b6d99d7a281ca72",
+      "source_notebook_id": 956,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "sepal_length"
+        ],
+        "projection_sha256": "df73bd7c967a7b202924aa9c9818cbe8ed0a631eb939d7e52de9e0edd36b0493",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_988_wave16_988_003_mean_minimum",
+      "public_files_sha256": {
+        "task_instruction.txt": "5c5f53b5e7487f20469bec9e21d522f09aee85530438071533a11e40cb4e11c0",
+        "input_preview.txt": "9ffd651e3aa8ee12d46eb4201b1d4d0d80e1e5cbfbca5145b0d0a72d0d072958",
+        "datasets/input.csv": "ebed8d941ff6fac9d0b1a29afcb28e0d57f0db36cec267adc6a713ef306c7d66"
+      },
+      "fingerprint": "1e828ea6f9605f493a2db79063a57ce55e617bb8b4cfc9b7ff9aa6aa88644189",
+      "source_notebook_id": 988,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "weight"
+        ],
+        "projection_sha256": "ebed8d941ff6fac9d0b1a29afcb28e0d57f0db36cec267adc6a713ef306c7d66",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_997_wave16_997_004_iqr_mean",
+      "public_files_sha256": {
+        "task_instruction.txt": "c357b9d3a67fe496e77410c89d33b26b431529316b8da62685a1f2de0d2d5fad",
+        "input_preview.txt": "7b408237997c8ba55fee80bc2d505f6b6f3c2b006b6c2a255aab3540a0dacd45",
+        "datasets/input.csv": "7a120f734f5058248626950c20c46c26cd8c7cf50120af16a7cbda8caf5c4dee"
+      },
+      "fingerprint": "48a02f7d6bd06c0c97c583b20fd55bbbd06f6d7cc320be0609ac6ca9d07d8e29",
+      "source_notebook_id": 997,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "month",
+          "close"
+        ],
+        "projection_sha256": "7a120f734f5058248626950c20c46c26cd8c7cf50120af16a7cbda8caf5c4dee",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3362_wave16_3362_005_mean_median",
+      "public_files_sha256": {
+        "task_instruction.txt": "576495c7b842481b581c8236aae1035e696ad93862bcf73fb7d0b004962e6221",
+        "input_preview.txt": "a629a8ab65d10952086c13a91ac6369abd723bd30cdf37e0618a29a42d9c51eb",
+        "datasets/input.csv": "a0ab7c6d228c3a1a9762b9377be5504433d15205a0c9574f2e31f2de3c891146"
+      },
+      "fingerprint": "b811d57c900ca45921da4eb5c2912c2ec2593db72985f3282053933461cfce3d",
+      "source_notebook_id": 3362,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "acceleration"
+        ],
+        "projection_sha256": "a0ab7c6d228c3a1a9762b9377be5504433d15205a0c9574f2e31f2de3c891146",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3364_wave16_3364_006_mean_minimum",
+      "public_files_sha256": {
+        "task_instruction.txt": "89e5fc441f7b31bdc18a49eab10a393c4c8eda81129acfc672f34e78fbef3984",
+        "input_preview.txt": "033cac6177faf8c66084ab19d880f2ca5fccbe301574c93de8991efd3d494ea9",
+        "datasets/input.csv": "29e390cc1d5fae36c6423b5878e6c0bdb4829a48e97b310105001c2b02924421"
+      },
+      "fingerprint": "fe29488b4faadf6ef9382eaee13857c00e6a45536cc28579c84e70b2a2442677",
+      "source_notebook_id": 3364,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "sex",
+          "body_mass_g"
+        ],
+        "projection_sha256": "29e390cc1d5fae36c6423b5878e6c0bdb4829a48e97b310105001c2b02924421",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3365_wave16_3365_007_mean_sample_stdev",
+      "public_files_sha256": {
+        "task_instruction.txt": "f6abcce4ddcb9a675d6e04b8500948a6ac3e6a100b48fe507acb92696ab8016a",
+        "input_preview.txt": "3fbd4c62c0875927ab3d635d461685baa128a972aa890bdad9d69715d0fba8f8",
+        "datasets/input.csv": "9bb866f02f3f74d29ca043abaf8a27a0cf87d22fa3e372762c8070aa0ff4c276"
+      },
+      "fingerprint": "7464c0a109d2521268875a979145c8d8e8974fdd01066b916e421620968ba1be",
+      "source_notebook_id": 3365,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "price"
+        ],
+        "projection_sha256": "9bb866f02f3f74d29ca043abaf8a27a0cf87d22fa3e372762c8070aa0ff4c276",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3366_wave16_3366_008_maximum_mean",
+      "public_files_sha256": {
+        "task_instruction.txt": "9a304b767e7bb1eb083b5df280e4e21cba5a3888dc26cb573845bab419cf6173",
+        "input_preview.txt": "eb56a293ca7dcf3f7d355b239233265db9c3bb910326b58175eb64b2fc526d91",
+        "datasets/input.csv": "01678125b377b3057f05972d073994092f5fd2d6d59950d7048ffefac2df754b"
+      },
+      "fingerprint": "a39b67ba1c9b920bbf605b002bb86e1196e4cc34819a3b15a98d70692dd7eba2",
+      "source_notebook_id": 3366,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "island",
+          "flipper_length_mm"
+        ],
+        "projection_sha256": "01678125b377b3057f05972d073994092f5fd2d6d59950d7048ffefac2df754b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3368_wave16_3368_009_mean_sum",
+      "public_files_sha256": {
+        "task_instruction.txt": "d7d1c07bdd102d19b190b824a6b5fba972622eb8300c9739d7836ea78fb2968c",
+        "input_preview.txt": "4e3a035d3a1ede89e63b3189cc4e4a122baacaf25e4752d1a01a752adb58e1aa",
+        "datasets/input.csv": "9e5e149b9b81ac57bd813ca306b86b7f50ec84ef1c2e46fed6b52d2c79473bb7"
+      },
+      "fingerprint": "e7cfefc4d155e7c74d636c9556d582df9de63d5d6811ec165238fadca84d3ed1",
+      "source_notebook_id": 3368,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color",
+          "carat"
+        ],
+        "projection_sha256": "9e5e149b9b81ac57bd813ca306b86b7f50ec84ef1c2e46fed6b52d2c79473bb7",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3372_wave16_3372_010_iqr_mean",
+      "public_files_sha256": {
+        "task_instruction.txt": "b91da784184567ad6bfd8137d5d5859018856b587bf0a1be3edc17c748252ff8",
+        "input_preview.txt": "7334eb8229f2542a073e9cf75186732cc569710f5f6be60caff23d2cfc84ad59",
+        "datasets/input.csv": "5b1217d6b8ee1e19181aca87cca00c8447213c59d8b4ec7b93a8c496dce13a52"
+      },
+      "fingerprint": "96b0be29546035e92c74922685c096c3365ee2d1b645e71bd4c498ce0ad92d1f",
+      "source_notebook_id": 3372,
+      "dataset": {
+        "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+        "license": "CC-BY-4.0",
+        "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+        "projected_columns": [
+          "horsepower"
+        ],
+        "projection_sha256": "5b1217d6b8ee1e19181aca87cca00c8447213c59d8b4ec7b93a8c496dce13a52",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [],
+  "notebook_task_counts": {
+    "938": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    },
+    "956": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "988": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "997": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3362": {
+      "previous": 7,
+      "new": 1,
+      "total": 8
+    },
+    "3364": {
+      "previous": 1,
+      "new": 1,
+      "total": 2
+    },
+    "3365": {
+      "previous": 3,
+      "new": 1,
+      "total": 4
+    },
+    "3366": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3368": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    },
+    "3372": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    }
+  }
+}

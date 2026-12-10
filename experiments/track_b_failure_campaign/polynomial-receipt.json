@@ -1,0 +1,235 @@
+{
+  "tag": "sna-track-b-python-recovery:polynomial-20261207",
+  "image_id": "sha256:9676468ff0603919ec2395f353d766959b094d742b0e3ca1d6b5f676cc887725",
+  "builder_image_id": "sha256:3de8f04c3748897ff3aa32b11ee18306d6c56556f4d548a276d0ff397b28b9da",
+  "base_image_id": "sha256:139687337e42fa47b87d4cb623d3b4a971e621e52e8391a0c40433c0d43743ef",
+  "modules": [
+    "pygpc",
+    "fastmat",
+    "julia",
+    "six"
+  ],
+  "pygpc": {
+    "repository": "konstantinweise/pygpc",
+    "revision": "c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4",
+    "bytes": 1066676,
+    "files": {
+      "LICENSE": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/LICENSE",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "bytes": 35149
+      },
+      "pckg/pygpc_extensions/include/pygpc_extensions/create_gpc_matrix.hpp": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pckg/pygpc_extensions/include/pygpc_extensions/create_gpc_matrix.hpp",
+        "sha256": "99f9a26298c3ab2d58020cc73de9bc4a9d78d7788482cf2ea2d5395a952e5fcf",
+        "bytes": 3696
+      },
+      "pckg/pygpc_extensions/include/pygpc_extensions/get_approximation.hpp": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pckg/pygpc_extensions/include/pygpc_extensions/get_approximation.hpp",
+        "sha256": "aedb8e8231e2ef4fd64f8073bad4fb8d3248e62c56fc05aa5968164b54b166e9",
+        "bytes": 4090
+      },
+      "pckg/pygpc_extensions/src/pygpc_extensions.cpp": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pckg/pygpc_extensions/src/pygpc_extensions.cpp",
+        "sha256": "c71cbc8584addb49da541921f30dc54856434f25bb27dba98a651d7a653406c3",
+        "bytes": 3412
+      },
+      "pygpc/AbstractModel.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/AbstractModel.py",
+        "sha256": "a67fcb600984eabf67b2e429fa0a2896bc3e5af2fde07de3cf2927bd8bd26428",
+        "bytes": 11698
+      },
+      "pygpc/Algorithm.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Algorithm.py",
+        "sha256": "48890b5da766d16fa59fd797e4426c6f2ccb4fe7236abe816cbf630769f5fb06",
+        "bytes": 235635
+      },
+      "pygpc/Basis.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Basis.py",
+        "sha256": "0d16ff118b4f397af78586f967b72e7c357e499e15311da36254798ad67bd114",
+        "bytes": 21304
+      },
+      "pygpc/BasisFunction.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/BasisFunction.py",
+        "sha256": "e611b2878fe311ff0197353bdd8fa30802604220d8f3c9085e5bd542bbcafbbc",
+        "bytes": 10143
+      },
+      "pygpc/Classifier.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Classifier.py",
+        "sha256": "ade94949b8302aa02ccf49301a5f5575367317f5265175df6f188f030f67f8fc",
+        "bytes": 6164
+      },
+      "pygpc/Computation.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Computation.py",
+        "sha256": "9d4bfaec07c48f0622c8563b610eaf72c60875d33cc1ee8b5977c2dfbe28fe2e",
+        "bytes": 18335
+      },
+      "pygpc/GPC.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/GPC.py",
+        "sha256": "aca6a451a1aa84433e11adc7bc3b5af216c6f499db3a91de6443214b6ca43e69",
+        "bytes": 49424
+      },
+      "pygpc/Gradient.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Gradient.py",
+        "sha256": "92a6aa86fb5ff456df434c9400b6c2fdce004e83c6e4b583fce6718c59803e21",
+        "bytes": 17421
+      },
+      "pygpc/Grid.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Grid.py",
+        "sha256": "f3f83fb8f4d18ac014579edf30afb58e37c9ea2e8a858737ade221acd1e80ec8",
+        "bytes": 156937
+      },
+      "pygpc/MEGPC.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/MEGPC.py",
+        "sha256": "deaab6b52f7e250ca684fc1ebd6da1af05c26de1b81c640a8874d9cb3d90c176",
+        "bytes": 37819
+      },
+      "pygpc/Problem.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Problem.py",
+        "sha256": "9c90715e4948629ae4ead717636f5fea30329cd49852deacb9636abe2ff12404",
+        "bytes": 4288
+      },
+      "pygpc/Quadrature.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Quadrature.py",
+        "sha256": "0f0822dbf5b67754be644c909616f3c4fbe5c4f351545c908ebe43666257dba0",
+        "bytes": 12188
+      },
+      "pygpc/RandomParameter.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/RandomParameter.py",
+        "sha256": "ef18c4399611aaed7d022699f67aae01b4ad494fc43f74c1db3672a560ecc005",
+        "bytes": 19241
+      },
+      "pygpc/SGPC.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/SGPC.py",
+        "sha256": "fc038e6b217b0ae08faba0a6fb6e7836362bdcfde49e84f1de9f5c28d7941e8c",
+        "bytes": 27884
+      },
+      "pygpc/Session.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Session.py",
+        "sha256": "f917928d87bfe9581b94e1e18f4b9ed738d7adaa246e5e34908cb858a36ebcb9",
+        "bytes": 4800
+      },
+      "pygpc/Test.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Test.py",
+        "sha256": "019382e5f00127f3ee0a2ab23101b8a453f8626a7db3a40b1e50cf279b8a1820",
+        "bytes": 26972
+      },
+      "pygpc/TestBench.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/TestBench.py",
+        "sha256": "d66c446ab20ccf5a10858f023a43ca98bb9f9305b03a7718fc1d6de8db2a72c9",
+        "bytes": 18560
+      },
+      "pygpc/ValidationSet.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/ValidationSet.py",
+        "sha256": "13fa0087eefd2733a6558ff9964a6e560a76304c72c7afb0f1381fdbdf9b71c8",
+        "bytes": 7182
+      },
+      "pygpc/Visualization.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Visualization.py",
+        "sha256": "3b311f68610bca00bc5c7f01e6812e7241c43b94bc96d3dbd10fe6b57006c723",
+        "bytes": 18069
+      },
+      "pygpc/Worker.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/Worker.py",
+        "sha256": "9d4d0f993c5f018473a7d9e2584e763b7ab3533954141e9777b1237096ef138b",
+        "bytes": 4026
+      },
+      "pygpc/__init__.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/__init__.py",
+        "sha256": "9dee29683bd5296f1e0ee29b3ae3b0dffcb7182001f73321da9ac637f99aad1f",
+        "bytes": 501
+      },
+      "pygpc/io.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/io.py",
+        "sha256": "a8307b4b250b4c1c208444cb213c5534b602160c924dec398e973e298f97287e",
+        "bytes": 39423
+      },
+      "pygpc/misc.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/misc.py",
+        "sha256": "ac1273d072dfb7d56a30081211ca2b215c15859a625cad59c852085c17609892",
+        "bytes": 42845
+      },
+      "pygpc/postprocessing.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/postprocessing.py",
+        "sha256": "c80bec3951411a69541c9816c3c43851e13a2bb21623a0d1044eea43ede21b97",
+        "bytes": 31654
+      },
+      "pygpc/sobol_saltelli.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/sobol_saltelli.py",
+        "sha256": "71bfba3c3537c2510844844acdef8d2b932df9ec184bc2d72aad3fd2fd8df934",
+        "bytes": 11826
+      },
+      "pygpc/test_utils.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/test_utils.py",
+        "sha256": "966050656638ec866c86f085ec0764a536b12b5ea09d361885916d54c2246acf",
+        "bytes": 7168
+      },
+      "pygpc/testfunctions/__init__.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/testfunctions/__init__.py",
+        "sha256": "94f99de90ca92a5aed61818d3a3235332cddf93b187fe8225eb2ec9fca837b79",
+        "bytes": 29
+      },
+      "pygpc/testfunctions/euber_libV3.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/testfunctions/euber_libV3.py",
+        "sha256": "63a98cbdbf3d3f7c476bad66843c187f7b48b1b8c64dee63fcef2a6576ba06e7",
+        "bytes": 20107
+      },
+      "pygpc/testfunctions/testfunctions.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/testfunctions/testfunctions.py",
+        "sha256": "c28768485cd06adf8d7969d872f7b7d97057e7814b6616e910bf2e7d34af14be",
+        "bytes": 125478
+      },
+      "pygpc/validation.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pygpc/validation.py",
+        "sha256": "1318a65f8b6965833f695e24521bd350d895209d528119ff35a1eddd12d5a422",
+        "bytes": 30380
+      },
+      "pyproject.toml": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/pyproject.toml",
+        "sha256": "c43ab0518c92dc99491da86749082e732e42b01c707bfcb3568f613be246e39e",
+        "bytes": 59
+      },
+      "setup.py": {
+        "url": "https://raw.githubusercontent.com/konstantinweise/pygpc/c8d61fc28cd33f5137b59c8cd9a85bd63458b4a4/setup.py",
+        "sha256": "81f50eb26c0c1f59eb77bbe1e257d80526259be9c4c94cdb10aa96d53857286f",
+        "bytes": 2769
+      }
+    }
+  },
+  "fastmat": {
+    "source": "https://pypi.org/project/fastmat/0.2.2/",
+    "sha256": "ffca7dd9bd11890c64ada3984d29f544b3d9b8c2f6f0e11e5d8e3b1a477c830a",
+    "bytes": 169216
+  },
+  "wheels": {
+    "julia": {
+      "url": "https://files.pythonhosted.org/packages/82/af/2e9a1a996f32b34249582392bb419cf8983b627a1d31412acbe9d6dea5b0/julia-0.6.2-py2.py3-none-any.whl",
+      "sha256": "90752f71376fdb9919439d20496c2dab24486dfa4fe8a831d6dd14a1bcbc04d1",
+      "bytes": 68776
+    },
+    "Cython": {
+      "url": "https://files.pythonhosted.org/packages/27/6b/7c87867d255cbce8167ed99fc65635e9395d2af0f0c915428f5b17ec412d/Cython-3.0.12-py2.py3-none-any.whl",
+      "sha256": "0038c9bae46c459669390e53a1ec115f8096b2e4647ae007ff1bf4e6dee92806",
+      "bytes": 1171640
+    },
+    "setuptools": {
+      "url": "https://files.pythonhosted.org/packages/a9/38/7d7362e031bd6dc121e5081d8cb6aa6f6fedf2b67bf889962134c6da4705/setuptools-75.8.2-py3-none-any.whl",
+      "sha256": "558e47c15f1811c1fa7adbd0096669bf76c1d3f433f58324df69f3f5ecac4e8f",
+      "bytes": 1229385
+    },
+    "wheel": {
+      "url": "https://files.pythonhosted.org/packages/0b/2c/87f3254fd8ffd29e4c02732eee68a83a1d3c346ae39bc6822dcbcb697f2b/wheel-0.45.1-py3-none-any.whl",
+      "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+      "bytes": 72494
+    },
+    "six": {
+      "url": "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl",
+      "sha256": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274",
+      "bytes": 11050
+    }
+  },
+  "numeric_lock": [
+    "numpy==1.26.4 --hash=sha256:9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b",
+    "scipy==1.14.1 --hash=sha256:30ac8812c1d2aab7131a79ba62933a2a76f582d5dbbc695192453dae67ad6310"
+  ]
+}

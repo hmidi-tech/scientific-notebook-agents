@@ -1,0 +1,310 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 7,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 7,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_20429_wave16_20429_171_mean_minimum_sample_stdev_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "cf002e684c05dd43462a872b8dead2d956e9a332853731d9a881bfe2307d5f6f",
+        "input_preview.txt": "9686a15f5d6821de86643daaee6b64eb41406ac59fea3d3f75ed0b4169cf61af",
+        "datasets/input.csv": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3"
+      },
+      "fingerprint": "a3a4f011a384b5c608054fcf8d46a15a558a986abb598b4033626c5fdf7381fa",
+      "source_notebook_id": 20429,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#autompg",
+        "attribution": "David Donoho and Ernesto Ramos (1982), PRIMDATA: Data Sets for Use With PRIM-H, CRCARS dataset. Published in the 1983 American Statistical Association Data Exposition and archived by StatLib.",
+        "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/auto-mpg.csv",
+            "sha256": "7de0ecb3489c54523818af3daa65115dd87cc3737ad007b93ec31a74536787a7"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "yr",
+          "mpg"
+        ],
+        "projection_sha256": "e95478e91f8b2524e48572fed4355926db612b5dd76a0fb2f52a1d7f95586aa3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20431_wave16_20431_172_median_sample_stdev_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "8e8d8c7daed61b39477e69d5c2ee33c77e1fb942603beafb49c368133d42cda9",
+        "input_preview.txt": "c6819e57d1b1d75b25eada0ee983a6422eacf17a8c03f1b1c18509af6a9181ff",
+        "datasets/input.csv": "8c940530d90f4477a2e090b56b0275cc1d02e503d1d9e4c46b54f0b4417805c3"
+      },
+      "fingerprint": "cc7b77155b3b825dc84cebcfc126f2ed18df8a1f50682840a258c89e4a93a52e",
+      "source_notebook_id": 20431,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "unemployment_rate"
+        ],
+        "projection_sha256": "8c940530d90f4477a2e090b56b0275cc1d02e503d1d9e4c46b54f0b4417805c3",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 2964,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20432_wave16_20432_173_median_sum_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "8fb1f968921788c6077c3c40b45c30448a2ed12c34cfb639a00026b9f0e03e3d",
+        "input_preview.txt": "126a794b4ff58e6a98172cfa3f91e41df4b5b580fc5f50db64ae3586e0578654",
+        "datasets/input.csv": "0534dec6104ab4706f4d7d0616b3eb2a039990a74137fec83ddc43336f24d4a2"
+      },
+      "fingerprint": "1112cf11df94c3f5ad3234f8ed6727c08362249102f8e4f788d388dcc90852df",
+      "source_notebook_id": 20432,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#stocks",
+        "attribution": "Quandl WIKI Prices. Archived copy supplied by marketneutral on Kaggle.",
+        "sha256": "3c98b0c2d0b7ece20d19f1a8d817a18250e9c02fdea295e3d5c43b8e3f1a1852",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/stocks.csv.gz",
+            "sha256": "5abadf99b2d394f920120a27de6f0df129859d71d4cfb0bf661bcc99446ab1fd"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "ticker",
+          "year",
+          "volume"
+        ],
+        "projection_sha256": "0534dec6104ab4706f4d7d0616b3eb2a039990a74137fec83ddc43336f24d4a2",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20435_wave16_20435_174_maximum_mean_sample_stdev_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "9bae76e932b3e690ebaaac59c60c5d148dbf71b4cf71586586e0f9713dd4f7cb",
+        "input_preview.txt": "2e7e6bc1757792ec238a494a892603f699a324259e1e10f0eb5d616c9dda73eb",
+        "datasets/input.csv": "e8efab4e5e6946c0df7d36dfcc6ebdb31a6d0ccb7638048c4c56abc988e86e1e"
+      },
+      "fingerprint": "0bf69dc96a6260c3b35dac19cba5c1e9c1546c77f07fde5b744ea787bbf15775",
+      "source_notebook_id": 20435,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "species",
+          "petal_length"
+        ],
+        "projection_sha256": "e8efab4e5e6946c0df7d36dfcc6ebdb31a6d0ccb7638048c4c56abc988e86e1e",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20436_wave16_20436_175_iqr_median_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "6bf3de90ebae9ea354bf8891ffd33c79f37db355bfdfb54397a8e191c1cfdd51",
+        "input_preview.txt": "a603d217e14e3960f586dd5962c48d965390c48e1b51df846585665c26b65c63",
+        "datasets/input.csv": "c6333f4414217a4741337e39b4bb8f77c96853156d899d890851fbc31c1f4d6d"
+      },
+      "fingerprint": "059640fd76b83b11e4e2ecc1c5b3a3b09d594c611b916b5ffb7d512d040860f9",
+      "source_notebook_id": 20436,
+      "dataset": {
+        "license": "CC0-1.0",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#iris",
+        "attribution": "Fisher’s Iris data, via Arshid’s Kaggle dataset.",
+        "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/iris.csv",
+            "sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "petal_length"
+        ],
+        "projection_sha256": "c6333f4414217a4741337e39b4bb8f77c96853156d899d890851fbc31c1f4d6d",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20441_wave16_20441_176_mean_range_sample_stdev_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "a791b74f20c310d5ec3022512b911088f7d31fe299c219184980b25ea8fd42f7",
+        "input_preview.txt": "bf9206bacad432392014abe088eb5a2aee0df8dbade7cf878fa0bc70b491dfff",
+        "datasets/input.csv": "bfd4501bdded23d4caea9df77f552d3c643cb79ed727d09b8ef3a5fc936aecce"
+      },
+      "fingerprint": "0a044778314422854f06f2b4d03600058628db81b9bddd985a126ceb85ace9de",
+      "source_notebook_id": 20441,
+      "dataset": {
+        "license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "terms_url": "https://www.bls.gov/opub/copyright-information.htm",
+        "attribution": "U.S. Bureau of Labor Statistics, county unemployment rates, 2009.",
+        "sha256": "3535585c42614e8918f388b1554b2752d0ca1ccb6c0ddd5d05443556118a73e1",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/unemployment09.csv.gz",
+            "sha256": "bd63221b8ee7079cca70efe86e5f716bf8ef8d5302fccd134028cc55cb0a114e"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "state",
+          "civilian_labor_force"
+        ],
+        "projection_sha256": "bfd4501bdded23d4caea9df77f552d3c643cb79ed727d09b8ef3a5fc936aecce",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_20442_wave16_20442_177_mean_sample_stdev_sum_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "962e21b4dee53ef2f29146a927853959ce1a072a40a59dd4ad3e77738a523c54",
+        "input_preview.txt": "bc4f29dab1c03ec751459f34dc26390eab934cc64e1798739df6c9d9ea4a7dd5",
+        "datasets/input.csv": "adeb2e2b77fe7752275a81d84d1aba330c76da947201138e45f8b6f428134b96"
+      },
+      "fingerprint": "78a6699cbff400f05eba40c55d6e39a65f572154e6571cd396fc5b38a8585bce",
+      "source_notebook_id": 20442,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#airport-routes",
+        "attribution": "OurAirports contributors for airport locations. U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance, July 2026, for flight records.",
+        "sha256": "7e14fbde11da4740b0bd6444a9829182d60b1a7d8fb9df56ed36d8870b39a0c6",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/airports.csv",
+            "sha256": "a49b8ae18c01720eeb67711203efe6e0e9627917c82863ceb80b13b526006986"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/routes.csv.gz",
+            "sha256": "c1bab7a00e50c911629a31b7f5d261f0cb602dc276416234dd52f1d5671fd967"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "origin",
+          "destination_lat"
+        ],
+        "projection_sha256": "adeb2e2b77fe7752275a81d84d1aba330c76da947201138e45f8b6f428134b96",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 8753,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [],
+  "notebook_task_counts": {
+    "20429": {
+      "previous": 4,
+      "new": 1,
+      "total": 5
+    },
+    "20431": {
+      "previous": 7,
+      "new": 1,
+      "total": 8
+    },
+    "20432": {
+      "previous": 4,
+      "new": 1,
+      "total": 5
+    },
+    "20435": {
+      "previous": 4,
+      "new": 1,
+      "total": 5
+    },
+    "20436": {
+      "previous": 4,
+      "new": 1,
+      "total": 5
+    },
+    "20441": {
+      "previous": 9,
+      "new": 1,
+      "total": 10
+    },
+    "20442": {
+      "previous": 9,
+      "new": 1,
+      "total": 10
+    }
+  }
+}

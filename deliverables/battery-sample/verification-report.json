@@ -1,0 +1,114 @@
+{
+  "verified_tasks": 4,
+  "tasks": [
+    {
+      "task_id": "task_zenodo_8276087_cell114_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "b9d9cd735a8964c0b4b05bf8e48e2a09966708fea105b67be149b6acbee97b4f",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv": "dbecb559c3c57539694467a0e89756a73887a2798c2111d50a309477c763f5cc"
+      },
+      "fingerprint": "1b038e11f5e7ce293fc8d0b76dc231952805f433f0405da3e9e3305dc7e62268",
+      "source_notebook_id": 1008276087069,
+      "dataset": {
+        "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell114_Channel_46_Wb_1.CSV?download=1",
+        "sha256": "b89c7b426043e40f9859a2e9660e128042306d082119e01171d29ffbccd3b1f7",
+        "md5": "61370bb959df8c76659f29f655c4fe8b",
+        "bytes": 1330457,
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "dbecb559c3c57539694467a0e89756a73887a2798c2111d50a309477c763f5cc"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "d6ea691656a536c6eb204d1393afcd8320562a60996c24d36a746e660f4193ad",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv": "28cec9e19d30f1ce9121bf71baa67979c91b7432c868462b0d3e7e47a11a3722"
+      },
+      "fingerprint": "09d51231dece8fc1d96959babc72599f2d8e8ca8bc6ae0151f780ba849bfa5fe",
+      "source_notebook_id": 1008276087122,
+      "dataset": {
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell229_Channel_32_Wb_1.CSV?download=1",
+        "sha256": "b67293d1ae55a4aeee0f91ec4bf95956a852ccf8320f31883a73a65500e6c388",
+        "md5": "542ab096e6727b2127899d5ec9e62299",
+        "bytes": 353669,
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "28cec9e19d30f1ce9121bf71baa67979c91b7432c868462b0d3e7e47a11a3722"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "2586cb27fbba4d5f6f3f842e4bddc0ed966a58073b07e3459068dd47d21d14b4",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv": "95a4a1f6442b6a3a588823065edc10514914da41785273123251f673f878f5c9"
+      },
+      "fingerprint": "c898bc014bf7ff56f85068ba58fe54405ffff556f012019e8d85813afbd4a443",
+      "source_notebook_id": 1008276087123,
+      "dataset": {
+        "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell230_Channel_46_Wb_1.CSV?download=1",
+        "sha256": "81aee33d748b9a32e47e82192d1becca2e7ec40624fbb8cfb1fbd1a01d278d75",
+        "md5": "2241dd1551304726a700266b994ee0ba",
+        "bytes": 368524,
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "95a4a1f6442b6a3a588823065edc10514914da41785273123251f673f878f5c9"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_signed_capacities",
+      "public_files_sha256": {
+        "task_instruction.txt": "13ab45bbcf0b1f871c60f71daa5f240d06aea1850d995737be3a242b238e0e3a",
+        "input_preview.txt": "69c9abf4c64e0b92f3b1b384bdbcbb6ba6783b172ca8bea5fc20f8eedbe888a1",
+        "datasets/input.csv": "d35dbb5f013522caf6bfa964e7536609fd75d5b673cae6cf460d17a3694f1ae4"
+      },
+      "fingerprint": "9b264bb70fc5f1e02fb1076a7b76744bb38e0cf673ebd6e040cb60c71c7a9385",
+      "source_notebook_id": 1008276087125,
+      "dataset": {
+        "url": "https://zenodo.org/records/8276087/files/2023-14-8_Katarina_CCCV_formation_C5D5_Cell237_Channel_29_Wb_1.CSV?download=1",
+        "sha256": "bfcff4bdd1e70def642badaed2bb5c6f4dcf057066f5ac4f1aebb516dfebbf0f",
+        "md5": "c1a8ec8f2322aada16e77384a487fba1",
+        "bytes": 280693,
+        "license": "CC-BY-4.0",
+        "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+        "projected_columns": [
+          "step",
+          "time_s",
+          "current_a"
+        ],
+        "projection_sha256": "d35dbb5f013522caf6bfa964e7536609fd75d5b673cae6cf460d17a3694f1ae4"
+      },
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": []
+}

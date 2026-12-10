@@ -1,0 +1,233 @@
+{
+  "datasets": {
+    "source_20446_dataset_1": {
+      "path": "inputs/bokeh-reviewed/stocks.csv",
+      "include_values": {
+        "ticker": [
+          "AAPL"
+        ]
+      }
+    },
+    "source_20445_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_20461_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_20452_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_20453_dataset_1": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "origin": [
+          "JFK",
+          "LGA"
+        ]
+      }
+    },
+    "source_20467_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_20449_dataset_1": {
+      "path": "inputs/bokeh-reviewed/routes.csv"
+    },
+    "source_20442_dataset_1": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "source_20436_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_20441_dataset_1": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_20436_051_median_missing_count",
+      "source": 20436,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20436_dataset_1",
+      "group": [],
+      "statistics": {
+        "petal_length": [
+          "median",
+          "missing_count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20436, compute the median and missing-value count of `petal_length` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_20441_052_minimum_missing_count",
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20441_dataset_1",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "employed": [
+          "minimum",
+          "missing_count"
+        ]
+      },
+      "question": "For the county unemployment observations used by notebook 20441, compute the minimum and missing-value count of `employed` grouped by `state`. Return one row per distinct `state` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20442_053_maximum_range",
+      "source": 20442,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_20442_dataset_1",
+      "group": [
+        "origin_city"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "maximum",
+          "range"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20442, compute the maximum and range of `destination_lat` grouped by `origin_city`. Return one row per distinct `origin_city` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20445_054_maximum_sum",
+      "source": 20445,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20445_dataset_1",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {
+        "mpg": [
+          "maximum",
+          "sum"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20445, compute the maximum and sum of `mpg` grouped by `cyl`. Return one row per distinct `cyl` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20446_055_maximum_nonzero_count",
+      "source": 20446,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20446_dataset_1",
+      "group": [
+        "year"
+      ],
+      "statistics": {
+        "close": [
+          "maximum",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 20446, compute the maximum and nonzero-value count of `close` grouped by `year`. Return one row per distinct `year` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20449_056_maximum_missing_count",
+      "source": 20449,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_20449_dataset_1",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "maximum",
+          "missing_count"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20449, compute the maximum and missing-value count of `destination_alt_ft` grouped by `carrier`. Return one row per distinct `carrier` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20452_057_range_sum",
+      "source": 20452,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20452_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "petal_length": [
+          "range",
+          "sum"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20452, compute the range and sum of `petal_length` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20453_058_nonzero_count_range",
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20453_dataset_1",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_lon": [
+          "nonzero_count",
+          "range"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20453, compute the nonzero-value count and range of `destination_lon` grouped by `origin`. Return one row per distinct `origin` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20461_059_median_minimum",
+      "source": 20461,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20461_dataset_1",
+      "group": [
+        "cyl",
+        "origin"
+      ],
+      "statistics": {
+        "weight": [
+          "median",
+          "minimum"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20461, compute the median and minimum of `weight` grouped by `cyl` and `origin`. Return one row per distinct `cyl` and `origin` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20467_060_missing_count_range",
+      "source": 20467,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20467_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_width": [
+          "missing_count",
+          "range"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20467, compute the missing-value count and range of `sepal_width` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    }
+  ]
+}

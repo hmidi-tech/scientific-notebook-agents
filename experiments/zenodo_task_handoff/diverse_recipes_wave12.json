@@ -1,0 +1,45 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "iris": {
+      "path": "inputs/seaborn/iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "iris_petal_measurement_association_by_species",
+      "source": 3413,
+      "cells": [2, 6, 10],
+      "dataset": "iris",
+      "group": ["species"],
+      "statistics": {},
+      "correlation": ["petal_length", "petal_width"],
+      "question": "Quantify the Pearson association between petal length and petal width separately for each iris species shown by row-color grouping."
+    },
+    {
+      "id": "penguin_bill_measurement_centers_by_species",
+      "source": 3391,
+      "cells": [2, 16],
+      "dataset": "penguins",
+      "group": ["species"],
+      "statistics": {
+        "bill_length_mm": ["mean", "sample_stdev"],
+        "bill_depth_mm": ["mean", "sample_stdev"]
+      },
+      "question": "For each species in the bill-measurement comparison, report the mean and sample standard deviation of bill length and bill depth."
+    },
+    {
+      "id": "penguin_species_flipper_robust_spread",
+      "source": 3421,
+      "cells": [2, 16, 18],
+      "dataset": "penguins",
+      "group": ["species"],
+      "statistics": {
+        "flipper_length_mm": ["median", "iqr"]
+      },
+      "question": "Compare the median and interquartile range of flipper length across the species-specific kernel-density distributions."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tag": "sna-track-b-python-recovery:clustering-20261207",
+  "image_id": "sha256:cf885eabba850f8b7e65808001fc7b04dfec28fd902486dc989c3dd06c43bdba",
+  "modules": [
+    "hdbscan"
+  ],
+  "source": {
+    "url": "https://files.pythonhosted.org/packages/c1/84/6b010387b795f774e1ec695df3c8660c15abd041783647d5e7e4076bfc6b/hdbscan-0.8.40.tar.gz",
+    "sha256": "c9e383ff17beee0591075ff65d524bda5b5a35dfb01d218245a7ba30c8d48a17",
+    "bytes": 6904096,
+    "license": "BSD",
+    "version": "0.8.40"
+  },
+  "build_environment": "Same verified wheel locks as the polynomial ARM64 image"
+}

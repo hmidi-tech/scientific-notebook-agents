@@ -1,0 +1,455 @@
+{
+  "datasets": {
+    "source_20431_dataset_2": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv",
+      "include_values": {
+        "state": [
+          "48"
+        ]
+      }
+    },
+    "source_3727_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3778_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3772_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_20429_dataset_2": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_3768_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3777_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3733_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3751_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3769_dataset_2": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3727_101_maximum_median_count",
+      "source": 3727,
+      "cells": [
+        3
+      ],
+      "dataset": "source_3727_dataset_2",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "age": [
+          "maximum",
+          "median"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3727, compute the maximum and median of `age` and the number of records grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3733_102_median_range_count",
+      "source": 3733,
+      "cells": [
+        3
+      ],
+      "dataset": "source_3733_dataset_2",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "hours-per-week": [
+          "median",
+          "range"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3733, compute the median and range of `hours-per-week` and the number of records grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3751_103_median_sum_count",
+      "source": 3751,
+      "cells": [
+        1
+      ],
+      "dataset": "source_3751_dataset_2",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "capital-gain": [
+          "median",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3751, compute the median and sum of `capital-gain` and the number of records grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3768_104_mean_median_sample_stdev",
+      "source": 3768,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3768_dataset_2",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "age": [
+          "mean"
+        ],
+        "hours-per-week": [
+          "median",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3768, compute the arithmetic mean of `age` and the median and sample standard deviation of `hours-per-week` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3769_105_mean_median_minimum",
+      "source": 3769,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3769_dataset_2",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "education-num": [
+          "mean"
+        ],
+        "hours-per-week": [
+          "median",
+          "minimum"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3769, compute the arithmetic mean of `education-num` and the median and minimum of `hours-per-week` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3772_106_median_nonzero_count_count",
+      "source": 3772,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3772_dataset_2",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "age": [
+          "median",
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3772, compute the median and nonzero-value count of `age` and the number of records grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3777_107_mean_minimum_count",
+      "source": 3777,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3777_dataset_2",
+      "group": [
+        "relationship",
+        "income"
+      ],
+      "statistics": {
+        "hours-per-week": [
+          "mean",
+          "minimum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3777, compute the arithmetic mean and minimum of `hours-per-week` and the number of records grouped by `relationship` and `income`. Return one row per distinct `relationship` and `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3778_108_maximum_mean_count",
+      "source": 3778,
+      "cells": [
+        1
+      ],
+      "dataset": "source_3778_dataset_2",
+      "group": [
+        "education-num",
+        "income"
+      ],
+      "statistics": {
+        "capital-loss": [
+          "maximum",
+          "mean"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3778, compute the maximum and arithmetic mean of `capital-loss` and the number of records grouped by `education-num` and `income`. Return one row per distinct `education-num` and `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20429_109_median_missing_count_count",
+      "source": 20429,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20429_dataset_2",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "mpg": [
+          "median",
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20429, compute the median and missing-value count of `mpg` and the number of records grouped by `yr`. Return one row per distinct `yr` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20431_110_mean_mean_sample_stdev",
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20431_dataset_2",
+      "group": [],
+      "statistics": {
+        "civilian_labor_force": [
+          "mean"
+        ],
+        "unemployment_rate": [
+          "mean",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the county unemployment observations used by notebook 20431, compute the arithmetic mean of `civilian_labor_force` and the arithmetic mean and sample standard deviation of `unemployment_rate` for the full sample. Return one result row for the full sample with the requested statistics."
+    }
+  ]
+}

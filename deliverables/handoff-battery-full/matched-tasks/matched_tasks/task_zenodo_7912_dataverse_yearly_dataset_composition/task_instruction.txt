@@ -1,0 +1,14 @@
+Reconstruct the annual central values behind the six Dataverse trend plots, using the supplied table already joined to publication years 2015 and later.
+
+Read `input.csv` from the supplied dataset directory. Write `pred_results/result.json` as an array with one object per retained group.
+
+Group by `publicationDate`. Include those keys in each output object as strings. Drop a row from grouping if any of its group values is blank. Sort rows lexicographically by the group fields in the stated order.
+
+Use exactly the required keys and write counts as JSON integers. Write JSON null for a mean or median with zero observations or sample standard deviation with fewer than two observations.
+
+- `sizeMB_mean` for `sizeMB`. Take the arithmetic mean of the nonblank numeric values.
+- `files_count_mean` for `files_count`. Take the arithmetic mean of the nonblank numeric values.
+- `r_file_mean` for `r_file`. Take the arithmetic mean of the nonblank numeric values.
+- `dependen_no_mean` for `dependen_no`. Take the arithmetic mean of the nonblank numeric values.
+- `unique_libs_no_mean` for `unique_libs_no`. Take the arithmetic mean of the nonblank numeric values.
+- `comments_no_mean` for `comments_no`. Take the arithmetic mean of the nonblank numeric values.

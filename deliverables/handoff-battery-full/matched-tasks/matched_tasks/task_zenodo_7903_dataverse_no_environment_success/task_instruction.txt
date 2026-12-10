@@ -1,0 +1,9 @@
+Count file-level reproduction outcomes for runs without restored R environments. The success column uses 0.0 for failure, 1.0 for success, and blank for missing.
+
+Read `input.csv` from the supplied dataset directory. Write `pred_results/result.json` as an array with one object per retained group.
+
+Group by `success`. Include those keys in each output object as strings. Keep missing group values as the empty string. Sort rows lexicographically by the group fields in the stated order.
+
+Use exactly the required keys and write counts as JSON integers. Write JSON null for a mean or median with zero observations or sample standard deviation with fewer than two observations.
+
+- `count`. Count all rows in the group.

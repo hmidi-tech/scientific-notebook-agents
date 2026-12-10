@@ -1,0 +1,99 @@
+{
+  "tag": "sna-track-b-python-recovery:geospatial-20261207",
+  "image_id": "sha256:75bd6806cde11619da50dc5c93c3083562a67f64726743fa6442bb71aaf07044",
+  "wheel_bytes": 64831019,
+  "modules": [
+    "geopandas",
+    "pyogrio",
+    "shapely",
+    "pyproj",
+    "h5py",
+    "dask",
+    "click",
+    "fsspec",
+    "partd",
+    "toolz",
+    "locket",
+    "celluloid",
+    "PV_ICE",
+    "mapclassify",
+    "adjustText"
+  ],
+  "wheels": {
+    "geopandas": {
+      "url": "https://files.pythonhosted.org/packages/c4/64/7d344cfcef5efddf9cf32f59af7f855828e9d74b5f862eddf5bfd9f25323/geopandas-1.0.1-py3-none-any.whl",
+      "sha256": "01e147d9420cc374d26f51fc23716ac307f32b49406e4bd8462c07e82ed1d3d6",
+      "bytes": 323587
+    },
+    "pyogrio": {
+      "url": "https://files.pythonhosted.org/packages/bd/4c/79e47e40a8e54e79a45133786a0a58209534f580591c933d40c5ed314fe7/pyogrio-0.10.0-cp312-cp312-manylinux_2_28_aarch64.whl",
+      "sha256": "19f18411bdf836d24cdc08b9337eb3ec415e4ac4086ba64516b36b73a2e88622",
+      "bytes": 23081469
+    },
+    "shapely": {
+      "url": "https://files.pythonhosted.org/packages/fd/dd/b35d7891d25cc11066a70fb8d8169a6a7fca0735dd9b4d563a84684969a3/shapely-2.0.7-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "73c9ae8cf443187d784d57202199bf9fd2d4bb7d5521fe8926ba40db1bc33e8e",
+      "bytes": 2421540
+    },
+    "pyproj": {
+      "url": "https://files.pythonhosted.org/packages/42/ec/16475bbb79c1c68845c0a0d9c60c4fb31e61b8a2a20bc18b1a81e81c7f68/pyproj-3.7.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "04abc517a8555d1b05fcee768db3280143fe42ec39fdd926a2feef31631a1f2f",
+      "bytes": 9721415
+    },
+    "h5py": {
+      "url": "https://files.pythonhosted.org/packages/9e/d9/aed99e1c858dc698489f916eeb7c07513bc864885d28ab3689d572ba0ea0/h5py-3.13.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "357e6dc20b101a805ccfd0024731fbaf6e8718c18c09baf3b5e4e9d198d13fca",
+      "bytes": 4669544
+    },
+    "dask": {
+      "url": "https://files.pythonhosted.org/packages/2a/72/33ff765a07913cb5061baa94718f3a17003aa29adc89642a68c295d47582/dask-2024.11.2-py3-none-any.whl",
+      "sha256": "6115c4b76015e8d9d9c2922b6a0a1c850e283fb7fee74eebbd2e28e9c117c30d",
+      "bytes": 1265299
+    },
+    "click": {
+      "url": "https://files.pythonhosted.org/packages/7e/d4/7ebdbd03970677812aac39c869717059dbb71a4cfc033ca6e5221787892c/click-8.1.8-py3-none-any.whl",
+      "sha256": "63c132bbbed01578a06712a2d1f497bb62d9c1c0d329b7903a866228027263b2",
+      "bytes": 98188
+    },
+    "fsspec": {
+      "url": "https://files.pythonhosted.org/packages/de/86/5486b0188d08aa643e127774a99bac51ffa6cf343e3deb0583956dca5b22/fsspec-2024.12.0-py3-none-any.whl",
+      "sha256": "b520aed47ad9804237ff878b504267a3b0b441e97508bd6d2d8774e3db85cee2",
+      "bytes": 183862
+    },
+    "partd": {
+      "url": "https://files.pythonhosted.org/packages/71/e7/40fb618334dcdf7c5a316c0e7343c5cd82d3d866edc100d98e29bc945ecd/partd-1.4.2-py3-none-any.whl",
+      "sha256": "978e4ac767ec4ba5b86c6eaa52e5a2a3bc748a2ca839e8cc798f1cc6ce6efb0f",
+      "bytes": 18905
+    },
+    "toolz": {
+      "url": "https://files.pythonhosted.org/packages/03/98/eb27cc78ad3af8e302c9d8ff4977f5026676e130d28dd7578132a457170c/toolz-1.0.0-py3-none-any.whl",
+      "sha256": "292c8f1c4e7516bf9086f8850935c799a874039c8bcf959d47b600e4c44a6236",
+      "bytes": 56383
+    },
+    "locket": {
+      "url": "https://files.pythonhosted.org/packages/db/bc/83e112abc66cd466c6b83f99118035867cecd41802f8d044638aa78a106e/locket-1.0.0-py2.py3-none-any.whl",
+      "sha256": "b6c819a722f7b6bd955b80781788e4a66a55628b858d347536b7e81325a3a5e3",
+      "bytes": 4398
+    },
+    "celluloid": {
+      "url": "https://files.pythonhosted.org/packages/60/a7/7fbe80721c6f1b7370c4e50c77abe31b4d5cfeb58873d4d32f48ae5a0bae/celluloid-0.2.0-py3-none-any.whl",
+      "sha256": "5cebd41276d9658f7667a2f1f565f566763a6110273b4af35c958b1407a9f277",
+      "bytes": 5404
+    },
+    "PV-ICE": {
+      "url": "https://files.pythonhosted.org/packages/f7/f3/643cb9ed018ca347f5f008f9db2da4a57285a0cb3fb17aa5d451a48c83c5/PV_ICE-0.4.3-py2.py3-none-any.whl",
+      "sha256": "1cccbb6bfccba2466aa4dc507d9daf9d7344795e56795788f200d64938f30c8c",
+      "bytes": 22908786
+    },
+    "mapclassify": {
+      "url": "https://files.pythonhosted.org/packages/e7/e9/d7531a07454927788642373ae253ad6dd8714fec375a789031418ecebf2d/mapclassify-2.8.1-py3-none-any.whl",
+      "sha256": "c79ba6ba9e51c16a5c209e824a47c76aa2b6df5773ec8a56a2f3871590d92fb6",
+      "bytes": 59085
+    },
+    "adjustText": {
+      "url": "https://files.pythonhosted.org/packages/53/1c/8feedd607cc14c5df9aef74fe3af9a99bf660743b842a9b5b1865326b4aa/adjustText-1.3.0-py3-none-any.whl",
+      "sha256": "da23d7b24b6db5ffa039bb136bfa556207365e32f48ac74b07ad26dd485bc691",
+      "bytes": 13154
+    }
+  }
+}

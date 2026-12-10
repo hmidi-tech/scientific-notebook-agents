@@ -1,0 +1,3386 @@
+{
+  "input_archive": "deliverables/diverse-notebook-additions-10/new-notebook-d3gym-creation.zip",
+  "input_archive_sha256": "9a6ec5aeb4a6cbe4125106a0690b3a74bde0d850fc50e8c14c1b45000cdf5f4c",
+  "input_validation_report": "deliverables/diverse-notebook-additions-10/validation-report.json",
+  "input_validation_report_sha256": "a7817f9b2676bfc2fa454ddc068e11ca3aea8e7bd039e5f8409294e4a403d19d",
+  "output_archive": "scientific notebooks/diversified-tasks-curated.zip",
+  "output_archive_sha256": "edc0c1b75da055931a448aa3c0b32cc6fd9d766710d517b8f54a77bffcfa73cb",
+  "input_task_count": 471,
+  "retained_task_count": 157,
+  "excluded_task_count": 314,
+  "normalized_template_count": 157,
+  "cap_skipped_template_count": 0,
+  "retained_source_notebooks": 91,
+  "max_tasks_per_notebook_in_output": 7,
+  "max_cumulative_tasks_for_retained_notebooks": 7,
+  "max_tasks_per_zenodo_dataset_record": 9,
+  "retained_tasks_by_zenodo_dataset_record": {
+    "3522106": 9,
+    "8276087": 6
+  },
+  "retained_tasks_without_zenodo_dataset_record": 142,
+  "caps": {
+    "per_source_notebook_cumulative": 10,
+    "per_zenodo_dataset_record": 30
+  },
+  "normalization": {
+    "version": "computation-spec-v1",
+    "group_and_data_fields": "Replaced with FIELD while preserving grouping arity and the number of statistics fields.",
+    "operations": "Statistic operation names and method, family, and kind values are preserved.",
+    "parameters": "top-N and threshold values are masked while their list lengths are retained.",
+    "dataset_labels": "Normalized to DATASET.",
+    "missing_computation_spec": "Kept separately using a task-specific template key; no automatic semantic merging.",
+    "representative_selection": "One task per template; prefer lower current Zenodo-record count, then lower mapped cumulative notebook count, then task ID."
+  },
+  "file_hash_audit": {
+    "public_file_hashes": 461,
+    "packaged_file_hashes": 10,
+    "no_recorded_file_hashes": 0
+  },
+  "validation": {
+    "inherited_task_status": "REFERENCE_AND_EVALUATOR_VALIDATED",
+    "reference_evaluator_rerun_after_filtering": "NOT_RUN; task files were copied unchanged.",
+    "upstream_d3_gym_workflow": "NOT_RUN",
+    "independent_model_solver": "NOT_RUN"
+  },
+  "legacy_baseline_audit": {
+    "baseline_tasks_above_notebook_cap": 303,
+    "baseline_tasks_without_notebook_mapping": 1201
+  },
+  "retained_tasks": [
+    {
+      "task_id": "task_zenodo_20337_character_strength",
+      "source_notebook_id": "20337",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "e2e092b27b65c08cc88cbb894ac91195e319d8e5d15d668cfac2723c046c1792",
+      "template_fingerprint": "c715188f9a6fdb14b3115b38f4214adbd114b8a5a76c9b16f1172b25042d22bd",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20337_character_strongest_dyads",
+      "source_notebook_id": "20337",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "1be6433dc8fecfbe8637de6e401e7b4893575fdc2564953d502d03fc926f39db",
+      "template_fingerprint": "8badb9c63b27e45298945e5838b7b3bccd87f73d5c3d630b4987cfad71003fbf",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20429_annual_mpg_feasible_range",
+      "source_notebook_id": "20429",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "c77e2eba6f53a7430d863b64969c8dd140f15e72d2c190c44f2667731f1a4143",
+      "template_fingerprint": "dd662391503dbd0184680cf282bbe6a5b15dcefc3acf4bcae8521725d2efd3f7",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_county_rate_dispersion",
+      "source_notebook_id": "20431",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "04f5f325c3475a01acdef4b8aad6a981e1d584ed0b0fcb17ed15a5b548f7f132",
+      "template_fingerprint": "c2c66d6d2f7fd8b0f989e703c47028b728840b92f91243d6712fdbbbdb23896a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_jobless_concentration",
+      "source_notebook_id": "20431",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "5f328a4d9156e7ab9ebe29866f2c1b4207d5befe09afb378cf7daf326d98cca6",
+      "template_fingerprint": "6297534481832a0edcd143fbd2fa83500c6b20613cac4e9449a3a2ca8f1fe764",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_jobless_totals",
+      "source_notebook_id": "20431",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "9567c4d40d511934d5db1d1d8f12fab32c643f260b6e1dd6530d6e76b556791b",
+      "template_fingerprint": "1c777703abf3fbe6c5f79a199c477bda1d59873c14d25e95ced9b72531a77fbe",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20432_stock_adjusted_price_support",
+      "source_notebook_id": "20432",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "e0c8dcfd6a0a124b8dbf3fd08951fea1826e04d4173e8e3a8619353517abcbc6",
+      "template_fingerprint": "c999c53dfb725b8c55affefe4fe30818e8e8780a2d3c8c8c6503d5597ce7ffa8",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20432_volume_close_association",
+      "source_notebook_id": "20432",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "c71b83d6853820ce076b1f570e028f114d6964d5db97529a49df5df3ee4e476c",
+      "template_fingerprint": "ebe75c36d250989af6b74c54cbe36a0739dfa2c8c8a3cd0f479ddc640d904f13",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20435_iris_sepal_bounds",
+      "source_notebook_id": "20435",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "a92b85daea25f052085845fb8e880f6c7356f379fa18087478a00e39b1ec181d",
+      "template_fingerprint": "df1f5cef3cb5af5dbb462a986bcb3bc6ad7778afe8e2bfbc9117c63fd39f1618",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20436_iris_pooled_sepal_width_ecdf",
+      "source_notebook_id": "20436",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "d2c8afdb47d63c4155b35bbbecc190b720185cd3d5a553407b30295727db2b1a",
+      "template_fingerprint": "52ad7d9240f9de2df98f98e548ea26268de391776577383c874fef47460b6676",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20441_accounting_balance",
+      "source_notebook_id": "20441",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "661cc583aaaafae0fe15959e180ce399121a27612f7dbb85711e20ae38054a7d",
+      "template_fingerprint": "aa21728121279c31634b3544bc0a312cdb0f8d9874386b0b8644b113a57b70cf",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_labor_market_counts",
+      "source_notebook_id": "20441",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "7392b9010a569afcc6057390861b321104c0802df69dd1c8b76c5c3a3b8181d3",
+      "template_fingerprint": "14ea7fb43fdbd54e4a5418f300b1b2dbd734e69f75a2ef2c6d8a877a20d46ab2",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_largest_labor_market",
+      "source_notebook_id": "20441",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "0065fdda9f19efdee9a547dcca3d5d517cc9bd6f1b69f8ccb937f6f7779c8898",
+      "template_fingerprint": "c9bfe2359f5ea4b282f295c6e59e25eb45e162f1633245602387ee691379db70",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_weighted_rate",
+      "source_notebook_id": "20441",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "a580984a94d84116663b0a5b44bb90b15a143fe1522e5fbdd7ee4401ff53c509",
+      "template_fingerprint": "ebce2ee77aab577f255f8e3e10338e48e1f4e9e85c45161c7f9e33ec1d1b5f99",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_components",
+      "source_notebook_id": "20442",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "0af0e10926ac4ed5c1ef09ee14c6583f68b6530e35cfd0e54094add31da5a240",
+      "template_fingerprint": "03d798d9ba64704618fe3c0675e20eaef1f4d6499a20d885e87573b89b896cce",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_northsouth_coverage",
+      "source_notebook_id": "20442",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "76476c9ee59e8d0dba84033fdf7f23d8b799281e72ed68cb487d65bf82437a9d",
+      "template_fingerprint": "5b2216bb38a8572e650ec2f3909b653f8c5a5ac6883023b28028a3b92b941abd",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_outbound_service_counts",
+      "source_notebook_id": "20442",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "a24f81530d3bad724008cd6694af9fc6534a69f413dd083db55fb1ed269a7c0f",
+      "template_fingerprint": "ac8fff11e65f568346bb47f08c58cb4ed82f931a48175f1fb2d1a91ffabaeb68",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20442_carrier_reciprocity",
+      "source_notebook_id": "20442",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "420fe7efdf8e8a249afb5d90c8b9a1ae53a38add5dae7fa2597def7bc5fbd7ff",
+      "template_fingerprint": "342f8872ee5158cd23b0fd816fa244af29d78e380ac8324e0af07f4123abee56",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20445_cylinder_fuel_ecdf",
+      "source_notebook_id": "20445",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "0121ada3eefff57f4189eef906e60b7da783eca15b89f967b501eabd31041ff1",
+      "template_fingerprint": "cd8556fa3ce9ac313f875062104286d594966e4da038eb8ca496319335417f79",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20446_aapl_prices_dispersion_by_year",
+      "source_notebook_id": "20446",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "f7b16f090ba83089af1a73b24eb5256584e8c53f0d1ceb27f4cd464def200c16",
+      "template_fingerprint": "bcd8040d25594f7680efce8ee0092b772fdfebd3c9754f6ed0eb43896f1ea30f",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_converging_longevity",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "3823a18bc685101bac5cd24acababcb9f17b30e3b8b2223c6ecad2898680e796",
+      "template_fingerprint": "fa600d104129c8cbd3c9c1435b573cc1e991f3e724a5074bba7ab0b2a5ccb5ec",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_country_longevity_spread_over_time",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "b281fb8c3a712ee5794407914ed8b9365e45095f198fc9907fa98e0082bb275a",
+      "template_fingerprint": "0ee970cc9d3eeef3447803022ca29ea20ac27abfa49d4ff8c365e42cee8d2a1c",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_paired_growth",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "378528368280cfd3c714ccedc587a1eb3bf48e09c3f38633342fc88a1efe9788",
+      "template_fingerprint": "873126b57e1e069fb1b9116185d797ff14111ceaf8613f5d46ddd1d0508e0cc5",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_population_represented_by_regional_year",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "41077c14b15b9f06d17e24ffba2d2bbbe3ed2deae8e98fd7589531c5f4b2a78c",
+      "template_fingerprint": "173085914458b55a50582348d043a73b07571d51b380c0b5412cdb0113c949a5",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_population_standardized_gain",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "bba180afd7f926f3f3e02e3ca7d90337cb5b41734a9e43646c409ecc3675679b",
+      "template_fingerprint": "6e4918054f8f6c3d0e7c183854d99e7d856c13da72548b401f9d7e32d1037b04",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_population_weighted_longevity",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "024212ed0232838ad25bda13e3fb20386f3577a3f7369baebb82f3bf2ba825d5",
+      "template_fingerprint": "27facd63eea6911b9f319e6f567004f04ad11cd44a725ba65879cda8d759306e",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20448_regional_longevity_observation_coverage",
+      "source_notebook_id": "20448",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-2.0",
+      "task_fingerprint": "9d7f4a364782fb49ed1b122d1fcedf77a6b032151473dc4fa3ae9b0f9a6b0222",
+      "template_fingerprint": "03619cd4fe1bb0b1ac30edde881119f6669df980c379f3db1ee2ba7df89ee902",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20449_airports_distinct_destinations",
+      "source_notebook_id": "20449",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "e05a14a3fa972724290ca9aef58959584ca6b87e3c9453ab23637786d11afeef",
+      "template_fingerprint": "b550fe5e411057e803ca1fa41b42faa41e8f83d73bd11785615922ab8348c2ff",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20449_carrier_hub_concentration",
+      "source_notebook_id": "20449",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "56ef4f9c21fc6aac21a8141585ce0781685ad3c53b8a9bd015c4079b87a21730",
+      "template_fingerprint": "08dbf66a6c51fbe3aa63cda8c398b373eab93f591116171ec1a62483787d8ebb",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20449_competitive_route_histogram",
+      "source_notebook_id": "20449",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "f6c5b71917f21f83791deac50dcfb8018158fc3b5c1e942c2fc6e8f1b0a7111e",
+      "template_fingerprint": "bb9df6112f73aa61845e05b9ac8cad813bc8ccb5c1177104344b02b97fd10fec",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20449_route_carrier_competition_counts",
+      "source_notebook_id": "20449",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "a23758549b7ece146c539494ae97e08da416b4c7075862bc863e0baf58e90564",
+      "template_fingerprint": "786e9621e5130a59f2c8b54d1d2d0642137543a3b9fb5bd9ef4c55ca2687a81d",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20449_top_airports_by_route_carrier_rows",
+      "source_notebook_id": "20449",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "867cccb347582105c3431b3dee9f5b43c968d8b8fa86c20c4a15aa677e65b0f9",
+      "template_fingerprint": "a6f88910866dfc67fc28f2c14c44b37514a4d15f37d6144e092414345f47a5a1",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20452_iris_petals_species_width_fit",
+      "source_notebook_id": "20452",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "7098be756aae20db1c65e037bf74e0e134b75266193117d9f7608d4e8bcebf21",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_destination_overlap",
+      "source_notebook_id": "20453",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "9deda27d02b4fa64d8bee03fdfe9a479d847350386a47e17d2588195adfea3fb",
+      "template_fingerprint": "e78a1ae489e721cb307e8ea0d48e8bb58b1ea26862e5e86d5c78cf3b155f3939",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_great_circle_lengths",
+      "source_notebook_id": "20453",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "ce837472902a3ffadc80c1eb522d9a5eecc78d0e1cd643fe7405d75a04203b4d",
+      "template_fingerprint": "453d92f3c307f9b6acfa15dcdb825659bcaca2f1897df14033fe78f5cabfe4be",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_two_leg_reach",
+      "source_notebook_id": "20453",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "cdca5115acc397d1f2f55b8f841b5d72c6cc0ae9823ab16adf8b0241ab22a76b",
+      "template_fingerprint": "2cea51ef09a8054c760018d7c0f9d858e60656d09df23ad4d1db1f822e94e88f",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20461_cylinder_origin_mass_distributions",
+      "source_notebook_id": "20461",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "82de43176f90c79130925638a7ed34c179b7e9a9c4837205acb5df196b5efa85",
+      "template_fingerprint": "e30fb4c9186923d5cd6780f4e2dc3cdae00a8b34019b0d825c90b727993ea214",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_articulation",
+      "source_notebook_id": "20465",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "8648b69ee51c004b3442994e23c102d9898e95d550d2e09b69f99272ed1a2c32",
+      "template_fingerprint": "447d2eae508231f12283e46949f3095fb71c4c8cdb95a96ae72213a0f33ac9de",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_bridge_edges",
+      "source_notebook_id": "20465",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "d6c0659b563b1cb6ed337aec3af628c13596418dde892de1330bd5a31a91e0e6",
+      "template_fingerprint": "53208e823efedcfb913c87d16d4d48fb321d57277f653764d92025368a9ccb63",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_clustering",
+      "source_notebook_id": "20465",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "79609d3a19b48ee5b1c66a0a54c0238da40e5cbf41cab732d33a42236b1acf6a",
+      "template_fingerprint": "e009e9e897ca56c5bd719e689a13ce1a2b157dd4ffaf0e8fb4eff4be19d68888",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_path_distribution",
+      "source_notebook_id": "20465",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "a6faaa2d0cb14559212cc1296bcea005d725d35028f3a0530263e4acbeae834f",
+      "template_fingerprint": "255fdefdd6530a3fb9fc179cb20d23d0d2a02af3b9fc8a036e425df5de2b4e66",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_20465_character_three_core",
+      "source_notebook_id": "20465",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-Stanford-GraphBase AND BSD-3-Clause",
+      "task_fingerprint": "bc63a153892bb79998ffcae43ae0a3ff7f819da7541a272ac74c58f28c66ea3a",
+      "template_fingerprint": "45ad7d95d965209ea5d6d23963c46fd2b75b3b7b63a1d2e7d9d7e41835feb8ec",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21909_lorenz_equilibria",
+      "source_notebook_id": "21909",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "7e40d36088e1bafe620987e2f7111cca9191b5fb51083ee51db658d0cec49271",
+      "template_fingerprint": "2cc4a71e17409cf9c044704b9509c5cdee6b73dd79b9aa6441a81d2cb7783bc1",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21909_lorenz_field",
+      "source_notebook_id": "21909",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "84944a51c2d3a6c701da0307cdf50cc880917355718064885f4f42365a65a249",
+      "template_fingerprint": "d1888bdcc0e71d5ac00dcc386ba2304131ed36f8e1dc46f3bed481a574d0b3ab",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21921_oscillatory_expectation",
+      "source_notebook_id": "21921",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "1c646f5e25c7c649892d866b2b3c6e1b1059e856733c8ca20198ddfbdbf64ab2",
+      "template_fingerprint": "9d73871ea2a9b5e1bc835a880778387bfed7d41c9e5254ba0441df52160d0271",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21923_ishigami_variance_parts",
+      "source_notebook_id": "21923",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "a90a332ba71e2e50b7ac1af0b0f53eeef44ddbc17ac19d6c21960f3ef9b3566d",
+      "template_fingerprint": "74d1221379c009944700fe7af6151829e8fe542d80691a696b21fe6e60eb0614",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21928_beta_moments",
+      "source_notebook_id": "21928",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "4476c2a64372d0a593249e1547c6ee78158bdab1b6c4378f6a39eec69c214d23",
+      "template_fingerprint": "301bfdecb2af14418f6ac2d96d21232450da1c5c3ff16744a9ec17005810cb60",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21928_gamma_moments",
+      "source_notebook_id": "21928",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "633331e7659ec49e88796704339c7e1076cc6adb8c18ce4b1c6f5c01aa71952e",
+      "template_fingerprint": "de402973fd4a637637ce638a9062d5b3321669ee10429c596782949f5f886df4",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21934_latin_hypercube_audit",
+      "source_notebook_id": "21934",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "9b8cc10d2dd4117bcd1ce203cfbf74c159042c91e13311300e287307e07fb509",
+      "template_fingerprint": "5a362466d7b373616970774d76406d568358186346a0d55057aede2a3dbfd79c",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21934_rosenbrock_gradient",
+      "source_notebook_id": "21934",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "ff5a9c5e31eb9c8e8590466b8dac18a62ce581fcfe513c8609c410d82782f82b",
+      "template_fingerprint": "ad1658b79070b30a64baed74f20320cd3ac3e3cbbffb0e959ae096aa72903c23",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_21937_rosenbrock_hessian",
+      "source_notebook_id": "21937",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "91f28d7b7799304c92c8a92532e7244f24715dec02fd18c12a0b60afb25741bc",
+      "template_fingerprint": "64fb50a5e39305c3a34afa641c4e19475dd5d83b3c472536e20458377dd1e044",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22588_normalized_signal",
+      "source_notebook_id": "22588",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "290da77d5addd70c836a43860d55c417dd6580123cdf5bb8da091299747f53bb",
+      "template_fingerprint": "78f80c0d9d3a81f808362bcbd11975ec90a39363c74d1b6b7cbdaa635d0f4b32",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22599_triangle",
+      "source_notebook_id": "22599",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "a8dbd1e31142f0f56a8b0d4b01b30c52d073a7631b6d6c5ec28201b9fcad04ad",
+      "template_fingerprint": "b6c7bbc9ca388c43192f9f2685af6a1e30e01fe565fa7f6a2ffbfb7a2684a64e",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22605_coordinates",
+      "source_notebook_id": "22605",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "e4c18cebdee5bbcaab8695b6fb8a2773a1ce29311d2c577bea7c20bc0c95bc96",
+      "template_fingerprint": "53de223fe53cca3be17d0a3c9d87753d454adc1d1859c20359b80156f99c2724",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22605_frame",
+      "source_notebook_id": "22605",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "6b04599fc0f31b8ac066b7924b2867a24e82b1189848fa6a8d07e58e1913022a",
+      "template_fingerprint": "673168754007753fe4617aa0606525fe3ef8ac4d0533ea1f6112019a1844a421",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22615_pendulum_lean",
+      "source_notebook_id": "22615",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "c791c5ec478cbfd7b64da85ccdda6305bda04053c7e1a22e039bf43e8a1ed821",
+      "template_fingerprint": "1c8b8a52f5d437916690a8b7098db6d4312896dfc2ceac787234785019af0118",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22615_pendulum_marker_lengths",
+      "source_notebook_id": "22615",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "9dd72b1e4e32fe6e50efb7e5bd34a4f58ba4c2ef6d98102db4b02724b9e5709e",
+      "template_fingerprint": "866c6f152770dd083302dcba438bd8887cae3b48afc4dde75f7260336f084366",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22615_pendulum_pivot_force",
+      "source_notebook_id": "22615",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "a6494e2c37b9d40b76098f36f467c4886051010744e65b73d236574365a82cc2",
+      "template_fingerprint": "866e955f0e908104a53aa2cd550983a75f78f5f759f9791425ec9b7973e8aa04",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22615_pendulum_translational_energy",
+      "source_notebook_id": "22615",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "1bd320cb6bf3786d0c513cec1276e0d5b2d26888487221d3909720457e7644ff",
+      "template_fingerprint": "38b6d821bf9e589fd4c9e4b83460fe190a470eb8ff8a5d5924c8154aa48a0955",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22615_posture_ankle_midpoint",
+      "source_notebook_id": "22615",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "08f9327244b4fc07a633dec12dc2581ef475b0a8f4f6bdd1981f0af276d8330d",
+      "template_fingerprint": "6145a85fbfc56aaebe45f8c6d5d2b75bf000b55e8a5c0dc65e6ecc459cced954",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22615_posture_lateral_sway",
+      "source_notebook_id": "22615",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "d49864c1a3fd6875de391ed6208651e2bf5502e7d4baf335e07a6a63ace622a6",
+      "template_fingerprint": "43086f6a67a56b05594cb67d09e769389d45bd3816a078a4b34fe629d45f152a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22616_planar_alignment",
+      "source_notebook_id": "22616",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "230da8b57f513baed124765ae441ef195b8216798445ddd8e00eae896cfdedc9",
+      "template_fingerprint": "a53c5226a303196c4aac7b31ffee9cb4328544239da4d96a103922530a06014b",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22650_curvature",
+      "source_notebook_id": "22650",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "fba4f489948756d9c03bae627037f3849859bc6df4f10de1f16539854766fde8",
+      "template_fingerprint": "04e47a0cc3144370d3c0c1e2f47881be39993a1243de2a58f745caee3a4cabb5",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22652_rigid_body_marker_acceleration",
+      "source_notebook_id": "22652",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "28f135ee44fcf6bf6d98a8cc1a4e6a1cce46bbee8575d6192eeb61e4f1a37491",
+      "template_fingerprint": "c17d72d85b5c30254c506e2660660dad34a3c71111317b714fa632339f68c64a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22652_rigid_body_marker_velocity",
+      "source_notebook_id": "22652",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "ec04af4c8d71669de5ccec42b770f20c54b6286f32b40e24d4b37483f540acf2",
+      "template_fingerprint": "54c7119a126fbf447d72f191bb93b6dffed42a5a8d2abed6358b92ee54b78a0a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22661_jerk",
+      "source_notebook_id": "22661",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "a455656140384ef8db232ac855889bafc43ce1e3b0dc7ad6d60ed59b4e7ce994",
+      "template_fingerprint": "51e3cf06287e1264919044d7dd1908387885e3ff17873c3acba1a1066cb88577",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22670_projectile_angle",
+      "source_notebook_id": "22670",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "8f12d455d39897c9b2b39c7ed2062ea2be6d6b913891ef228821d99969bf268f",
+      "template_fingerprint": "0d25e03619cf835e3c3eaa6ad5b3175a8e15b7257701fde42e453021ee775c9a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22671_posterior",
+      "source_notebook_id": "22671",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "e025a8ec93a87ddbf567a5c92b6f8762b202b351b4996db2102f3102e61de061",
+      "template_fingerprint": "81a85219b63052b738c741af03c32e1dac52cd54896025de28490f7e23470614",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_22672_constant_acceleration",
+      "source_notebook_id": "22672",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "3cdea8f217fa2229b15f67e2a70814b18478a67664421983a9d4189b25805de4",
+      "template_fingerprint": "6cb36f26b95eb91dd528da5c1ef80b864bee3a0078d457281dbe8c67bba46b78",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_23438_cutoff_force",
+      "source_notebook_id": "23438",
+      "zenodo_record_ids": [],
+      "dataset_license": "MIT",
+      "task_fingerprint": "b9a755f3815100dc8cf7f33397f2f8e472c39cefff7980b784c4019b3eba1c19",
+      "template_fingerprint": "0420f245406c4d460821dc27d4c0914ef73663f208a6d8f8c98facb430244efc",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_23439_periodic_position",
+      "source_notebook_id": "23439",
+      "zenodo_record_ids": [],
+      "dataset_license": "MIT",
+      "task_fingerprint": "a079c174ce7f958d8069462801ccb8fe4d22006870f3d9ce9d307448ec57e12f",
+      "template_fingerprint": "3c04385a4edf0cc5960b210284da83ff16d5134cef96a15cb42c989eff2bddfe",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_23440_bond_energy",
+      "source_notebook_id": "23440",
+      "zenodo_record_ids": [],
+      "dataset_license": "MIT",
+      "task_fingerprint": "4560afbb9c9cf68e6b4e337b2c660691411a90dfc29c7994b2d3f3c61f8065a1",
+      "template_fingerprint": "ace3495f370c19efbe27c7b7543113e4d357837c14eebc4392b9259bcb0422d7",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_23442_electrostatic_energy",
+      "source_notebook_id": "23442",
+      "zenodo_record_ids": [],
+      "dataset_license": "MIT",
+      "task_fingerprint": "754b6991fc7b88470042f6f3b41f841a21f7625ec31c51b8f26b406ef20c1b77",
+      "template_fingerprint": "0e75edf771e6820256ba2c8361328831c92fd4af6f664956c95eb05efcd730fa",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_23443_buckingham",
+      "source_notebook_id": "23443",
+      "zenodo_record_ids": [],
+      "dataset_license": "MIT",
+      "task_fingerprint": "75c4b110f061018a2fa4b63b221f13a505b8598cdf3f7701025a0e332c4a7480",
+      "template_fingerprint": "3b5519c002c512fb620f1384fc3813b3059ee2f83f9b77c50e9cb61e6cf2ed11",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_24585_county_unemployment_by_state",
+      "source_notebook_id": "24585",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "d7e056a2eaa489ff9e13e773a66e53b70435719a0019ed67d37e482cea070f8d",
+      "template_fingerprint": "06f6a5d96de42681286ba0ba9e838994fe498a7afa31a448872fa45d157f3f54",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_24602_state_unemployment_baseline_spread",
+      "source_notebook_id": "24602",
+      "zenodo_record_ids": [],
+      "dataset_license": "US_GOVERNMENT_PUBLIC_DOMAIN",
+      "task_fingerprint": "9cc0c7a6d473155becdcebb418427956204c982d877c10772ee6bd524955a10c",
+      "template_fingerprint": "82a39046f27986b0ecfd8319e335594309fab73ad418c3f81888d4a42e5c41aa",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3362_acceleration_horsepower_fit",
+      "source_notebook_id": "3362",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "a483de1b24a59ff3521d9ac6fdb3f0897c1b5dff8150f3798a56a128decb1173",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3364_sex_species_mass_medians",
+      "source_notebook_id": "3364",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "2933cc84ff05af5c7ee4fde8444498aefccfa763aadc49e96e254bbe50da3400",
+      "template_fingerprint": "a32343b89b048ac142e51cb58938fa5baf1558a4e45684cf016c3a7cf6cb7fa3",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3365_diamond_carat_tail_by_cut",
+      "source_notebook_id": "3365",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "bef3ddfacdecdcac9a8ae7047b9db9feece2ef049412fd71fdbd59281e221321",
+      "template_fingerprint": "b645212b36e2bde0f1c6de7530b273b6c44e6b6a3c9f008f2f6481a0856d5e42",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3365_diamond_pooled_price_sample",
+      "source_notebook_id": "3365",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "0cf086e3f80ae7f0ee982bd5a5e82e62c4e01c2b778ce61afb752ad756f9c4e9",
+      "template_fingerprint": "70e48825070105b3d66f5f12af067c72c3f1a970dc6825636d6bbf2fb4bb1a85",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3366_penguin_island_flipper_robust_spread",
+      "source_notebook_id": "3366",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "abc37cc6145460907e7b1abd5accf404ea8f5b2c0888c1bcae26f8ca8842bae7",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3368_bill_measurement_correlation_species",
+      "source_notebook_id": "3368",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "a3d9061b37b1b403af9cbc46eb4ca0d8c61d831bccab15ca6a7dae9c923d937f",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3372_horsepower_origin_missingness",
+      "source_notebook_id": "3372",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "08efc3986b19843e2b2f16ff3cedaa711a3d6e2d30da0f0411bb365a8b33aa47",
+      "template_fingerprint": "d67b63b182a96edea438da38e9371562f6703329ba20c037a37a75a0973d1db0",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3373_quartet_x_shape_audit",
+      "source_notebook_id": "3373",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "08fb127a2d520561acd87b0d4d6dac334a466f6943f5d923941b682b980f8339",
+      "template_fingerprint": "a8423b6265caf6ef1ba64534f149a17f83a873f16f56c39253bb30790c085b85",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3375_diamond_cut_price_value_total",
+      "source_notebook_id": "3375",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "fd57b54848c809f9c15aca84cb85569ed26cd4fc7069e6ec672cc3e25d96829f",
+      "template_fingerprint": "ba7f668976648e507d16e488ec5a401668324d443093c52889f586a2bd6c56bc",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3376_carat_inference_sample_sizes",
+      "source_notebook_id": "3376",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "551cd5d9a5f0a7fc80934b9ec3c532cae1a0e03b88295612d25c5fbbb8021ccf",
+      "template_fingerprint": "0b721927ee424d244a057c9ca38af8887297c4c3ce04827c3099b3f096191fc8",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3376_typical_carat_by_clarity",
+      "source_notebook_id": "3376",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "75144da583fdd303676ce4508338e91b5b545cc2502d32f2d4ab5d6ed1a60cd3",
+      "template_fingerprint": "3443bca5d1af8bc9b295b349d0ed951679eae15b57ccce65ee808d4dbdf1d530",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3384_species_mass_dispersion",
+      "source_notebook_id": "3384",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "5ace8fac96aaeb53dbe9db03f3b4434094d8c695d910ed048665365f5e45410e",
+      "template_fingerprint": "14c5735500e13c6c072ca869f343a88e7aa6544d595f74bc72a17f64b6f18d13",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3385_grade_interaction_carat",
+      "source_notebook_id": "3385",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "dcbbe17a75463c9c1910a06acfb713b4a39878a563f83382db8d9f1c8fd6d3c1",
+      "template_fingerprint": "1aaf20c0c2d893a696d3a43a1fe16f7efd44a89e17824f5df4ffd586a4e680bb",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3385_grade_interaction_price",
+      "source_notebook_id": "3385",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "654849b5b942f3d9ff2413264d30a489325de8ac73adcab152da5f581421a382",
+      "template_fingerprint": "81d736af1fbcbe04877d9d2943db0f18800c11e150668593dd4c9fff0963bb52",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3388_body_mass_middle_half",
+      "source_notebook_id": "3388",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "97dec1beea0e9c25fce39d4fa7f030e277d618ad0a1006d889e5a3c17f27335d",
+      "template_fingerprint": "06303276216c5fc26891c934ddd1024f1e9b389a8fade92dc68d537ab54477cc",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3391_bill_joint_marginal_centers",
+      "source_notebook_id": "3391",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "bc7fc814b79a4984b65107f83fdd7631d1fe8a1c8183d02da545bfdc00ae67a3",
+      "template_fingerprint": "2e973fabe62af56a627090cfc99a73202673e3b0605a683846dcace94a373c5d",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3391_bill_pooled_marginal_spread",
+      "source_notebook_id": "3391",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "394992746184e9ec823486120e6cec72d63690a3339cac5c6061432c469672a3",
+      "template_fingerprint": "eaba84c018f247734399c33ff2ffe653e42db637eee5d711fd8c6fc9debe0695",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3391_penguin_bill_measurement_centers_by_species",
+      "source_notebook_id": "3391",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "b5a23a4ee362de97c0edf7d6f7baa461ba111b5135dccdbed7199d9b95e0e4df",
+      "template_fingerprint": "fce40b40cc6a426164dba2728a850285bd4e2ed2c70996e3d24babd4a1d3ad28",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3392_bill_allometry_sex_species_fit",
+      "source_notebook_id": "3392",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "014230dc8720565e00afabc63ac03de40f7532bbbe5330a76b12df070b3ece16",
+      "template_fingerprint": "492192d22824bb8e05f45cc13cbd6fabf4aeee81ab4ca9812d3a1c0702207d00",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3392_bill_measurement_coverage_in_facets",
+      "source_notebook_id": "3392",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "c507b1d1f0c0fe62c08346179ee9a2a014e67d0ad632b36d3ee389f327adf0f1",
+      "template_fingerprint": "4ad3e01b27393d407a57f4ea188acad69322d158bc97274820aa91811b121c65",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3393_flipper_dispersion_by_species",
+      "source_notebook_id": "3393",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "ef33b7a9f988d22224b3625d498ac1a38dc31e228238da053405add688e674cb",
+      "template_fingerprint": "39f961fe75c397785fce27822fd005c02316b745efe494b22f9b01c9c40c689a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3393_penguin_island_species_bill_spread",
+      "source_notebook_id": "3393",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "67e1ad1b4c783635bd1d84fc7672c7192890a55bf3c380293a7da0ace0fb635d",
+      "template_fingerprint": "9b9cef0701246e821dd9e68970f5553dc695fe12387be6817b228d7dde7eccac",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3399_mass_sex_species_standard_deviation",
+      "source_notebook_id": "3399",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "7dc1e068ebd0c482d0610797cd438e654b81748f004fc072f80bac26d09ec0b7",
+      "template_fingerprint": "51f5961b58fc65ac36ba9577345785a4e5cc21db453f071572c925376e5a02c6",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3406_diamond_thickness_reporting",
+      "source_notebook_id": "3406",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "3c1db22dd700bf74dd5c5d890cfa6a4c134e8846d9b0ea0f8ec14cff9283e562",
+      "template_fingerprint": "839588f1a8f9d178774c23b2a36e68fd9c48f197d08ef59725003e881bf852bb",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3406_widest_stones_by_cut",
+      "source_notebook_id": "3406",
+      "zenodo_record_ids": [
+        "3522106"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "decf07eca8e05e47a355f89b4b52e84bd2329421e1b6c5fe3d3d9239449af06b",
+      "template_fingerprint": "43d0a45d3384f8c3a1e8a5ab52873d5145787ff2838af0ba6ed62884f026dc2b",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3409_bill_length_species_island_ecdf",
+      "source_notebook_id": "3409",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "c906ae0fc6aa23acbb8841e9ed89d0cd0fa4f334a79fc7f2e1420751aa1de2ae",
+      "template_fingerprint": "febf75ad75807a64f49af4c0c56267cb74397ccb5c9d0ef6c2aa36cd65cfc67e",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3409_island_species_bill_summary",
+      "source_notebook_id": "3409",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "3c17ebbe8b225e3a13864a7e43d574dbf62a8123d6f2c0f91d51ad23eea145a3",
+      "template_fingerprint": "a98f2c75f196158f9173ed79e2820b63dfa7950137f3cb4bb567a35b25df133d",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3413_iris_feature_scaling_ranges",
+      "source_notebook_id": "3413",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "e453aa702fc024a0dce56f53bade942c4ccdd366248de1a651f04c1aa58eb6d1",
+      "template_fingerprint": "d8de3e9caf6540b98d540bc4140f0a17ea584b0a6584ff0845c67267fea8a7a4",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3413_iris_species_baseline_dimensions",
+      "source_notebook_id": "3413",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "248f347a3cd95a05a6d2fb036659861e34c7091479f7b78b58d16fe46fe20e33",
+      "template_fingerprint": "67fd0dcf309443b8560cdc568c1d5ff34393f8da54b8237a4678bfb6c9f8d386",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3413_iris_species_feature_scales",
+      "source_notebook_id": "3413",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "9a12605cf84fcf1b147115f420071b36b0a392f51fd271d7408ea003b37e1459",
+      "template_fingerprint": "f71c2efc69844bad40b8d427889d7606f7c6b1015a5a480d72a5434d64915610",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3413_iris_standardization_parameters",
+      "source_notebook_id": "3413",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "7a41c4f010eb1609c02194e9b68d563be33c0304af0b9bec9fb99e6725d6ee8e",
+      "template_fingerprint": "c6007325268251ccbf98b99680ff8221cceec8d839ba6d86c4257d2db6e69464",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3416_bill_flipper_pooled_predictors",
+      "source_notebook_id": "3416",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "3129d65fd03262385daad77d8e6274f333cdec3d3e0a79fe8e29ba99a31847a4",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3421_flipper_robust_bandwidth_inputs",
+      "source_notebook_id": "3421",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "18501c84e50b101552dc75dcf7c6d04324e8fa6b6541fb4ad48ae278faeaa028",
+      "template_fingerprint": "790ae923919299306b3260025e164dfdce3da785295c5450970982762f289058",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3424_penguin_bill_measurement_completeness",
+      "source_notebook_id": "3424",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "ce28d1ce286e5540b1ae8e85179fcfdd674dfafa41b718ef1826454249da611b",
+      "template_fingerprint": "c3bd2053f7289065ddda0c7fc3daa57705972cd2f4fb06cfc87c513872d35f9a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3429_irislike_pairplot_species_size_means",
+      "source_notebook_id": "3429",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "6a85c122fd1d86b208f4df92570dccc33955967ee5f8be1e17e1f32a7e0809f9",
+      "template_fingerprint": "ceb02a9aee81867186495f390356eb1039b68d246be34f4991a4931e6b55d0fa",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3431_iris_marginal_robust_spread",
+      "source_notebook_id": "3431",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "647aeb6deaada78cdea0e7c48f2c4e7c8ed786808d46744717d3b068745bfc9c",
+      "template_fingerprint": "ec525bf711485fbb622533f0903a9a0f9801c010328a7dd038b17eb4249836bf",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_3447_quartet_outcome_support",
+      "source_notebook_id": "3447",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "e4d339345560c6a1e1e26a12a0c8a0e37445061da1922c31d28f025edae1ec78",
+      "template_fingerprint": "2c60470362817d673ba34c2c58d908077874d0f3c6823ac7efb5f74a5504a2ab",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_4864_score_agreement",
+      "source_notebook_id": "4864",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "ef9f74173f1e01bceb45dd9151c021bd6bb6b4c8295cdffe0cc46671b4a157f7",
+      "template_fingerprint": "56677c2cb36f002eeca2daf7a1971c727d4dbab274ba2a7731f4146b434be302",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_4865_hausdorff_breakpoints",
+      "source_notebook_id": "4865",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "48d24d74b1474c9844dc5d15e5abb0e797fb606261d46c0734bbf1506b0f8eea",
+      "template_fingerprint": "2237694fdc57c5479801ddfa322306556b223c5fb5e135f3f166aaf245c4c25a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_4865_penalized_segmentation",
+      "source_notebook_id": "4865",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "f8eb3d516a80bbd638526aed124797c8dd40b03978043cfaee6f82119af4d55e",
+      "template_fingerprint": "d0a14da863424175e19b72ce3f2c427f6c4f4f8288b8c27ac0674c2b16eca016",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_4866_fixed_segmentation",
+      "source_notebook_id": "4866",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "0a630d182a9943c7959d6d6a182091dbde8a0dfa906c44c823ab484e76379cd8",
+      "template_fingerprint": "2b5c3efeddab00123daddf4963f5c25dac842025d35dc526df4fbdb16a39b25f",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7903_coverage",
+      "source_notebook_id": "7903",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "710b529efab5364edcb7ad568b63e42404d0650b5c3ef3737e846d31e7c8b03e",
+      "template_fingerprint": "991d357dceba7853a0086ddedee42a9abc61d8b7f78914b983a3165277a3781a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7903_dataset_reach",
+      "source_notebook_id": "7903",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "58e668bd45594a9d40489089683a3298401ce2ab4153f2b488cd7f84bb71ffce",
+      "template_fingerprint": "09564ea16ef76c93247a62be2fc2e6bfa4dd1f195c7aab3606984023bc689809",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7903_paired_success",
+      "source_notebook_id": "7903",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "c9ca9fe7535516187056f72968a4f5fb1bc93735da6154249d5f9b9a1b143d77",
+      "template_fingerprint": "b60f1a858a67395238dece143fd90e92f43d66df6e97673f78deed972065ce9d",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7906_branch_and_loop_frequency",
+      "source_notebook_id": "7906",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "84163e4703970475ce431fc9a4741f8d948bf44519db4fe24ddddb383bcd1983",
+      "template_fingerprint": "598335246971473e89b42e6f7f35116d0fa9322aca0833fbf9e0d378dd1b8975",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7906_line_width_distribution",
+      "source_notebook_id": "7906",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "d2ec558cf4075eb964bec9d66ef3499b2427b9ae1e0f7d355558baa4e947e7c3",
+      "template_fingerprint": "bb0eddcccb40e5fa6468db2b0316ce02079e5a79faf4d64c1160e61d0a1ac92f",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7906_style_missingness_audit",
+      "source_notebook_id": "7906",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "86d5eda6cdc786df8772b5f81e27a61a0eb278ec554b6e56aafb50d825373d8e",
+      "template_fingerprint": "8642fe5c71c267978d21cda23f41e8d2b0e2bba1d2f9203806a0e99fe8d6712b",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7910_dependency_recovery",
+      "source_notebook_id": "7910",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "10ef1fca334d5962adb5cfa95bd26a9f734155795b4372eb4931eba5c88ca7dd",
+      "template_fingerprint": "466bc2c834d2497b49e3d5c3cdbc0d18e34f1e6ac5a9e32125df33197552ba82",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7910_failure_transition",
+      "source_notebook_id": "7910",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "72c11b2a4ecba51c42ed035fd26dc78f8f9a0ac9f356f8963ababe70a858e706",
+      "template_fingerprint": "29420163aae2674c2f76d76502a41b799ac6e611dfbef84ed2b398091417a9ee",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7910_matched_version_rates",
+      "source_notebook_id": "7910",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "2e395ac019cd25dda8eb5156a61f51ed4372b345edd0011f90eaba38cdcd01db",
+      "template_fingerprint": "c3bf57efca0edc174580e4b17fe940ab624e1b2af7615474e31e4acc5f76311f",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7910_version_coverage",
+      "source_notebook_id": "7910",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "2801345632544f091bcec5389fa0f3671214179be639f4e8fa7313c68c035d1f",
+      "template_fingerprint": "2bd785bbd7f9288dcacd8c33c6778ed6e1ca65cdc35bc3fa3037b92f4c3b7c9f",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7910_version_discordance",
+      "source_notebook_id": "7910",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "811fd18e1c46168bbc2c6f3bcc0ddd4a535b60f8dfa668c751253a9d36859e89",
+      "template_fingerprint": "dbf271bdbad0259a2baf3dfb748d1ff0313bd3fe947e4ff2a3068cfd09f358af",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_coverage_gap",
+      "source_notebook_id": "7912",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "a3d1e6037043621dcdfd6b6f7cbe45592736c016bcca6fee81860fc63f6101f5",
+      "template_fingerprint": "b2df9b00083cba01354c75ad4631ef7dcdfe5b8237e2156f2a6724612b027cd8",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_matched_gain",
+      "source_notebook_id": "7912",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "4a71e8378695827a0f239971fe3a1b22d986426c27fdb1bea4649386320fe59a",
+      "template_fingerprint": "f01724a0db994af5703871cdbc45e4777b7c850b12d722e221e3d5e6fa880c6c",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7912_dataverse_file_size_annual_distribution",
+      "source_notebook_id": "7912",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "aac46c0d28c9f3bedc62862965a63b56ed08333a0fe6ce2cd0a19cd5f97a682f",
+      "template_fingerprint": "a8be8a0284897e0d1c70505e36703fa5fa99f4940fd924de848e0f5a6663899e",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_7912_workflow_metadata_and_test_indicators",
+      "source_notebook_id": "7912",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "9a8782148618d155de3100d1c1850013c9cc28c3f754b4abe18b6721b879135d",
+      "template_fingerprint": "d25b1a58183c2d26c3ef6447a61390e80c8bb493799dbde9a63dd70559679042",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8027_divider_load_power",
+      "source_notebook_id": "8027",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "9ee1670940365e97856753a22e20e9999893034a17519c223a4b22292740e333",
+      "template_fingerprint": "c62af07e7fe1221d765c60d53e1bb5f031d678061362feb07c8ab508370cecd0",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8028_loaded_rc_settling",
+      "source_notebook_id": "8028",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "4e9721d76ac14b315033cc4d434c1519129fa8cb772eb19cfe286babf3ea725e",
+      "template_fingerprint": "45f9394d3ffd8dff7e7d0219aaf412065edcbb3f0ade4db3ec8ef394d8abaaa3",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8029_dependent_source_node_balance",
+      "source_notebook_id": "8029",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "baf6645d02bfd2078ba5e3e393479e1e2f92ab98bb2bc79d85d390fdbe2f7892",
+      "template_fingerprint": "4626ea8024506e4f75bc545b60d33341c39d07593866ab161ee1991c8e986283",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8030_rl_inductor_step_current",
+      "source_notebook_id": "8030",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "fafb5c818dffd3c6b8183285399552e71ad5031cfc59d925331a034cbf8e2b2e",
+      "template_fingerprint": "d83c7b54b1c14c281e7cbc173b5f5622f26355f9370b39cba5ee5e4a67bddded",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8031_rl_resistor_response",
+      "source_notebook_id": "8031",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "90b1412f6d28269caf35104bed5509563689ba117ad5f79a0bd752eba8795f24",
+      "template_fingerprint": "975954bce55d6d90df31e8949709f26ffea60d06440ef22ecb63347e46c460dc",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8034_rlc_state_matrix",
+      "source_notebook_id": "8034",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "1041bc8cd83bffe57ca96a5fab7df586535d77115851461f1462e75b4536d896",
+      "template_fingerprint": "fb84328dc8846603cd555b63e3935c894b56e85a12af7c1254df080eff1a28c3",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8037_ignition_natural_modes",
+      "source_notebook_id": "8037",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "489ecfa98c2127a931fbb1946d443a72f1530f1d19f37647106eb09a8c2e04e8",
+      "template_fingerprint": "209faa6b353da09b8322e3b93e08e0d2cbae9098ad02dfdac091eff3821c2541",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8039_noninverting_finite_gain",
+      "source_notebook_id": "8039",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "f0a9f1984abf52f40313a4cf4075e3c745bb069b8064eb7a15307966dd820afb",
+      "template_fingerprint": "cb843a42d906f4ffefce686b327910e5a1803d1687fae6b7eaa661c35b64fddd",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8040_source_contribution_balance",
+      "source_notebook_id": "8040",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "52a185711a4cc050ce88128879873ce990cee97102ef0cf954f7d05d60ea831c",
+      "template_fingerprint": "e3cdf4fa9c3ff8bfa4223f0bae27c3015da29c917bf5b9c5a41ab6b744ecbf8a",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8043_precharged_capacitor_energy",
+      "source_notebook_id": "8043",
+      "zenodo_record_ids": [],
+      "dataset_license": "SYNTHETIC",
+      "task_fingerprint": "d7a698013a91ef606cce666253244c3695eaa093d15b81c930a69c71e07d12a5",
+      "template_fingerprint": "fdb2914584bd9188676509bed9914a002cd6d512f014b9e8905e5c225ac83160",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell114_power_consistency",
+      "source_notebook_id": "1008276087069",
+      "zenodo_record_ids": [
+        "8276087"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "8dfe5e13bde975584d4c989d4f9bd42c6c7f4f24a8da35985ffb2239bf71ea66",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_voltage_drift",
+      "source_notebook_id": "1008276087100",
+      "zenodo_record_ids": [
+        "8276087"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "06de723ef8a3d94af3e600d05d9e33b9b684b11ebc46cb7f5bd0758293dc827a",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_step_duration",
+      "source_notebook_id": "1008276087101",
+      "zenodo_record_ids": [
+        "8276087"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "3685fefa6f75b79022ebc2380259a974a4525015625aec5eb9c3a3cb0ffdba3f",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_energy_counter_resets",
+      "source_notebook_id": "1008276087117",
+      "zenodo_record_ids": [
+        "8276087"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "03b3799d4c95939002d2605cfe0c990cdb04b1db5b60f82d4b11df714bd3dc0e",
+      "template_fingerprint": "86c737fd27d17cadbd0c747bcde935001d4b86f6a997737e002c62dfbbb231dd",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_power_ramp",
+      "source_notebook_id": "1008276087118",
+      "zenodo_record_ids": [
+        "8276087"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "632442e8be7b10e5d13de0564ebf1c951c47317be8ca5d027ba23f9342c241d7",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_current_reversal",
+      "source_notebook_id": "1008276087119",
+      "zenodo_record_ids": [
+        "8276087"
+      ],
+      "dataset_license": "CC-BY-4.0",
+      "task_fingerprint": "e909d4d6b8237e94972abc4a5125ea1e511fba2c2d24be2adf37ad2f3a4a4a03",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_986_cold_run",
+      "source_notebook_id": "986",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-NERACOOS",
+      "task_fingerprint": "1e52c259e9e9ad393edea8a15dc028865ab3955ce1569a57f2808f4ab4fc337f",
+      "template_fingerprint": "6402ae10d434df8191321a531939184884df4a3fa6fdac43879e4af27c23aadc",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_986_daily_peak_hour",
+      "source_notebook_id": "986",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-NERACOOS",
+      "task_fingerprint": "d9a3aab1d21f166c23acbb60fb20c1c9c2d75709e4758c5b6eca40c53a0cbf70",
+      "template_fingerprint": "4da2e5dee240f0a103091a2c52658375f2eb4b1adba75f96c0f13233adb8fa29",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_986_half_hour_gaps",
+      "source_notebook_id": "986",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-NERACOOS",
+      "task_fingerprint": "5c8faaff8619bcbd714bab2161a3f5d63ca2b6fb06ae6b884169014e9847eea8",
+      "template_fingerprint": "4664159ce135d659a4e5cf7ece2e2aba80f0337f5d9d0d37fa8b30826f3e5896",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_986_sharp_temperature_changes",
+      "source_notebook_id": "986",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-NERACOOS",
+      "task_fingerprint": "555f8516a8389e8f41a9f88aae8ef5f66a2243dcdb1f78b9eff2c98995997391",
+      "template_fingerprint": "5a3c0aac05ffc889ae0b405a6b12a7426d1665ade63accf76bd4446a51e1d687",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_986_thermal_exposure",
+      "source_notebook_id": "986",
+      "zenodo_record_ids": [],
+      "dataset_license": "LicenseRef-NERACOOS",
+      "task_fingerprint": "da267df067d4c991396bbb078ec120ded0db4414a7d4dcd8ab87edd8baf4bfa0",
+      "template_fingerprint": "962b4ebbdc26cc0cc1f30ed0d797a721cc1f79cc59dbaa7273383ec336841710",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_988_fuel_efficiency_model_year_overlap",
+      "source_notebook_id": "988",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "ee552cf0bfd37ef3038b86de7a32add88bf9335ecc3f9a950876f50e75dc1b4c",
+      "template_fingerprint": "384fc63f339e53dbd3f5b07c91db50a8903f9af692d118112d244fc597a93dd8",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_988_vehicle_weight_year_on_year",
+      "source_notebook_id": "988",
+      "zenodo_record_ids": [],
+      "dataset_license": "CC0-1.0",
+      "task_fingerprint": "be09bf9df78362747ad0d31b74ce89a83ff678d2207fa0730092988040fb50b3",
+      "template_fingerprint": "61e339fe525ce73b9bbb916546226ad871aa65cf97fc19c2895a424c93fdaeec",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_997_monthly_price_summaries",
+      "source_notebook_id": "997",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "26586094f6c4ea894cfb47848123af929f5e3df3b4faf858159cf4da733b7630",
+      "template_fingerprint": "59043c93709afba46754206d9e96be31f1b3c3660b8d72ce1f063a15659e9930",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    },
+    {
+      "task_id": "task_zenodo_997_yearly_trading_volume_totals",
+      "source_notebook_id": "997",
+      "zenodo_record_ids": [],
+      "dataset_license": "PUBLIC_DOMAIN",
+      "task_fingerprint": "96c5481c36ed8a70ef8e3cbdc673684c340c3bfde7ae277be19690ba6ee38aa0",
+      "template_fingerprint": "48c24febadcbd35351c0500007595d0144f91bbce61fb211b6f9d37561dac3a2",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED"
+    }
+  ],
+  "excluded_tasks": [
+    {
+      "task_id": "task_zenodo_938_vehicle_displacement_observed_bounds",
+      "template_fingerprint": "2c60470362817d673ba34c2c58d908077874d0f3c6823ac7efb5f74a5504a2ab",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3447_quartet_outcome_support"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_inbound_carrier_market",
+      "template_fingerprint": "384fc63f339e53dbd3f5b07c91db50a8903f9af692d118112d244fc597a93dd8",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_988_fuel_efficiency_model_year_overlap"
+    },
+    {
+      "task_id": "task_zenodo_8030_rl_current_rise_time",
+      "template_fingerprint": "45f9394d3ffd8dff7e7d0219aaf412065edcbb3f0ade4db3ec8ef394d8abaaa3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8028_loaded_rc_settling"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_outbound_altitude_comparison",
+      "template_fingerprint": "a32343b89b048ac142e51cb58938fa5baf1558a4e45684cf016c3a7cf6cb7fa3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3364_sex_species_mass_medians"
+    },
+    {
+      "task_id": "task_zenodo_3365_diamond_price_tail_by_clarity",
+      "template_fingerprint": "b645212b36e2bde0f1c6de7530b273b6c44e6b6a3c9f008f2f6481a0856d5e42",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3365_diamond_carat_tail_by_cut"
+    },
+    {
+      "task_id": "task_zenodo_7906_variable_name_dispersion",
+      "template_fingerprint": "bb0eddcccb40e5fa6468db2b0316ce02079e5a79faf4d64c1160e61d0a1ac92f",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_7906_line_width_distribution"
+    },
+    {
+      "task_id": "task_zenodo_20467_iris_sepal_width_variability",
+      "template_fingerprint": "bcd8040d25594f7680efce8ee0092b772fdfebd3c9754f6ed0eb43896f1ea30f",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20446_aapl_prices_dispersion_by_year"
+    },
+    {
+      "task_id": "task_zenodo_3399_bill_range_measurement_coverage",
+      "template_fingerprint": "c3bd2053f7289065ddda0c7fc3daa57705972cd2f4fb06cfc87c513872d35f9a",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3424_penguin_bill_measurement_completeness"
+    },
+    {
+      "task_id": "task_zenodo_3393_penguin_flipper_missingness_by_species",
+      "template_fingerprint": "d67b63b182a96edea438da38e9371562f6703329ba20c037a37a75a0973d1db0",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3372_horsepower_origin_missingness"
+    },
+    {
+      "task_id": "task_zenodo_20452_iris_petals_support_overlap",
+      "template_fingerprint": "df1f5cef3cb5af5dbb462a986bcb3bc6ad7778afe8e2bfbc9117c63fd39f1618",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20435_iris_sepal_bounds"
+    },
+    {
+      "task_id": "task_zenodo_20448_fertility_and_longevity_by_cohort",
+      "template_fingerprint": "ebe75c36d250989af6b74c54cbe36a0739dfa2c8c8a3cd0f479ddc640d904f13",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20432_volume_close_association"
+    },
+    {
+      "task_id": "task_zenodo_20448_longevity_linear_change_by_country",
+      "template_fingerprint": "492192d22824bb8e05f45cc13cbd6fabf4aeee81ab4ca9812d3a1c0702207d00",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3392_bill_allometry_sex_species_fit"
+    },
+    {
+      "task_id": "task_zenodo_3385_grade_interaction_price_fit",
+      "template_fingerprint": "492192d22824bb8e05f45cc13cbd6fabf4aeee81ab4ca9812d3a1c0702207d00",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3392_bill_allometry_sex_species_fit"
+    },
+    {
+      "task_id": "task_zenodo_3390_acceleration_distribution_by_cylinder",
+      "template_fingerprint": "61e339fe525ce73b9bbb916546226ad871aa65cf97fc19c2895a424c93fdaeec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_988_vehicle_weight_year_on_year"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_hour_profile",
+      "template_fingerprint": "61e339fe525ce73b9bbb916546226ad871aa65cf97fc19c2895a424c93fdaeec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_988_vehicle_weight_year_on_year"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_energy_counter_resets",
+      "template_fingerprint": "86c737fd27d17cadbd0c747bcde935001d4b86f6a997737e002c62dfbbb231dd",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell217_energy_counter_resets"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_energy_counter_resets",
+      "template_fingerprint": "86c737fd27d17cadbd0c747bcde935001d4b86f6a997737e002c62dfbbb231dd",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell217_energy_counter_resets"
+    },
+    {
+      "task_id": "task_zenodo_3398_island_mass_dispersion",
+      "template_fingerprint": "9b9cef0701246e821dd9e68970f5553dc695fe12387be6817b228d7dde7eccac",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3393_penguin_island_species_bill_spread"
+    },
+    {
+      "task_id": "task_zenodo_3368_color_facet_price_volatility",
+      "template_fingerprint": "9b9cef0701246e821dd9e68970f5553dc695fe12387be6817b228d7dde7eccac",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3393_penguin_island_species_bill_spread"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_cadence_coverage",
+      "template_fingerprint": "ac8fff11e65f568346bb47f08c58cb4ed82f931a48175f1fb2d1a91ffabaeb68",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20442_alaska_outbound_service_counts"
+    },
+    {
+      "task_id": "task_zenodo_3368_color_facet_observation_counts",
+      "template_fingerprint": "ac8fff11e65f568346bb47f08c58cb4ed82f931a48175f1fb2d1a91ffabaeb68",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20442_alaska_outbound_service_counts"
+    },
+    {
+      "task_id": "task_zenodo_8043_precharged_rc_capacitor_voltage",
+      "template_fingerprint": "d83c7b54b1c14c281e7cbc173b5f5622f26355f9370b39cba5ee5e4a67bddded",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8030_rl_inductor_step_current"
+    },
+    {
+      "task_id": "task_zenodo_8046_rc_step_voltage",
+      "template_fingerprint": "d83c7b54b1c14c281e7cbc173b5f5622f26355f9370b39cba5ee5e4a67bddded",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8030_rl_inductor_step_current"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_daily_spread",
+      "template_fingerprint": "5b2216bb38a8572e650ec2f3909b653f8c5a5ac6883023b28028a3b92b941abd",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20442_alaska_northsouth_coverage"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_county_labor_force_range",
+      "template_fingerprint": "5b2216bb38a8572e650ec2f3909b653f8c5a5ac6883023b28028a3b92b941abd",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20442_alaska_northsouth_coverage"
+    },
+    {
+      "task_id": "task_zenodo_20449_carrier_service_latitude_span",
+      "template_fingerprint": "5b2216bb38a8572e650ec2f3909b653f8c5a5ac6883023b28028a3b92b941abd",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20442_alaska_northsouth_coverage"
+    },
+    {
+      "task_id": "task_zenodo_20453_nyc_network_longitudinal_span",
+      "template_fingerprint": "5b2216bb38a8572e650ec2f3909b653f8c5a5ac6883023b28028a3b92b941abd",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20442_alaska_northsouth_coverage"
+    },
+    {
+      "task_id": "task_zenodo_3435_island_bill_length_ecdf",
+      "template_fingerprint": "cd8556fa3ce9ac313f875062104286d594966e4da038eb8ca496319335417f79",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20445_cylinder_fuel_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_3362_model_year_fuel_economy_ecdf",
+      "template_fingerprint": "cd8556fa3ce9ac313f875062104286d594966e4da038eb8ca496319335417f79",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20445_cylinder_fuel_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_3443_flipper_ecdf_sex",
+      "template_fingerprint": "cd8556fa3ce9ac313f875062104286d594966e4da038eb8ca496319335417f79",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20445_cylinder_fuel_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_20467_iris_species_petal_width_ecdf",
+      "template_fingerprint": "cd8556fa3ce9ac313f875062104286d594966e4da038eb8ca496319335417f79",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20445_cylinder_fuel_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_20448_regional_longevity_typical",
+      "template_fingerprint": "e30fb4c9186923d5cd6780f4e2dc3cdae00a8b34019b0d825c90b727993ea214",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20461_cylinder_origin_mass_distributions"
+    },
+    {
+      "task_id": "task_zenodo_3435_penguin_flipper_middle_half_by_species_and_sex",
+      "template_fingerprint": "e30fb4c9186923d5cd6780f4e2dc3cdae00a8b34019b0d825c90b727993ea214",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20461_cylinder_origin_mass_distributions"
+    },
+    {
+      "task_id": "task_zenodo_938_year_origin_engine_size_change",
+      "template_fingerprint": "e30fb4c9186923d5cd6780f4e2dc3cdae00a8b34019b0d825c90b727993ea214",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20461_cylinder_origin_mass_distributions"
+    },
+    {
+      "task_id": "task_zenodo_20461_fuel_economy_cylinder_origin_iqr",
+      "template_fingerprint": "e30fb4c9186923d5cd6780f4e2dc3cdae00a8b34019b0d825c90b727993ea214",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20461_cylinder_origin_mass_distributions"
+    },
+    {
+      "task_id": "task_zenodo_3372_horsepower_origins_robust_spread",
+      "template_fingerprint": "06303276216c5fc26891c934ddd1024f1e9b389a8fade92dc68d537ab54477cc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3388_body_mass_middle_half"
+    },
+    {
+      "task_id": "task_zenodo_3398_island_mass_middle_half",
+      "template_fingerprint": "06303276216c5fc26891c934ddd1024f1e9b389a8fade92dc68d537ab54477cc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3388_body_mass_middle_half"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_monthly_dispersion",
+      "template_fingerprint": "06303276216c5fc26891c934ddd1024f1e9b389a8fade92dc68d537ab54477cc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3388_body_mass_middle_half"
+    },
+    {
+      "task_id": "task_zenodo_3388_diamond_clarity_carat_measurement_spread",
+      "template_fingerprint": "06303276216c5fc26891c934ddd1024f1e9b389a8fade92dc68d537ab54477cc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3388_body_mass_middle_half"
+    },
+    {
+      "task_id": "task_zenodo_20429_annual_mpg_robust_spread",
+      "template_fingerprint": "06303276216c5fc26891c934ddd1024f1e9b389a8fade92dc68d537ab54477cc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3388_body_mass_middle_half"
+    },
+    {
+      "task_id": "task_zenodo_3372_origin_horsepower_distribution",
+      "template_fingerprint": "14c5735500e13c6c072ca869f343a88e7aa6544d595f74bc72a17f64b6f18d13",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3384_species_mass_dispersion"
+    },
+    {
+      "task_id": "task_zenodo_7913_dependency_distribution_by_encoding",
+      "template_fingerprint": "14c5735500e13c6c072ca869f343a88e7aa6544d595f74bc72a17f64b6f18d13",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3384_species_mass_dispersion"
+    },
+    {
+      "task_id": "task_zenodo_24585_county_labor_force_distribution",
+      "template_fingerprint": "14c5735500e13c6c072ca869f343a88e7aa6544d595f74bc72a17f64b6f18d13",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3384_species_mass_dispersion"
+    },
+    {
+      "task_id": "task_zenodo_3390_auto_weight_by_cylinder",
+      "template_fingerprint": "14c5735500e13c6c072ca869f343a88e7aa6544d595f74bc72a17f64b6f18d13",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3384_species_mass_dispersion"
+    },
+    {
+      "task_id": "task_zenodo_3443_diamond_carat_by_color",
+      "template_fingerprint": "14c5735500e13c6c072ca869f343a88e7aa6544d595f74bc72a17f64b6f18d13",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3384_species_mass_dispersion"
+    },
+    {
+      "task_id": "task_zenodo_3431_iris_petal_length_ecdf",
+      "template_fingerprint": "52ad7d9240f9de2df98f98e548ea26268de391776577383c874fef47460b6676",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20436_iris_pooled_sepal_width_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_24599_state_unemployment_color_scale_distribution",
+      "template_fingerprint": "52ad7d9240f9de2df98f98e548ea26268de391776577383c874fef47460b6676",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20436_iris_pooled_sepal_width_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_3378_bill_depth_ecdf",
+      "template_fingerprint": "52ad7d9240f9de2df98f98e548ea26268de391776577383c874fef47460b6676",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20436_iris_pooled_sepal_width_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_3389_body_mass_pooled_marginal_distribution",
+      "template_fingerprint": "52ad7d9240f9de2df98f98e548ea26268de391776577383c874fef47460b6676",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20436_iris_pooled_sepal_width_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_unemployment_tail",
+      "template_fingerprint": "52ad7d9240f9de2df98f98e548ea26268de391776577383c874fef47460b6676",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20436_iris_pooled_sepal_width_ecdf"
+    },
+    {
+      "task_id": "task_zenodo_8028_loaded_rc_response",
+      "template_fingerprint": "975954bce55d6d90df31e8949709f26ffea60d06440ef22ecb63347e46c460dc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8031_rl_resistor_response"
+    },
+    {
+      "task_id": "task_zenodo_8032_buffered_loaded_rc_response",
+      "template_fingerprint": "975954bce55d6d90df31e8949709f26ffea60d06440ef22ecb63347e46c460dc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8031_rl_resistor_response"
+    },
+    {
+      "task_id": "task_zenodo_8035_rc_highpass_phasors",
+      "template_fingerprint": "975954bce55d6d90df31e8949709f26ffea60d06440ef22ecb63347e46c460dc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8031_rl_resistor_response"
+    },
+    {
+      "task_id": "task_zenodo_8041_rl_inductor_phasors",
+      "template_fingerprint": "975954bce55d6d90df31e8949709f26ffea60d06440ef22ecb63347e46c460dc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8031_rl_resistor_response"
+    },
+    {
+      "task_id": "task_zenodo_8044_unloaded_rc_frequency_response",
+      "template_fingerprint": "975954bce55d6d90df31e8949709f26ffea60d06440ef22ecb63347e46c460dc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8031_rl_resistor_response"
+    },
+    {
+      "task_id": "task_zenodo_3362_displacement_acceleration_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_7913_rfile_comment_dependency_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3362_efficiency_cylinder_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3390_economy_weight_linear_baseline",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3390_displacement_economy_linear_baseline",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3390_weight_horsepower_unweighted_baseline",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3435_flipper_bill_pooled_linear_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_7906_indentation_intensity_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3377_diamond_price_baseline_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_3443_diamond_width_length_fit",
+      "template_fingerprint": "0fc17d9a37f4ca62ba845b8660ff4341299d4a8bfefab99def27c3eb86243d64",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3362_acceleration_horsepower_fit"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell114_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_power_ramp",
+      "template_fingerprint": "8c01a30180e030f3bb70efd063ac63ef6c555d05598ce1f07b607fb5e768f318",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell223_power_ramp"
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_package_breadth",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_archive_footprint",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_7913_dependency_load_by_encoding",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_7912_archive_file_count_trends",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_986_shelf_temperature_monthly_distribution",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_county_unemployment_dispersion",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_20442_alaska_arrival_elevation_profile",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_3375_diamond_cut_price_middle_half",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_3406_relative_depth_clarity_profile",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_3406_diamond_cut_face_width_distribution",
+      "template_fingerprint": "99e314940f5f26b05fb3adf68e7e8eca0124499ad5b92accefa5a810da1ff713",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3366_penguin_island_flipper_robust_spread"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell114_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_current_reversal",
+      "template_fingerprint": "c62dca08c9441bbfa199ce4466da2f98f7c5e9926ec3940b5a1e539f539b80e3",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell224_current_reversal"
+    },
+    {
+      "task_id": "task_zenodo_3362_displacement_horsepower_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_3372_power_economy_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_7906_script_length_indentation_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_7906_operator_frequency_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_7906_numeric_literal_keyword_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_7906_variable_count_assignments_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_7913_function_load_per_script",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_7913_tests_vs_dependencies",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_20431_texas_size_rate_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_3391_penguin_pooled_bill_measurement_correlation",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_3400_carat_dimension_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_3400_diamond_price_size_depth_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_20436_iris_pooled_length_association",
+      "template_fingerprint": "dcf3290e58f2cbe0cf6529f1f4309d12d6b43a84fb48da239a346a8eff1244fc",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3416_bill_flipper_pooled_predictors"
+    },
+    {
+      "task_id": "task_zenodo_3362_origin_weight_horsepower_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3389_species_flipper_mass_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3393_species_depth_mass_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_7912_dataset_year_file_size_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_24585_county_unemployment_income_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3377_mpg_model_year_weight_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3368_bill_aspect_fit_island",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3377_mass_acceleration_fit_cylinders",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3438_bill_flipper_by_sex_fit",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3372_mpg_origin_horsepower_efficiency_regression",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3362_mpg_origin_weight_acceleration_regression",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3368_carat_price_slope_by_color",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_938_horsepower_accel_fit_by_cylinders",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_938_horsepower_size_fit_by_cylinders",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_956_iris_allometry_species",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3373_quartet_linear_coefficients",
+      "template_fingerprint": "e4248ddd5998223901e28b5c8a53be092a0d19b6f698dec5d561c68aac72baec",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_20452_iris_petals_species_width_fit"
+    },
+    {
+      "task_id": "task_zenodo_3377_mass_acceleration_association_origin",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3389_mass_flipper_association_by_species",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3389_bill_depth_flipper_association_by_species",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3419_bill_measurement_correlation_sex",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3429_bill_depth_mass_species_association",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3429_bill_length_mass_species_association",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_7912_libraries_vs_dataset_size",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_7913_script_comments_size_by_encoding",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_20441_state_size_unemployment_associations",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3429_penguin_bill_length_flipper_association_by_species",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3413_iris_petal_measurement_association_by_species",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3377_carat_price_association_by_clarity",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3431_diamond_price_size_association_by_cut",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3431_depth_variation_by_color",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_938_vehicle_weight_engine_size_by_origin",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_20445_mpg_acceleration_cylinder_tradeoff",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_956_iris_sepal_association_species",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_20435_iris_petal_length_to_sepal_width",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_3447_quartet_correlation_vs_shape",
+      "template_fingerprint": "659ff6b6dedb52f85a4fefdfe1b98c8bb713ee0a55ca30dcf0a280350db2ac69",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_3368_bill_measurement_correlation_species"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell106_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell112_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell119_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell123_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell124_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell125_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell127_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell128_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell129_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell130_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell132_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell133_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell134_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell136_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell140_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell141_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell142_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell148_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell149_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell150_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell151_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell153_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell154_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell155_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell156_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell157_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell159_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell161_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell162_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell163_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell165_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell167_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell170_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell171_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell172_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell177_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell178_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell179_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell180_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell181_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell182_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell183_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell185_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell187_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell189_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell191_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell192_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_power_consistency",
+      "template_fingerprint": "1c071a87a0e72a53ae5f5ffab732e54d66d970da793cec52924c38105009fdca",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell114_power_consistency"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell106_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell112_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell114_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell119_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell123_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell124_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell125_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell127_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell128_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell129_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell130_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell132_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell133_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell134_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell136_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell140_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell141_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell142_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell148_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell149_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell150_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell151_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell153_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell154_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell155_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell156_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell157_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell159_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell161_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell162_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell163_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell165_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell167_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell169_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell170_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell171_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell172_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell177_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell178_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell179_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell180_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell181_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell182_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell183_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell185_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell187_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell189_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell191_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell192_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_voltage_drift",
+      "template_fingerprint": "31270af783bb1a752f58d618cccc36d57f17efaeaf212c404709e0e0ebc7e336",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell168_voltage_drift"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell106_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell112_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell114_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell119_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell123_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell124_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell125_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell127_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell128_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell129_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell130_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell132_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell133_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell134_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell136_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell140_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell141_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell142_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell148_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell149_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell150_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell151_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell153_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell154_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell155_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell156_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell157_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell159_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell161_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell162_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell163_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell165_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell167_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell168_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell170_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell171_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell172_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell177_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell178_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell179_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell180_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell181_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell182_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell183_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell185_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell187_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell189_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell191_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell192_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell217_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell223_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell224_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell228_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell229_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell230_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell232_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    },
+    {
+      "task_id": "task_zenodo_8276087_cell237_step_duration",
+      "template_fingerprint": "f76c240ea9594194c90f09d6bff02703a04cd396a471dab4c6c18f717353b0c5",
+      "reason": "SAME_NORMALIZED_COMPUTATION_TEMPLATE",
+      "kept_representative": "task_zenodo_8276087_cell169_step_duration"
+    }
+  ],
+  "computation_spec_template_count": 155,
+  "tasks_without_computation_spec_kept_separately": 2,
+  "excluded_reason_counts": {
+    "SAME_NORMALIZED_COMPUTATION_TEMPLATE": 314
+  }
+}

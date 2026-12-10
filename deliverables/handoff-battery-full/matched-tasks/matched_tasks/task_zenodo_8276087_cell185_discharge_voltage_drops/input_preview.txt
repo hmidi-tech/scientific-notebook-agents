@@ -1,0 +1,1 @@
+Measured sample columns: step, current_a, previous_current_a, voltage_v.

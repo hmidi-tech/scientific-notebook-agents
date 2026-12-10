@@ -1,0 +1,20 @@
+{
+  "team_ledger_sha256": "43265e1c0fa278879c693f35a2a7169a2f8d6c05faf29d1340c6f09b6fdfda9f",
+  "team_final_accepted": 114,
+  "team_accepted_inputs_in_solver_zip": 108,
+  "track_b_reference_and_evaluator_validated": 24,
+  "track_b_independent_model_solver": "NOT_RUN",
+  "solver_task_directories": 132,
+  "input_recovery_notebooks": 692,
+  "historical_notebook_references": 879,
+  "local_recovery_coverage": {
+    "REVIEW_COMPUTATION_AND_PIN_INPUTS": 603,
+    "REVIEW_COMPUTATION_WITH_BUNDLED_INPUTS": 27,
+    "REVIEW_RECORDED_INPUTS_AND_RIGHTS": 48,
+    "TASK_ALREADY_MAPPED": 14
+  },
+  "local_recoveries_with_static_operation_hints": 160,
+  "team_review_only_specifications": 1165,
+  "solver_directory_target": 1000,
+  "gap_to_1000_solver_directories": 868
+}

@@ -1,0 +1,363 @@
+{
+  "requested_minimum": 1,
+  "verified_tasks": 10,
+  "remaining": 0,
+  "sources_with_local_notebooks": 692,
+  "reviewed_recipes": 10,
+  "source_package_sha256": "8deed471f002d79948a2ef96cbdbd00a4c0ce8967318daf8aad02c734dbc2d24",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_3416_wave16_3416_091_mean_nonzero_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "781d21ed4a30d8f73891c7c098235c04cc0b6ebc491f6593ea77b51ecc9bd7cb",
+        "input_preview.txt": "f107d694c52d5f099a69bb5ea0d83e3cbf0783165501d5876f89f4d383436053",
+        "datasets/input.csv": "d25efa8ffd12a2ed9e8ce9450bfccd43336c6eaf5e2e2527c25231ea48c66dc1"
+      },
+      "fingerprint": "6c3812b84cffe1aeae989390cfdbe8e6375a871e0c7c7c1f00dc343b5c141be2",
+      "source_notebook_id": 3416,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "bill_length_mm",
+          "flipper_length_mm"
+        ],
+        "projection_sha256": "d25efa8ffd12a2ed9e8ce9450bfccd43336c6eaf5e2e2527c25231ea48c66dc1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3419_wave16_3419_092_mean_mean_sample_stdev",
+      "public_files_sha256": {
+        "task_instruction.txt": "91843f8a2f9d3acfdb868560890058485f9d721c2a01c0f4df70d4ab9015bb8a",
+        "input_preview.txt": "e6c734953f6578e0248d2e64e0fcf2e7dc99a21d858d737984f99c7a42026f04",
+        "datasets/input.csv": "49d9741cacb9d2a5e1686ed0d52cc49b98a06b5b1a47d0a13e99150a0d7930a1"
+      },
+      "fingerprint": "aa651571c721083b6d1a9eedecf32bf0058d74c3bbdfdcb4c2cbea4e08d8b609",
+      "source_notebook_id": 3419,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "sex",
+          "bill_length_mm",
+          "bill_depth_mm"
+        ],
+        "projection_sha256": "49d9741cacb9d2a5e1686ed0d52cc49b98a06b5b1a47d0a13e99150a0d7930a1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3421_wave16_3421_093_mean_sample_stdev_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "cfcd24a665306e606083372db4dd5c1cb2c577c983708f2c75f3cfddcb63af16",
+        "input_preview.txt": "408566c4bbb60d6d7123aa53a29145762be96977acb8a200e528915c1ef3b31a",
+        "datasets/input.csv": "068780b8655c909f202dfca7e1eaca7ea575b5999f222421226fb8b094fb12e1"
+      },
+      "fingerprint": "bdb72e4fbc7b0bf2f9b2c1492be5a5d45dc54228605242625cbb9e7a83845e7c",
+      "source_notebook_id": 3421,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "flipper_length_mm"
+        ],
+        "projection_sha256": "068780b8655c909f202dfca7e1eaca7ea575b5999f222421226fb8b094fb12e1",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3424_wave16_3424_094_mean_mean_minimum",
+      "public_files_sha256": {
+        "task_instruction.txt": "b1e3c71bcda5867d2086e5e3c1f539a3e2368c9e8369e48e9b5f9eac9c42bbfc",
+        "input_preview.txt": "e72397fd9955a947c7297f044228fc1dd3ecc8dc71f474441ee815897c31f38d",
+        "datasets/input.csv": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c"
+      },
+      "fingerprint": "a68c57e5b725ae16b9ccb8028b8d14e9cbd7f16b02337eb661194b1704b157da",
+      "source_notebook_id": 3424,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "bill_length_mm",
+          "bill_depth_mm"
+        ],
+        "projection_sha256": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3429_wave16_3429_095_mean_mean_range",
+      "public_files_sha256": {
+        "task_instruction.txt": "ac3fc37959a2d731366b5c8986a016ebe00fb4a6134c56d0cd20ea2619b60edf",
+        "input_preview.txt": "14321502342b86fbcbbf288d66267d53855ddb63a4e11c89734735402cc38e60",
+        "datasets/input.csv": "a009cf8ce7f2fd3a56220945d1cca62be43f361c1270bc64b3d7a68a3c872d35"
+      },
+      "fingerprint": "eef9ce9cbc1efe4aae208d273811163918b1251e002c8d03d73669043f7f6573",
+      "source_notebook_id": 3429,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "species",
+          "bill_length_mm",
+          "body_mass_g"
+        ],
+        "projection_sha256": "a009cf8ce7f2fd3a56220945d1cca62be43f361c1270bc64b3d7a68a3c872d35",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3431_wave16_3431_096_mean_mean_sum",
+      "public_files_sha256": {
+        "task_instruction.txt": "910316d8ce3d70c2ad5d3fcb5df0eacc12302e52d47bb104e71673b8c6443df1",
+        "input_preview.txt": "416ba661c26253493eca2d6a5575ee6bc397c112360b74cd1629a6c82d535c04",
+        "datasets/input.csv": "b25bb0f7a4597666988c14bb219b8c54cc716dad07a05498fdb3214e38a2205e"
+      },
+      "fingerprint": "f4d3ae00e6cb37fa0b2a6ba544873e6b360a11f5fc8cd06d78d73374aa2a1423",
+      "source_notebook_id": 3431,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "color",
+          "table",
+          "price"
+        ],
+        "projection_sha256": "b25bb0f7a4597666988c14bb219b8c54cc716dad07a05498fdb3214e38a2205e",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3435_wave16_3435_097_mean_missing_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "a189190999c102418958561b423bf9a36a5b1a09aa0856621f676d8996e32466",
+        "input_preview.txt": "97067a2ea689909aa61d497c0600bae92bbe6b6a81379ae2974e681811bf341b",
+        "datasets/input.csv": "1d3dee930812ac02ff9d87df869904e824116b27534f04fb7798d3c8d018766f"
+      },
+      "fingerprint": "0f13ce1db68ac98250881f060f9734323bd364634c062a66b6cc8e9508fb83d9",
+      "source_notebook_id": 3435,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "flipper_length_mm",
+          "bill_length_mm"
+        ],
+        "projection_sha256": "1d3dee930812ac02ff9d87df869904e824116b27534f04fb7798d3c8d018766f",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3438_wave16_3438_098_mean_mean_nonzero_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "a32c0b93314c477cb7563a8e990db84298e98bafaa1f9b82e7a0d207598019e4",
+        "input_preview.txt": "73cd99e2bd9188a46be613db16f64d585c89ececda128ba1212204ec65273055",
+        "datasets/input.csv": "d01c4c8c325cd741a005e066697054cd49a7541d6ef9ec8dd6a241720e92eb3a"
+      },
+      "fingerprint": "01ce9a93ea58cd315875cd9a064caefde2e92ff1a3e682dd0a137e84378c848d",
+      "source_notebook_id": 3438,
+      "dataset": {
+        "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+        "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+        "license": "CC0-1.0",
+        "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+        "projected_columns": [
+          "sex",
+          "flipper_length_mm",
+          "bill_length_mm"
+        ],
+        "projection_sha256": "d01c4c8c325cd741a005e066697054cd49a7541d6ef9ec8dd6a241720e92eb3a",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3443_wave16_3443_099_mean_mean_median",
+      "public_files_sha256": {
+        "task_instruction.txt": "a272bfaa77ee495e8115dc70eed5671b2cf28b80ac2704717e14270bd1bf9d7b",
+        "input_preview.txt": "7905be960e713858350ab64074bf7d842691af4fa0afe909c694fc1612a196ea",
+        "datasets/input.csv": "fd0a6fc133158504a9aa83b905f136acb984340c62bc3517b8f151bd9601af3b"
+      },
+      "fingerprint": "3b899191344def03a489a9df137daa098e68ed0ab9db3f1397da8005933e496f",
+      "source_notebook_id": 3443,
+      "dataset": {
+        "license": "CC-BY-4.0",
+        "terms_url": "https://zenodo.org/records/3522106#rights",
+        "attribution": "Hadley Wickham, Dataset: Diamonds from Hadley's ggplot2, Zenodo, 2019.",
+        "url": "https://zenodo.org/records/3522106/files/diamonds.csv",
+        "source_sha256": "206d846ce4cbedad7f5c129f62d2cbfa5f705d50056e6cca48eab3de8ca56569",
+        "sha256": "243996d7650e84e190a88d505b44c3a0be1bcfc7b4f32606d60d103a51494b9e",
+        "projection": "Tab-separated transport converted to CSV; records matched the notebook's cached table.",
+        "projected_columns": [
+          "x",
+          "y"
+        ],
+        "projection_sha256": "fd0a6fc133158504a9aa83b905f136acb984340c62bc3517b8f151bd9601af3b",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    },
+    {
+      "task_id": "task_zenodo_3447_wave16_3447_100_mean_mean_missing_count",
+      "public_files_sha256": {
+        "task_instruction.txt": "57e8b7df252ee4260b40f31f2ec74b80f8ad1d1f6ee4043988350f7144fb8f2e",
+        "input_preview.txt": "f5ab0a934f61bb52ba45c146cd7ee24472bb055286613a5b6f519e24569e90a1",
+        "datasets/input.csv": "e3be10a4bb63c9bf557639d93cd8f9487e1fe0d0bd7b238c2aecab37d5ebd988"
+      },
+      "fingerprint": "c2bbb3cd724da1b682078ae58dee9b9d2069ec243ed58da1e0867e93cffc6a7c",
+      "source_notebook_id": 3447,
+      "dataset": {
+        "license": "PUBLIC_DOMAIN",
+        "terms_url": "https://docs.bokeh.org/en/3.10.2/docs/reference/sampledata.html#anscombe",
+        "attribution": "Francis J. Anscombe (1973), Graphs in Statistical Analysis, The American Statistician 27(1), 17–21.",
+        "sha256": "9ff7c3f3ee93e2cf0d8317b4680e6e46a05a0bbecb8bb1995b91767a683559bc",
+        "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+        "pinned_source_files": [
+          {
+            "url": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/src/bokeh_sampledata/_data/anscombe.csv",
+            "sha256": "a74d8c6be5e61ffad24fa65bc88df5fc87446d6ee64258aa39fd49db9fa12aec"
+          }
+        ],
+        "license_receipt": "https://raw.githubusercontent.com/bokeh/bokeh_sampledata/d15511fb06b9bad0278af177bbcb82648764334c/licenses/datasets.json",
+        "projection": "Normalized, column-selected task input from the named archived sample.",
+        "projected_columns": [
+          "dataset",
+          "x",
+          "y"
+        ],
+        "projection_sha256": "e3be10a4bb63c9bf557639d93cd8f9487e1fe0d0bd7b238c2aecab37d5ebd988",
+        "excluded_malformed_numeric_rows": 0,
+        "excluded_by_scope": 0,
+        "supporting_input": null
+      },
+      "evidence_type": "REAL",
+      "validation": "REFERENCE_AND_EVALUATOR_VALIDATED",
+      "independent_model_solver": "NOT_RUN",
+      "upstream_workflow": "NOT_RUN"
+    }
+  ],
+  "unresolved": [],
+  "notebook_task_counts": {
+    "3416": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3419": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3421": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3424": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3429": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    },
+    "3431": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    },
+    "3435": {
+      "previous": 4,
+      "new": 1,
+      "total": 5
+    },
+    "3438": {
+      "previous": 2,
+      "new": 1,
+      "total": 3
+    },
+    "3443": {
+      "previous": 5,
+      "new": 1,
+      "total": 6
+    },
+    "3447": {
+      "previous": 3,
+      "new": 1,
+      "total": 4
+    }
+  }
+}

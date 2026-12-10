@@ -1,0 +1,50 @@
+{
+  "tag": "sna-track-b-python-recovery:climate-20261208",
+  "image_id": "sha256:7d956f310d2e0fa23682cb62c48e7fee09ceec555bec773c1f2e6fd0043c0d41",
+  "wheels": {
+    "cftime": {
+      "url": "https://files.pythonhosted.org/packages/9b/60/0db884c76311ecaaf31f628aa9358beae5fcb0fbbdc2eb0b790a93aa258f/cftime-1.6.4.post1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "cf17a1b36f62e9e73c4c9363dd811e1bbf1170f5ac26d343fb26012ccf482908",
+      "bytes": 1320215
+    },
+    "netCDF4": {
+      "url": "https://files.pythonhosted.org/packages/2d/1a/32b7427aaf62fed3d4e4456f874b25ce39373dbddf6cfde9edbcfc2417fc/netCDF4-1.7.2-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "sha256": "cb95b11804fe051897d1f2044b05d82a1847bc2549631cdd2f655dde7de77a9c",
+      "bytes": 9377415
+    },
+    "lcapy": {
+      "url": "https://files.pythonhosted.org/packages/72/a8/7baabf86871aecb7ce079a1f92b1a867097efe373bb0d2980e961012f738/lcapy-1.26-py3-none-any.whl",
+      "sha256": "b9f6091133bbd923e7fc89a71b185edb0fd141d0e46a410bafaa7b40b82c715f",
+      "bytes": 452727
+    },
+    "property-cached": {
+      "url": "https://files.pythonhosted.org/packages/5c/6c/94d8e520b20a2502e508e1c558f338061cf409cbee78fd6a3a5c6ae812bd/property_cached-1.6.4-py2.py3-none-any.whl",
+      "sha256": "135fc059ec969c1646424a0db15e7fbe1b5f8c36c0006d0b3c91ba568c11e7d8",
+      "bytes": 7763
+    },
+    "setuptools": {
+      "url": "https://files.pythonhosted.org/packages/a9/38/7d7362e031bd6dc121e5081d8cb6aa6f6fedf2b67bf889962134c6da4705/setuptools-75.8.2-py3-none-any.whl",
+      "sha256": "558e47c15f1811c1fa7adbd0096669bf76c1d3f433f58324df69f3f5ecac4e8f",
+      "bytes": 1229385
+    },
+    "wheel": {
+      "url": "https://files.pythonhosted.org/packages/0b/2c/87f3254fd8ffd29e4c02732eee68a83a1d3c346ae39bc6822dcbcb697f2b/wheel-0.45.1-py3-none-any.whl",
+      "sha256": "708e7481cc80179af0e556bbf0cc00b8444c7321e2700b8d8580231d13017248",
+      "bytes": 72494
+    }
+  },
+  "wheel_bytes": 12459999,
+  "modules": [
+    "cftime",
+    "netCDF4",
+    "lcapy",
+    "property_cached",
+    "setuptools",
+    "wheel"
+  ],
+  "lcapy_metadata_repair": {
+    "source_sha256": "b9f6091133bbd923e7fc89a71b185edb0fd141d0e46a410bafaa7b40b82c715f",
+    "patched_sha256": "4d8fa859d265fbf355749cd3c862fef97f34d115c956bc86e4caec78e14d769d",
+    "change": "Removed the external importlib requirement. Python 3.12 provides importlib."
+  }
+}

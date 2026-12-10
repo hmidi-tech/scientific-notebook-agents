@@ -1,0 +1,28 @@
+{
+  "tag": "sna-track-b-python-recovery:morphometry-20261208",
+  "image_id": "sha256:0b6ecde9d51d0c9d8b4b153ba5008fb3ea075d04fdbd4c073792fd9a5dec38c7",
+  "files": {
+    "Datasets/Modeled_reformatted.csv": {
+      "url": "https://raw.githubusercontent.com/DanChitwood/grapevine_shoots/c7d8dd71fdbfd31c07fd0591ff9ba977edc26d61/Datasets/Modeled_reformatted.csv",
+      "bytes": 4333115,
+      "sha256": "47bbc68f4e33de8f35ebeebdb7e7f0db431bb2cda6cc0d9279c3f5497749ec64"
+    },
+    "Datasets/Procrustes_all.csv": {
+      "url": "https://raw.githubusercontent.com/DanChitwood/grapevine_shoots/c7d8dd71fdbfd31c07fd0591ff9ba977edc26d61/Datasets/Procrustes_all.csv",
+      "bytes": 9191428,
+      "sha256": "fcc472178ffd6d5ef1ea7b0cd13275ae04357fbdd700d763bd3ee55f3416dc46"
+    },
+    "REVISED_Datasets/Modeled_reformatted.csv": {
+      "url": "https://raw.githubusercontent.com/DanChitwood/grapevine_shoots/c7d8dd71fdbfd31c07fd0591ff9ba977edc26d61/REVISED_Datasets/Modeled_reformatted.csv",
+      "bytes": 4333115,
+      "sha256": "47bbc68f4e33de8f35ebeebdb7e7f0db431bb2cda6cc0d9279c3f5497749ec64"
+    },
+    "REVISED_Datasets/Procrustes_all.csv": {
+      "url": "https://raw.githubusercontent.com/DanChitwood/grapevine_shoots/c7d8dd71fdbfd31c07fd0591ff9ba977edc26d61/REVISED_Datasets/Procrustes_all.csv",
+      "bytes": 9191428,
+      "sha256": "fcc472178ffd6d5ef1ea7b0cd13275ae04357fbdd700d763bd3ee55f3416dc46"
+    }
+  },
+  "data_availability": "https://doi.org/10.1002/aps3.11404",
+  "distribution": "Local execution only"
+}

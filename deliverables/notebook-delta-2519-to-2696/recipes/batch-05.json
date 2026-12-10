@@ -1,0 +1,376 @@
+{
+  "datasets": {
+    "source_20431_dataset_1": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv",
+      "include_values": {
+        "state": [
+          "48"
+        ]
+      }
+    },
+    "source_20429_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_20435_dataset_1": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_3777_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3772_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3769_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3751_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_20432_dataset_1": {
+      "path": "inputs/bokeh-reviewed/stocks.csv"
+    },
+    "source_3768_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "source_3778_dataset_1": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3751_041_iqr_nonzero_count",
+      "source": 3751,
+      "cells": [
+        1
+      ],
+      "dataset": "source_3751_dataset_1",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "capital-gain": [
+          "iqr",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3751, compute the interquartile range and nonzero-value count of `capital-gain` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3768_042_iqr_missing_count",
+      "source": 3768,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3768_dataset_1",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "age": [
+          "iqr",
+          "missing_count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3768, compute the interquartile range and missing-value count of `age` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3769_043_maximum_minimum",
+      "source": 3769,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3769_dataset_1",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "education-num": [
+          "maximum",
+          "minimum"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3769, compute the maximum and minimum of `education-num` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3772_044_minimum_range",
+      "source": 3772,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3772_dataset_1",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "age": [
+          "minimum",
+          "range"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3772, compute the minimum and range of `age` grouped by `income`. Return one row per distinct `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3777_045_mean_nonzero_count",
+      "source": 3777,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "source_3777_dataset_1",
+      "group": [
+        "relationship",
+        "income"
+      ],
+      "statistics": {
+        "hours-per-week": [
+          "mean",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3777, compute the arithmetic mean and nonzero-value count of `hours-per-week` grouped by `relationship` and `income`. Return one row per distinct `relationship` and `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3778_046_mean_missing_count",
+      "source": 3778,
+      "cells": [
+        1
+      ],
+      "dataset": "source_3778_dataset_1",
+      "group": [
+        "education-num",
+        "income"
+      ],
+      "statistics": {
+        "capital-loss": [
+          "mean",
+          "missing_count"
+        ]
+      },
+      "question": "For the Adult Census observations used by notebook 3778, compute the arithmetic mean and missing-value count of `capital-loss` grouped by `education-num` and `income`. Return one row per distinct `education-num` and `income` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20429_047_minimum_sum",
+      "source": 20429,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20429_dataset_1",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "mpg": [
+          "minimum",
+          "sum"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20429, compute the minimum and sum of `mpg` grouped by `yr`. Return one row per distinct `yr` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20431_048_median_nonzero_count",
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20431_dataset_1",
+      "group": [],
+      "statistics": {
+        "civilian_labor_force": [
+          "median",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the county unemployment observations used by notebook 20431, compute the median and nonzero-value count of `civilian_labor_force` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_20432_049_median_sample_stdev",
+      "source": 20432,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20432_dataset_1",
+      "group": [
+        "ticker",
+        "year"
+      ],
+      "statistics": {
+        "volume": [
+          "median",
+          "sample_stdev"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 20432, compute the median and sample standard deviation of `volume` grouped by `ticker` and `year`. Return one row per distinct `ticker` and `year` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20435_050_minimum_nonzero_count",
+      "source": 20435,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20435_dataset_1",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "petal_length": [
+          "minimum",
+          "nonzero_count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20435, compute the minimum and nonzero-value count of `petal_length` grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "datasets": {
+    "source_3393_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3391_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3409_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3398_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3390_dataset_2": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "source_3399_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3400_dataset_2": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3406_dataset_2": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "source_3392_dataset_2": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "source_3413_dataset_2": {
+      "path": "inputs/seaborn/iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_3390_081_mean_sample_stdev",
+      "source": 3390,
+      "cells": [
+        4
+      ],
+      "dataset": "source_3390_dataset_2",
+      "group": [],
+      "statistics": {
+        "weight": [
+          "mean"
+        ],
+        "mpg": [
+          "sample_stdev"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 3390, compute the arithmetic mean of `weight` and the sample standard deviation of `mpg` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3391_082_mean_minimum",
+      "source": 3391,
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "source_3391_dataset_2",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "mean"
+        ],
+        "bill_depth_mm": [
+          "minimum"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3391, compute the arithmetic mean of `bill_length_mm` and the minimum of `bill_depth_mm` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3392_083_mean_sample_stdev",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "source_3392_dataset_2",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean"
+        ],
+        "bill_depth_mm": [
+          "sample_stdev"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3392, compute the arithmetic mean of `bill_length_mm` and the sample standard deviation of `bill_depth_mm` grouped by `species` and `sex`. Return one row per distinct `species` and `sex` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3393_084_mean_missing_count_count",
+      "source": 3393,
+      "cells": [
+        2,
+        14,
+        16
+      ],
+      "dataset": "source_3393_dataset_2",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "mean",
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3393, compute the arithmetic mean and missing-value count of `flipper_length_mm` and the number of records grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3398_085_iqr_median_count",
+      "source": 3398,
+      "cells": [
+        22
+      ],
+      "dataset": "source_3398_dataset_2",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "iqr",
+          "median"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3398, compute the interquartile range and median of `body_mass_g` and the number of records grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3399_086_mean_mean_median",
+      "source": 3399,
+      "cells": [
+        6
+      ],
+      "dataset": "source_3399_dataset_2",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "mean"
+        ],
+        "bill_length_mm": [
+          "mean",
+          "median"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3399, compute the arithmetic mean of `bill_depth_mm` and the arithmetic mean and median of `bill_length_mm` grouped by `island`. Return one row per distinct `island` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3400_087_mean_range",
+      "source": 3400,
+      "cells": [
+        11
+      ],
+      "dataset": "source_3400_dataset_2",
+      "group": [],
+      "statistics": {
+        "depth": [
+          "mean"
+        ],
+        "price": [
+          "range"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3400, compute the arithmetic mean of `depth` and the range of `price` for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_3406_088_median_minimum_count",
+      "source": 3406,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3406_dataset_2",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "z": [
+          "median",
+          "minimum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the diamonds observations used by notebook 3406, compute the median and minimum of `z` and the number of records grouped by `clarity`. Return one row per distinct `clarity` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3409_089_iqr_mean_count",
+      "source": 3409,
+      "cells": [
+        8
+      ],
+      "dataset": "source_3409_dataset_2",
+      "group": [
+        "island",
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "iqr",
+          "mean"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the penguins observations used by notebook 3409, compute the interquartile range and arithmetic mean of `bill_length_mm` and the number of records grouped by `island` and `species`. Return one row per distinct `island` and `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_3413_090_mean_sum",
+      "source": 3413,
+      "cells": [
+        14
+      ],
+      "dataset": "source_3413_dataset_2",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "mean"
+        ],
+        "sepal_width": [
+          "sum"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 3413, compute the arithmetic mean of `sepal_length` and the sum of `sepal_width` for the full sample. Return one result row for the full sample with the requested statistics."
+    }
+  ]
+}

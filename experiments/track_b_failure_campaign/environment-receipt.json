@@ -1,0 +1,22 @@
+{
+  "modules": [
+    "folium",
+    "shap",
+    "nengo",
+    "iminuit",
+    "jax",
+    "jaxlib",
+    "xgboost",
+    "branca",
+    "slicer",
+    "cloudpickle",
+    "ml_dtypes",
+    "opt_einsum"
+  ],
+  "wheel_bytes": 106774075,
+  "unavailable": [
+    "gudhi"
+  ],
+  "tag": "sna-track-b-python-recovery:failure-extension-20261207",
+  "image_id": "sha256:089053d5a7ae6ecc6d042e45c99ea6d547f35ffce47d70775ce098e49e654291"
+}

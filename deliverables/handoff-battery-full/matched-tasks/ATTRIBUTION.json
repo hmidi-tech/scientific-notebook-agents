@@ -1,0 +1,2672 @@
+{
+  "task_zenodo_3366_penguin_island_counts": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "island"
+    ],
+    "projection_sha256": "1a4cefc14937bcce386dfee5bfd1700124f4256f259d4267e69479cf0b95e8a8",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3415_penguin_species_sex_counts": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "species",
+      "sex"
+    ],
+    "projection_sha256": "225854cedd47b5895879c11c979a6ba4ec6f7518318f507245da43be3b8f9a29",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3398_penguin_island_mass": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "island",
+      "body_mass_g"
+    ],
+    "projection_sha256": "fd7887bf1da076a0669d84ee88c899574ac7cad56d887f3d8893fa96d154c0ad",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3398_penguin_island_sex_mass": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "island",
+      "sex",
+      "body_mass_g"
+    ],
+    "projection_sha256": "1efa2283d4279c47adadfebc000f263471807bf1cd69a1845e4f075f302240a2",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3415_penguin_species_sex_mass": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "species",
+      "sex",
+      "body_mass_g"
+    ],
+    "projection_sha256": "29e390cc1d5fae36c6423b5878e6c0bdb4829a48e97b310105001c2b02924421",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3432_penguin_species_sex_bill_depth": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "species",
+      "sex",
+      "bill_depth_mm"
+    ],
+    "projection_sha256": "f53a5a3c15ade4bb22e23b5302b70420c812b832d79431337792cfffdd7a8695",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_7903_dataverse_environment_success": {
+    "sha256": "28026132f0e1c46f241a752fb64b3fd6f992bc8bc68a651abe4d46ef372ed606",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_env.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "success"
+    ],
+    "projection_sha256": "9106a4b32b5c18764d222575f240f478cbe7eda3f14c947ce73702d518c5ef6b",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_7903_dataverse_no_environment_success": {
+    "sha256": "d8d29df7fcd6bbab2e6a3199deb6aac6b90a68b7be865e86ec61b8ac05b3c6c7",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/aggregate_results_no_env.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "success"
+    ],
+    "projection_sha256": "7c1794b3252a289ec3fce5efe2354717fc9c67a05dc51903103fad96fb1c0f41",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_7913_dataverse_code_size": {
+    "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "total_lines"
+    ],
+    "projection_sha256": "fdeefef27579407665ca35bf5eef430784766c08e82ab1ad897f4efe270cfbad",
+    "excluded_malformed_numeric_rows": 5,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_7913_dataverse_code_encodings": {
+    "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "encoding"
+    ],
+    "projection_sha256": "af7c6081ec5873e699ed71f592c5b0b403e61dbba8ac7f3107af4cf33675dd51",
+    "excluded_malformed_numeric_rows": 5,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_7913_dataverse_code_structure": {
+    "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "func_no",
+      "class_no"
+    ],
+    "projection_sha256": "39f7367c0606385c62bb952355ac4ba2dd669a94a21bb92ff92f7e6b4ba9f536",
+    "excluded_malformed_numeric_rows": 5,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_7913_dataverse_code_testing": {
+    "sha256": "f7ea02e570ea9a13b94138c91349322f814af5efcb485ade0949ee38ca98e186",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/rfile_stats.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "test_no"
+    ],
+    "projection_sha256": "e0c859e82ecfcc29d3f6b8d05502141ebd53b03e154f67e56832ea90b6d0617c",
+    "excluded_malformed_numeric_rows": 5,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3390_mpg_weight_acceleration_fit": {
+    "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "projected_columns": [
+      "weight",
+      "acceleration"
+    ],
+    "projection_sha256": "3dbb78228e8f22edf768c1c73923a82b11dc3411216cd3fc23a8efa84fdb6305",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3390_mpg_weight_horsepower_fit": {
+    "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "projected_columns": [
+      "weight",
+      "horsepower"
+    ],
+    "projection_sha256": "585f99b3809137bd4a931285909d69b3c6906c1eee75dd59901fe00785fc6912",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3411_mpg_weight_displacement_fit": {
+    "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "projected_columns": [
+      "weight",
+      "displacement"
+    ],
+    "projection_sha256": "dfb319d01f0083b8a4bdf8dfa00f39f88515983dacbf46da389ad4e07b2b6e69",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3411_mpg_horsepower_efficiency_fit": {
+    "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "projected_columns": [
+      "horsepower",
+      "mpg"
+    ],
+    "projection_sha256": "2959f9b3d7962aca1974d600b23d96494d1c09cc67edb97440e5f72880c0bae0",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3392_penguin_bill_dimensions_fit": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "bill_length_mm",
+      "bill_depth_mm"
+    ],
+    "projection_sha256": "0f3a85ce114ae0bb5cfba342af133a623b90f6c0c2e88fe4cc02508f850f72c9",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3392_penguin_bill_dimensions_species_fit": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "species",
+      "bill_length_mm",
+      "bill_depth_mm"
+    ],
+    "projection_sha256": "31101af30027c9fe0b38a7c34e93b5471bf43b12d5e203c390927c934c96e06c",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3378_penguin_flipper_ecdf": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "flipper_length_mm"
+    ],
+    "projection_sha256": "068780b8655c909f202dfca7e1eaca7ea575b5999f222421226fb8b094fb12e1",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3378_penguin_species_bill_ecdf": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "species",
+      "bill_length_mm"
+    ],
+    "projection_sha256": "04f5b855eb995df76d28dd02d42dacebfdb2cb62bfc4039b9f0f6b55591874ef",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3443_penguin_species_flipper_ecdf": {
+    "sha256": "e07636bd8af74260099ea2f8678e2eabbf35def579940cc76f67061ee16c06c1",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/penguins.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://allisonhorst.github.io/palmerpenguins/index.html",
+    "projected_columns": [
+      "species",
+      "flipper_length_mm"
+    ],
+    "projection_sha256": "fede850115c8f92923d2e50e046d26d5adeaf0d861859ecdd381af72b62142f8",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_3377_mpg_common_cylinder_counts": {
+    "sha256": "c14b8b855ea7ee86cb9736bf8caaf281c4685ca08826f3eb2acaccaaf40f0d5a",
+    "url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/mpg.csv",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://archive.ics.uci.edu/dataset/9/auto+mpg",
+    "projected_columns": [
+      "cylinders"
+    ],
+    "projection_sha256": "5bacb43caf1f7d14008bf2c4facae59a76f17f68e676e984d88387948a3f1151",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 7,
+    "supporting_input": null
+  },
+  "task_zenodo_7912_dataverse_yearly_dataset_composition": {
+    "sha256": "492140a94bbaf15aa66d04b940ee7ea572db3f6118035cefdefe7cc27112f4aa",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/dataset_level.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "publicationDate",
+      "sizeMB",
+      "files_count",
+      "r_file",
+      "dependen_no",
+      "unique_libs_no",
+      "comments_no"
+    ],
+    "projection_sha256": "05519523c5e8cf567bebdf7701fdee3a5a6b4d947442667ad06bfd9733a6b704",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 170,
+    "supporting_input": {
+      "sha256": "b4c0220163112668e4561874f98d3555425e7f802fd9d7c6e5f52251d68ebbb1",
+      "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/metadata_merged.csv",
+      "license": "CC0-1.0",
+      "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ"
+    }
+  },
+  "task_zenodo_7906_dataverse_short_variable_names": {
+    "sha256": "b7bcbdc4fc5a9855076dbafd81bf2f6c8da57cb1e136c1b4d1c1a0c22befa16c",
+    "url": "https://raw.githubusercontent.com/atrisovic/dataverse-r-study/9c9611631751de4c1ea0e86d0e6791d121ae42b0/analysis/data/readability_metrics.csv",
+    "license": "CC0-1.0",
+    "terms_url": "https://doi.org/10.7910/DVN/UZLXSZ",
+    "projected_columns": [
+      "vars"
+    ],
+    "projection_sha256": "1b4f205dfb4916077a9c868c7b38ab9e9adb13ddc6c77bf318438084cea7cd8a",
+    "excluded_malformed_numeric_rows": 0,
+    "excluded_by_scope": 0,
+    "supporting_input": null
+  },
+  "task_zenodo_8276087_cell106_signed_capacities": {
+    "bytes": 44039820,
+    "md5": "e9bb43ff4f4b140050f8feab51acfae3",
+    "sha256": "2c0b4745465687c4c61276b15c025ecf65d71d352b01c671c5e44a16fa98ddd1",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-19_Katarina_pulsed_05-1s_formation_C3D5_Cell106_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c6f1a61a04a08bf5af1a0dd33fb46f03a06be2ebc06f609de6851c0ef3f22aa4",
+    "archive_sha256": "ce98ce52f2beaf49399c51cc95bddeebe6ce2ea69234f57b64230046cb6741f4"
+  },
+  "task_zenodo_8276087_cell112_signed_capacities": {
+    "bytes": 38476809,
+    "md5": "4aa0b09bbf981abdee96875815683ad5",
+    "sha256": "8800db005f635b8b0ba55cf84cf1030488f84c36cedf8aef11c8752e095677ef",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-27_Katarina_pulsed_05-1s_formation_C3D5_Cell112_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "0d306e8747d05daf5a7855fe266585d20c950b6b683fc105d9dc1799c5d2eea7",
+    "archive_sha256": "6c68abf1501a1b5d4e692d3027c0ffd3d65f21f879ade9f0d26b1fbd2a044adb"
+  },
+  "task_zenodo_8276087_cell114_signed_capacities": {
+    "bytes": 1330457,
+    "md5": "61370bb959df8c76659f29f655c4fe8b",
+    "sha256": "b89c7b426043e40f9859a2e9660e128042306d082119e01171d29ffbccd3b1f7",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell114_Channel_46_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "dbecb559c3c57539694467a0e89756a73887a2798c2111d50a309477c763f5cc",
+    "archive_sha256": "3b77e05b6ee8e2afb333f3c7ea2e53a41bf211f475319f1d7b6060ae829da886"
+  },
+  "task_zenodo_8276087_cell119_signed_capacities": {
+    "bytes": 43635911,
+    "md5": "9a82f5b4d20384d1896916435f9e9c26",
+    "sha256": "c9e1408d52cba4315ba8ef6d9ac6d4b655d95e1307a02bb5a68b39e0ccfce6af",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell119_Channel_47_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "6ff292f4fb7b9ef5a5301367a9b969967d6016790a543654880e1d36e56a2024",
+    "archive_sha256": "7674048d328e062d72a708f0621fb898612d4035889964bb6da259001a29ac78"
+  },
+  "task_zenodo_8276087_cell123_signed_capacities": {
+    "bytes": 29501308,
+    "md5": "7fcd063b040f574f4a7ec62eeec0c25b",
+    "sha256": "eb80c388b8cf48f551ce1bfe338e9f08c2e2c4455e25cd4efe7b280f3c903086",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_05-1s_formation_C2D2_Cell123_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c1efaacd1a787702a6c6cb3a12fa6330b3693cefad225c0565862cf4ed2518e4",
+    "archive_sha256": "1ac8918158e58c4f8e343220c6dd5fb7327bd44b1059e51d9c1c284d3a2ea639"
+  },
+  "task_zenodo_8276087_cell124_signed_capacities": {
+    "bytes": 30702342,
+    "md5": "0094f926317ad2476b99e6fb9075d210",
+    "sha256": "1173c27b12c9093b117828040e75a2d9eda279d6e8035ff167c4d294ca130e7c",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D2_Cell124_Channel_54_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "43b995d3d73da9e0d6eee7f0fbcb4e0c4b1fcf5326f68734ab3bece560b19d7e",
+    "archive_sha256": "9723714aa23e26be3bc0323176cff5e7452bd8f0f7b186cc1d3222f68a0d9828"
+  },
+  "task_zenodo_8276087_cell125_signed_capacities": {
+    "bytes": 107602651,
+    "md5": "ff9880608a432ce6acd29ac765362bae",
+    "sha256": "206807a9488d9158ba972f6891820211d0c1ce853c72f0f258c711b477f3cc65",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_025-075s_formation_C5D5_Cell125_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "9d7651f18d5b6de455d0ad36d7a342328396698ae6827e31ec150b0b977923ed",
+    "archive_sha256": "276b54813f9f100bac045cbec2d3665b4d5301883fb3929b91a53a6bd7ee2346"
+  },
+  "task_zenodo_8276087_cell127_signed_capacities": {
+    "bytes": 39088873,
+    "md5": "2c250796510a935384e4d22eac8bc0b0",
+    "sha256": "27bd67f5fd0bbcea973bf750bb670f43f397b149fc63c587c75939703ea48667",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell127_Channel_56_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "2813cf89da9fb467bde343f3ce03734fc3b927a76558310cd41b3b8499d85ff8",
+    "archive_sha256": "b52a3b151e912be91ddfa7f0248941c7015dcda301872fc4eadf6974194c4692"
+  },
+  "task_zenodo_8276087_cell128_signed_capacities": {
+    "bytes": 28212945,
+    "md5": "005d320c6b9ffed9f31be721db7b74bb",
+    "sha256": "e0d4c354ea009c49a8a52021e7f699decbbb1ff9ebd91263203615632fa1e064",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell128_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "a3041765d65080e7f3d0fc9d2546dc338a24b8cd30c4312b36c4dd90454fd43a",
+    "archive_sha256": "9b74eb2a5fb9f388340d2e17eafb3bd7521faa1a71d2658f963e3f8ddb937d0a"
+  },
+  "task_zenodo_8276087_cell129_signed_capacities": {
+    "bytes": 42737576,
+    "md5": "4e14c7d10caea265195add8972c1c81f",
+    "sha256": "c077a8caa641a3873deef5b58c8983ef97d92869b556c560eec1377289f52378",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell129_Channel_58_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "592bb70f9e00f0d92166380b1db89c9b75f57ba79947f3db9dfbae8870b67881",
+    "archive_sha256": "8079c8a548ed3749660d4180c69b49a2e4bf4ccc1adf2fba21de56370e698f90"
+  },
+  "task_zenodo_8276087_cell130_signed_capacities": {
+    "bytes": 44780209,
+    "md5": "c84c6c782fe8f9cb9d63fdf66e5209b5",
+    "sha256": "6cf2b5fd68601c8629b86752d31519b0ed4bb9d41aa7972f4066c27273362cf3",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell130_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "383fc9c85ea49eeac66346e415c5c602efe0b791d8f726297765c4bdbbc1c35b",
+    "archive_sha256": "cfb520261e50e831d75200e32a23dee93858f682ace343f597273989171a2f09"
+  },
+  "task_zenodo_8276087_cell132_signed_capacities": {
+    "bytes": 37996324,
+    "md5": "66da7e0e633bfdfd1895421b50f2b205",
+    "sha256": "a4ca90a8c55c02a2ca74acb442cecb0196855a3fa9c5cb0e3cf29839a364e34e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D4_Cell132_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "51adcac382a2cf507d25288a3ca64f37af84b4b7377348ba66c82a4054ddfe1f",
+    "archive_sha256": "a8b407c2f6768e90de62b9ed74dac64eabf6623ab073b93edbab3f2446602666"
+  },
+  "task_zenodo_8276087_cell133_signed_capacities": {
+    "bytes": 24260306,
+    "md5": "523b89f41dc0317be5c0e42ef643ac83",
+    "sha256": "aafcf3544252da22d3b33ae7ceaf2475da75fb8decc5741374f3853f6a55d84e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell133_Channel_62_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "8b67144e152b79c11d9afa6a2368942fc11b83ec4133dcd0ce73a7c65c376386",
+    "archive_sha256": "cfb06b7be86e4a8d9295a1a58e146f2b6a36fff579a131b0e1a83c48e76a2313"
+  },
+  "task_zenodo_8276087_cell134_signed_capacities": {
+    "bytes": 22955230,
+    "md5": "a1564f3a5b78d1a6b5d46db531cd7de4",
+    "sha256": "283e9e8eee22bf7d2c3e8539af494a25fcc077989936939bb16de3ca5d566780",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell134_Channel_63_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "692d95a07435009c5fec06f3c3ef93b4f51b06b672c600842a50fb9452446d2b",
+    "archive_sha256": "82f3a99ba46d7e83cdb0caa2ab5650188d3d25c3b4faa71576167285b71fdf9c"
+  },
+  "task_zenodo_8276087_cell136_signed_capacities": {
+    "bytes": 36593026,
+    "md5": "cf15bc9fc399ede551f7e7aa9bb1d5b0",
+    "sha256": "4b7cfcfe0503ea472830678a186f385fd244cdabfda459d74884231991837ae0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_1-3s_formation_C2D4_Cell136_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c69800c81be4bd8131c0fd1d66dc4fca8f9cc13dabbeeffe616c5a4cbfab17e2",
+    "archive_sha256": "d8aa70f005264e5d3cfe61169917189b7fb8c5f73b81092d334652fc9ffe25bf"
+  },
+  "task_zenodo_8276087_cell140_signed_capacities": {
+    "bytes": 100040325,
+    "md5": "55ef0d90b859f378e88ada6dea657717",
+    "sha256": "77bbdb5ea87c75a5a3b6938abadaa740bfbefe56a4d20a287d6d4c78b6084b13",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell140_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "5a0ffc2accecd3add66b74453dca9130e93330870ff50f2ecb02d9f271fedd86",
+    "archive_sha256": "7ac264aac7f56c03cb0b5022ff1c64f00f0617b0b0fb45c39170d07790f91c1a"
+  },
+  "task_zenodo_8276087_cell141_signed_capacities": {
+    "bytes": 45310713,
+    "md5": "2da1495f64f311f5a33b75cfbc3e5ee4",
+    "sha256": "7e30f8ecdac30500b05458b79f31cba9164be37c3513e28363c08c844291cc5e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D5_Cell141_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "ea6a0ebead395bf581ed6cd6337227dcd19229c1d6c6f9919974498b4e610308",
+    "archive_sha256": "57c1d58e3d121790a27804931145364395b8a473d378c998bb58d0e5e84c8c1c"
+  },
+  "task_zenodo_8276087_cell142_signed_capacities": {
+    "bytes": 38043344,
+    "md5": "66d65d39e67aecfcd4d3bf8bffeef5c5",
+    "sha256": "bd4fdc525d5a8d76afbe3564d404349dec53a5b9bda0649d404fc849cfc193d0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D4_Cell142_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "182b378e2215461981f741deb910da576336e27f2912f043f52a4fc29ce2ab89",
+    "archive_sha256": "cbb34523a4ad998af927f3b00b56ca581c93b7929e3445934fc1fe8766dbfca0"
+  },
+  "task_zenodo_8276087_cell148_signed_capacities": {
+    "bytes": 99516018,
+    "md5": "c5402623d1e633df6f27f383fb827723",
+    "sha256": "f7aa87cd66ce8bee67e828556db70ad9fdd2ba8db088de3b346d695f122c9577",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell148_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "b4bad1f6be0abc3d9dd993631b75fe22e3f79b1dbe9cb6f3dc6d87792187a30d",
+    "archive_sha256": "32845df12d750dd6c855ba8a7b3839340aa6ac156e171a5e9e55cd298dd3e0f4"
+  },
+  "task_zenodo_8276087_cell149_signed_capacities": {
+    "bytes": 36438155,
+    "md5": "0dab8cd4e679ea057cf3689647912f42",
+    "sha256": "75681e7d4cdfdb654ed77fce9031106d2afa4f24019de48b1ab49c45ef56d846",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell149_Channel_60_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "84f6f7ea1a3f40408e995ab5443fc9db126c75c7db1595a685307ab1cad10eed",
+    "archive_sha256": "14ce0220f8b837f34216e239fe0f36796f359c15e1caa1ce48cd19c8eb612bf1"
+  },
+  "task_zenodo_8276087_cell150_signed_capacities": {
+    "bytes": 37018780,
+    "md5": "5b378d020715e369af1c9de7f4e59795",
+    "sha256": "9a6b805787b6fdd9e04d70cdc6ff70bcf03aef1e32e6b478441d045f746a6d94",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell150_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "b4d2600a1eca38cd2e3aeb242b89cae0068f188bc3724e0409969eeb49457002",
+    "archive_sha256": "67419f29e438b7ddc058b3d9c552f7d5153ee12b82ff12fab62b705c404ce4a6"
+  },
+  "task_zenodo_8276087_cell151_signed_capacities": {
+    "bytes": 30589242,
+    "md5": "b11065affb678b8191d66969be2f1b7c",
+    "sha256": "fd22cd88d37cf08750436169a157d20ca6d5b8e3988539e04dda33279ffa17a6",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D2_Cell151_Channel_62_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "a8172378686641c22b4e6aea2721f0b8f10abf07bbe86b2dc751517932cb0167",
+    "archive_sha256": "c56760df8fb8623ab4155e7a06fa02e14626ff8e829f2f089e78bf26c3400063"
+  },
+  "task_zenodo_8276087_cell153_signed_capacities": {
+    "bytes": 22893883,
+    "md5": "ebcd7b336462544d95865116b57d488f",
+    "sha256": "23388193ac3053ad7a7df32ab9a98d19ee2a05fffdbb7d76d3643308740b47fe",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell153_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c211eedb205517f2f4e8d0a2f22900b4caf0be5d604150e25aace1275436780b",
+    "archive_sha256": "7da9bfd9f44b93c2f1ee4746f0569af455936ab268978437653f1d21a8cd7cac"
+  },
+  "task_zenodo_8276087_cell154_signed_capacities": {
+    "bytes": 28446825,
+    "md5": "889117cf718d94d2b65bc6443a78a281",
+    "sha256": "a9bdef97b182cb21f103e5b5c61d9f89f790b1f720ec02990388c09847205274",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-1s_formation_C3D5_Cell154_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "040b897dcfb35ff5ab9865db8329b6a0afbfac489c402657b60a998313ca94d2",
+    "archive_sha256": "13dfd333bc06657370b5c4f488b990496b7442ee8a807f06417f305b1c4f837b"
+  },
+  "task_zenodo_8276087_cell155_signed_capacities": {
+    "bytes": 23628502,
+    "md5": "00e035949b44046e9507c26c2b65770d",
+    "sha256": "2f756d2e0294dae9efc980aa7b078549afe21712c758da9780c400005790e88e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell155_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "ac82f6f11351c3ec0e4542b348e3a62ae8b89073d26f02e7365779b2e694ce9f",
+    "archive_sha256": "86a1bc5cc5a199961b77d08eb5c3f45b5270085efb122753d9fe361a35a5b2b2"
+  },
+  "task_zenodo_8276087_cell156_signed_capacities": {
+    "bytes": 37826432,
+    "md5": "43569fa2ad2803ecfa3caa986dd9181f",
+    "sha256": "3362d1fa4ff217e7e417be7090e097c075f83c52b88301ac29e3f07bf38c7fb8",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-3s_formation_C2D4_Cell156_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "5643e0749029b2d3b2a21d6453442fdf91be1998219b9b2f6de303398375ebc3",
+    "archive_sha256": "7072b1ee13d29c11e3ac166907237c4d45e4dad1bf7e72bf9b2d59d7b0720889"
+  },
+  "task_zenodo_8276087_cell157_signed_capacities": {
+    "bytes": 49691291,
+    "md5": "2ac197491088ffaebca94e57489d2014",
+    "sha256": "9ad6659897d48b4956075f76417a3c03b15076e0555d0aa06d530ce6a0a2d675",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_025-075s_formation_C2D2_Cell157_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "e0edb8463f5c987d93b7e50624b0fe3680c08c3c1794c6474f75ac3cf07dfb0d",
+    "archive_sha256": "c82aad27037485c2676fd367cb160b59bbbeb3ce69c0b970016ad654c460ff70"
+  },
+  "task_zenodo_8276087_cell159_signed_capacities": {
+    "bytes": 21190857,
+    "md5": "c73ede6038c5a6bd6aac3f515fba37dd",
+    "sha256": "35cb554ed81152e8ff00e5a8c7392b4999140d901db1e9b86b645dac1a8510df",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell159_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "6e1bb6381a7a9bbaa4356e5b8f3b5e4f97f80411ba2688be0926a02417581271",
+    "archive_sha256": "fda7453adf20a3707eba7d8c04233b0b353cdf2657cfeac0988023059121b79c"
+  },
+  "task_zenodo_8276087_cell161_signed_capacities": {
+    "bytes": 49828077,
+    "md5": "18ba421fb99c793f291f62f17b0d57f1",
+    "sha256": "216f593eef6e6297d5c34ae495bb8ecaac3b082a4052b1cbeaa5556959c09188",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell161_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "82940e216cd31a1d62f9725b3ee297874668e69074bba3f523d0583f3bfde022",
+    "archive_sha256": "9b664d33379c48987b8e1232116d1976d34f00f59f126b34d54189aca41dea13"
+  },
+  "task_zenodo_8276087_cell162_signed_capacities": {
+    "bytes": 48807255,
+    "md5": "cc420e9436d755f3229a6b4a9ded8dd5",
+    "sha256": "685f14e2f796aa5af19a348472ffa7c96f9b5afc45eda7ada7a42761e3819df5",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell162_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "8f15364cbb6022cf33bdac2479be86db9ebe189f4ea60a0859f15ae917e262ae",
+    "archive_sha256": "ebcbb9accd2b7a4abd0ec6964c498bf6a8aa1c8596bb7bdafe6fb612f633ba9c"
+  },
+  "task_zenodo_8276087_cell163_signed_capacities": {
+    "bytes": 29446361,
+    "md5": "18f9cbe499e581eb2403c34bff40fd2b",
+    "sha256": "929f5ec16878270368841eef5215acd046f2b1f47e6110f6cf809aee458f28c4",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell163_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c9188d21125fc49563b9b639889b199c8dee739effe9adf40e476c5a84ddb7df",
+    "archive_sha256": "9a99b712f3c10be539643b63041ed003e0a8b3750b75230a21ce224639359c78"
+  },
+  "task_zenodo_8276087_cell165_signed_capacities": {
+    "bytes": 30313048,
+    "md5": "4419a669c144615a720c254bcc98b9d0",
+    "sha256": "ebcd901545ac77f3f5dae1cecc83d0102d4c3cc7c1b578f7ddc86c6d018e9ad2",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell165_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "4dde00ccb6f6426a70757152d515c217f5d815b4e6fe0ebcba05567168066368",
+    "archive_sha256": "7143281a784f0e88ede5d25d9438795d35ceaed836f8803b5b0a63a38a48c50a"
+  },
+  "task_zenodo_8276087_cell167_signed_capacities": {
+    "bytes": 35410023,
+    "md5": "22ca3ec07c4bf23d6176d522b93c9910",
+    "sha256": "4a59a73948c659de13f079f20803438bafddd07604f2b1e1afe61b6c1cd51f86",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_2-2s_formation_C4D8_Cell167_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "44bbddc38c7efcd9f150e11879ebac1154e966425e24ddc54610d04c70240488",
+    "archive_sha256": "5784dc5eb5e6bf7f81c99ae44a182b654267d888c760b8fb06cc15941d582201"
+  },
+  "task_zenodo_8276087_cell168_signed_capacities": {
+    "bytes": 1447988,
+    "md5": "e0c123873de38e0235420fc4e2ad42c9",
+    "sha256": "b2e2f8f7ccc7e06ff152b47d25ac884da8a3ef03f380460dbff625a24246a6f8",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-14_Katarina_CCCCVformation_C20D20_Cell168_Channel_56_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "93c2bef476d484e3a55bae89a24653759e6efec31ebd0df6b1a4125bfe6c1f61",
+    "archive_sha256": "411ff7ca2b826ed17dab712079bc426833ff9982e92f8e5f4cfe435957c63744"
+  },
+  "task_zenodo_8276087_cell169_signed_capacities": {
+    "bytes": 1493344,
+    "md5": "67086bc250860ca500b88b7133d387f7",
+    "sha256": "06a41977f35723544e3022ce11217ecc4be926d6fe6ee034269748e90b872b1f",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_CCCVformation_C20D20_Cell169_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c42b7245f5fed34c0ebdc7a56776c897fb4098c6dfe3975fb44b25bbd9ccfd64",
+    "archive_sha256": "115f1521b532e975c42b4c7ebee2149be47b97464cf934a7e0185d3bc7c9f8d4"
+  },
+  "task_zenodo_8276087_cell170_signed_capacities": {
+    "bytes": 27503955,
+    "md5": "9efb3d0c3c0b322cbf3d6385adca9c8e",
+    "sha256": "b70b9dde88ce68f9c45f340b4544765a57b25e7b7064d19101c22ba2a70e8d33",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_1-1s_formation_C3D5_Cell170_Channel_58_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "efc328e0f0281d5f87c5637d1d5395b5099abdfe686e592e0d1b8aecbcc4a9a7",
+    "archive_sha256": "2d48063e7d66535a06f9780396d15c7dacea474c358bd9dd1745574fd6063d69"
+  },
+  "task_zenodo_8276087_cell171_signed_capacities": {
+    "bytes": 29942121,
+    "md5": "bed89a379aaaba26b7c09cea9db57526",
+    "sha256": "eb2137632c132115ef27ec3ac4c0a562af4cef9344a7ba6e9699ad407e0a8d5f",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell171_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "dfce2c07066f3e23579403f6dcf389dae16583c006c54b38b12ef680260095b1",
+    "archive_sha256": "f2c3f3798b7311d1bbf71cf4f8d0669e282e90b935bb01ca55a5e5e0930c0f3b"
+  },
+  "task_zenodo_8276087_cell172_signed_capacities": {
+    "bytes": 27890830,
+    "md5": "de9fe9240e5aa0e304e36334c1e23c95",
+    "sha256": "56404d4be61f1ab52cb9a3a3e3c79b38b94bf255ade546be0c0897eac0651e99",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell172_Channel_60_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "03b117d3e242bce984a442bf39d4d96b033f33e0fe7069f9201816de25179ab4",
+    "archive_sha256": "c5c50b6d3297832541004b483af24adce035ff884736fe704f1f084d8d18afdc"
+  },
+  "task_zenodo_8276087_cell177_signed_capacities": {
+    "bytes": 46847313,
+    "md5": "8f43783dc77c056bc5f15911a2673c8d",
+    "sha256": "2a33416e12ba4b1736c085bc103c8394509dad4c4ad84c563bb64cb49b247f1d",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_025-075s_formation_C2D2_Cell177_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "c3605e6bc422fb10d9ad1fd764826319f969303929344a773074c49766843cc6",
+    "archive_sha256": "2d14688791138c00a12add2e9fc617b21f0b957fdc0e682e9ee63e2b58e05a05"
+  },
+  "task_zenodo_8276087_cell178_signed_capacities": {
+    "bytes": 36634087,
+    "md5": "bf60520513670ab0b4c88e5211be28af",
+    "sha256": "13342f4e5511eed665282d6e5737c5d115ce4dbac9b129ce5e73a7008ed1ccf0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-4s_formation_C5D10_Cell178_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "ad09985acd98375b17b3718be78a97be5d4af562a1421897626866f004ec277b",
+    "archive_sha256": "6c6bf60f81199e69b17cc3b3836a6d27ed2ac9c80b7747037d2e7acf9629aab3"
+  },
+  "task_zenodo_8276087_cell179_signed_capacities": {
+    "bytes": 28646460,
+    "md5": "970e1982a9cf02a876d3b2d709aa2793",
+    "sha256": "7250c7b7997a08c2b2d224b4e0963aba91b3ed82c7f258fe3d4b35ce1dd89c43",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-1s_formation_C3D5_Cell179_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "076b540eef6908f11a778f12708a147ec55d68fe880c73003730ff1dfff9371e",
+    "archive_sha256": "14e0b5cebec5928430f7ab0b564b8003a7bf3dd01925a03938af19037ab2dcf1"
+  },
+  "task_zenodo_8276087_cell180_signed_capacities": {
+    "bytes": 23915767,
+    "md5": "583eaababfcb4fdd406ecba836364247",
+    "sha256": "ecef658e4ab4cd7ee4634cfd731dc9c676701904e02079c7ec494216e7aa74a0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D1_Cell180_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "69530376a2ca9b0b22e4b2dbdf58ad0f01191ce3ca37dfadf53696eebd6740ac",
+    "archive_sha256": "78bf4dd46cc082feb4c6298f53bbccd7a4420b3eae402558b9dd084d60b23bb7"
+  },
+  "task_zenodo_8276087_cell181_signed_capacities": {
+    "bytes": 23172993,
+    "md5": "9035cddaf42ed04a46f31d91244526b5",
+    "sha256": "dc27c68a90c43d93f5653bab8e68efda1a58a6bdfaecdf79d43c037395a8a5cc",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-2s_formation_C4D3_Cell181_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "645be1d389e4e648e3a83b86cf8a129371d91578a060cfe38acf86a534de6a03",
+    "archive_sha256": "12473a93298cc7f9fcaca27e48765594f59846fc6848d63dd748c7431f4a31d0"
+  },
+  "task_zenodo_8276087_cell182_signed_capacities": {
+    "bytes": 12213782,
+    "md5": "7317abfb2663f285f1f45362dc3301f1",
+    "sha256": "dadfa8337af725fa30817def0d44fc1f08d3cfd24f55c36a25f51948ec0ddb9d",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell182_Channel_54_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "cd7c92712bc358f77c2be6dadae04c5b68285278da7cdd6b037c88f0e4ad6397",
+    "archive_sha256": "9445249b28ee8281158bb5205ece8c01c6a067b454b637d83e07c52c4ea64cee"
+  },
+  "task_zenodo_8276087_cell183_signed_capacities": {
+    "bytes": 31916941,
+    "md5": "f6cd920ccc565daf4fecf29859892b01",
+    "sha256": "373bc67398c8ffb974550aa3388885741922b70dea3aa30dcaf8b3172fc935b0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D2_Cell183_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "775b459d0899fdd99b2ea9819b72d674c660383508919522d56c4aaf3c2e77b9",
+    "archive_sha256": "cf29e7698c052c5d35f4d40e52c59be25267c23d7bad883bdda42fccf60ee92e"
+  },
+  "task_zenodo_8276087_cell185_signed_capacities": {
+    "bytes": 11673475,
+    "md5": "31411f4d8970f94e5806f8252cd9929e",
+    "sha256": "43fc21177fde554cddca631be91844bcfcffc030590469b0e2129a5f8ac96ce2",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell185_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "fd2b11c6b770d266805407741884a4a486e4a4bed8cff8d6a7cd7230e395c036",
+    "archive_sha256": "88e09964379d9ce32b1051f67b990e32530336ddad99da94ee1de8a5e0a20bbe"
+  },
+  "task_zenodo_8276087_cell187_signed_capacities": {
+    "bytes": 19077457,
+    "md5": "7daf8917cdc7fc8e112f7660aedc7b3e",
+    "sha256": "1e71d1a350d41cd6d3a6353db6cf1c274148e81110444852000e580a961dc607",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-1s_formation_C1D1_Cell187_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "2e0aab3ad724024cfc2abde7c2c3173026225b920c784da3908f65d28c9b4c0b",
+    "archive_sha256": "1964c0851aa9aaf194fe6f8a930999f22697195b4dd223a3d3392de357b155eb"
+  },
+  "task_zenodo_8276087_cell189_signed_capacities": {
+    "bytes": 11574008,
+    "md5": "fa49571bbd2829c1130c758f4e696bbe",
+    "sha256": "04e271bfab57df90c6cb71f43e6d706793e6077186c6c25486478ae70f5fd6f5",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell189_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "d9029575068a2aaaa0db278482529f38f93e5c8ec465d6c0090f5bdbfdcf78bf",
+    "archive_sha256": "4989c7cead9ec8558a41917614cd47876147ab6c389a62cfceafdc4f3fe02924"
+  },
+  "task_zenodo_8276087_cell191_signed_capacities": {
+    "bytes": 115944505,
+    "md5": "1642e9b356c410ed04c404bfda75b395",
+    "sha256": "e27b96853781f41c45d6d05571920060bfd6c3fc7fe2071e37833a6f7cf36f71",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell191_Channel_63_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "1f269f4f1f41bc7429d2ba57ba689526661654445e3839be31540b240ffb25da",
+    "archive_sha256": "a300de7cb41896369cf2dbed2373e3680214df53ef243313dec10c39ab75abd0"
+  },
+  "task_zenodo_8276087_cell192_signed_capacities": {
+    "bytes": 115343056,
+    "md5": "a839ea520b310e03e915f844b1c527ca",
+    "sha256": "19c5287ba1a38c3553c77304e89604d229bdbcb1c4ae5fa8a12a01ed76a1d1bd",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell192_Channel_64_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "6be1e598ca14b922f65f80133d1db80f77ad6782e720a0f52c14aa54641f8e89",
+    "archive_sha256": "95836745489dbadce65c94f5e41b10f24f2f78554a31ebfeafd6f0d43b8d01a2"
+  },
+  "task_zenodo_8276087_cell228_signed_capacities": {
+    "bytes": 87684039,
+    "md5": "ac0295d79bd78f732687d63cd1b8dd41",
+    "sha256": "6453f95b6ae5ef7fac416ab12aba224b629da55816bb0bbb50a78b70a590124f",
+    "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_pulsed_1-2s_formation_C8D8_Cell228_Channel_33_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "5af76bdc063828f78097a365472d6772e698b84e2ceb85c3b51dd5365d05791d",
+    "archive_sha256": "ecb7280765dc506c38a361762b00a7c3fa41346f723856b36004145c5e6d486b"
+  },
+  "task_zenodo_8276087_cell229_signed_capacities": {
+    "bytes": 353669,
+    "md5": "542ab096e6727b2127899d5ec9e62299",
+    "sha256": "b67293d1ae55a4aeee0f91ec4bf95956a852ccf8320f31883a73a65500e6c388",
+    "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell229_Channel_32_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "28cec9e19d30f1ce9121bf71baa67979c91b7432c868462b0d3e7e47a11a3722",
+    "archive_sha256": "ff17f2ad078e34482895e9f7fc9a639db30e22e8a9fc547880c49c667a0d8a48"
+  },
+  "task_zenodo_8276087_cell230_signed_capacities": {
+    "bytes": 368524,
+    "md5": "2241dd1551304726a700266b994ee0ba",
+    "sha256": "81aee33d748b9a32e47e82192d1becca2e7ec40624fbb8cfb1fbd1a01d278d75",
+    "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_CCCV_formation_C5D5_Cell230_Channel_46_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "95a4a1f6442b6a3a588823065edc10514914da41785273123251f673f878f5c9",
+    "archive_sha256": "452fd8d5e5ad00915036bb45577db26ad1abede24561bdf6e0a4d481f937698d"
+  },
+  "task_zenodo_8276087_cell232_signed_capacities": {
+    "bytes": 82392956,
+    "md5": "53f35a833c14b4b38cdf3c04012bc9f0",
+    "sha256": "037686da4d343f648992bc70ecd34fb6b69dcf68c61656b503804f0ef42e5f68",
+    "url": "https://zenodo.org/records/8276087/files/2023-8-12_Katarina_pulsed_1-2s_formation_C8D8_Cell232_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "b12d1ffbaa5e8363dcd07d596c814cd422ecbd4c3960b0ce0632603481d7ef54",
+    "archive_sha256": "8ff30f2fe60b4455313fae496d43d30a929eaf65139946bcdf789041bf79b3cb"
+  },
+  "task_zenodo_8276087_cell237_signed_capacities": {
+    "bytes": 280693,
+    "md5": "c1a8ec8f2322aada16e77384a487fba1",
+    "sha256": "bfcff4bdd1e70def642badaed2bb5c6f4dcf057066f5ac4f1aebb516dfebbf0f",
+    "url": "https://zenodo.org/records/8276087/files/2023-14-8_Katarina_CCCV_formation_C5D5_Cell237_Channel_29_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "time_s",
+      "current_a"
+    ],
+    "projection_sha256": "d35dbb5f013522caf6bfa964e7536609fd75d5b673cae6cf460d17a3694f1ae4",
+    "archive_sha256": "f5f775215f257b1985ca381a023f0ac6d6546385196267093b86f62b7da61564"
+  },
+  "task_zenodo_8276087_cell106_charge_voltage_drops": {
+    "bytes": 44039820,
+    "md5": "e9bb43ff4f4b140050f8feab51acfae3",
+    "sha256": "2c0b4745465687c4c61276b15c025ecf65d71d352b01c671c5e44a16fa98ddd1",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-19_Katarina_pulsed_05-1s_formation_C3D5_Cell106_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "0de09ba4b0e5a47204d96633b12ecb23ed3f764a83bb4e010e105c87fee84250",
+    "archive_sha256": "1a25282eb4453e3fb218bceae5ce52aa08ac2f217089cb44318300d8618568a1"
+  },
+  "task_zenodo_8276087_cell112_charge_voltage_drops": {
+    "bytes": 38476809,
+    "md5": "4aa0b09bbf981abdee96875815683ad5",
+    "sha256": "8800db005f635b8b0ba55cf84cf1030488f84c36cedf8aef11c8752e095677ef",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-27_Katarina_pulsed_05-1s_formation_C3D5_Cell112_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "a085d3d121061e7968e9532101e57a698b907d639258a7305c0a46bff0220447",
+    "archive_sha256": "6c3b1af46861dd2a19110c92e15dfe00c9d0a9f4e5d5abd6a54122fda2299bd7"
+  },
+  "task_zenodo_8276087_cell119_charge_voltage_drops": {
+    "bytes": 43635911,
+    "md5": "9a82f5b4d20384d1896916435f9e9c26",
+    "sha256": "c9e1408d52cba4315ba8ef6d9ac6d4b655d95e1307a02bb5a68b39e0ccfce6af",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell119_Channel_47_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e941c6afbe08997a5d3cee9e8e77e5a08ffb61fe340c68a1d6b120133f59e5da",
+    "archive_sha256": "0417d8c38c7f10888cad2064ce16f7b5715d2c32f8d6cb5213a3c284e12cc5de"
+  },
+  "task_zenodo_8276087_cell123_charge_voltage_drops": {
+    "bytes": 29501308,
+    "md5": "7fcd063b040f574f4a7ec62eeec0c25b",
+    "sha256": "eb80c388b8cf48f551ce1bfe338e9f08c2e2c4455e25cd4efe7b280f3c903086",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_05-1s_formation_C2D2_Cell123_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "a72b0871ec8db7fa692e272e661ec7b71ef599d944f1047a2bf261d9e2247952",
+    "archive_sha256": "fb691924d01dd4821013983762176427765e5102bc2a821143c7cc1b4ce27f44"
+  },
+  "task_zenodo_8276087_cell124_charge_voltage_drops": {
+    "bytes": 30702342,
+    "md5": "0094f926317ad2476b99e6fb9075d210",
+    "sha256": "1173c27b12c9093b117828040e75a2d9eda279d6e8035ff167c4d294ca130e7c",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D2_Cell124_Channel_54_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "af408bb5285179c259248eb87eb7c263cc2e6a79ceb8414ac945efc9607756bb",
+    "archive_sha256": "6359d71387fb8eb239b46f5bbe961f5825162de18640bf80aaf70c0ec6112eaf"
+  },
+  "task_zenodo_8276087_cell125_charge_voltage_drops": {
+    "bytes": 107602651,
+    "md5": "ff9880608a432ce6acd29ac765362bae",
+    "sha256": "206807a9488d9158ba972f6891820211d0c1ce853c72f0f258c711b477f3cc65",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_025-075s_formation_C5D5_Cell125_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "eab99e5cb6203239ed4b9a2f4bac1fcf5041f1f5d7a35d207583ca2d97d43f6e",
+    "archive_sha256": "22d4d470cc878060f7af3a326127c9852658accf47f7b616da391726d8ff2695"
+  },
+  "task_zenodo_8276087_cell127_charge_voltage_drops": {
+    "bytes": 39088873,
+    "md5": "2c250796510a935384e4d22eac8bc0b0",
+    "sha256": "27bd67f5fd0bbcea973bf750bb670f43f397b149fc63c587c75939703ea48667",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell127_Channel_56_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "eeb247a47fa04e5e79dcca00e60d357af61e4040906cd365d2bf7da8719651bf",
+    "archive_sha256": "32d64a54f02c0805cf66d4093153ff821cfabbd22c158357224042fa70d9c07e"
+  },
+  "task_zenodo_8276087_cell128_charge_voltage_drops": {
+    "bytes": 28212945,
+    "md5": "005d320c6b9ffed9f31be721db7b74bb",
+    "sha256": "e0d4c354ea009c49a8a52021e7f699decbbb1ff9ebd91263203615632fa1e064",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell128_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e4fce64fb185607b0823f760ba8421949f1e3710d2fd7baad4f43702991b5c1a",
+    "archive_sha256": "7afb5b92b9e9766c77909626d1e86d35db0fa309642b9213da12fef4433bd746"
+  },
+  "task_zenodo_8276087_cell129_charge_voltage_drops": {
+    "bytes": 42737576,
+    "md5": "4e14c7d10caea265195add8972c1c81f",
+    "sha256": "c077a8caa641a3873deef5b58c8983ef97d92869b556c560eec1377289f52378",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell129_Channel_58_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "27addf212b8f3781fdeb0caebb46185297f6ef96245155929244c4e17b737940",
+    "archive_sha256": "11aaac905851c87dfbbccb3210200dd6b1f74f4a60d93a280598e7d19ea9591d"
+  },
+  "task_zenodo_8276087_cell130_charge_voltage_drops": {
+    "bytes": 44780209,
+    "md5": "c84c6c782fe8f9cb9d63fdf66e5209b5",
+    "sha256": "6cf2b5fd68601c8629b86752d31519b0ed4bb9d41aa7972f4066c27273362cf3",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell130_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "bf6ae97bdf6632ae7006e75998b40fef01b2e93317c852041d6be80769c47eb3",
+    "archive_sha256": "ce9a9e05788afb7b05bd9f2ac5b997c3cd718469fda1f23bcbcedb4ba94444d7"
+  },
+  "task_zenodo_8276087_cell132_charge_voltage_drops": {
+    "bytes": 37996324,
+    "md5": "66da7e0e633bfdfd1895421b50f2b205",
+    "sha256": "a4ca90a8c55c02a2ca74acb442cecb0196855a3fa9c5cb0e3cf29839a364e34e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D4_Cell132_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "f1e7e78a0e210e05f81c757473030fca0e9b11b5e3d7dca5553bf81b7c72f4d9",
+    "archive_sha256": "65d7a5c4fbebd5e570f05846e09d5c27a891a81df5093ac44d8c439907c15e20"
+  },
+  "task_zenodo_8276087_cell133_charge_voltage_drops": {
+    "bytes": 24260306,
+    "md5": "523b89f41dc0317be5c0e42ef643ac83",
+    "sha256": "aafcf3544252da22d3b33ae7ceaf2475da75fb8decc5741374f3853f6a55d84e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell133_Channel_62_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "54c22ecf0fb1e96adc7efbe3c55997bb48c16f1a000bb39a11761d525039b358",
+    "archive_sha256": "1a491acd1917cbfa0db336befac073616b663501d27408e77af4b4845de61166"
+  },
+  "task_zenodo_8276087_cell134_charge_voltage_drops": {
+    "bytes": 22955230,
+    "md5": "a1564f3a5b78d1a6b5d46db531cd7de4",
+    "sha256": "283e9e8eee22bf7d2c3e8539af494a25fcc077989936939bb16de3ca5d566780",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell134_Channel_63_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "f5ee14826232d23513c042f2efd8277f73a41d39eac022a4e638bcdd77f68f44",
+    "archive_sha256": "35db438318d215ea45e8226949c4b14122f3ea86d50b3908636208b8629a450c"
+  },
+  "task_zenodo_8276087_cell136_charge_voltage_drops": {
+    "bytes": 36593026,
+    "md5": "cf15bc9fc399ede551f7e7aa9bb1d5b0",
+    "sha256": "4b7cfcfe0503ea472830678a186f385fd244cdabfda459d74884231991837ae0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_1-3s_formation_C2D4_Cell136_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "5cbe8f718f56112a42ce19208a9cb7b94ceba44b5c28c989a8953156eec7504c",
+    "archive_sha256": "d7e10ce1567d35fd76a12be832cf0f9a020cf61fdf2a485074d3f4c86161a428"
+  },
+  "task_zenodo_8276087_cell140_charge_voltage_drops": {
+    "bytes": 100040325,
+    "md5": "55ef0d90b859f378e88ada6dea657717",
+    "sha256": "77bbdb5ea87c75a5a3b6938abadaa740bfbefe56a4d20a287d6d4c78b6084b13",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell140_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "914db118c8ac63c077827ced21605db2348c08ff20ffad6a87d78fe74b5c805b",
+    "archive_sha256": "88fc3591cea2c72a3e50ec23f0cbac0356a4c9b8fcea1cc224d17aae2c84c9dd"
+  },
+  "task_zenodo_8276087_cell141_charge_voltage_drops": {
+    "bytes": 45310713,
+    "md5": "2da1495f64f311f5a33b75cfbc3e5ee4",
+    "sha256": "7e30f8ecdac30500b05458b79f31cba9164be37c3513e28363c08c844291cc5e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D5_Cell141_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "952667df9e536678cd89547241e14ac25064cdd8d3d5edbf4bc2f81c2fe769eb",
+    "archive_sha256": "613eff5756263bd09d7bd86e59960af31d4b3cde6c356708fefa3240c2427654"
+  },
+  "task_zenodo_8276087_cell142_charge_voltage_drops": {
+    "bytes": 38043344,
+    "md5": "66d65d39e67aecfcd4d3bf8bffeef5c5",
+    "sha256": "bd4fdc525d5a8d76afbe3564d404349dec53a5b9bda0649d404fc849cfc193d0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D4_Cell142_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "8bc931b4882f11827e7d7acc5e0b6fd202ba3620880fb6a135292bec3f260050",
+    "archive_sha256": "fd47cd2e60c32c87cf9a733dc4592afe3d329440dcb92ed2974020fc5054df52"
+  },
+  "task_zenodo_8276087_cell148_charge_voltage_drops": {
+    "bytes": 99516018,
+    "md5": "c5402623d1e633df6f27f383fb827723",
+    "sha256": "f7aa87cd66ce8bee67e828556db70ad9fdd2ba8db088de3b346d695f122c9577",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell148_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "f2e7e442a8e833829da5b6d6d178e242233a9097757a3b320baff61fa449c404",
+    "archive_sha256": "3254c423957292a76a0a88d681ff23f3042765709a38a5ef9555ca926a5d1f5f"
+  },
+  "task_zenodo_8276087_cell149_charge_voltage_drops": {
+    "bytes": 36438155,
+    "md5": "0dab8cd4e679ea057cf3689647912f42",
+    "sha256": "75681e7d4cdfdb654ed77fce9031106d2afa4f24019de48b1ab49c45ef56d846",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell149_Channel_60_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "b27e7573841724642ef76ebd418c1442ea77f4402e2049bd014641796fbdb6de",
+    "archive_sha256": "6e23f5a8faeff374d155207818d49d47d8f21f16e7a6627c313fa081808ecc53"
+  },
+  "task_zenodo_8276087_cell150_charge_voltage_drops": {
+    "bytes": 37018780,
+    "md5": "5b378d020715e369af1c9de7f4e59795",
+    "sha256": "9a6b805787b6fdd9e04d70cdc6ff70bcf03aef1e32e6b478441d045f746a6d94",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell150_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "2e159d6973d2cf576a3a3c3f4ba69db68eb861e9e64cf89574eb51b0b2ff7b06",
+    "archive_sha256": "c0e0402699ed1d9a33c008047b6319d5a6ff948be08b3bfd635724bbc6ac8206"
+  },
+  "task_zenodo_8276087_cell151_charge_voltage_drops": {
+    "bytes": 30589242,
+    "md5": "b11065affb678b8191d66969be2f1b7c",
+    "sha256": "fd22cd88d37cf08750436169a157d20ca6d5b8e3988539e04dda33279ffa17a6",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D2_Cell151_Channel_62_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "d6161d09bff54ac8aaea7534a4d59443dba24a5fe1cb9d5bc8367e75b7b013d2",
+    "archive_sha256": "182648307a6c4deb7753941b4ae50164143717fc1773b15efb489a95f214346f"
+  },
+  "task_zenodo_8276087_cell153_charge_voltage_drops": {
+    "bytes": 22893883,
+    "md5": "ebcd7b336462544d95865116b57d488f",
+    "sha256": "23388193ac3053ad7a7df32ab9a98d19ee2a05fffdbb7d76d3643308740b47fe",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell153_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "270023c0576fcd076170664ff4ff669572104e6858c4e39af4f3bf484938de67",
+    "archive_sha256": "ea8711b7015f160ef3c71964df4f81fcfa4dd40c80bff1cf9eb3badad6927fad"
+  },
+  "task_zenodo_8276087_cell154_charge_voltage_drops": {
+    "bytes": 28446825,
+    "md5": "889117cf718d94d2b65bc6443a78a281",
+    "sha256": "a9bdef97b182cb21f103e5b5c61d9f89f790b1f720ec02990388c09847205274",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-1s_formation_C3D5_Cell154_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "8e61d46854e85a325640517d214dd7794707b19261df5921afd964c118eec3a1",
+    "archive_sha256": "9d2f79d0c42b4817765a856c7a6ec0a05bbeae09f0e48a31c3da21e12f3a3fab"
+  },
+  "task_zenodo_8276087_cell155_charge_voltage_drops": {
+    "bytes": 23628502,
+    "md5": "00e035949b44046e9507c26c2b65770d",
+    "sha256": "2f756d2e0294dae9efc980aa7b078549afe21712c758da9780c400005790e88e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell155_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "5120ebc7b08c06d30c9e9c7f093de7c3c8d28986f792582e22de0b181199751a",
+    "archive_sha256": "9485ebc52387296c1c36560a1bc7d60728dba6a4beb58e45db4ba8134ce3365f"
+  },
+  "task_zenodo_8276087_cell156_charge_voltage_drops": {
+    "bytes": 37826432,
+    "md5": "43569fa2ad2803ecfa3caa986dd9181f",
+    "sha256": "3362d1fa4ff217e7e417be7090e097c075f83c52b88301ac29e3f07bf38c7fb8",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-3s_formation_C2D4_Cell156_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "1d63b1d7221547866d63448a8866241f6e8d57fee62142b0a41bd69675746971",
+    "archive_sha256": "a191c7bd8491709484bd8c0950c75a31bd0239b7c25af934de62c8e025e461b1"
+  },
+  "task_zenodo_8276087_cell157_charge_voltage_drops": {
+    "bytes": 49691291,
+    "md5": "2ac197491088ffaebca94e57489d2014",
+    "sha256": "9ad6659897d48b4956075f76417a3c03b15076e0555d0aa06d530ce6a0a2d675",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_025-075s_formation_C2D2_Cell157_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "2b2e33135b2acbd654048906259b2e12e1e225c7a67944e678c51e56e56067b1",
+    "archive_sha256": "1e1cbfd63210843351fffe49c7da12e2b413ec2388a33ef28b6b895517b718d0"
+  },
+  "task_zenodo_8276087_cell159_charge_voltage_drops": {
+    "bytes": 21190857,
+    "md5": "c73ede6038c5a6bd6aac3f515fba37dd",
+    "sha256": "35cb554ed81152e8ff00e5a8c7392b4999140d901db1e9b86b645dac1a8510df",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell159_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "3ab34c80d1f0d8962f200053cce3c27f6334a2f40f7f487e78e9a86dc2a3c90d",
+    "archive_sha256": "a6bf5a62c9c231534ccb874e3864925ede0ef9b77524ff4ec6f91478d6b22f42"
+  },
+  "task_zenodo_8276087_cell161_charge_voltage_drops": {
+    "bytes": 49828077,
+    "md5": "18ba421fb99c793f291f62f17b0d57f1",
+    "sha256": "216f593eef6e6297d5c34ae495bb8ecaac3b082a4052b1cbeaa5556959c09188",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell161_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "15714e013260b354a0bb570c072181f74b3670835b1e49068ab3f8e3c19c0f0b",
+    "archive_sha256": "390ed347e3523404c9b04947bbe85e2104a6860947b1feb34e889939adf4602a"
+  },
+  "task_zenodo_8276087_cell162_charge_voltage_drops": {
+    "bytes": 48807255,
+    "md5": "cc420e9436d755f3229a6b4a9ded8dd5",
+    "sha256": "685f14e2f796aa5af19a348472ffa7c96f9b5afc45eda7ada7a42761e3819df5",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell162_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "cb1ffe5fd92e7c2230dc38d537c3290975819153291a93352f244772dbe2cf34",
+    "archive_sha256": "261857ead29470299f70407aaaf48ecf1059d8ef225def02a94cac7adc73f50b"
+  },
+  "task_zenodo_8276087_cell163_charge_voltage_drops": {
+    "bytes": 29446361,
+    "md5": "18f9cbe499e581eb2403c34bff40fd2b",
+    "sha256": "929f5ec16878270368841eef5215acd046f2b1f47e6110f6cf809aee458f28c4",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell163_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "84a384ac41c166fa9d0532484e1fe2078309a0e7d5af24badcf7dc5215ac538c",
+    "archive_sha256": "8743b12339a736f9b63a9a62a79ae30157c9f4ae07640d35e9a51373a3eff2a0"
+  },
+  "task_zenodo_8276087_cell165_charge_voltage_drops": {
+    "bytes": 30313048,
+    "md5": "4419a669c144615a720c254bcc98b9d0",
+    "sha256": "ebcd901545ac77f3f5dae1cecc83d0102d4c3cc7c1b578f7ddc86c6d018e9ad2",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell165_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "b0ef939592dfe08889327417e930ba602453d8a5afe4ac5ac1a5c892ebd242ea",
+    "archive_sha256": "22ab5db66b81334d7df65da41ae09e76711f99103d3f51f2fefebd34c2e10f07"
+  },
+  "task_zenodo_8276087_cell167_charge_voltage_drops": {
+    "bytes": 35410023,
+    "md5": "22ca3ec07c4bf23d6176d522b93c9910",
+    "sha256": "4a59a73948c659de13f079f20803438bafddd07604f2b1e1afe61b6c1cd51f86",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_2-2s_formation_C4D8_Cell167_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "07bb0df44f11f308e5ff08a88714143bc4119234341430d0bb3de6ac0855b4f7",
+    "archive_sha256": "bbcef24e74caf30fe03ab558c1c73e1db6fbf6726b7ae2d4b10a7c0934eec407"
+  },
+  "task_zenodo_8276087_cell170_charge_voltage_drops": {
+    "bytes": 27503955,
+    "md5": "9efb3d0c3c0b322cbf3d6385adca9c8e",
+    "sha256": "b70b9dde88ce68f9c45f340b4544765a57b25e7b7064d19101c22ba2a70e8d33",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_1-1s_formation_C3D5_Cell170_Channel_58_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "1b794912cc38515680aaaedc178f07cc24848838f3b825e48a6e3d7205daf8b5",
+    "archive_sha256": "c8dce015096578514d30ea1dd0a59cba066fab6cd75860bab7ec5e765822deed"
+  },
+  "task_zenodo_8276087_cell171_charge_voltage_drops": {
+    "bytes": 29942121,
+    "md5": "bed89a379aaaba26b7c09cea9db57526",
+    "sha256": "eb2137632c132115ef27ec3ac4c0a562af4cef9344a7ba6e9699ad407e0a8d5f",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell171_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "096c5bb2f59fc204afd0c4bc4675632ec12ddf08a4347772564ee32efa254579",
+    "archive_sha256": "979bc4a712c9fa85a99ed1437cb2831d73b0856297b1f67ab2aff84451427af7"
+  },
+  "task_zenodo_8276087_cell172_charge_voltage_drops": {
+    "bytes": 27890830,
+    "md5": "de9fe9240e5aa0e304e36334c1e23c95",
+    "sha256": "56404d4be61f1ab52cb9a3a3e3c79b38b94bf255ade546be0c0897eac0651e99",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell172_Channel_60_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "74c8a167e6d5c5375b31b203bbfe47e0b5b87e151a0e305b2d17e45294c22a49",
+    "archive_sha256": "7a8d2b08172ea6128e5d2f056b925a3c5007e37f9e1ad9bca42d5a02c237599e"
+  },
+  "task_zenodo_8276087_cell177_charge_voltage_drops": {
+    "bytes": 46847313,
+    "md5": "8f43783dc77c056bc5f15911a2673c8d",
+    "sha256": "2a33416e12ba4b1736c085bc103c8394509dad4c4ad84c563bb64cb49b247f1d",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_025-075s_formation_C2D2_Cell177_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "79458e9c1635a4bcd255022f0c9369e55dc5102c0746bbf276c1b93525d67f0d",
+    "archive_sha256": "883f5b9291ab1af8d15e95f54e0794c3f235f71a46d2e932f8d886df8182cf16"
+  },
+  "task_zenodo_8276087_cell178_charge_voltage_drops": {
+    "bytes": 36634087,
+    "md5": "bf60520513670ab0b4c88e5211be28af",
+    "sha256": "13342f4e5511eed665282d6e5737c5d115ce4dbac9b129ce5e73a7008ed1ccf0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-4s_formation_C5D10_Cell178_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "d70d9617635a3f88dc3d0af22b26a9aa8cdcb7c758ad84ed20c3f97fb71b5e96",
+    "archive_sha256": "348e62bfb2909bafd7fa7d698d55892dc1f724f852c78ec93069b330357fb4c4"
+  },
+  "task_zenodo_8276087_cell179_charge_voltage_drops": {
+    "bytes": 28646460,
+    "md5": "970e1982a9cf02a876d3b2d709aa2793",
+    "sha256": "7250c7b7997a08c2b2d224b4e0963aba91b3ed82c7f258fe3d4b35ce1dd89c43",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-1s_formation_C3D5_Cell179_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "72a223ec3903a1c7c492ac1fd836e88e5cdbb463a12162fc533d7611455496d3",
+    "archive_sha256": "d9bc80e297cb9e9c88838ec3ef335943eabac99fbab66173e5ca48d204bd19b9"
+  },
+  "task_zenodo_8276087_cell180_charge_voltage_drops": {
+    "bytes": 23915767,
+    "md5": "583eaababfcb4fdd406ecba836364247",
+    "sha256": "ecef658e4ab4cd7ee4634cfd731dc9c676701904e02079c7ec494216e7aa74a0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D1_Cell180_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "1065f885461e9b4b563cadf216aa9c0d9515decfc3244d9d7d8ce6cdf6f55406",
+    "archive_sha256": "02915040b166c81d9bfcf136877e510c1ac4bc479d7286d149919213558b1395"
+  },
+  "task_zenodo_8276087_cell181_charge_voltage_drops": {
+    "bytes": 23172993,
+    "md5": "9035cddaf42ed04a46f31d91244526b5",
+    "sha256": "dc27c68a90c43d93f5653bab8e68efda1a58a6bdfaecdf79d43c037395a8a5cc",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-2s_formation_C4D3_Cell181_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "21ef977d9b63663d057ca556bdbf229abeb923d74067b31cd25a4968487cf3d2",
+    "archive_sha256": "4e530ba06ebbd084db0f9a8530a170c426a18ed3ab4095f3abd6dec3e596c8e5"
+  },
+  "task_zenodo_8276087_cell182_charge_voltage_drops": {
+    "bytes": 12213782,
+    "md5": "7317abfb2663f285f1f45362dc3301f1",
+    "sha256": "dadfa8337af725fa30817def0d44fc1f08d3cfd24f55c36a25f51948ec0ddb9d",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell182_Channel_54_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "cfc04d092de4c2ccbc8acbc14f0dd3cc4cc97137f537701dd5d7b21af297b77e",
+    "archive_sha256": "c07a2e564a984fb0526184b2afe0124ff3ea6ab5ce4236575c30273d6d318e5c"
+  },
+  "task_zenodo_8276087_cell183_charge_voltage_drops": {
+    "bytes": 31916941,
+    "md5": "f6cd920ccc565daf4fecf29859892b01",
+    "sha256": "373bc67398c8ffb974550aa3388885741922b70dea3aa30dcaf8b3172fc935b0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D2_Cell183_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "816e492aa0443d7db1a28dddd91bf10356f8ef6c71b451bab2f498b2f0f9ec1f",
+    "archive_sha256": "420a41cc3807ad732f6a30b6dd694dda7a71e2e83e2a69414d5b2910bcba363b"
+  },
+  "task_zenodo_8276087_cell185_charge_voltage_drops": {
+    "bytes": 11673475,
+    "md5": "31411f4d8970f94e5806f8252cd9929e",
+    "sha256": "43fc21177fde554cddca631be91844bcfcffc030590469b0e2129a5f8ac96ce2",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell185_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "3b33a7d9c89eed468319bd4ba8bc902dab6123d902b65f8de66934f769c09cf4",
+    "archive_sha256": "96a36fda2ed492de8a34ea5f653235ab61021306c8cfaf734130e035c9823bcb"
+  },
+  "task_zenodo_8276087_cell187_charge_voltage_drops": {
+    "bytes": 19077457,
+    "md5": "7daf8917cdc7fc8e112f7660aedc7b3e",
+    "sha256": "1e71d1a350d41cd6d3a6353db6cf1c274148e81110444852000e580a961dc607",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-1s_formation_C1D1_Cell187_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "be9e6eb62a0f6889e05f90fcd66b0b95eeb68b24eeb6e11052906db43abd4598",
+    "archive_sha256": "909712ae2cb12afd5a383fc7b97b82a52cb4e655fbfe099bf93563b4c2d541a2"
+  },
+  "task_zenodo_8276087_cell189_charge_voltage_drops": {
+    "bytes": 11574008,
+    "md5": "fa49571bbd2829c1130c758f4e696bbe",
+    "sha256": "04e271bfab57df90c6cb71f43e6d706793e6077186c6c25486478ae70f5fd6f5",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell189_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "4841abfbc16eda3e3eeb033ffbb5764236c56be687335aff106a481dd470977d",
+    "archive_sha256": "22014c52688e8b7ad7b1e7f1d5dc30a5b07d796cfc4fab322046ccab7d4abbc1"
+  },
+  "task_zenodo_8276087_cell191_charge_voltage_drops": {
+    "bytes": 115944505,
+    "md5": "1642e9b356c410ed04c404bfda75b395",
+    "sha256": "e27b96853781f41c45d6d05571920060bfd6c3fc7fe2071e37833a6f7cf36f71",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell191_Channel_63_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "a11c396c6ec799e748e633ab9d05b82d7a2a13488e7029654c14985841f272f6",
+    "archive_sha256": "fc86ea3ecba7e6286576aadfb9421d01789dd7e0034b28a81daa00808e94ab44"
+  },
+  "task_zenodo_8276087_cell192_charge_voltage_drops": {
+    "bytes": 115343056,
+    "md5": "a839ea520b310e03e915f844b1c527ca",
+    "sha256": "19c5287ba1a38c3553c77304e89604d229bdbcb1c4ae5fa8a12a01ed76a1d1bd",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell192_Channel_64_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "5bdb7beee18282904ef733d683198f43acfb671c2402bc517108866dc03c7145",
+    "archive_sha256": "2d380ad11b4fce566ea77487211530f8e46512907dd5ee65cb53280dff585a0d"
+  },
+  "task_zenodo_8276087_cell106_discharge_voltage_drops": {
+    "bytes": 44039820,
+    "md5": "e9bb43ff4f4b140050f8feab51acfae3",
+    "sha256": "2c0b4745465687c4c61276b15c025ecf65d71d352b01c671c5e44a16fa98ddd1",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-19_Katarina_pulsed_05-1s_formation_C3D5_Cell106_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "f47fbcafe7836a78ae765a39e307905b3f45a29f7d26d0f63e60708d5ce100fa",
+    "archive_sha256": "48f7bdae62c927decaa1d2e12bc7c94382eba8d6f263fa2862d6ed54aa04efdf"
+  },
+  "task_zenodo_8276087_cell112_discharge_voltage_drops": {
+    "bytes": 38476809,
+    "md5": "4aa0b09bbf981abdee96875815683ad5",
+    "sha256": "8800db005f635b8b0ba55cf84cf1030488f84c36cedf8aef11c8752e095677ef",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-27_Katarina_pulsed_05-1s_formation_C3D5_Cell112_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "9df28e4425332aa67c9a24aea47780ef3609bd55a135e913c0e96848986ad22b",
+    "archive_sha256": "83efb737f67f7235d343b75d7d798e6e992f86ae3242ef8340415b51a69a5469"
+  },
+  "task_zenodo_8276087_cell119_discharge_voltage_drops": {
+    "bytes": 43635911,
+    "md5": "9a82f5b4d20384d1896916435f9e9c26",
+    "sha256": "c9e1408d52cba4315ba8ef6d9ac6d4b655d95e1307a02bb5a68b39e0ccfce6af",
+    "url": "https://zenodo.org/records/8276087/files/2023-01-31_Katarina_pulsed_05-1s_formation_C3D5_Cell119_Channel_47_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "cb582b85374909c5794813c1f3ab360bfc9dd575d51253bfd9619846142ed2d9",
+    "archive_sha256": "a70b5bd70a2dc5e2e5ab253917bf2238baa977fda5f692f6f5a88f6d508bf0a1"
+  },
+  "task_zenodo_8276087_cell123_discharge_voltage_drops": {
+    "bytes": 29501308,
+    "md5": "7fcd063b040f574f4a7ec62eeec0c25b",
+    "sha256": "eb80c388b8cf48f551ce1bfe338e9f08c2e2c4455e25cd4efe7b280f3c903086",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_05-1s_formation_C2D2_Cell123_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "907f58cc0e35a312e7dc8631ca103ddab40fe1f9ed4c7d358525151f55fb2302",
+    "archive_sha256": "e249f024ec84abc221434898eef543f7fb6cd299868d44ad5098f0577ece2452"
+  },
+  "task_zenodo_8276087_cell124_discharge_voltage_drops": {
+    "bytes": 30702342,
+    "md5": "0094f926317ad2476b99e6fb9075d210",
+    "sha256": "1173c27b12c9093b117828040e75a2d9eda279d6e8035ff167c4d294ca130e7c",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D2_Cell124_Channel_54_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "c38cb4ebe7caca22c887ed47a6b06572619ab1f6532b9b79eb8882210a4ee422",
+    "archive_sha256": "5899470896c63381e34e8809cec02daf52eefda26555b917ac2aaaffde5763d4"
+  },
+  "task_zenodo_8276087_cell125_discharge_voltage_drops": {
+    "bytes": 107602651,
+    "md5": "ff9880608a432ce6acd29ac765362bae",
+    "sha256": "206807a9488d9158ba972f6891820211d0c1ce853c72f0f258c711b477f3cc65",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_025-075s_formation_C5D5_Cell125_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e052443d640dfa52fae487c15c93589b8fc4adb3592cbf5786cd94c7dbcf3ecd",
+    "archive_sha256": "19ebb13c7236af164449e76a0c4a344f19789ec72bf30b57ec14483131c88153"
+  },
+  "task_zenodo_8276087_cell127_discharge_voltage_drops": {
+    "bytes": 39088873,
+    "md5": "2c250796510a935384e4d22eac8bc0b0",
+    "sha256": "27bd67f5fd0bbcea973bf750bb670f43f397b149fc63c587c75939703ea48667",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell127_Channel_56_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "b13388bd0e883024b872a6bd2310ce7001c69f8e760f6a7f6b54721356800670",
+    "archive_sha256": "399bae477a2d98cbf8ff30b7596e213684b8452d70dc545a7fb15daf14291f5c"
+  },
+  "task_zenodo_8276087_cell128_discharge_voltage_drops": {
+    "bytes": 28212945,
+    "md5": "005d320c6b9ffed9f31be721db7b74bb",
+    "sha256": "e0d4c354ea009c49a8a52021e7f699decbbb1ff9ebd91263203615632fa1e064",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_2-4s_formation_C5D10_Cell128_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "1e5f8502f104e00a3ba23ac5cfaa38b330607490688573496a95646cc26e6383",
+    "archive_sha256": "e076a0ba95e88c561dfb11f031d0c257a92e77711616a59822e3c9a342697749"
+  },
+  "task_zenodo_8276087_cell129_discharge_voltage_drops": {
+    "bytes": 42737576,
+    "md5": "4e14c7d10caea265195add8972c1c81f",
+    "sha256": "c077a8caa641a3873deef5b58c8983ef97d92869b556c560eec1377289f52378",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell129_Channel_58_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "8593955b3ea425e79b9ecab0b85017e73138194c7f077577363270f481050d88",
+    "archive_sha256": "28da4c64782a652f708fde7123045d73f09dae1a9519fa4224619e4e6647d56a"
+  },
+  "task_zenodo_8276087_cell130_discharge_voltage_drops": {
+    "bytes": 44780209,
+    "md5": "c84c6c782fe8f9cb9d63fdf66e5209b5",
+    "sha256": "6cf2b5fd68601c8629b86752d31519b0ed4bb9d41aa7972f4066c27273362cf3",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D5_Cell130_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "922f68ed8b4f0e07cfe6c7084314fca82fdd44d12ea655ce45d892027968a974",
+    "archive_sha256": "9acfe555d437636e95ebf4c7e70d9d63d9092f90c2e59e11979e5711c350ccec"
+  },
+  "task_zenodo_8276087_cell132_discharge_voltage_drops": {
+    "bytes": 37996324,
+    "md5": "66da7e0e633bfdfd1895421b50f2b205",
+    "sha256": "a4ca90a8c55c02a2ca74acb442cecb0196855a3fa9c5cb0e3cf29839a364e34e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-08_Katarina_pulsed_1-3s_formation_C2D4_Cell132_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "78f3bc99d837fbff6facf6cffc7e7dd3cd06e47dd7e5eaff3831a052d4b5f1f9",
+    "archive_sha256": "e5a962452776ff2ea10f383de1c2d9757fd4e0f422f20086d8e10cdbbd0b90f2"
+  },
+  "task_zenodo_8276087_cell133_discharge_voltage_drops": {
+    "bytes": 24260306,
+    "md5": "523b89f41dc0317be5c0e42ef643ac83",
+    "sha256": "aafcf3544252da22d3b33ae7ceaf2475da75fb8decc5741374f3853f6a55d84e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell133_Channel_62_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "af774879546c51544290c0c6af9bf8f9f12ba54a9fc369f32f356ade891f4197",
+    "archive_sha256": "d22789c6e58af940ddad3462213e870b4f6c6083d604af50aece758436af4cc2"
+  },
+  "task_zenodo_8276087_cell134_discharge_voltage_drops": {
+    "bytes": 22955230,
+    "md5": "a1564f3a5b78d1a6b5d46db531cd7de4",
+    "sha256": "283e9e8eee22bf7d2c3e8539af494a25fcc077989936939bb16de3ca5d566780",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_2-2s_formation_C4D3_Cell134_Channel_63_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "4f2423947f0da5525ad78ae0e47d0ac3c7bfb3f9bad297a3325030ef45c1dfb5",
+    "archive_sha256": "a63af125ed740e6f593e6e033d7b8569aca9a61bbc79e89be9dbffc76a524fdf"
+  },
+  "task_zenodo_8276087_cell136_discharge_voltage_drops": {
+    "bytes": 36593026,
+    "md5": "cf15bc9fc399ede551f7e7aa9bb1d5b0",
+    "sha256": "4b7cfcfe0503ea472830678a186f385fd244cdabfda459d74884231991837ae0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-15_Katarina_pulsed_1-3s_formation_C2D4_Cell136_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "f58987b7e7c0a3634b09066e0765ac98ed29b18edb68b11ec2fccb7e18ee1cfb",
+    "archive_sha256": "d35bcdb6daeea933d70b193cf08df8c19c2c985535c24a48b3a7596831d4295f"
+  },
+  "task_zenodo_8276087_cell140_discharge_voltage_drops": {
+    "bytes": 100040325,
+    "md5": "55ef0d90b859f378e88ada6dea657717",
+    "sha256": "77bbdb5ea87c75a5a3b6938abadaa740bfbefe56a4d20a287d6d4c78b6084b13",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell140_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "023ee017d56206d5bf67a0c2813c26544e9825e53855c7be36ee13de4e00942e",
+    "archive_sha256": "0ae755a673ad29b66a498c7ee352fecc843f185bc99871f933c3f9e5fee4d033"
+  },
+  "task_zenodo_8276087_cell141_discharge_voltage_drops": {
+    "bytes": 45310713,
+    "md5": "2da1495f64f311f5a33b75cfbc3e5ee4",
+    "sha256": "7e30f8ecdac30500b05458b79f31cba9164be37c3513e28363c08c844291cc5e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D5_Cell141_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "8a1639211c532a13d91f8d478a7ae85fe589a1d912ff537eb4d63a22cbc75208",
+    "archive_sha256": "c92c18002c9c6a157658cdcc909d36ab6ca717ccfcefc62e0fd7363311fd031e"
+  },
+  "task_zenodo_8276087_cell142_discharge_voltage_drops": {
+    "bytes": 38043344,
+    "md5": "66d65d39e67aecfcd4d3bf8bffeef5c5",
+    "sha256": "bd4fdc525d5a8d76afbe3564d404349dec53a5b9bda0649d404fc849cfc193d0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D4_Cell142_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "7fe02ee0b2b958f14204d8500841f17b923ee7bf76cffa417e9ab7eb0d05beb9",
+    "archive_sha256": "e0a2435f978b36355ebaf00d02b433094b4f874233185f8ab49f4ad0bd4ae8c9"
+  },
+  "task_zenodo_8276087_cell148_discharge_voltage_drops": {
+    "bytes": 99516018,
+    "md5": "c5402623d1e633df6f27f383fb827723",
+    "sha256": "f7aa87cd66ce8bee67e828556db70ad9fdd2ba8db088de3b346d695f122c9577",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_025-075s_formation_C5D5_Cell148_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "419b759757722e6114a875915d14bd1a4d2bdc8310b1c7e6962dfbab21b0555d",
+    "archive_sha256": "34d26f61994dc80de18c4a2068035fe548ac975df64644c3d11a72c89893b2ec"
+  },
+  "task_zenodo_8276087_cell149_discharge_voltage_drops": {
+    "bytes": 36438155,
+    "md5": "0dab8cd4e679ea057cf3689647912f42",
+    "sha256": "75681e7d4cdfdb654ed77fce9031106d2afa4f24019de48b1ab49c45ef56d846",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell149_Channel_60_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e20790abcf96497fd9329b8a0517b232c25cd34bfef7b542fb719cd88eefe4e8",
+    "archive_sha256": "43701f32b3e1caaf7ad5c9f8d4b4a585719ae4af3fa1744f4b3e3dfbbb923128"
+  },
+  "task_zenodo_8276087_cell150_discharge_voltage_drops": {
+    "bytes": 37018780,
+    "md5": "5b378d020715e369af1c9de7f4e59795",
+    "sha256": "9a6b805787b6fdd9e04d70cdc6ff70bcf03aef1e32e6b478441d045f746a6d94",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_2-2s_formation_C4D8_Cell150_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "76172cab61e22169b75bff2233d5312d6034a5cb4218162c961013cf50c9d01d",
+    "archive_sha256": "93a5269819c3ccf07df6905ec5cc0a6fb37d8c67f2066175997b33ea97c2346d"
+  },
+  "task_zenodo_8276087_cell151_discharge_voltage_drops": {
+    "bytes": 30589242,
+    "md5": "b11065affb678b8191d66969be2f1b7c",
+    "sha256": "fd22cd88d37cf08750436169a157d20ca6d5b8e3988539e04dda33279ffa17a6",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-20_Katarina_pulsed_1-3s_formation_C2D2_Cell151_Channel_62_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e9d8d9adc16744403233b89ac9139a4d29b1db880fe068c76c2bb6d620484507",
+    "archive_sha256": "246b1b9ae57bd701abb5e8f0be4f04b83d8a451d2678b0fe8ee5344c8c3b137e"
+  },
+  "task_zenodo_8276087_cell153_discharge_voltage_drops": {
+    "bytes": 22893883,
+    "md5": "ebcd7b336462544d95865116b57d488f",
+    "sha256": "23388193ac3053ad7a7df32ab9a98d19ee2a05fffdbb7d76d3643308740b47fe",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell153_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "7a71993240aafcc0cc6c93758a4ae38ffaf9d87d87f14b0cac785707a7aa4b82",
+    "archive_sha256": "b200fa6b50d2a9f3a55a2d0b7d086a7ca2607ecd8345129fb497eff70dc30dca"
+  },
+  "task_zenodo_8276087_cell154_discharge_voltage_drops": {
+    "bytes": 28446825,
+    "md5": "889117cf718d94d2b65bc6443a78a281",
+    "sha256": "a9bdef97b182cb21f103e5b5c61d9f89f790b1f720ec02990388c09847205274",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-1s_formation_C3D5_Cell154_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "205c16a6a2a96c7a5d60750a9f04897a68be15ac85abe434de308b5bb6e66a53",
+    "archive_sha256": "40585472f89a881a55571f26f8dd9ffbb90b0bda3f61f02b213fc43094e2061c"
+  },
+  "task_zenodo_8276087_cell155_discharge_voltage_drops": {
+    "bytes": 23628502,
+    "md5": "00e035949b44046e9507c26c2b65770d",
+    "sha256": "2f756d2e0294dae9efc980aa7b078549afe21712c758da9780c400005790e88e",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell155_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "4af302d611cfb41f8dcef39ddd62c4d475afcdfe00b88a0f6063937c2e25aabc",
+    "archive_sha256": "495fa3962efab5fce8a7b34dfd26f14e0abe594c20871f0c0338200a137d2eaa"
+  },
+  "task_zenodo_8276087_cell156_discharge_voltage_drops": {
+    "bytes": 37826432,
+    "md5": "43569fa2ad2803ecfa3caa986dd9181f",
+    "sha256": "3362d1fa4ff217e7e417be7090e097c075f83c52b88301ac29e3f07bf38c7fb8",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_1-3s_formation_C2D4_Cell156_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "02e9b59eaad8471ef385309016b6a3a422b56312a24d30c52753a6666b329c51",
+    "archive_sha256": "933850bd4d707996ea199a548cffaeb8eec5ee0633e70dc2aac2af8e309ccc83"
+  },
+  "task_zenodo_8276087_cell157_discharge_voltage_drops": {
+    "bytes": 49691291,
+    "md5": "2ac197491088ffaebca94e57489d2014",
+    "sha256": "9ad6659897d48b4956075f76417a3c03b15076e0555d0aa06d530ce6a0a2d675",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_025-075s_formation_C2D2_Cell157_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "d5faebeb6bab212feb5b018f533cd79b96949da913ee1bae99532f4ebd24afb0",
+    "archive_sha256": "764bcc3f1bd54ae9f865aaf091297fa69c7cd47da5ffbb45d1a162603fd5ffaa"
+  },
+  "task_zenodo_8276087_cell159_discharge_voltage_drops": {
+    "bytes": 21190857,
+    "md5": "c73ede6038c5a6bd6aac3f515fba37dd",
+    "sha256": "35cb554ed81152e8ff00e5a8c7392b4999140d901db1e9b86b645dac1a8510df",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-23_Katarina_pulsed_05-15s_formation_C1D1_Cell159_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "82a421f28ba8578b1930cf30d3e2fa00a9656038b34b92f6c81836525172a4af",
+    "archive_sha256": "b4543777663f44fab2fe1a24c77ac1221265505097809f7aa2960e4b043f48c8"
+  },
+  "task_zenodo_8276087_cell161_discharge_voltage_drops": {
+    "bytes": 49828077,
+    "md5": "18ba421fb99c793f291f62f17b0d57f1",
+    "sha256": "216f593eef6e6297d5c34ae495bb8ecaac3b082a4052b1cbeaa5556959c09188",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell161_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "6e485c39333c5f88da404cb9f54b8808c1f18a82d238172e3b3ab575466488ff",
+    "archive_sha256": "66f248ec1da7e0277f9ece061e4df503e034934ab9faebc6cb3881471594d469"
+  },
+  "task_zenodo_8276087_cell162_discharge_voltage_drops": {
+    "bytes": 48807255,
+    "md5": "cc420e9436d755f3229a6b4a9ded8dd5",
+    "sha256": "685f14e2f796aa5af19a348472ffa7c96f9b5afc45eda7ada7a42761e3819df5",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C2D2_Cell162_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "73ef85081598b9dad74addb16f5224a8fef01e03e8ee5bfe52cf657a3c285de4",
+    "archive_sha256": "34fb8332fef5d7ddf24e22f236ba9a82548aba8cef3aed8851e8f19ac2652f2a"
+  },
+  "task_zenodo_8276087_cell163_discharge_voltage_drops": {
+    "bytes": 29446361,
+    "md5": "18f9cbe499e581eb2403c34bff40fd2b",
+    "sha256": "929f5ec16878270368841eef5215acd046f2b1f47e6110f6cf809aee458f28c4",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell163_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e6807ed2dbfd630102919dbbf9992f56048647b50d7e6af96fda6b05c1239d0e",
+    "archive_sha256": "4b8ee35016d866ee469531ebb0d53a21515751c3e8753251dd572c6f3c71af95"
+  },
+  "task_zenodo_8276087_cell165_discharge_voltage_drops": {
+    "bytes": 30313048,
+    "md5": "4419a669c144615a720c254bcc98b9d0",
+    "sha256": "ebcd901545ac77f3f5dae1cecc83d0102d4c3cc7c1b578f7ddc86c6d018e9ad2",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell165_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "a5f58c518d5929de26e8c00c5595fc6e9944b83da7bf675da32a89b15ff3c312",
+    "archive_sha256": "295e5847358129bcf393afc8d7a5850934805a74af8b95c04828cbf15bfe3e27"
+  },
+  "task_zenodo_8276087_cell167_discharge_voltage_drops": {
+    "bytes": 35410023,
+    "md5": "22ca3ec07c4bf23d6176d522b93c9910",
+    "sha256": "4a59a73948c659de13f079f20803438bafddd07604f2b1e1afe61b6c1cd51f86",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_2-2s_formation_C4D8_Cell167_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "24621e91361c22d6e05afe8dfb88cbcf28a2d3c2ff505f323a810d103fcd6cd6",
+    "archive_sha256": "0b2c4f121b917b4d6d28907b44f236fe34bff18f0be8d3edb621bc1cfe811c42"
+  },
+  "task_zenodo_8276087_cell170_discharge_voltage_drops": {
+    "bytes": 27503955,
+    "md5": "9efb3d0c3c0b322cbf3d6385adca9c8e",
+    "sha256": "b70b9dde88ce68f9c45f340b4544765a57b25e7b7064d19101c22ba2a70e8d33",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_1-1s_formation_C3D5_Cell170_Channel_58_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "189c4888b5c094fffcd4209b969d36f4bf9e60763e37faac6da754adc563ef3f",
+    "archive_sha256": "88aaa31c4982478017c2d64970072ec98183086969c0b733d8e128feb48ac799"
+  },
+  "task_zenodo_8276087_cell171_discharge_voltage_drops": {
+    "bytes": 29942121,
+    "md5": "bed89a379aaaba26b7c09cea9db57526",
+    "sha256": "eb2137632c132115ef27ec3ac4c0a562af4cef9344a7ba6e9699ad407e0a8d5f",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_05-15s_formation_C1D2_Cell171_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "dd43b2e874813f049ef6237b688dfd0d1d8d445839e9775615e28b1cbaf483fa",
+    "archive_sha256": "d2538540035d3a27b10c9b3a167ca690713e74ecfdfdf2b8d213f508f081d97c"
+  },
+  "task_zenodo_8276087_cell172_discharge_voltage_drops": {
+    "bytes": 27890830,
+    "md5": "de9fe9240e5aa0e304e36334c1e23c95",
+    "sha256": "56404d4be61f1ab52cb9a3a3e3c79b38b94bf255ade546be0c0897eac0651e99",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-24_Katarina_pulsed_025-075s_formation_C1D1_Cell172_Channel_60_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "90ddb6e461b82ace6ffcfbbd9119914d49801daf2006c00a5fe34b17419567a0",
+    "archive_sha256": "23db0d1785044621ba99a15fb16cf73a1afc6f57e67ee33ba08dbaed5ca7ca73"
+  },
+  "task_zenodo_8276087_cell177_discharge_voltage_drops": {
+    "bytes": 46847313,
+    "md5": "8f43783dc77c056bc5f15911a2673c8d",
+    "sha256": "2a33416e12ba4b1736c085bc103c8394509dad4c4ad84c563bb64cb49b247f1d",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_025-075s_formation_C2D2_Cell177_Channel_49_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "94cee2abf58fd0627afc9c4d0103a98a1fcb0021c6e1a984bd18666de744cd9a",
+    "archive_sha256": "fc8927e7b6fe706125a72133ffe5ebb28d0c224cc788b60a3c0586746d47314b"
+  },
+  "task_zenodo_8276087_cell178_discharge_voltage_drops": {
+    "bytes": 36634087,
+    "md5": "bf60520513670ab0b4c88e5211be28af",
+    "sha256": "13342f4e5511eed665282d6e5737c5d115ce4dbac9b129ce5e73a7008ed1ccf0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-4s_formation_C5D10_Cell178_Channel_50_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "f7b844c784c322ae09937fddf05e9b6c2ad63de5e4307cc42f88f7f894a53be7",
+    "archive_sha256": "81f9c5ace99b9e5964d21823ecb305e06249654d19c94e65ba57438df553c759"
+  },
+  "task_zenodo_8276087_cell179_discharge_voltage_drops": {
+    "bytes": 28646460,
+    "md5": "970e1982a9cf02a876d3b2d709aa2793",
+    "sha256": "7250c7b7997a08c2b2d224b4e0963aba91b3ed82c7f258fe3d4b35ce1dd89c43",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-1s_formation_C3D5_Cell179_Channel_51_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "655ab70f047aac7556e3429fa99059ddd2f5cadfcbe0ef731dcfd0b18cc25a2e",
+    "archive_sha256": "6621709ab0d847f8c883eb422d72161c0e058e2c8b8c788124498755e2cfcd30"
+  },
+  "task_zenodo_8276087_cell180_discharge_voltage_drops": {
+    "bytes": 23915767,
+    "md5": "583eaababfcb4fdd406ecba836364247",
+    "sha256": "ecef658e4ab4cd7ee4634cfd731dc9c676701904e02079c7ec494216e7aa74a0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D1_Cell180_Channel_52_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "d34b3b5c92aa82bdbae9cbe341153ebae0f6af55016019f17162a3653822af50",
+    "archive_sha256": "fb58ebad737285f7ed548a06cf13a66cd73fc5238e6be3b3c6c5f0631e2e5703"
+  },
+  "task_zenodo_8276087_cell181_discharge_voltage_drops": {
+    "bytes": 23172993,
+    "md5": "9035cddaf42ed04a46f31d91244526b5",
+    "sha256": "dc27c68a90c43d93f5653bab8e68efda1a58a6bdfaecdf79d43c037395a8a5cc",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_2-2s_formation_C4D3_Cell181_Channel_53_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "e36c0f2450d6741e7822e71ead65d5fc87914003ef039ef9bf11c6eba3bc1085",
+    "archive_sha256": "5b14edb549a0ea98457235d664c73a83bda3762f8af37075eb699046faf90f5f"
+  },
+  "task_zenodo_8276087_cell182_discharge_voltage_drops": {
+    "bytes": 12213782,
+    "md5": "7317abfb2663f285f1f45362dc3301f1",
+    "sha256": "dadfa8337af725fa30817def0d44fc1f08d3cfd24f55c36a25f51948ec0ddb9d",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell182_Channel_54_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "6abaecbefa520698c0c0f7f679823c95fdfc11beb67bbe31497e43cf454ac41c",
+    "archive_sha256": "f03b9d89f54ccdfd49bb5ce57b9bb2c45e1f4f8912fcdff964c62f8f3d1ad112"
+  },
+  "task_zenodo_8276087_cell183_discharge_voltage_drops": {
+    "bytes": 31916941,
+    "md5": "f6cd920ccc565daf4fecf29859892b01",
+    "sha256": "373bc67398c8ffb974550aa3388885741922b70dea3aa30dcaf8b3172fc935b0",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-15s_formation_C1D2_Cell183_Channel_55_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "3368dfe001a6416aa0cca2b557a12b7a2d168a82ee2c72e107df6583cc808173",
+    "archive_sha256": "dc9d7652f6b779163c14afda83764dcf8697a6eef2d74b19421757e1d8fc2aba"
+  },
+  "task_zenodo_8276087_cell185_discharge_voltage_drops": {
+    "bytes": 11673475,
+    "md5": "31411f4d8970f94e5806f8252cd9929e",
+    "sha256": "43fc21177fde554cddca631be91844bcfcffc030590469b0e2129a5f8ac96ce2",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell185_Channel_57_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "eff49c3c79c52e271b9bbee44b0a0251cad3802861e97a1bfa5322f69258b515",
+    "archive_sha256": "19a4525ee2d646ec706deaf8062db34ccb159370442dccf64cf9089c95a62c19"
+  },
+  "task_zenodo_8276087_cell187_discharge_voltage_drops": {
+    "bytes": 19077457,
+    "md5": "7daf8917cdc7fc8e112f7660aedc7b3e",
+    "sha256": "1e71d1a350d41cd6d3a6353db6cf1c274148e81110444852000e580a961dc607",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_05-1s_formation_C1D1_Cell187_Channel_59_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "7e5bdf8e2f2b7d2c48e239f7570030a494d047d9dfb38fd9ebee6ee0e8f8b43e",
+    "archive_sha256": "9c214bd5999ce8b530037b9fa475bdfae128224389d764175f4fa2b2432be0ec"
+  },
+  "task_zenodo_8276087_cell189_discharge_voltage_drops": {
+    "bytes": 11574008,
+    "md5": "fa49571bbd2829c1130c758f4e696bbe",
+    "sha256": "04e271bfab57df90c6cb71f43e6d706793e6077186c6c25486478ae70f5fd6f5",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_4-8s_formation_C3D4_Cell189_Channel_61_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "3611247f478298e2fb1d9cb43f6b216c2558fb1c47f25e7164154cddae7ce1e3",
+    "archive_sha256": "f26b30dd5268187573c8c84f4d1af6284c57922ff26fdf53e5ac170807efd902"
+  },
+  "task_zenodo_8276087_cell191_discharge_voltage_drops": {
+    "bytes": 115944505,
+    "md5": "1642e9b356c410ed04c404bfda75b395",
+    "sha256": "e27b96853781f41c45d6d05571920060bfd6c3fc7fe2071e37833a6f7cf36f71",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell191_Channel_63_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "0cb57855f690a5aca9af8dfc2e7b913884231700a244d74130409dc1d7186b9b",
+    "archive_sha256": "68ac4a883106c2b3fa7d79d3f34c4ab54cf1caf86a6e55929b351aa5753942cb"
+  },
+  "task_zenodo_8276087_cell192_discharge_voltage_drops": {
+    "bytes": 115343056,
+    "md5": "a839ea520b310e03e915f844b1c527ca",
+    "sha256": "19c5287ba1a38c3553c77304e89604d229bdbcb1c4ae5fa8a12a01ed76a1d1bd",
+    "url": "https://zenodo.org/records/8276087/files/2023-02-27_Katarina_pulsed_1-2s_formation_C8D16_Cell192_Channel_64_Wb_1.CSV?download=1",
+    "license": "CC-BY-4.0",
+    "terms_url": "https://doi.org/10.5281/zenodo.8276087",
+    "projected_columns": [
+      "step",
+      "current_a",
+      "previous_current_a",
+      "voltage_v"
+    ],
+    "projection_sha256": "d576daa1c5ab36b9ff625ca9759dfc1f699df85032cd1d5c4d91085889cdd2d6",
+    "archive_sha256": "b280ea9e76e4bdad34fd709acf7db6d29ecd9c2f3a0323b9bf8f5106123c7e79"
+  }
+}

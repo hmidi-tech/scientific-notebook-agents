@@ -1,0 +1,185 @@
+{
+  "datasets": {
+    "source_20436_dataset_3": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "source_20432_dataset_3": {
+      "path": "inputs/bokeh-reviewed/stocks.csv"
+    },
+    "source_20441_dataset_3": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv"
+    },
+    "source_20431_dataset_3": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv",
+      "include_values": {
+        "state": [
+          "48"
+        ]
+      }
+    },
+    "source_20429_dataset_3": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "source_20442_dataset_3": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "source_20435_dataset_3": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "wave16_20429_171_mean_minimum_sample_stdev_count",
+      "source": 20429,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20429_dataset_3",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "mpg": [
+          "mean",
+          "minimum",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the MPG observations used by notebook 20429, compute the arithmetic mean and minimum and sample standard deviation of `mpg` and the number of records grouped by `yr`. Return one row per distinct `yr` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20431_172_median_sample_stdev_count",
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20431_dataset_3",
+      "group": [],
+      "statistics": {
+        "unemployment_rate": [
+          "median",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the county unemployment observations used by notebook 20431, compute the median and sample standard deviation of `unemployment_rate` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_20432_173_median_sum_count",
+      "source": 20432,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20432_dataset_3",
+      "group": [
+        "ticker",
+        "year"
+      ],
+      "statistics": {
+        "volume": [
+          "median",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the stock-price observations used by notebook 20432, compute the median and sum of `volume` and the number of records grouped by `ticker` and `year`. Return one row per distinct `ticker` and `year` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20435_174_maximum_mean_sample_stdev_count",
+      "source": 20435,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20435_dataset_3",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "petal_length": [
+          "maximum",
+          "mean",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20435, compute the maximum and arithmetic mean and sample standard deviation of `petal_length` and the number of records grouped by `species`. Return one row per distinct `species` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20436_175_iqr_median_count",
+      "source": 20436,
+      "cells": [
+        5
+      ],
+      "dataset": "source_20436_dataset_3",
+      "group": [],
+      "statistics": {
+        "petal_length": [
+          "iqr",
+          "median"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the Iris observations used by notebook 20436, compute the interquartile range and median of `petal_length` and the number of records for the full sample. Return one result row for the full sample with the requested statistics."
+    },
+    {
+      "id": "wave16_20441_176_mean_range_sample_stdev_count",
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20441_dataset_3",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "civilian_labor_force": [
+          "mean",
+          "range",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the county unemployment observations used by notebook 20441, compute the arithmetic mean and range and sample standard deviation of `civilian_labor_force` and the number of records grouped by `state`. Return one row per distinct `state` group, with the group keys and requested statistics."
+    },
+    {
+      "id": "wave16_20442_177_mean_sample_stdev_sum_count",
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "dataset": "source_20442_dataset_3",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "mean",
+          "sample_stdev",
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      },
+      "question": "For the air-route observations used by notebook 20442, compute the arithmetic mean and sample standard deviation and sum of `destination_lat` and the number of records grouped by `origin`. Return one row per distinct `origin` group, with the group keys and requested statistics."
+    }
+  ]
+}

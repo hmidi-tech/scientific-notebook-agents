@@ -1,0 +1,74 @@
+{
+  "3_3_Solar_Y2021.xlsx": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/3_3_Solar_Y2021.xlsx",
+    "sha256": "afe22a96352f033938a4352d6b002c9220d765779f8cd572f45a1e13bb3f6778",
+    "bytes": 1130964,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "SF_reeds_alternates.xlsx": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/SF_reeds_alternates.xlsx",
+    "sha256": "d70970c50ebb7cdf8fd94701a225c181bc14d9053ab62e2fab2204f22efafd3e",
+    "bytes": 19029,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-silicon-cellProcess.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-silicon-cellProcess.csv",
+    "sha256": "c276679d60032e897f6c6a6d01e7a5285d137f2a93ce11a9718cd32003fcc275",
+    "bytes": 4042,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-silicon-ingotgrowing.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-silicon-ingotgrowing.csv",
+    "sha256": "e2b03853de8978bf142995fc027b7fdf2b4c712d442c8f8f7d2bf3599b7b9a95",
+    "bytes": 6497,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-silicon-marketshareMGSiProdRegion.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-silicon-marketshareMGSiProdRegion.csv",
+    "sha256": "97de090c7a427ce7fc12dcbc9605e1408947b2f935366e1999715cd2f0335626",
+    "bytes": 270,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-silicon-reduceSilicaSi.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-silicon-reduceSilicaSi.csv",
+    "sha256": "6560569098f635dde02fa63f06889f83cceffa29bf8a87202ece1d04175d3a16",
+    "bytes": 3510,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-silicon-refineMGtoSo.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-silicon-refineMGtoSo.csv",
+    "sha256": "288269e6ab3db94f40725d765e5d3d3108f6ceeaea0bb4c2194ec055236c1099",
+    "bytes": 6632,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "energy-input-silicon-wafering.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/energy-input-silicon-wafering.csv",
+    "sha256": "da10e9d2dedcd789554a210e54d876c2579d54b38e291a91d8ac13ce172d12be",
+    "bytes": 4127,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "lbnl_thinfilm.xlsx": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/lbnl_thinfilm.xlsx",
+    "sha256": "2f73f41773fd1dad4f8da4358c84060def837ae35d77f3cecca917645435c4f6",
+    "bytes": 10000,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "output_USA_SiPV_installs.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/output_USA_SiPV_installs.csv",
+    "sha256": "830a90e9bc42f32540cba4a8e9fbc4715d80f65bfa7932cdf77fcc50a22c32be",
+    "bytes": 529,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "output_USA_allPV_installs.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/output_USA_allPV_installs.csv",
+    "sha256": "467f2c817f5dcdb8d608fcbe61c9a63e7394c6d7132634ea6df5538ab32bdca6",
+    "bytes": 513,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  },
+  "output_scaledmrktshr_mcSi_mono.csv": {
+    "url": "https://raw.githubusercontent.com/NREL/PV_ICE/e1883e8a0238e8b0fe8121570d7c4e16a25ec2fe/PV_ICE/baselines/SupportingMaterial/output_scaledmrktshr_mcSi_mono.csv",
+    "sha256": "108807443ac433b4f51f9d538473f4e0e45557fbdaa425f9023bea38aba61dde",
+    "bytes": 1850,
+    "data_availability": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683597/"
+  }
+}

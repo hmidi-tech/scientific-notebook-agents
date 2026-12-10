@@ -1,0 +1,22 @@
+{
+  "task_6310": {
+    "source_notebook_id": 6310,
+    "dataset_citation": "Fisher, R. A. Iris. UCI Machine Learning Repository.",
+    "data_doi": "10.24432/C56C76",
+    "data_license": "CC-BY-4.0",
+    "data_license_source": "https://archive.ics.uci.edu/dataset/53/iris",
+    "source_snapshot": "https://raw.githubusercontent.com/mwaskom/seaborn-data/71e2436a092d714350de0fc409ca8a8714e7e78f/iris.csv",
+    "source_snapshot_sha256": "9cc1c345c71bcc9b486b74cbf6063fa66f4bb5e0f603a4b3c3471ec2e5e8e355",
+    "adaptation": "Converted measurements and species carried by the pinned Seaborn CSV to JSON in existing row order."
+  },
+  "task_6317": {
+    "source_notebook_id": 6317,
+    "dataset_citation": "Fanaee-T, H. (2013). Bike Sharing. UCI Machine Learning Repository.",
+    "data_doi": "10.24432/C5W894",
+    "data_license": "CC-BY-4.0",
+    "data_license_source": "https://archive.ics.uci.edu/dataset/275/bike%2Bsharing%2Bdataset",
+    "source_snapshot": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+    "source_snapshot_sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+    "adaptation": "Selected aggregate daily features and count from day.csv. Split, model seed and temperature grid are explicit task parameters."
+  }
+}

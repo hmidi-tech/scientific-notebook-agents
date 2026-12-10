@@ -1,0 +1,360 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "mpg": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "dataset_years": {
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv",
+      "join": {
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv",
+        "key": "doi",
+        "column": "publicationDate",
+        "first_year": 2015
+      }
+    },
+    "rfiles": {
+      "path": "inputs/dataverse/analysis/data/rfile_stats.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "encoding",
+        "total_lines"
+      ],
+      "required_integer_columns": [
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "total_lines"
+      ]
+    },
+    "iris": {
+      "path": "inputs/seaborn/iris.csv"
+    },
+    "readability": {
+      "path": "inputs/dataverse/analysis/data/readability_metrics.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "line_no",
+        "avg_line_len",
+        "max_line_len",
+        "avg_indentation",
+        "max_indentation",
+        "avg_numbers",
+        "avg_comments",
+        "max_numbers",
+        "avg_periods",
+        "avg_commas",
+        "avg_spaces",
+        "avg_parentheses",
+        "avg_arithmetic_operators",
+        "avg_comparison_operators",
+        "avg_assignments",
+        "avg_branches",
+        "avg_loops",
+        "avg_keywords",
+        "max_keywords",
+        "avg_blank_lines",
+        "max_occurrence_of_character",
+        "avg_vars_len",
+        "max_vars_len",
+        "avg_vars_count",
+        "max_vars_count",
+        "max_occurence_of_var",
+        "vars"
+      ],
+      "required_integer_columns": [
+        "line_no",
+        "max_line_len",
+        "max_indentation"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "line_width_distribution",
+      "dataset": "readability",
+      "question": "Measure the typical average line length and variability of maximum line length between R scripts.",
+      "group": [],
+      "statistics": {
+        "avg_line_len": [
+          "median"
+        ],
+        "max_line_len": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "script_length_indentation_association",
+      "dataset": "readability",
+      "question": "Test whether longer R scripts have higher maximum indentation in the notebook's readability table.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "line_no",
+        "max_indentation"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "branch_and_loop_frequency",
+      "dataset": "readability",
+      "question": "Compare branching and looping frequency across scripts. Count scripts with nonzero use and summarize per-script averages.",
+      "group": [],
+      "statistics": {
+        "avg_branches": [
+          "nonzero_count",
+          "mean"
+        ],
+        "avg_loops": [
+          "nonzero_count",
+          "mean"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "variable_name_dispersion",
+      "dataset": "readability",
+      "question": "Summarize typical average variable-name length and dispersion of the longest names per script.",
+      "group": [],
+      "statistics": {
+        "avg_vars_len": [
+          "median"
+        ],
+        "max_vars_len": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "operator_frequency_association",
+      "dataset": "readability",
+      "question": "Check whether per-script arithmetic-operator and comparison-operator frequencies are associated.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_arithmetic_operators",
+        "avg_comparison_operators"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "numeric_literal_keyword_association",
+      "dataset": "readability",
+      "question": "Assess whether code dense in numeric literals is also dense in keywords, using the per-script frequencies.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_numbers",
+        "avg_keywords"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "variable_count_assignments_association",
+      "dataset": "readability",
+      "question": "Quantify the relationship between average variable count and assignment frequency in the readability measurements.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_vars_count",
+        "avg_assignments"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "indentation_intensity_fit",
+      "dataset": "readability",
+      "question": "Fit a model of average indentation against average line length across scripts.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "avg_line_len",
+        "avg_indentation"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "style_missingness_audit",
+      "dataset": "readability",
+      "question": "Measure missing values in the code-layout quantities before downstream comparisons.",
+      "group": [],
+      "statistics": {
+        "avg_indentation": [
+          "missing_count"
+        ],
+        "avg_blank_lines": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "comment_whitespace_association",
+      "dataset": "readability",
+      "question": "Assess the script-level association between comment frequency and blank-line frequency.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_comments",
+        "avg_blank_lines"
+      ]
+    },
+    {
+      "source": 7913,
+      "cells": [
+        17
+      ],
+      "id": "script_comments_size_by_encoding",
+      "dataset": "rfiles",
+      "question": "Compare the relationship between file length and comment count among encodings.",
+      "group": [
+        "encoding"
+      ],
+      "statistics": {},
+      "correlation": [
+        "total_lines",
+        "comments_no"
+      ]
+    },
+    {
+      "source": 7913,
+      "cells": [
+        23
+      ],
+      "id": "dependency_load_by_encoding",
+      "dataset": "rfiles",
+      "question": "Compare typical dependency counts and their variability by source file encoding.",
+      "group": [
+        "encoding"
+      ],
+      "statistics": {
+        "dep_no": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7913,
+      "cells": [
+        49
+      ],
+      "id": "function_load_per_script",
+      "dataset": "rfiles",
+      "question": "Assess whether longer files define more functions, using a per-script comparison.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "total_lines",
+        "func_no"
+      ]
+    },
+    {
+      "source": 7913,
+      "cells": [
+        57
+      ],
+      "id": "tests_vs_dependencies",
+      "dataset": "rfiles",
+      "question": "Check whether scripts that reference more dependencies contain more test mentions.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "dep_no",
+        "test_no"
+      ]
+    },
+    {
+      "source": 7912,
+      "cells": [
+        7
+      ],
+      "id": "archive_file_count_trends",
+      "dataset": "dataset_years",
+      "question": "Compare the typical number of files archived per replication dataset across publication cohorts.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "files_count": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7912,
+      "cells": [
+        7
+      ],
+      "id": "workflow_metadata_and_test_indicators",
+      "dataset": "dataset_years",
+      "question": "Count datasets with nonzero workflow-library and test indicators by publication year, along with the cohort size.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "wflow_lib": [
+          "nonzero_count"
+        ],
+        "test": [
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    }
+  ]
+}

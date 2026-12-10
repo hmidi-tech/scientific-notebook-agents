@@ -1,0 +1,9 @@
+Compute one classification trust score per requested Iris row.
+
+Read benchmark/datasets/input_1.json for the four measurement columns and species labels. Read benchmark/datasets/input_2.json for the zero-based training and query row indices and distance settings.
+
+Standardize every measurement column using the mean and population standard deviation over the supplied measurements. Fit a one-vs-rest logistic regression using the liblinear solver, regularization C=1 and random state 0 on the specified training rows. Predict the species of each query row.
+
+Within each training species, compute each point's Euclidean distance to its filter_neighbors-th nearest other point. Keep the points whose distances are at or below the configured percentile using linear interpolation. For each query and species, compute the distance to its query_neighbors-th closest kept point. Divide the smallest distance among other species by the predicted species distance plus epsilon. Break equal other-species distances by alphabetical species name.
+
+Write pred_results/iris_trust.json as an array in query order. Each object must contain row, predicted_species, closest_other_species, and trust_score.

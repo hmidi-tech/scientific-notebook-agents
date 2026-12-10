@@ -1,0 +1,3 @@
+Correlate ligand molecular weight (MW) with octanol-water logP across the NTF2 clustered ligand-feature table. Use benchmark/datasets/ligand_feat.csv. Use one group with an empty key. Use columns MW, logp. Report Pearson's sample correlation coefficient in that order.
+
+Write pred_results/mp02_mw_logp_correlation.json as a JSON array ordered lexicographically by the group key. Each row must contain "key" (an array of group labels) and "values" (an array of the requested finite numbers). Preserve precision.
