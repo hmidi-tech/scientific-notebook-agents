@@ -1178,6 +1178,7 @@ def cli():
     parser.add_argument("--attempts", type=int, default=2, choices=range(1, 5), metavar="1–4")
     parser.add_argument("--inference-budget", type=int, default=0)
     parser.add_argument("--retry-failed", action="store_true")
+    parser.add_argument("--creation-only", action="store_true", help="Stop after Stage 4 without evaluator controls")
     parser.add_argument("--auto-repair", action="store_true")
     parser.add_argument("--reprocess", action="store_true")
     parser.add_argument("--output", type=Path)

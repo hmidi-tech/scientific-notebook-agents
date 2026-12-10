@@ -78,8 +78,69 @@ separately. [Isolation protocol](docs/ISOLATION_PROTOCOL.md) · [Data provenance
 
 Follow the [pinned D3-Gym setup](patches/d3_gym/README.md) for the Task 389
 curator workflow. The offline suite does not require this checkout.
+For the Qwen + Codex creation pipeline on another machine, follow the
+[collaboration setup](docs/D3_COLLABORATION_SETUP.md).
 For the Zenodo archive and real database, follow the [data access procedure](docs/DATA_ACCESS.md).
 Current scientific and operational blockers are listed in [BLOCKERS.md](docs/BLOCKERS.md).
+
+## D3-Gym creation quick start
+
+Use Python 3.12, Docker with Linux containers, Claude Code CLI 2.1.332 for
+Qwen 3.7 Plus (Filter and Evaluator), and Codex CLI 0.155.1 for the isolated
+`gpt-6-sol` Judge. Stage 2 uses a pinned Docker image. The complete dependency
+list, image digest, authentication setup, and macOS/Linux instructions are in
+the [collaboration setup](docs/D3_COLLABORATION_SETUP.md). Run these commands
+from the repository root in a clean checkout:
+
+```bash
+mkdir -p external data/raw
+git init -q external/D3-Gym-creation
+git -C external/D3-Gym-creation fetch --depth=1 \
+  https://github.com/OSU-NLP-Group/D3-Gym.git \
+  5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb
+git -C external/D3-Gym-creation checkout --detach FETCH_HEAD
+git -C external/D3-Gym-creation apply --check \
+  ../../patches/d3_gym/creation_qwen_codex_workflow.patch
+git -C external/D3-Gym-creation apply \
+  ../../patches/d3_gym/creation_qwen_codex_workflow.patch
+python3 -m scripts.d3_collaboration_smoke \
+  --upstream external/D3-Gym-creation \
+  --installed-workflow external/D3-Gym-creation/workflow
+```
+
+Obtain `2025-d3gym-creation.zip` from the authorized curator and place it at
+`data/raw/2025-d3gym-creation.zip`. Keep it compressed. The expected SHA-256 is
+`7f72a7bfc834bd94a27929f02f83a00426bb127b3945d281aa984d81812b7011`.
+Check the archive, prepare one 20-task batch, and inspect the dry run:
+
+```bash
+python3 -m scripts.d3_archive_intake check
+python3 -m scripts.d3_archive_intake prepare --offset 0
+python3 -m scripts.d3_archive_intake run --offset 0 \
+  --workflow external/D3-Gym-creation/workflow \
+  --output experiments/runs/my_d3_creation_v1
+```
+
+After the operator configures their own provider credentials and authorizes
+external inference and Docker reference execution, run the first batch with
+explicit cumulative call budgets. The two authorization flags are required;
+without them, `run` is a dry run:
+
+```bash
+python3 -m scripts.d3_archive_intake run --offset 0 \
+  --workflow external/D3-Gym-creation/workflow \
+  --output experiments/runs/my_d3_creation_v1 \
+  --workers 1 --model-timeout 240 \
+  --inference-budget 80 --judge-budget 20 \
+  --external-inference-authorized --execute
+```
+
+Keep the same output directory to resume; inspect failures before adding
+`--retry-failed`. The archive adapter excludes the 106 previously processed
+tasks and tasks blocked by rights review. For a genuinely new candidate outside
+this archive, use the [single-task pilot](docs/D3_NEW_TASK_PILOT.md).
+Generated evaluators still require independent validation. Do not commit the
+ZIP, credentials, patched external checkout, or run outputs.
 
 ## References
 

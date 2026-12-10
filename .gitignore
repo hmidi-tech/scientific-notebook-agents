@@ -64,6 +64,9 @@ checkpoints/
 *.docker
 *.log
 experiments/runs/
+# Future factory exports are generated task packages, not pipeline source.
+# Existing tracked exports remain tracked until a separate rights review.
+experiments/zenodo_d3_factory/batch-*/
 experiments/task_*/solver/benchmark/
 experiments/task_*/solver/*_preview.txt
 experiments/task_*/solver/pred_results/

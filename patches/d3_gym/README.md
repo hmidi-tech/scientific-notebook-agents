@@ -1,5 +1,11 @@
 # D3-Gym Codex CLI workflow patch
 
+For the Qwen + isolated Codex Judge creation campaign, use the complete
+[`creation_qwen_codex_workflow.patch`](creation_qwen_codex_workflow.patch) and
+the [collaboration setup](../../docs/D3_COLLABORATION_SETUP.md). The older
+`codex_cli_workflow.patch` below is retained for historical experiments and
+must not be applied together with the complete creation patch.
+
 Mohamed Yebari prepared this patch against D3-Gym commit
 `5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb`. It adds a text-only Codex CLI
 engine to the upstream `LLMEngine.respond` interface, routes Stage 1 through
