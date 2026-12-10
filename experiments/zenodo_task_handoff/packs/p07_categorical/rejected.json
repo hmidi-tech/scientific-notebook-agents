@@ -1,0 +1,9 @@
+{
+ "theil_uncertainty_coefficient": "Normalized plug-in mutual information; symmetric U is the symmetrical uncertainty of the earlier correlation_based_feature_subset_merit, and mutual information repeats mrmr_mutual_information_selection and chow_liu_dependence_tree.",
+ "one_way_intraclass_correlation_bill_depth": "Monotone re-expression (F-1)/(F+n0-1) of the one-way ANOVA F in the existing classical_anova.",
+ "normal_inverse_gamma_conjugate_update": "Intercept-only special case of the earlier normal_inverse_gamma_bayesian_regression (p03).",
+ "schwarz_bic_model_weights_adelie_flipper": "Same Gaussian least-squares information-criterion model comparison as the existing gaussian_model_small_sample_aicc with a different penalty.",
+ "response_propensity_cell_weighting": "Same Hajek inverse-propensity weighted mean as the earlier hajek_inverse_probability_weighting (p03).",
+ "manski_worst_case_bounds_male_share": "Trivial one-line descriptive proportions by species.",
+ "delta_adjusted_tipping_point_male_share": "Trivial one-line formula: logit shift of a single proportion."
+}

@@ -35,6 +35,11 @@ def recover(inputs):
                 error["module"] = match[1]
             if error["type"] == "TypeError":
                 error["detail"] = failed[0]["evalue"][:180]
+            if error["type"] == "FileNotFoundError" and (path := re.search(
+                r"No such file or directory: ['\"]([A-Za-z0-9/_.-]{1,180})['\"]",
+                failed[0]["evalue"],
+            )):
+                error["missing_path"] = path.group(1)
             errors.append(error)
         elif cell.execution_count is not None:
             passed.append(metadata["index"])

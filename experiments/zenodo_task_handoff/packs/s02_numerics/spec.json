@@ -1,0 +1,152 @@
+{
+ "romberg_richardson_integration": {
+  "data": "synthetic",
+  "question": "The rows tabulate f at 33 equally spaced points (ordered by index). Perform Romberg integration over the full interval: for level k=0..5, T[k][0] is the composite trapezoidal rule using 2^k equal subintervals (every 2^(5-k)-th point), and T[k][j]=T[k][j-1]+(T[k][j-1]-T[k-1][j-1])/(4^j-1) for j=1..k. Output one row per level k in increasing order with keys level (integer), trapezoid (number, T[k][0]), romberg (number, T[k][k]).",
+  "input_csv": "index,x,f\n0,0.0,1.0\n1,0.0625,1.0520223585\n2,0.125,1.0943781957\n3,0.1875,1.1254453543\n4,0.25,1.1439046908\n5,0.3125,1.1487849504\n6,0.375,1.1394953345\n7,0.4375,1.115845007\n8,0.5,1.0780492791\n9,0.5625,1.0267226855\n10,0.625,0.9628595806\n11,0.6875,0.8878032447\n12,0.75,0.8032047838\n13,0.8125,0.710973338\n14,0.875,0.6132192777\n15,0.9375,0.5121921808\n16,1.0,0.4102154436\n17,1.0625,0.3096194004\n18,1.125,0.212674808\n19,1.1875,0.1215285068\n20,1.25,0.0381429915\n21,1.3125,-0.0357584789\n22,1.375,-0.0987397359\n23,1.4375,-0.1496911887\n24,1.5,-0.1878598107\n25,1.5625,-0.2128687179\n26,1.625,-0.224725698\n27,1.6875,-0.2238203391\n28,1.75,-0.2109097256\n29,1.8125,-0.1870930034\n30,1.875,-0.1537754586\n31,1.9375,-0.1126230943\n32,2.0,-0.0655090106\n"
+ },
+ "clenshaw_curtis_quadrature": {
+  "data": "synthetic",
+  "question": "Row j holds f(x_j) at the Chebyshev-Lobatto points x_j=cos(pi*j/16), j=0..16, on [-1,1]. Compute the Chebyshev interpolation coefficients a_k=(2/16)*sum''_j f_j cos(pi*j*k/16) (double prime: first and last terms halved), take the interpolant p(x)=sum''_k a_k T_k(x) (a_0 and a_16 halved), and integrate p exactly over [-1,1] (Clenshaw-Curtis quadrature). Output a single row with keys integral (number), a0 (number, unhalved a_0), a8 (number), a16 (number, unhalved).",
+  "input_csv": "j,f\n0,0.280898876404\n1,0.290824266132\n2,0.32299675768\n3,0.385354155211\n4,0.492943720123\n5,0.664133765666\n6,0.88222869288\n7,0.999903589544\n8,0.862068965517\n9,0.615617432349\n10,0.424073835466\n11,0.304548847437\n12,0.23302577078\n13,0.190268951549\n14,0.1652231447\n15,0.152044646682\n16,0.147928994083\n"
+ },
+ "adaptive_simpson_quadrature": {
+  "data": "synthetic",
+  "question": "The integrand is f(x)=sum over rows of height/(1+((x-center)/width)^2). Integrate f over [0,1] by recursive adaptive Simpson quadrature. For an interval [a,b] let S be its three-point Simpson value and S2 the sum of the Simpson values of its two halves. If abs(S2-S)<=15*tol, or the depth equals 30, accept S2+(S2-S)/15; otherwise recurse on both halves, each with tol/2. Start at depth 0 with [0,1] and tol=1e-6. Output a single row with keys integral (number), accepted_intervals (integer), max_depth (integer, largest depth of an accepted interval), function_points (integer, number of distinct x at which f is needed).",
+  "input_csv": "peak,center,width,height\n1,0.13,0.05,1.0\n2,0.48,0.02,0.6\n3,0.81,0.1,1.7\n"
+ },
+ "fornberg_finite_difference_weights": {
+  "data": "synthetic",
+  "question": "Using all six nonuniformly spaced nodes, compute the finite-difference weights (Fornberg: the unique weights exact for all polynomials of degree <=5) that approximate the first and the second derivative at x=0. Output one row per node in increasing node order with keys node (integer), weight_d1 (number), weight_d2 (number), contribution_d1 (number, weight_d1*f), contribution_d2 (number, weight_d2*f).",
+  "input_csv": "node,x,f\n0,-0.31,0.655115161139\n1,-0.17,0.836984946261\n2,-0.02,0.985308771406\n3,0.09,1.047819938428\n4,0.26,1.041048205662\n5,0.41,0.909008055537\n"
+ },
+ "natural_cubic_spline_interpolation": {
+  "data": "synthetic",
+  "question": "Fit the natural cubic spline (zero second derivative at both end knots) through the knots, ordered by x. Output one row per interval in increasing order with keys interval (integer, from 0), second_derivative_left (number, spline second derivative at the left knot), midpoint_value (number), midpoint_slope (number), integral (number, exact integral of the spline over the interval).",
+  "input_csv": "knot,x,y\n0,-0.3,-0.3\n1,-0.12,0.05\n2,0,0\n3,0.11,-0.2\n4,0.25,-0.25\n5,0.3,0.3\n6,0.47,0.12\n7,0.6,0.2\n"
+ },
+ "fritsch_carlson_monotone_hermite": {
+  "data": "synthetic",
+  "question": "Build the Fritsch-Carlson monotone cubic Hermite interpolant. Secants d_k=(y_{k+1}-y_k)/(x_{k+1}-x_k). Initial tangents: m_0=d_0, m_last=d_last, interior m_k=(d_{k-1}+d_k)/2, but 0 if d_{k-1}*d_k<=0. Then process intervals k in increasing order, using the current tangent values: if d_k=0 set m_k=m_{k+1}=0; else a=m_k/d_k, b=m_{k+1}/d_k, and if a^2+b^2>9 set tau=3/sqrt(a^2+b^2), m_k=tau*a*d_k, m_{k+1}=tau*b*d_k. Output one row per interval with keys interval (integer from 0), tangent_left (number, final), tangent_right (number, final), midpoint_value (number, cubic Hermite value at the interval midpoint).",
+  "input_csv": "knot,x,y\n0,0,0\n1,1,0.1\n2,2,2.1\n3,3.5,2.3\n4,4,2.3\n5,5.5,4.0\n6,7,9.0\n7,8,9.2\n"
+ },
+ "barycentric_lagrange_interpolation": {
+  "data": "synthetic",
+  "question": "Interpolate the nine (x,f) nodes with the degree-8 polynomial using the second (true) barycentric formula with weights w_j=1/prod_{k!=j}(x_j-x_k) computed from the given x values. Output one row for each evaluation point t in the order -0.9,-0.5,0.1,0.6,0.95 with keys t (number), value (number), lebesgue_function (number, sum_j |l_j(t)| where l_j are the Lagrange basis polynomials).",
+  "input_csv": "node,x,f\n0,0.984807753012,0.10278953537\n1,0.866025403784,0.129032258065\n2,0.642787609687,0.211928021084\n3,0.342020143326,0.487139515342\n4,0.0,1.0\n5,-0.342020143326,0.487139515342\n6,-0.642787609687,0.211928021084\n7,-0.866025403784,0.129032258065\n8,-0.984807753012,0.10278953537\n"
+ },
+ "keys_cubic_convolution_interpolation": {
+  "data": "synthetic",
+  "question": "value is sampled on the integer grid (i,j), i,j=0..5. Interpolate with Keys cubic convolution (a=-0.5): k(s)=1.5|s|^3-2.5|s|^2+1 for |s|<=1, -0.5|s|^3+2.5|s|^2-4|s|+2 for 1<|s|<2, else 0; the estimate at (u,v) is sum_{i,j} value(i,j) k(u-i) k(v-j). Output rows for (u,v)=(1.25,2.75), (2.5,2.5), (3.8,1.1), (1.6,3.4) in that order with keys u, v, value, du (numbers; du is the analytic partial derivative with respect to u).",
+  "input_csv": "i,j,value\n0,0,1.0\n0,1,0.7648421873\n0,2,0.1699671429\n0,3,-0.5048461046\n0,4,-0.9422223407\n0,5,-0.9364566873\n1,0,1.7833269096\n1,1,1.5981690969\n1,2,1.0532940525\n1,3,0.428480805\n1,4,0.041104569\n1,5,0.0968702223\n2,0,1.9738476309\n2,1,1.8386898182\n2,2,1.3438147738\n2,3,0.7690015263\n2,4,0.4316252902\n2,5,0.5373909436\n3,0,1.4273798802\n3,1,1.3422220675\n3,2,0.8973470231\n3,3,0.3725337756\n3,4,0.0851575396\n3,5,0.2409231929\n4,0,0.5574795567\n4,1,0.522321744\n4,2,0.1274466996\n4,3,-0.3473665479\n4,4,-0.584742784\n4,5,-0.3789771306\n5,0,0.0224698823\n5,1,0.0373120696\n5,2,-0.3075629748\n5,3,-0.7323762223\n5,4,-0.9197524583\n5,5,-0.663986805\n"
+ },
+ "multiquadric_rbf_interpolation": {
+  "data": "synthetic",
+  "question": "Interpolate z with Hardy multiquadric radial basis functions phi(r)=sqrt(r^2+0.25) centred at all data points, augmented with a linear polynomial b0+b1*x+b2*y, with the side conditions sum c_i=0, sum c_i x_i=0, sum c_i y_i=0. Output rows for the query points (0,0), (0.25,0.25), (-0.2,0.15) in that order with keys x, y, value (numbers), b0, b1, b2 (numbers, repeated on each row).",
+  "input_csv": "point,x,y,z\n0,-0.4,-0.4,-0.0672530825\n1,0,-0.45,-0.1451612903\n2,0.42,-0.35,-0.1197472294\n3,-0.45,0.02,-0.4705451067\n4,0.05,0.03,0.0641774042\n5,0.4,0.08,0.5216590635\n6,-0.38,0.43,-0.7120926679\n7,0.02,0.38,0.1653786698\n8,0.44,0.41,1.0874229362\n9,0.2,-0.2,0.0157716637\n"
+ },
+ "logistic_superstable_newton_feigenbaum": {
+  "data": "synthetic",
+  "question": "For the logistic map f(x)=r*x*(1-x), solve for each row the superstable parameter r with f^period(0.5)=0.5 by Newton's method in r starting at initial_r (derivative by the chain rule), iterated to full convergence; take the root nearest the start. Output one row per k in order with keys k (integer), r (number), orbit_distance (number, f^(period/2)(0.5)-0.5, and 0 for k=0), delta_estimate (number, (r_{k-1}-r_{k-2})/(r_k-r_{k-1}) for k>=2, else 0).",
+  "input_csv": "k,period,initial_r\n0,1,2.0\n1,2,3.24\n2,4,3.499\n3,8,3.5546\n4,16,3.5667\n"
+ },
+ "steffensen_aitken_fixed_point": {
+  "data": "synthetic",
+  "question": "For each row find a fixed point of g(x)=r*x*(1-x) by Steffensen's method: x1=g(x), x2=g(x1), x_new=x-(x1-x)^2/(x2-2*x1+x). Starting at x0, perform exactly 2 Steffensen steps and record that iterate; then continue until abs(g(x)-x)<1e-13. Output rows in case order with keys case (integer), second_iterate (number), fixed_point (number), multiplier (number, g'(fixed_point)).",
+  "input_csv": "case,r,x0\n1,2.8,0.3\n2,3.2,0.6\n3,3.6,0.65\n4,2.5,0.55\n"
+ },
+ "durand_kerner_simultaneous_roots": {
+  "data": "synthetic",
+  "question": "The rows give a real polynomial p(c)=sum coefficient*c^power (monic, degree 5; its roots are related to Mandelbrot-set centres). Find all complex roots with the Weierstrass/Durand-Kerner simultaneous iteration, iterated to full convergence (for example from starting values (0.4+0.9i)^k, k=0..4). Output one row per root sorted by real part then imaginary part (treat real parts within 1e-8 as tied) with keys real (number), imag (number, exactly 0 for real roots), modulus (number), derivative_modulus (number, |p'(root)|).",
+  "input_csv": "power,coefficient\n0,1\n1,1\n2,2\n3,5\n4,4\n5,1\n"
+ },
+ "illinois_false_position_level_set": {
+  "data": "synthetic",
+  "question": "For each row solve g(x)=sin(x^2+y^3)-level=0 on [lower,upper] (sign change guaranteed) with the Illinois variant of false position: with bracket (a,fa),(b,fb) starting at a=lower, b=upper, compute c=b-fb*(b-a)/(fb-fa); if fc*fb<0 set (a,fa)=(b,fb), otherwise set fa=fa/2; then set (b,fb)=(c,fc). Stop when abs(fc)<1e-13. Output rows in ray order with keys ray (integer), third_iterate (number, c of the third iteration), root (number), gradient_norm (number, Euclidean norm of the gradient of sin(x^2+y^3) at (root,y)).",
+  "input_csv": "ray,y,lower,upper,level\n1,0.0,0.2,1.5,0.5\n2,0.5,0.1,1.4,0.6\n3,0.9,0.0,1.2,0.8\n4,-0.6,0.3,1.2,0.2\n"
+ },
+ "marching_squares_isoline_length": {
+  "data": "synthetic",
+  "question": "value is on a 7x7 grid with coordinates x=0.5*i-1.5, y=0.5*j-1.5. Extract isolines by marching squares for levels -0.35, 0.15, 0.65 (none equals a grid value). A corner is 'above' if value>level; crossing points on cell edges use linear interpolation. In cells with four crossings, use the mean of the four corner values as the centre value: cut off (with one segment joining its two adjacent edge crossings) each of the two corners whose above/below state differs from the centre's. Output one row per level in the given order with keys level (number), segments (integer), total_length (number), saddle_cells (integer).",
+  "input_csv": "i,j,value\n0,0,-0.9022675941\n0,1,0.9489846194\n0,2,0.8503197898\n0,3,0.7780731969\n0,4,0.693685032\n0,5,-0.1081951345\n0,6,-0.61168225\n1,0,-0.693685032\n1,1,0.0\n1,2,0.7675435022\n1,3,0.8414709848\n1,4,0.9022675941\n1,5,0.9092974268\n1,6,-0.9436221923\n2,0,-0.0165918922\n2,1,-0.68163876\n2,2,0.1246747334\n2,3,0.2474039593\n2,4,0.3662725291\n2,5,0.9489846194\n2,6,-0.464798788\n3,0,0.2312938124\n3,1,-0.8414709848\n3,2,-0.1246747334\n3,3,0.0\n3,4,0.1246747334\n3,5,0.8414709848\n3,6,-0.2312938124\n4,0,-0.0165918922\n4,1,-0.68163876\n4,2,0.1246747334\n4,3,0.2474039593\n4,4,0.3662725291\n4,5,0.9489846194\n4,6,-0.464798788\n5,0,-0.693685032\n5,1,0.0\n5,2,0.7675435022\n5,3,0.8414709848\n5,4,0.9022675941\n5,5,0.9092974268\n5,6,-0.9436221923\n6,0,-0.9022675941\n6,1,0.9489846194\n6,2,0.8503197898\n6,3,0.7780731969\n6,4,0.693685032\n6,5,-0.1081951345\n6,6,-0.61168225\n"
+ },
+ "dormand_prince_adaptive_step_control": {
+  "data": "synthetic",
+  "question": "Rows give the initial state and, in the parameter column, sigma (row x), rho (row y), beta (row z) of the Lorenz system x'=sigma(y-x), y'=x(rho-z)-y, z'=xy-beta z. Integrate from t=0 to t=0.5 with the Dormand-Prince 5(4) embedded Runge-Kutta pair (standard Butcher tableau, propagating the 5th-order solution). Error norm: err=sqrt(mean over components of (e_i/sc_i)^2), e = y5 - y4, sc_i=1e-6+1e-6*max(|y_i old|,|y5_i|). Initial h=0.01. Each attempt uses h=min(h,0.5-t). Accept if err<=1. After every attempt h = h_used*min(5,max(0.2,0.9*err^(-0.2))). Stop when 0.5-t<1e-12. Output a single row with keys accepted_steps (integer), rejected_steps (integer), x, y, z (numbers at t=0.5).",
+  "input_csv": "variable,initial,parameter\nx,-10.0,10.0\ny,-7.0,28.0\nz,35.0,2.6666666666666665\n"
+ },
+ "adams_bashforth_moulton_predictor_corrector": {
+  "data": "synthetic",
+  "question": "Rows give the initial state and, in the parameter column, sigma (row x), rho (row y), beta (row z) of the Lorenz system x'=sigma(y-x), y'=x(rho-z)-y, z'=xy-beta z. Integrate with step h=0.005 for 100 steps. Generate the first three steps with classical RK4. Then use PECE: 4-step Adams-Bashforth predictor, one correction with the 4th-order (3-step) Adams-Moulton formula, then evaluate f at the corrected value. Output rows for steps 25, 50, 75, 100 with keys step (integer), x, y, z (numbers, corrected), milne_error_x (number, (19/270)*|corrected_x - predicted_x| at that step).",
+  "input_csv": "variable,initial,parameter\nx,-10.0,10.0\ny,-7.0,28.0\nz,35.0,2.6666666666666665\n"
+ },
+ "bdf2_implicit_newton_integration": {
+  "data": "synthetic",
+  "question": "Rows give the initial state and, in the parameter column, sigma (row x), rho (row y), beta (row z) of the Lorenz system x'=sigma(y-x), y'=x(rho-z)-y, z'=xy-beta z. Integrate with the implicit BDF2 method y_{n+1}=(4y_n-y_{n-1})/3+(2h/3)f(y_{n+1}), h=0.01, up to step 60. Obtain y_1 by one backward Euler step. Solve every implicit equation to full convergence with Newton's method started at the latest known state. Output rows for steps 1, 15, 30, 45, 60 with keys step (integer), x, y, z (numbers).",
+  "input_csv": "variable,initial,parameter\nx,-10.0,10.0\ny,-7.0,28.0\nz,35.0,2.6666666666666665\n"
+ },
+ "henon_poincare_section_crossings": {
+  "data": "synthetic",
+  "question": "Rows give the initial state and, in the parameter column, sigma (row x), rho (row y), beta (row z) of the Lorenz system x'=sigma(y-x), y'=x(rho-z)-y, z'=xy-beta z. Locate crossings of the plane z=27 with dz/dt>0 using fixed-step classical RK4 with h=0.005 for 600 steps. When z_n<27<=z_{n+1}, apply Henon's trick: change the independent variable to z (dx/dz=x'/z', dy/dz=y'/z', dt/dz=1/z') and take one classical RK4 step from state n with increment 27-z_n. Output one row per upward crossing in time order with keys crossing (integer from 1), time (number), x (number), y (number).",
+  "input_csv": "variable,initial,parameter\nx,-10.0,10.0\ny,-7.0,28.0\nz,35.0,2.6666666666666665\n"
+ },
+ "lentz_continued_fraction_incomplete_gamma": {
+  "data": "synthetic",
+  "question": "Each row is a Gamma response function whose step response is gain*P(shape, time/scale), where P is the regularized lower incomplete gamma function. Evaluate P to full double precision (series when x<shape+1, otherwise one minus the modified Lentz continued fraction for Q). Output rows in response order with keys response (integer), method (string, 'series' if time/scale<shape+1 else 'continued_fraction'), step (number), impulse (number, the time derivative of the step response at time).",
+  "input_csv": "response,gain,shape,scale,time\n1,2.0,1.5,10.0,40.0\n2,0.8,0.6,25.0,5.0\n3,1.3,3.2,4.0,30.0\n4,1.0,2.0,50.0,60.0\n5,5.0,5.5,2.0,7.0\n"
+ },
+ "tanh_sinh_hantush_well_function": {
+  "data": "synthetic",
+  "question": "Compute the Hantush leaky-aquifer well function W(u,beta)=integral from u to infinity of exp(-y-beta^2/(4y))/y dy to at least 1e-11 relative accuracy (e.g. double-exponential quadrature). Output rows in well order with keys well (integer), W (number), fraction_of_steady (number, W divided by 2*K0(beta), which equals W(0,beta)).",
+  "input_csv": "well,u,beta\n1,0.05,0.5\n2,0.3,1.0\n3,1.0,0.2\n4,0.01,1.5\n5,2.0,2.0\n"
+ },
+ "gaver_stehfest_laplace_inversion": {
+  "data": "synthetic",
+  "question": "For each row numerically invert F(s)=1/((s+a)*(s+b+sqrt(s))) at the given time with the Gaver-Stehfest algorithm of order N=10: f(t)=(ln2/t)*sum_{k=1}^{10} V_k F(k ln2/t), V_k=(-1)^(k+5) sum_{j=floor((k+1)/2)}^{min(k,5)} j^5 (2j)!/((5-j)! j! (j-1)! (k-j)! (2j-k)!). Report the order-10 approximation itself, and also order N=8 (same formula with N/2=4). Output rows in evaluation order with keys evaluation (integer), order10 (number), order8 (number).",
+  "input_csv": "evaluation,time,a,b\n1,0.5,1.0,0.5\n2,1.0,1.0,0.5\n3,2.0,0.7,1.2\n4,4.0,0.4,0.3\n5,8.0,0.2,2.0\n"
+ },
+ "miller_backward_bessel_recurrence": {
+  "data": "synthetic",
+  "question": "For each radius x compute Bessel functions of the first kind J0, J1, J5 and J10 to full double precision, for instance by Miller's backward recurrence J_{n-1}=(2n/x)J_n-J_{n+1} from a large starting order, normalised with J0+2(J2+J4+...)=1. Output rows in point order with keys point (integer), j0, j1, j5, j10 (numbers).",
+  "input_csv": "point,radius\n1,0.5\n2,2.0\n3,4.25\n4,7.5\n5,11.0\n"
+ },
+ "successive_over_relaxation_poisson": {
+  "data": "synthetic",
+  "question": "Solve -Laplace(u)=source on the unit square with u=0 on the boundary, 5-point stencil, h=1/8, interior nodes i,j=1..7. Start from u=0 and perform exactly 12 lexicographic SOR sweeps (outer loop i ascending, inner j ascending) with omega=2/(1+sin(pi/8)). Output a single row with keys center (number, u(4,4)), max_abs_u (number), sum_u (number), residual_l2 (number, Euclidean norm of source-(-Laplace_h u) over interior nodes after sweep 12).",
+  "input_csv": "i,j,source\n1,1,-4.4749175224\n1,2,3.0807174236\n1,3,7.8674913155\n1,4,9.0929742683\n1,5,7.8674913155\n1,6,3.0807174236\n1,7,-4.4749175224\n2,1,-0.2068353153\n2,2,7.8674913155\n2,3,9.8776594599\n2,4,8.4147098481\n2,5,9.8776594599\n2,6,7.8674913155\n2,7,-0.2068353153\n3,1,1.4112000806\n3,2,9.0929742683\n3,3,8.4147098481\n3,4,0.0\n3,5,8.4147098481\n3,6,9.0929742683\n3,7,1.4112000806\n4,1,-0.2068353153\n4,2,7.8674913155\n4,3,9.8776594599\n4,4,8.4147098481\n4,5,9.8776594599\n4,6,7.8674913155\n4,7,-0.2068353153\n5,1,-4.4749175224\n5,2,3.0807174236\n5,3,7.8674913155\n5,4,9.0929742683\n5,5,7.8674913155\n5,6,3.0807174236\n5,7,-4.4749175224\n6,1,-8.9168225448\n6,2,-4.4749175224\n6,3,-0.2068353153\n6,4,1.4112000806\n6,5,-0.2068353153\n6,6,-4.4749175224\n6,7,-8.9168225448\n7,1,-9.5892427466\n7,2,-9.7127779896\n7,3,-8.3133917916\n7,4,-7.5680249531\n7,5,-8.3133917916\n7,6,-9.7127779896\n7,7,-9.5892427466\n"
+ },
+ "jacobi_preconditioned_conjugate_gradient": {
+  "data": "synthetic",
+  "question": "Assemble the symmetric 12x12 matrix A with the given diagonal, A[i][i+1]=A[i+1][i]=coupling_i, and additionally A[i][i+4]=A[i+4][i]=0.5 whenever i+4<12. Solve A x=rhs by conjugate gradients with the diagonal (Jacobi) preconditioner, x0=0, exactly 4 iterations. Output one row per iteration k=1..4 with keys iteration (integer), alpha (number, step length used), residual_norm (number, Euclidean norm of the updated residual), energy (number, 0.5*x'Ax-rhs'x).",
+  "input_csv": "i,diagonal,coupling,rhs\n0,3.5,-1.0,1.0\n1,3.88949549,-1.0,1.84147098\n2,4.43069773,-1.0,1.90929743\n3,5.1826958,-1.0,1.14112001\n4,6.22759372,-1.0,0.2431975\n5,7.67947468,-1.0,0.04107573\n6,9.69685673,-1.0,0.7205845\n7,12.5,-1.0,1.6569866\n8,16.39495494,-1.0,1.98935825\n9,21.80697729,-1.0,1.41211849\n10,29.32695795,-1.0,0.45597889\n11,39.7759372,0.0,9.79e-06\n"
+ },
+ "crank_nicolson_heat_diffusion": {
+  "data": "synthetic",
+  "question": "Solve u_t=u_xx on [0,1] with homogeneous Dirichlet conditions at nodes 0 and 20 using Crank-Nicolson with dx=0.05, dt=0.005, 10 time steps, initial values u0. Output rows for nodes 2,5,7,10,15,18 in order with keys node (integer), u (number after 10 steps), explicit_stability_ratio (number, dt/dx^2).",
+  "input_csv": "node,x,u0\n0,0.0,0.0\n1,0.05,0.0782172325\n2,0.1,0.1545084972\n3,0.15,0.2269952499\n4,0.2,0.2938926261\n5,0.25,1.3535533906\n6,0.3,1.4045084972\n7,0.35,1.4455032621\n8,0.4,1.4755282581\n9,0.45,1.4938441703\n10,0.5,0.5\n11,0.55,0.4938441703\n12,0.6,0.4755282581\n13,0.65,0.4455032621\n14,0.7,0.4045084972\n15,0.75,0.3535533906\n16,0.8,0.2938926261\n17,0.85,0.2269952499\n18,0.9,0.1545084972\n19,0.95,0.0782172325\n20,1.0,0.0\n"
+ },
+ "linear_triangle_finite_element_poisson": {
+  "data": "synthetic",
+  "question": "Rows of kind node give a=x, b=y, c=free flag (1 unknown, 0 Dirichlet u=0); rows of kind triangle give node ids a,b,c. Solve -Laplace(u)=1+x with P1 finite elements: exact element stiffness, element load = area*f(centroid)/3 to each vertex. Output one row per free node in increasing id with keys node (integer), u (number), load (number, assembled load), diagonal_stiffness (number).",
+  "input_csv": "kind,id,a,b,c\nnode,0,0,0,0\nnode,1,1,0,0\nnode,2,2,0,0\nnode,3,0,1,0\nnode,4,0.8,1.1,1\nnode,5,2,1,1\nnode,6,0,2,0\nnode,7,1.3,1.9,1\nnode,8,2,2,0\ntriangle,0,0,1,4\ntriangle,1,0,4,3\ntriangle,2,1,2,5\ntriangle,3,1,5,4\ntriangle,4,3,4,7\ntriangle,5,3,7,6\ntriangle,6,4,5,8\ntriangle,7,4,8,7\n"
+ },
+ "lanczos_tridiagonalization_ritz_values": {
+  "data": "synthetic",
+  "question": "Form the weighted graph Laplacian L=D-W of the undirected 10-vertex graph. Run 4 steps of the Lanczos algorithm with full reorthogonalisation, starting vector proportional to v_i=i+1 (vertex i=0..9), normalised. Let T be the 4x4 tridiagonal matrix with diagonal alpha and positive off-diagonals beta. Output one row per Ritz value (eigenvalue of T) in increasing order with keys index (integer from 1), ritz_value (number), residual_bound (number, beta_4*|last component of the unit eigenvector of T|).",
+  "input_csv": "source,target,weight\n0,1,2\n0,2,1\n1,2,3\n1,3,1\n2,4,2\n3,4,1\n3,5,4\n4,6,1\n5,6,2\n5,7,1\n6,7,3\n7,8,2\n8,9,5\n2,9,1\n0,8,1\n"
+ },
+ "levenberg_marquardt_sinusoid_fit": {
+  "data": "synthetic",
+  "question": "Fit y=A*sin(w*x+phi) by nonlinear least squares with Levenberg-Marquardt, starting at A=2, w=1.6, phi=0.4, and iterate to the fully converged local minimum near the start (damping strategy does not matter). Output a single row with keys amplitude, frequency, phase, rss (numbers) and se_frequency (number, sqrt of the frequency diagonal of s^2 (J'J)^-1, s^2=rss/(n-3), J the model Jacobian at the solution).",
+  "input_csv": "x,y\n0.0,1.35514194\n0.3,2.2590222\n0.6,2.54679938\n0.9,2.13004021\n1.2,1.13517393\n1.5,-0.14153021\n1.8,-1.33653668\n2.1,-2.13592062\n2.4,-2.36143707\n2.7,-1.99998298\n3.0,-1.1789871\n3.3,-0.11162199\n3.6,0.96011326\n3.9,1.8082736\n4.2,2.24870318\n4.5,2.16789885\n4.8,1.55278686\n5.1,0.51527358\n5.4,-0.70806821\n5.7,-1.79886873\n6.0,-2.4424162\n6.3,-2.43115539\n"
+ },
+ "golub_welsch_gauss_hermite_lognormal": {
+  "data": "synthetic",
+  "question": "For X=exp(mu+sigma*Z), Z standard normal, estimate E[g(X)] with g(x)=x/(x+threshold) by 7-point Gauss-Hermite quadrature for the standard normal weight (probabilists' nodes: eigenvalues of the Jacobi matrix with zero diagonal and off-diagonals sqrt(1..6); weights summing to 1). Also compute Var[g(X)] with the same rule. Output rows in variable order with keys variable (integer), mean (number), variance (number), largest_node (number), largest_node_weight (number).",
+  "input_csv": "variable,mu,sigma,threshold\n1,0.0,0.5,1.0\n2,0.3,0.9,2.0\n3,-0.5,1.2,0.5\n4,1.0,0.3,3.0\n"
+ },
+ "polynomial_chaos_hermite_projection": {
+  "data": "synthetic",
+  "question": "For Y=exp(a*Z)+b*Z^2+c*sin(Z), Z standard normal, compute the exact Wiener-Hermite polynomial chaos coefficients y_k=E[Y He_k(Z)]/k! for k=0..4 (probabilists' Hermite polynomials; use analytic expectations). Output rows in model order with keys model (integer), y0, y1, y2, y3, y4 (numbers), truncated_variance (number, sum_{k=1}^4 k! y_k^2).",
+  "input_csv": "model,a,b,c\n1,0.4,0.2,1.0\n2,0.8,-0.5,0.3\n3,0.25,1.0,-0.7\n4,1.1,0.0,0.5\n"
+ }
+}

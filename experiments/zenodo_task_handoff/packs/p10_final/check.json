@@ -1,0 +1,20 @@
+{
+ "mood_median_test_body_mass": "OK",
+ "williams_dependent_correlation_test": "OK",
+ "vasicek_spacing_entropy_normality": "OK",
+ "epps_pulley_characteristic_normality": "OK",
+ "kuiper_two_sample_circular_statistic": "OK",
+ "johnson_neyman_significance_region": "OK",
+ "krishnamoorthy_yu_multivariate_behrens_fisher": "OK",
+ "neyman_smooth_goodness_of_fit": "OK",
+ "huntington_hill_unemployed_apportionment": "OK",
+ "esteban_ray_polarization_index": "OK",
+ "kitagawa_rate_difference_decomposition": "OK",
+ "zenga_point_inequality_index": "OK",
+ "rao_additional_information_test": "OK",
+ "tyler_m_estimator_shape": "OK",
+ "utts_rainbow_linearity_test": "OK",
+ "yatchew_differencing_specification_test": "OK",
+ "yang_zhang_range_volatility": "OK",
+ "leaderrank_ground_node_ranking": "CHECKED [] "
+}

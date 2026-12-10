@@ -1,0 +1,12 @@
+{
+ "life_mean_field_density_closure": "OK",
+ "life_exhaustive_damage_spreading": "OK",
+ "life_spatial_block_entropy": "OK",
+ "life_attractor_transient_and_period": "OK",
+ "teager_kaiser_desa2_fm_demodulation": "OK",
+ "interpolated_zero_crossing_fm_frequency": "OK",
+ "pcm_truncation_quantization_noise": "OK",
+ "newton_equilibria_linear_stability_planar_flow": "OK",
+ "poincare_index_winding_number": "OK",
+ "saddle_unstable_manifold_rk4_tracing": "OK"
+}

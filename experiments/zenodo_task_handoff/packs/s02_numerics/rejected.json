@@ -1,0 +1,11 @@
+{
+ "gaver_stehfest_laplace_inversion": "LOOSE_SOURCE: Polder response plot does not involve the invented Laplace transform or its inversion",
+ "miller_backward_bessel_recurrence": "LOOSE_SOURCE: surface plot of sin(R) is unrelated to the method",
+ "successive_over_relaxation_poisson": "LOOSE_SOURCE: surface plot of sin(R) is unrelated to the method",
+ "jacobi_preconditioned_conjugate_gradient": "LOOSE_SOURCE: QuadMesh plotting demo is unrelated to linear solvers or heat diffusion",
+ "crank_nicolson_heat_diffusion": "LOOSE_SOURCE: QuadMesh plotting demo is unrelated to linear solvers or heat diffusion",
+ "linear_triangle_finite_element_poisson": "LOOSE_SOURCE: TriMesh plotting demo shares only the triangle/graph shape",
+ "lanczos_tridiagonalization_ritz_values": "LOOSE_SOURCE: TriMesh plotting demo shares only the triangle/graph shape",
+ "levenberg_marquardt_sinusoid_fit": "LOOSE_SOURCE: sinusoid slider widget cell is a UI demo, not a fitting source",
+ "polynomial_chaos_hermite_projection": "LOOSE_SOURCE: distribution gallery has no polynomial chaos expansion; link is only the normal variable"
+}

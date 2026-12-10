@@ -4,11 +4,18 @@ import csv
 
 import pytest
 
-from experiments.zenodo_task_handoff import battery_log_reference, noaa_precipitation_reference
 from scripts import noaa_precipitation_oracle
 from scripts.build_battery_log_handoff import INPUT_COLUMNS, THRESHOLDS, exact_units, prepare_log
 from scripts.build_zenodo_task_handoff import independent_oracle, project_csv
 from scripts.extend_handoff import split_public
+
+
+def private_template(name):
+    """Curator templates are kept out of Git; skip when they were not restored."""
+    return pytest.importorskip(
+        f"experiments.zenodo_task_handoff.{name}",
+        reason=f"private curator template {name}.py is not restored",
+    )
 
 
 def test_synthetic_ecdf_with_ties():
@@ -52,6 +59,7 @@ def test_synthetic_blinded_merge_rejects_curator_code():
 
 
 def test_synthetic_battery_log_signs_boundaries_and_clocks():
+    battery_log_reference = private_template("battery_log_reference")
     rows = [",".join(INPUT_COLUMNS)]
     for index in range(20):
         clock = 22 if index == 19 else index
@@ -62,14 +70,24 @@ def test_synthetic_battery_log_signs_boundaries_and_clocks():
         )
     projected, oracle, samples = prepare_log(("\n".join(rows) + "\n").encode())
     assert samples == 20
-    assert oracle["energy_flow"] == [{"absorbed_wh": 19 / 7_200_000,
-                                     "delivered_wh": 19 / 7_200_000}]
+    assert oracle["energy_flow"] == [
+        {"absorbed_wh": 19 / 7_200_000, "delivered_wh": 19 / 7_200_000}
+    ]
     assert oracle["voltage_exposure"][1] == {"band": 1, "duration_ms": 19}
-    assert oracle["capacity_by_voltage"][1] == {"band": 1, "charge_ah": 0.00019,
-                                              "discharge_ah": 0.00038}
+    assert oracle["capacity_by_voltage"][1] == {
+        "band": 1,
+        "charge_ah": 0.00019,
+        "discharge_ah": 0.00038,
+    }
     assert oracle["clock_consistency"] == [
-        {"step": 1, "intervals": 19, "median_ms": 1.0, "p95_ms": 1,
-         "maximum_ms": 1, "clock_disagreements": 1}
+        {
+            "step": 1,
+            "intervals": 19,
+            "median_ms": 1.0,
+            "p95_ms": 1,
+            "maximum_ms": 1,
+            "clock_disagreements": 1,
+        }
     ]
     functions = {
         "energy_flow": battery_log_reference.energy,
@@ -94,15 +112,19 @@ def test_synthetic_measurement_unit_conversion_is_exact():
 
 
 def test_synthetic_precipitation_totals_include_leap_day_and_keep_first_tie():
-    rows = [(f"{year}-{month:02d}", (1250, 1250, 1250, 1250))
-            for year in range(1981, 2025) for month in range(1, 13)]
+    noaa_precipitation_reference = private_template("noaa_precipitation_reference")
+    rows = [
+        (f"{year}-{month:02d}", (1250, 1250, 1250, 1250))
+        for year in range(1981, 2025)
+        for month in range(1, 13)
+    ]
     reference_rows = [(int(date[:4]), int(date[5:7]), sum(corners)) for date, corners in rows]
     for family, function in noaa_precipitation_reference.METHODS.items():
         expected = noaa_precipitation_oracle.evaluate(family, rows)
         for actual, gold in zip(function(reference_rows), expected, strict=True):
             assert actual == pytest.approx(gold)
-    trend, = noaa_precipitation_oracle.evaluate("precip_annual_trend", rows)
+    (trend,) = noaa_precipitation_oracle.evaluate("precip_annual_trend", rows)
     assert trend["median_annual_mm"] == 365 * 1.25
     assert trend["wettest_year"] == 1984
-    dry, = noaa_precipitation_oracle.evaluate("precip_dry_episodes", rows)
+    (dry,) = noaa_precipitation_oracle.evaluate("precip_dry_episodes", rows)
     assert dry == {"episodes": 0, "longest_episode_months": 0, "largest_deficit_mm": 0}

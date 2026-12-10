@@ -29,6 +29,14 @@ TILE_CONTENT_HASHES = {
     "ocean-extension": "6c57e864f0ad9fc5e8a43cc8df4b858cc803374b419d89ca80f3a7b3e4d90069",
     "precipitation": "8c76c8cf4b2f95604517371264321631528318e114bd717f80d342c3a2f295fc",
 }
+# Byte hashes of the tile archives used by build_climate_diagnostics_tasks, which
+# reuses one recorded snapshot. New builds here verify TILE_CONTENT_HASHES instead.
+ARCHIVE_HASHES = {
+    "air": "7f2cda855a985caf851f920013af45f14ca527b51723d1d6335060c970d17e23",
+    "ocean": "3c5c00c80cf935a8bbf2ebf9767b41c6a602bd6dc62f1ae93a96c0e09a4063b2",
+    "ocean-extension": "106a4e69a77b4b1166a3a15f9b5b22edc8465b9c91a06e51bbb60c29590d7a1b",
+    "precipitation": "8bc68e6e429ef779a9933755e8f8b47435217fd9b3652146e704f39044e43b5e",
+}
 ROOT_URL = f"https://raw.githubusercontent.com/pydata/xarray-data/{COMMIT}/"
 DATA_SOURCES = {
     "air": {

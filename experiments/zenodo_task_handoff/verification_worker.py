@@ -58,7 +58,8 @@ def verify(inputs, root, *, bundle_controls=False):
         raise ValueError("Empty oracle")
     mutated = copy.deepcopy(expected)
     first_key = next(iter(mutated[0]))
-    mutated[0][first_key] = False
+    first_value = mutated[0][first_key]
+    mutated[0][first_key] = not first_value if isinstance(first_value, bool) else False
     wrong_number = copy.deepcopy(expected)
     number_row, number_key = next(
         ((i, key) for i, row in enumerate(expected) for key, value in row.items()

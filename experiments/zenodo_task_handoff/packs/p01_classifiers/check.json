@@ -1,0 +1,22 @@
+{
+ "samme_multiclass_adaboost_stumps": "OK",
+ "logitboost_regression_stumps": "OK",
+ "pocket_perceptron_integer": "OK",
+ "passive_aggressive_one_online": "OK",
+ "arow_confidence_weighted_learning": "OK",
+ "prank_ordinal_perceptron": "OK",
+ "lvq1_prototype_learning": "OK",
+ "nearest_shrunken_centroids": "OK",
+ "wilson_edited_nearest_neighbor": "OK",
+ "holte_one_rule_induction": "OK",
+ "prism_covering_rules": "OK",
+ "fayyad_irani_mdlp_discretization": "OK",
+ "chimerge_discretization": "OK",
+ "cart_cost_complexity_pruning_path": "OK",
+ "platt_sigmoid_score_calibration": "OK",
+ "venn_abers_multiprobability": "OK",
+ "mrmr_mutual_information_selection": "OK",
+ "correlation_based_feature_subset_merit": "OK",
+ "least_squares_support_vector_machine": "OK",
+ "hand_till_multiclass_auc": "OK"
+}

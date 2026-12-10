@@ -748,3 +748,10 @@ individual rights are verified. Swiss AI is a 24-request initial tranche, not
 a final production budget; the model's real accepted yield and provider quota
 remain unverified. Stage H remains `QUEUE_ONLY`; 114 `FINAL_ACCEPTED` tasks
 remain untouched.
+
+## Scientific task factory (10 December)
+
+A 1,064-task union was validated locally (reference re-execution and evaluator
+controls). 414 tasks belong to one group-by family and 667 lack per-task
+correctness evidence. D3-Gym creation and independent solving are `NOT_RUN`.
+See [the task factory note](SCIENTIFIC_TASK_FACTORY.md).

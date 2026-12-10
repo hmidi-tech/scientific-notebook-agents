@@ -30,6 +30,16 @@ COLUMNS = {
     "clock_consistency": ("cycle", "step", "time_ms", "step_time_ms"),
 }
 THRESHOLDS = (250000, 325000, 375000, 415000)
+DIAGNOSTIC_COLUMNS = {
+    "power_consistency": ("step", "voltage_10uv", "current_10ua", "power_10uw"),
+    "step_duration": ("cycle", "step", "time_ms"),
+    "voltage_drift": ("cycle", "step", "voltage_10uv"),
+}
+FOLLOWUP_COLUMNS = {
+    "current_reversal": ("cycle", "step", "current_10ua"),
+    "power_ramp": ("cycle", "step", "time_ms", "power_10uw"),
+    "energy_counter_resets": ("cycle", "step", "charge_10uwh", "discharge_10uwh"),
+}
 INPUT_COLUMNS = (
     "Cycle_Index", "Step_Index", "Test_Time(s)", "Step_Time(s)", "Voltage(V)", "Power(W)",
     "Charge_Capacity(Ah)", "Discharge_Capacity(Ah)",
@@ -40,6 +50,45 @@ BANDS = (
     "Include all five bands, even empty ones, in ascending order. "
 )
 INSTRUCTIONS = {
+    "current_reversal": (
+        "Within every contiguous equal-cycle-and-step segment, remove zero-current rows for "
+        "the purpose of detecting sign reversals. Count positive-to-negative and negative-to-positive "
+        "transitions in the remaining sequence. Pool counts by step across all segments and report "
+        "step, positive_to_negative, negative_to_positive, and zero_current_samples in step order."
+    ),
+    "power_ramp": (
+        "For consecutive samples in the same cycle and step with positive timestamp spacing, "
+        "compute the signed change in power divided by elapsed time in seconds. The logged unit "
+        "is 10 microwatts. For each step with at least one eligible pair return step, intervals, "
+        "maximum_rise_w_per_s (maximum of zero and all slopes), and maximum_fall_w_per_s "
+        "(maximum of zero and all negated slopes), sorted by step."
+    ),
+    "energy_counter_resets": (
+        "For consecutive rows in the same cycle and step, compute each cumulative energy-counter "
+        "increment. For each step with eligible pairs report step, charge_decreases, discharge_decreases, "
+        "charge_loss_wh and discharge_loss_wh. Count only strictly negative increments and sum their "
+        "absolute magnitudes, converting the logged 10-microwatt-hour units to Wh. Sort by step."
+    ),
+    "power_consistency": (
+        "For each step, compare logged power to voltage times signed current at every sample. "
+        "Divide voltage_10uv, current_10ua and power_10uw by 100000 for SI units. Define residual "
+        "as logged minus calculated power. Report step, samples, mean_signed_w, mean_absolute_w, "
+        "rms_w, and above_1mw (count with absolute residual strictly greater than 0.001 W). "
+        "Sort by increasing step."
+    ),
+    "step_duration": (
+        "Treat each contiguous run of equal (cycle, step) as a separate instrument segment. "
+        "Measure duration as last timestamp minus first timestamp in that segment, in milliseconds. "
+        "Include singleton segments with zero duration. Group by step, pooling cycles. Return step, "
+        "segments, total_ms, median_ms (average the middle two if even), and longest_ms, sorted by step."
+    ),
+    "voltage_drift": (
+        "For each contiguous run of equal (cycle, step) containing at least two samples, calculate "
+        "the end-to-start signed voltage change and within-run voltage range. Voltage counts are "
+        "10 microvolts each. Pool runs by step, weighting all runs equally. Return step, segments, "
+        "mean_drift_mv, mean_range_mv, and rising_segments (strictly positive change) sorted by step. "
+        "Omit steps with no eligible runs."
+    ),
     "energy_flow": (
         "Estimate absorbed and delivered electrical energy from sampled power. Separate each power "
         "sample into its positive part max(P, 0) and negative magnitude max(-P, 0). Apply the "
@@ -168,6 +217,91 @@ def prepare_log(raw):
     return text, oracle, samples
 
 
+def prepare_diagnostics(raw):
+    source = csv.reader(io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8-sig", newline=""))
+    header = next(source)
+    indices = [header.index(name) for name in (
+        "Cycle_Index", "Step_Index", "Test_Time(s)", "Voltage(V)", "Current(A)", "Power(W)",
+    )]
+    streams = {name: io.StringIO(newline="") for name in DIAGNOSTIC_COLUMNS}
+    power_writer, time_writer, drift_writer = (
+        csv.writer(stream, lineterminator="\n") for stream in streams.values()
+    )
+    for writer, columns in zip(
+        (power_writer, time_writer, drift_writer), DIAGNOSTIC_COLUMNS.values(), strict=True,
+    ):
+        writer.writerow(columns)
+    residuals = defaultdict(lambda: [0, 0, 0, 0, 0])
+    segments = defaultdict(Counter)
+    drift = defaultdict(lambda: [0, 0, 0, 0])
+    first = previous = None
+    run_length = samples = 0
+
+    def finish_segment():
+        step = first[1]
+        segments[step][previous[2] - first[2]] += 1
+        if run_length >= 2:
+            delta = previous[3] - first[3]
+            stats = drift[step]
+            stats[0] += 1
+            stats[1] += delta
+            stats[2] += max_voltage - min_voltage
+            stats[3] += delta > 0
+
+    for row in source:
+        cycle, step, time, voltage, current, power = (row[i] for i in indices)
+        cycle, step, time = int(cycle), int(step), exact_units(time, 3)
+        voltage, current, power = (exact_units(item, 5) for item in (voltage, current, power))
+        record = cycle, step, time, voltage
+        if previous is not None and previous[2] > time:
+            raise ValueError("Measured global timestamps are not monotone")
+        if first is None or first[:2] != record[:2]:
+            if first is not None:
+                finish_segment()
+            first = record
+            min_voltage = max_voltage = voltage
+            run_length = 0
+        min_voltage, max_voltage = min(min_voltage, voltage), max(max_voltage, voltage)
+        run_length += 1
+        previous = record
+        samples += 1
+        power_writer.writerow((step, voltage, current, power))
+        time_writer.writerow((cycle, step, time))
+        drift_writer.writerow((cycle, step, voltage))
+        error = power * 100_000 - voltage * current
+        stats = residuals[step]
+        stats[0] += 1
+        stats[1] += error
+        stats[2] += abs(error)
+        stats[3] += error * error
+        stats[4] += abs(error) > 10_000_000
+    if samples < 20:
+        raise ValueError("Measurement log has insufficient timestamped samples")
+    finish_segment()
+    expected = {
+        "power_consistency": [
+            {"step": step, "samples": n, "mean_signed_w": signed / (n * 10**10),
+             "mean_absolute_w": magnitude / (n * 10**10),
+             "rms_w": math.sqrt(squared / n) / 10**10, "above_1mw": above}
+            for step, (n, signed, magnitude, squared, above) in sorted(residuals.items())
+        ],
+        "step_duration": [],
+        "voltage_drift": [
+            {"step": step, "segments": n, "mean_drift_mv": change / (n * 100),
+             "mean_range_mv": spread / (n * 100), "rising_segments": rising}
+            for step, (n, change, spread, rising) in sorted(drift.items())
+        ],
+    }
+    for step, counts in sorted(segments.items()):
+        n = sum(counts.values())
+        median = (order_statistic(counts, (n + 1) // 2) + order_statistic(counts, (n + 2) // 2)) / 2
+        expected["step_duration"].append({
+            "step": step, "segments": n, "total_ms": sum(t * c for t, c in counts.items()),
+            "median_ms": median, "longest_ms": max(counts),
+        })
+    return streams, expected, samples
+
+
 def source_pairs(team_file, receipts):
     with tarfile.open(team_file, "r:gz") as archive:
         member = archive.getmember("candidate-specifications/candidates-1020.json")
@@ -200,11 +334,93 @@ def source_pairs(team_file, receipts):
     return sorted(pairs), excluded
 
 
+def prepare_followup(raw, families):
+    source = csv.reader(io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8-sig", newline=""))
+    header = next(source)
+    fields = ("Cycle_Index", "Step_Index", "Test_Time(s)", "Current(A)", "Power(W)",
+              "Charge_Energy(Wh)", "Discharge_Energy(Wh)")
+    indices = [header.index(field) for field in fields]
+    streams = {name: io.StringIO(newline="") for name in families}
+    writers = {name: csv.writer(stream, lineterminator="\n") for name, stream in streams.items()}
+    for name, writer in writers.items():
+        writer.writerow(FOLLOWUP_COLUMNS[name])
+    reversals = defaultdict(lambda: [0, 0, 0])
+    ramps = defaultdict(lambda: [0, (0, 1), (0, 1)])
+    resets = defaultdict(lambda: [0, 0, 0, 0])
+    previous_key = previous_time = previous_power = previous_c = previous_d = None
+    previous_sign = 0
+    samples = 0
+    for row in source:
+        cycle, step, time, current, power, charge, discharge = (row[i] for i in indices)
+        key = int(cycle), int(step)
+        time = exact_units(time, 3)
+        current, power, charge, discharge = (exact_units(item, 5) for item in (current, power, charge, discharge))
+        step = key[1]
+        if "current_reversal" in writers:
+            writers["current_reversal"].writerow((*key, current))
+            sign = (current > 0) - (current < 0)
+            if key != previous_key:
+                previous_sign = 0
+            entry = reversals[step]
+            entry[0] += previous_sign == 1 and sign == -1
+            entry[1] += previous_sign == -1 and sign == 1
+            entry[2] += sign == 0
+            if sign:
+                previous_sign = sign
+        if "power_ramp" in writers:
+            writers["power_ramp"].writerow((*key, time, power))
+            if key == previous_key and time > previous_time:
+                magnitude = power - previous_power
+                elapsed = time - previous_time
+                entry = ramps[step]
+                entry[0] += 1
+                for index, amount in enumerate((magnitude, -magnitude), 1):
+                    num, den = entry[index]
+                    if amount * den > num * elapsed:
+                        entry[index] = (amount, elapsed)
+        if "energy_counter_resets" in writers:
+            writers["energy_counter_resets"].writerow((*key, charge, discharge))
+            if key == previous_key:
+                entry = resets[step]
+                for index, lost in enumerate((previous_c - charge, previous_d - discharge)):
+                    if lost > 0:
+                        entry[index] += 1
+                        entry[index + 2] += lost
+        previous_key, previous_time, previous_power, previous_c, previous_d = key, time, power, charge, discharge
+        samples += 1
+    expected = {
+        "current_reversal": [
+            {"step": step, "positive_to_negative": down, "negative_to_positive": up,
+             "zero_current_samples": zeros}
+            for step, (down, up, zeros) in sorted(reversals.items())
+        ],
+        "power_ramp": [
+            {"step": step, "intervals": n, "maximum_rise_w_per_s": rise[0] / (100 * rise[1]),
+             "maximum_fall_w_per_s": fall[0] / (100 * fall[1])}
+            for step, (n, rise, fall) in sorted(ramps.items())
+        ],
+        "energy_counter_resets": [
+            {"step": step, "charge_decreases": c, "discharge_decreases": d,
+             "charge_loss_wh": c_loss / 100000, "discharge_loss_wh": d_loss / 100000}
+            for step, (c, d, c_loss, d_loss) in sorted(resets.items())
+        ],
+    }
+    return streams, expected, samples
+
+
 def build_checks(pair, receipts, templates, families):
     cell, notebook_name, dataset_name, notebook = pair
     dataset = receipts[dataset_name]
     try:
-        texts, expected, samples = prepare_log(verified_file(dataset_name, dataset))
+        raw = verified_file(dataset_name, dataset)
+        if families[0] in FOLLOWUP_COLUMNS:
+            columns = FOLLOWUP_COLUMNS
+            texts, expected, samples = prepare_followup(raw, families)
+        else:
+            diagnostic = families[0] in DIAGNOSTIC_COLUMNS
+            prepare = prepare_diagnostics if diagnostic else prepare_log
+            columns = DIAGNOSTIC_COLUMNS if diagnostic else COLUMNS
+            texts, expected, samples = prepare(raw)
     except (ArithmeticError, KeyError, ValueError, IndexError, OSError) as error:
         return [(None, {"source": notebook_name, "reason": str(error)})]
     tasks = []
@@ -224,7 +440,7 @@ def build_checks(pair, receipts, templates, families):
         )
         task = {
             "id": task_id, "instruction": instruction,
-            "preview": "CSV columns: " + ", ".join(COLUMNS[family]) + ".\n",
+            "preview": "CSV columns: " + ", ".join(columns[family]) + ".\n",
             "data_path": DATA_PATH, "oracle": oracle,
             "files": {
                 DATA_PATH: compressed, "gold_program.py": templates["reference"],
@@ -238,7 +454,7 @@ def build_checks(pair, receipts, templates, families):
                 "notebook_sha256": receipts[notebook_name]["sha256"],
                 "analysis_origin": "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS",
                 "input": {**dataset, "license": "CC-BY-4.0", "terms_url": URL,
-                          "projected_columns": COLUMNS[family], "source_samples": samples,
+                          "projected_columns": columns[family], "source_samples": samples,
                           "projection_sha256": sha(data), "archive_sha256": sha(compressed)},
                 "task_fingerprint": sha(f"battery-log-{family}-v1\0".encode() + data),
             },
@@ -258,7 +474,10 @@ def main():
     parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--limit", type=int, default=12)
     parser.add_argument("--jobs", type=int, choices=range(1, 7), default=4)
-    parser.add_argument("--family", choices=COLUMNS)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--family", choices=(*COLUMNS, *DIAGNOSTIC_COLUMNS))
+    selection.add_argument("--diagnostics", action="store_true")
+    selection.add_argument("--followup-coverage", type=Path)
     args = parser.parse_args()
     out = args.output.resolve()
     if ROOT not in out.parents or out.exists() or args.offset < 0 or not 1 <= args.limit <= 16:
@@ -267,8 +486,17 @@ def main():
         raise ValueError("Recorded Docker image unavailable")
     receipts = json.loads((DATA / "inputs.json").read_text())
     pairs, excluded = source_pairs(args.team, receipts)
-    selected = pairs[args.offset:args.offset + args.limit]
-    families = (args.family,) if args.family else tuple(COLUMNS)
+    families = (args.family,) if args.family else tuple(DIAGNOSTIC_COLUMNS if args.diagnostics else COLUMNS)
+    if args.followup_coverage:
+        counts = json.loads(args.followup_coverage.read_text())["cumulative_tasks_by_notebook"]
+        requested = [
+            (pair, tuple(FOLLOWUP_COLUMNS)[:max(0, 10 - counts[str(pair[3]["notebook_id"])])])
+            for pair in pairs
+        ]
+        selected = [(pair, methods) for pair, methods in requested if methods][args.offset:args.offset + args.limit]
+        families = tuple(FOLLOWUP_COLUMNS)
+    else:
+        selected = [(pair, families) for pair in pairs[args.offset:args.offset + args.limit]]
     if not selected:
         parser.error("No measurement logs in the selected batch")
     templates = {key: (FACTORY / name).read_text() for key, name in (
@@ -281,7 +509,7 @@ def main():
         for name in ("solver", "curator", "delivery"):
             (work / name).mkdir()
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for results in pool.map(lambda pair: build_checks(pair, receipts, templates, families),
+            for results in pool.map(lambda item: build_checks(item[0], receipts, templates, item[1]),
                                     selected):
                 for task, receipt in results:
                     if task is None or receipt["status"] != "REFERENCE_AND_EVALUATOR_VALIDATED":

@@ -1,0 +1,7 @@
+{
+  "mood_median_test_body_mass": "DUPLICATE: uncorrected Pearson chi-square on a derived 2 x 3 table, a data variation of pearson_contingency_independence after a median split.",
+  "epps_pulley_characteristic_normality": "DUPLICATE: the univariate BHEP statistic that henze_zirkler_multivariate_normality generalizes; only the dimension and smoothing parameter differ.",
+  "kuiper_two_sample_circular_statistic": "DUPLICATE: on these data D_plus is 0, so V equals the two-sample KS distance of class_pair_ks (lambda is a monotone transform); flipper length is also not circular.",
+  "kitagawa_rate_difference_decomposition": "DUPLICATE: symmetric_life_expectancy_decomposition already applies the symmetric Kitagawa decomposition; this is a data variation.",
+  "leaderrank_ground_node_ranking": "MEANINGLESS: the airport graph is almost fully reciprocal (6010 of 6022 edges), so the stationary scores are essentially proportional to degree plus one; also a PageRank variant of weighted_pagerank."
+}

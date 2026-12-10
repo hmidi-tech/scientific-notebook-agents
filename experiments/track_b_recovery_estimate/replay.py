@@ -53,12 +53,21 @@ def local_image_id():
     return image
 
 
-def isolated_run(image, payload, *, container_seconds=None):
-    worker = (HERE / "worker.py").read_text(encoding="utf-8")
+def isolated_run(
+    image, payload, worker_path=HERE / "worker.py", *, container_seconds=None,
+    tmpfs_mib=64, memory_mib=768,
+):
+    worker = worker_path.read_text(encoding="utf-8")
     name = f"sna-track-b-estimate-{uuid.uuid4().hex}"
+    tmpfs = f"--tmpfs=/tmp:rw,noexec,nosuid,nodev,mode=1777,size={tmpfs_mib}m"
+    options = tuple(
+        tmpfs if option.startswith("--tmpfs=/tmp:") else
+        f"--memory={memory_mib}m" if option.startswith("--memory=") else option
+        for option in OPTIONS
+    )
     container = docker(
         "create", "--name", name, "--interactive", "--label", "sna.track-b=recovery-estimate",
-        *OPTIONS, image, "python", "-I", "-B", "-c", worker,
+        *options, image, "python", "-I", "-B", "-c", worker,
     ).strip()
     try:
         configuration = json.loads(docker("container", "inspect", container))[0]
@@ -67,7 +76,7 @@ def isolated_run(image, payload, *, container_seconds=None):
             configuration["Image"] != image or configuration["Mounts"]
             or host["Binds"] or host["NetworkMode"] != "none"
             or not host["ReadonlyRootfs"] or host["Privileged"]
-            or host["PidsLimit"] != 96 or host["Memory"] != 768 * 1024**2
+            or host["PidsLimit"] != 96 or host["Memory"] != memory_mib * 1024**2
             or host["NanoCpus"] != 10**9 or host["CapDrop"] != ["ALL"]
             or host["SecurityOpt"] != ["no-new-privileges"]
             or configuration["Config"]["User"] != "65534:65534"

@@ -53,3 +53,82 @@ select = ["E", "F", "I", "B", "UP"]
 # (including B023) stay enforced.
 "scripts/zenodo_rich_plans.py" = ["E501"]
 "scripts/zenodo_rich_plans_v2.py" = ["E501"]
+# Task generators and builders imported as they were run. Their instruction and
+# program strings are part of task fingerprints and recorded hashes, so they are
+# left byte-identical instead of being rewrapped or reordered. Fix findings when a
+# file is next changed for another reason.
+"scripts/audit_diverse_handoff_sources.py" = ["E501"]
+"scripts/build_acquired_mechanics_tasks.py" = ["E501", "I001"]
+"scripts/build_battery_formation_methods_tasks.py" = ["E501", "I001"]
+"scripts/build_battery_log_handoff.py" = ["E501"]
+"scripts/build_calibration_tasks.py" = ["E501", "I001"]
+"scripts/build_circuit_diagnostics_tasks.py" = ["I001"]
+"scripts/build_circuit_tasks.py" = ["E501", "I001"]
+"scripts/build_climate_diagnostics_tasks.py" = ["E501", "I001"]
+"scripts/build_distinct_mechanics_tasks.py" = ["E501", "I001"]
+"scripts/build_distinct_numerics_tasks.py" = ["E501"]
+"scripts/build_distinct_statistics_tasks.py" = ["E501"]
+"scripts/build_distinct_time_series_tasks.py" = ["E501"]
+"scripts/build_geographic_methods_tasks.py" = ["B023", "E501", "I001"]
+"scripts/build_graph_inference_tasks.py" = ["E501", "I001"]
+"scripts/build_inference_tasks.py" = ["E501", "I001"]
+"scripts/build_kinetics_tasks.py" = ["E501", "I001"]
+"scripts/build_math_model_tasks.py" = ["E501", "I001"]
+"scripts/build_mechanics_extensions_tasks.py" = ["E501"]
+"scripts/build_mechanics_methods_tasks.py" = ["E501"]
+"scripts/build_multivariate_methods_tasks.py" = ["E501", "I001"]
+"scripts/build_network_tasks.py" = ["E501", "I001"]
+"scripts/build_paired_run_tasks.py" = ["E501", "I001"]
+"scripts/build_panel_tasks.py" = ["E501"]
+"scripts/build_raster_methods_tasks.py" = ["E501"]
+"scripts/build_resource_models_tasks.py" = ["E501"]
+"scripts/build_rigid_body_tasks.py" = ["E501", "I001"]
+"scripts/build_route_optimization_tasks.py" = ["E501"]
+"scripts/build_signal_diagnostics_tasks.py" = ["E501", "I001"]
+"scripts/build_stochastic_methods_tasks.py" = ["E501", "I001"]
+"scripts/build_temporal_models_tasks.py" = ["E501", "I001"]
+"scripts/build_zenodo_task_handoff.py" = ["E501"]
+"scripts/extend_diversified_union.py" = ["B007", "E501"]
+"scripts/extend_handoff.py" = ["E501"]
+"scripts/network_task_oracles.py" = ["E501"]
+"scripts/package_notebook_additions.py" = ["E501"]
+"scripts/prepare_sampledata_task_inputs.py" = ["E501"]
+
+[tool.ruff.format]
+# Imported task generators kept byte-identical (see the lint exceptions above).
+exclude = [
+    "scripts/audit_diverse_handoff_sources.py",
+    "scripts/build_acquired_mechanics_tasks.py",
+    "scripts/build_battery_formation_methods_tasks.py",
+    "scripts/build_calibration_tasks.py",
+    "scripts/build_circuit_diagnostics_tasks.py",
+    "scripts/build_circuit_tasks.py",
+    "scripts/build_climate_diagnostics_tasks.py",
+    "scripts/build_distinct_mechanics_tasks.py",
+    "scripts/build_distinct_numerics_tasks.py",
+    "scripts/build_distinct_statistics_tasks.py",
+    "scripts/build_distinct_time_series_tasks.py",
+    "scripts/build_geographic_methods_tasks.py",
+    "scripts/build_graph_inference_tasks.py",
+    "scripts/build_inference_tasks.py",
+    "scripts/build_kinetics_tasks.py",
+    "scripts/build_math_model_tasks.py",
+    "scripts/build_mechanics_extensions_tasks.py",
+    "scripts/build_mechanics_methods_tasks.py",
+    "scripts/build_multivariate_methods_tasks.py",
+    "scripts/build_network_tasks.py",
+    "scripts/build_paired_run_tasks.py",
+    "scripts/build_panel_tasks.py",
+    "scripts/build_raster_methods_tasks.py",
+    "scripts/build_resource_models_tasks.py",
+    "scripts/build_rigid_body_tasks.py",
+    "scripts/build_route_optimization_tasks.py",
+    "scripts/build_signal_diagnostics_tasks.py",
+    "scripts/build_stochastic_methods_tasks.py",
+    "scripts/build_temporal_models_tasks.py",
+    "scripts/extend_diversified_union.py",
+    "scripts/extend_handoff.py",
+    "scripts/network_task_oracles.py",
+    "scripts/package_notebook_additions.py",
+    "scripts/prepare_sampledata_task_inputs.py",
+]

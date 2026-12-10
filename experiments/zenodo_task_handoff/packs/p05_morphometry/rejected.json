@@ -1,0 +1,6 @@
+{
+ "lovich_gibbons_dimorphism_index": "Trivial one-line ratio of female and male group means (plain group summary).",
+ "mosimann_log_shape_ratios": "Plain per-species means of a one-line per-row log ratio to the geometric mean (group summary).",
+ "foote_partial_disparity": "Plain per-species sum of squared distances to the grand centroid divided by N-1 (group summary).",
+ "mao_tau_sample_rarefaction": "Mathematically the same hypergeometric rarefaction formula as the earlier hurlbert_rarefaction_flipper_morphotypes."
+}

@@ -1,0 +1,20 @@
+{
+ "harris_stephens_corner_response": "LOOSE_SOURCE: generic image/coordinate display demo, no image analysis",
+ "otsu_between_class_variance_threshold": "LOOSE_SOURCE: generic image/coordinate display demo, no image analysis",
+ "loco_i_median_edge_prediction": "LOOSE_SOURCE: generic image/coordinate display demo, no image analysis",
+ "keys_cubic_convolution_resampling": "DUPLICATE: same Keys a=-0.5 cubic convolution as s02 keys_cubic_convolution_interpolation (source also loose)",
+ "histogram_equalization_cdf_mapping": "LOOSE_SOURCE: HSV colour plotting demo, no image processing",
+ "haralick_glcm_texture_features": "LOOSE_SOURCE: HSV colour plotting demo, no image processing",
+ "bilateral_edge_preserving_filter": "LOOSE_SOURCE: HSV colour plotting demo, no image processing",
+ "morphological_opening_closing": "LOOSE_SOURCE: Mandelbrot rendering cell is unrelated to binary shape analysis",
+ "chamfer_3_4_distance_transform": "LOOSE_SOURCE: Mandelbrot rendering cell is unrelated to binary shape analysis",
+ "zhang_suen_skeleton_thinning": "LOOSE_SOURCE: Mandelbrot rendering cell is unrelated to binary shape analysis",
+ "hu_moment_shape_invariants": "LOOSE_SOURCE: Mandelbrot rendering cell is unrelated to binary shape analysis",
+ "huffman_prefix_code_lengths": "LOOSE_SOURCE: interactive digit image browser is unrelated to data compression",
+ "static_arithmetic_coding_interval": "LOOSE_SOURCE: interactive digit image browser is unrelated to data compression",
+ "lzw_dictionary_compression": "LOOSE_SOURCE: interactive digit image browser is unrelated to data compression",
+ "golomb_rice_run_length_coding": "LOOSE_SOURCE: interactive digit image browser is unrelated to data compression",
+ "hampel_identifier_impulse_filter": "LOOSE_SOURCE: change-point simulation cell does not involve this filtering or detection method",
+ "matched_filter_barker_detection": "LOOSE_SOURCE: change-point simulation cell does not involve this filtering or detection method",
+ "normalized_lms_system_identification": "LOOSE_SOURCE: change-point simulation cell does not involve this filtering or detection method"
+}

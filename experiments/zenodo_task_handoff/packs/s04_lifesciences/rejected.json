@@ -1,0 +1,22 @@
+{
+ "theis_pumping_rate_superposition": "DUPLICATE: same Theis variable-rate superposition as s01 theis_variable_rate_superposition",
+ "ricker_stock_recruitment_regression": "LOOSE_SOURCE: logistic-map/Mandelbrot visualisation shares only population-growth wording",
+ "leslie_matrix_reproductive_value_elasticity": "LOOSE_SOURCE: logistic-map/Mandelbrot visualisation shares only population-growth wording",
+ "cori_instantaneous_reproduction_number": "LOOSE_SOURCE: Mandelbrot/logistic-map cell is unrelated to epidemiology or population genetics",
+ "wallinga_teunis_cohort_reproduction": "LOOSE_SOURCE: Mandelbrot/logistic-map cell is unrelated to epidemiology or population genetics",
+ "hardy_weinberg_exact_heterozygote_test": "LOOSE_SOURCE: Mandelbrot/logistic-map cell is unrelated to epidemiology or population genetics",
+ "two_locus_haplotype_em_linkage_disequilibrium": "LOOSE_SOURCE: Mandelbrot/logistic-map cell is unrelated to epidemiology or population genetics",
+ "tajima_d_neutrality_statistic": "LOOSE_SOURCE: Mandelbrot/logistic-map cell is unrelated to epidemiology or population genetics",
+ "kaplan_meier_restricted_mean_survival": "LOOSE_SOURCE: postage-rate curve plotting demo has no survival data",
+ "aalen_johansen_competing_risks_incidence": "LOOSE_SOURCE: postage-rate curve plotting demo has no survival data",
+ "logrank_two_group_test": "LOOSE_SOURCE: postage-rate curve plotting demo has no survival data",
+ "cox_partial_likelihood_efron_ties": "LOOSE_SOURCE: postage-rate curve plotting demo has no survival data",
+ "spearman_karber_median_effective_dose": "LOOSE_SOURCE: distribution gallery has no dose-response analysis",
+ "probit_dose_response_maximum_likelihood": "LOOSE_SOURCE: distribution gallery has no dose-response analysis",
+ "eisenthal_cornish_bowden_direct_linear": "LOOSE_SOURCE: random scatter with slope line is unrelated to enzyme kinetics",
+ "michaelis_menten_nonlinear_least_squares": "LOOSE_SOURCE: random scatter with slope line is unrelated to enzyme kinetics",
+ "york_correlated_axis_error_line_fit": "LOOSE_SOURCE: error-bar plotting-style demo, no errors-in-variables regression",
+ "noncompartmental_linear_up_log_down_pharmacokinetics": "LOOSE_SOURCE: memory-usage area chart is unrelated to pharmacokinetics",
+ "mann_kendall_hamed_rao_trend": "LOOSE_SOURCE: change-point detection cell does not address monotone trend testing",
+ "d8_steepest_descent_flow_accumulation": "LOOSE_SOURCE: generic vector-field demo has no terrain or hydrologic routing"
+}
