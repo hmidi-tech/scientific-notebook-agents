@@ -1,0 +1,152 @@
+{
+ "gamma_response_recharge_convolution": {
+  "data": "synthetic",
+  "question": "Rows are consecutive days (day, recharge_mm). A groundwater head response uses the Gamma impulse response with gain A=0.8, shape n=2 and scale a=3 days. The step response is S(t)=A*P(2,t/3), where P(2,x)=1-exp(-x)*(1+x). The block response for lag k=0,1,2,... is B_k=S(k+1)-S(k) (no cutoff). Head contribution on day i (days in order) is h_i=sum_{j<=i} recharge_j*B_{i-j}, assuming zero recharge before the first row. Output one row: peak_head (number, max h_i), peak_day (integer day of the first maximum), final_head (number, h on the last day), mean_head (number, mean of all h_i).",
+  "input_csv": "day,recharge_mm\n1,0\n2,5\n3,12\n4,0\n5,0\n6,3\n7,0\n8,0\n9,20\n10,7\n11,0\n12,0\n13,0\n14,1\n15,9\n16,0\n17,0\n18,0\n19,4\n20,0\n21,0\n22,0\n"
+ },
+ "nash_cascade_moment_identification": {
+  "data": "synthetic",
+  "question": "Rows give a storm on equal 1-hour intervals: interval (1,2,...), excess_rain and direct_runoff (same depth units; zero where none). Identify a Nash cascade of linear reservoirs by the method of moments. Treat each value as concentrated at the interval midpoint t=interval-0.5. For each series compute the first moment about the origin M1=sum(t*v)/sum(v) and the second central moment V=sum((t-M1)^2*v)/sum(v). Then mean_uh=M1_runoff-M1_rain, var_uh=V_runoff-V_rain, storage constant K=var_uh/mean_uh, number of reservoirs n=mean_uh/K. Also give the peak time of the instantaneous unit hydrograph, (n-1)*K. Output one row of numbers: n, K, peak_time.",
+  "input_csv": "interval,excess_rain,direct_runoff\n1,4,0.1\n2,9,0.8\n3,3,2.2\n4,0,3.1\n5,0,3.0\n6,0,2.4\n7,0,1.7\n8,0,1.1\n9,0,0.7\n10,0,0.4\n11,0,0.25\n12,0,0.15\n13,0,0.07\n14,0,0.03\n"
+ },
+ "theis_pumping_rate_superposition": {
+  "data": "synthetic",
+  "question": "A confined aquifer has transmissivity T=250 m2/day and storativity S=0.0002. Rows of kind 'step' give a pumping schedule: from time value (days) onward the total pumping rate is rate_m3d. Rows of kind 'obs' give observation times value (days) at radius radius_m. Drawdown is s(t)=sum over steps with start<t of (Q_k-Q_{k-1})/(4*pi*T)*W(u_k), Q_0=0 before the first step, u_k=radius^2*S/(4*T*(t-start_k)), and W is the Theis well function (exponential integral E1): W(u)=-gamma_E-ln(u)+sum_{m>=1}(-1)^(m+1)*u^m/(m*m!), evaluated to full convergence (all u here are below 1), gamma_E=0.5772156649015329. Output one row per observation in input order: time_d (number), radius_m (number), drawdown_m (number).",
+  "input_csv": "kind,value,rate_m3d,radius_m\nstep,0,500,0\nstep,1.0,900,0\nstep,2.5,200,0\nstep,4.0,0,0\nobs,0.5,0,30\nobs,1.5,0,30\nobs,3.0,0,60\nobs,4.5,0,30\nobs,6.0,0,100\n"
+ },
+ "lyne_hollick_baseflow_separation": {
+  "data": "synthetic",
+  "question": "Rows are consecutive daily streamflow values (day, flow). Apply the Lyne-Hollick recursive digital filter with parameter 0.925, as three passes: forward, then backward, then forward. In each pass the input y is the baseflow of the previous pass (the observed flow for pass 1), processed in the pass direction. Quickflow f starts at f=0 at the first processed element (so its baseflow equals y); then f_t=0.925*f_{t-1}+(1+0.925)/2*(y_t-y_{t-1}), where t-1 is the previously processed element. If f_t<0 set f_t=0 (the clipped value is carried forward). Baseflow is y_t-f_t. Output one row: baseflow_index (number, total final baseflow divided by total observed flow), total_baseflow (number), min_baseflow (number).",
+  "input_csv": "day,flow\n1,5\n2,5.2\n3,18\n4,42\n5,31\n6,20\n7,14\n8,11\n9,9\n10,8\n11,25\n12,60\n13,48\n14,30\n15,21\n16,16\n17,13\n18,11\n19,10\n20,9\n21,8.5\n22,15\n23,12\n24,9\n25,8\n"
+ },
+ "logistic_map_lyapunov_exponent": {
+  "data": "synthetic",
+  "question": "Each row gives growth_rate r and initial state x0 of the logistic map x_{n+1}=r*x_n*(1-x_n). Discard the first 5 iterates: let x be x_5. Then the Lyapunov exponent estimate is the mean over n=5..24 (exactly 20 states) of ln|r*(1-2*x_n)| (natural log). Output one row per input row in order: growth_rate (number), lyapunov (number), chaotic (integer 1 if lyapunov>0 else 0).",
+  "input_csv": "growth_rate,x0\n2.8,0.2\n3.2,0.31\n3.5,0.47\n3.7,0.12\n3.9,0.66\n"
+ },
+ "ricker_stock_recruitment_regression": {
+  "data": "synthetic",
+  "question": "Rows give spawner stock S and recruits R by year. Fit the Ricker model R=alpha*S*exp(-beta*S) by ordinary least squares of ln(R/S) on S (intercept ln(alpha), slope -beta). With s2=residual sum of squares/(n-2), report alpha_corrected=exp(ln(alpha)+s2/2). Report S_msy as the solution in (0,1/beta) of (1-beta*S)*exp(ln(alpha)-beta*S)=1, solved to full precision (use the uncorrected alpha). Output one row of numbers: alpha, beta, alpha_corrected, s_msy.",
+  "input_csv": "year,spawners,recruits\n2000,50,180\n2001,80,260\n2002,120,310\n2003,200,330\n2004,260,300\n2005,310,280\n2006,150,390\n2007,90,240\n2008,400,210\n2009,220,360\n2010,60,170\n2011,350,230\n"
+ },
+ "leslie_matrix_reproductive_value_elasticity": {
+  "data": "synthetic",
+  "question": "Rows give a female-only age-structured life table: age_class (1..4), fecundity f_i and survival p_i to the next class (0 for the last). Build the 4x4 Leslie matrix (first row fecundities, subdiagonal survivals). Find the dominant eigenvalue lambda, the stable age distribution w (right eigenvector summing to 1) and reproductive value v (left eigenvector scaled so v_1=1). The sensitivity of lambda to entry a_ij is v_i*w_j/(v.w); elasticity is a_ij/lambda times sensitivity. Output one row per age class in order: age_class (integer), lambda (number), stable_fraction (number), reproductive_value (number), fecundity_elasticity (number, elasticity of a_1i), survival_elasticity (number, elasticity of a_{i+1,i}; 0 for the last class).",
+  "input_csv": "age_class,fecundity,survival\n1,0.0,0.55\n2,1.2,0.7\n3,1.8,0.45\n4,0.9,0\n"
+ },
+ "cori_instantaneous_reproduction_number": {
+  "data": "synthetic",
+  "question": "Rows with kind 'case' give daily incidence I_t (index = day 1..N, value = new cases); rows with kind 'si' give the serial interval probability w_s for lag s=index (already summing to 1; w_0=0). Lambda_t=sum_{s>=1, s<t} I_{t-s}*w_s. With the Cori method, Gamma prior shape 1 and scale 5, and a sliding 7-day window ending at day t, the posterior has shape 1+sum(I) and rate 1/5+sum(Lambda) over the window days. Compute for windows ending at days 8, 12, 16, 20 and 24. Output rows in that order: end_day (integer), r_mean (number, shape/rate), r_sd (number, sqrt(shape)/rate).",
+  "input_csv": "kind,index,value\ncase,1,3\ncase,2,2\ncase,3,5\ncase,4,6\ncase,5,8\ncase,6,11\ncase,7,15\ncase,8,18\ncase,9,25\ncase,10,29\ncase,11,38\ncase,12,44\ncase,13,52\ncase,14,55\ncase,15,61\ncase,16,58\ncase,17,60\ncase,18,51\ncase,19,47\ncase,20,40\ncase,21,33\ncase,22,30\ncase,23,22\ncase,24,19\nsi,1,0.1\nsi,2,0.25\nsi,3,0.3\nsi,4,0.2\nsi,5,0.1\nsi,6,0.05\n"
+ },
+ "wallinga_teunis_cohort_reproduction": {
+  "data": "synthetic",
+  "question": "Rows give daily incidence (day, cases) and the generation-interval weight for lag equal to that day number (weight, zero beyond lag 5). Apply the Wallinga-Teunis estimator: a case on day j was infected by one specific case on day i<j with relative probability w_{j-i}/sum_{k<j} cases_k*w_{j-k}. Cases with zero denominator are treated as imported (no infector). The cohort reproduction number of day i is R_i=sum_{j>i} cases_j*w_{j-i}/sum_{k<j} cases_k*w_{j-k}. No right-truncation correction. Output rows for days 1 through 10 in order: day (integer), cohort_r (number).",
+  "input_csv": "day,cases,weight\n1,2,0.15\n2,3,0.35\n3,4,0.3\n4,7,0.15\n5,9,0.05\n6,14,0\n7,17,0\n8,22,0\n9,21,0\n10,26,0\n11,23,0\n12,19,0\n13,15,0\n14,11,0\n15,8,0\n16,6,0\n"
+ },
+ "hardy_weinberg_exact_heterozygote_test": {
+  "data": "synthetic",
+  "question": "Each row is a biallelic locus with genotype counts n_AA, n_Aa, n_aa. Perform the exact Hardy-Weinberg test conditional on allele counts (Wigginton et al.): with N individuals and n_A copies of A, P(h heterozygotes)=N!/(((n_A-h)/2)! h! ((n_a-h)/2)!) * 2^h * n_A! n_a!/(2N)! for every h with the parity of n_A and 0<=h<=min(n_A,n_a). The two-sided p-value is the sum of probabilities not exceeding the observed probability times (1+1e-9). Output rows in input order: locus (string), expected_het (number, exact conditional mean of h), p_value (number).",
+  "input_csv": "locus,n_AA,n_Aa,n_aa\nL1,40,35,25\nL2,70,22,8\nL3,5,41,54\nL4,88,10,2\nL5,18,62,20\n"
+ },
+ "two_locus_haplotype_em_linkage_disequilibrium": {
+  "data": "synthetic",
+  "question": "Rows give counts of unphased two-locus genotypes: copies_A (0,1,2 copies of allele A) and copies_B (0,1,2 copies of B), all 9 cells. Estimate haplotype frequencies AB, Ab, aB, ab by EM assuming random mating. Only the double heterozygote (1,1) is ambiguous (AB/ab versus Ab/aB). Initialize all four frequencies at 0.25 and iterate until convergence (maximum change below 1e-14). Report D=p_AB-p_A*p_B and r_squared=D^2/(p_A(1-p_A)p_B(1-p_B)). Output one row of numbers: p_AB, p_Ab, p_aB, p_ab, D, r_squared.",
+  "input_csv": "copies_A,copies_B,count\n2,2,30\n2,1,18\n2,0,4\n1,2,15\n1,1,52\n1,0,19\n0,2,3\n0,1,21\n0,0,28\n"
+ },
+ "tajima_d_neutrality_statistic": {
+  "data": "synthetic",
+  "question": "Each row is a segregating site from an alignment of n=20 sequences: site, derived_count (1..19). With S sites, pi is the sum over sites of 2*k*(n-k)/(n*(n-1)). Compute Tajima's D=(pi-S/a1)/sqrt(e1*S+e2*S*(S-1)) with the standard constants a1=sum_{i=1}^{n-1}1/i, a2=sum 1/i^2, b1=(n+1)/(3(n-1)), b2=2(n^2+n+3)/(9n(n-1)), c1=b1-1/a1, c2=b2-(n+2)/(a1*n)+a2/a1^2, e1=c1/a1, e2=c2/(a1^2+a2). Output one row: segregating_sites (integer), pi (number), watterson_theta (number, S/a1), tajima_d (number).",
+  "input_csv": "site,derived_count\n1,1\n2,1\n3,2\n4,1\n5,7\n6,12\n7,1\n8,3\n9,1\n10,19\n11,2\n12,1\n13,5\n14,1\n15,1\n16,10\n17,4\n18,1\n19,2\n20,1\n21,15\n"
+ },
+ "victor_purpura_spike_train_distance": {
+  "data": "synthetic",
+  "question": "Rows give spike times in ms for trains 'a' and 'b'. Compute the Victor-Purpura spike-time edit distance: deleting or inserting a spike costs 1 and shifting a spike by dt costs q*|dt|. Evaluate for q=0, 0.05, 0.2 and 1 per ms. Output rows in that order of q: q (number), distance (number).",
+  "input_csv": "train,time_ms\na,3\na,11\na,18\na,32\na,47\na,55\na,71\na,90\na,104\na,118\na,131\na,150\na,167\na,188\nb,5\nb,12\nb,27\nb,33\nb,58\nb,69\nb,74\nb,108\nb,140\nb,149\nb,171\nb,176\n"
+ },
+ "van_rossum_spike_train_distance": {
+  "data": "synthetic",
+  "question": "Rows give spike times in ms for trains 'a' and 'b'. Convolve each train with the causal kernel exp(-t/tau) for t>=0. The van Rossum distance is D=sqrt((1/tau)*integral_{0}^{infinity}(f_a(t)-f_b(t))^2 dt), computed exactly (closed form over spike pairs). Evaluate for tau=2, 10 and 50 ms. Output rows in that order: tau_ms (number), distance (number).",
+  "input_csv": "train,time_ms\na,3\na,11\na,18\na,32\na,47\na,55\na,71\na,90\na,104\na,118\na,131\na,150\na,167\na,188\nb,5\nb,12\nb,27\nb,33\nb,58\nb,69\nb,74\nb,108\nb,140\nb,149\nb,171\nb,176\n"
+ },
+ "spike_time_tiling_coefficient": {
+  "data": "synthetic",
+  "question": "Rows give spike times in ms for trains 'a' and 'b' recorded over [0,200] ms. Compute the spike time tiling coefficient (Cutts and Eglen) for synchrony windows dt=2, 5 and 10 ms. T_A is the fraction of the recording covered by the union of [t-dt,t+dt] around spikes of a, clipped to [0,200]; P_A is the fraction of spikes of a within dt (inclusive) of any spike of b; similarly T_B and P_B. STTC=0.5*((P_A-T_B)/(1-P_A*T_B)+(P_B-T_A)/(1-P_B*T_A)). Output rows in order of dt: dt_ms (number), sttc (number).",
+  "input_csv": "train,time_ms\na,3\na,11\na,18\na,32\na,47\na,55\na,71\na,90\na,104\na,118\na,131\na,150\na,167\na,188\nb,5\nb,12\nb,27\nb,33\nb,58\nb,69\nb,74\nb,108\nb,140\nb,149\nb,171\nb,176\n"
+ },
+ "interspike_local_variation_metrics": {
+  "data": "synthetic",
+  "question": "Rows give spike times in ms for trains 'a' and 'b'. For each train form successive interspike intervals I_1..I_m. Compute local variation LV=3/(m-1)*sum((I_i-I_{i+1})^2/(I_i+I_{i+1})^2), CV2=mean over adjacent pairs of 2|I_{i+1}-I_i|/(I_{i+1}+I_i), and revised local variation LvR=3/(m-1)*sum((1-4*I_i*I_{i+1}/(I_i+I_{i+1})^2)*(1+4*R/(I_i+I_{i+1}))) with refractory constant R=2 ms. Output rows for train a then b: train (string), lv (number), cv2 (number), lvr (number).",
+  "input_csv": "train,time_ms\na,3\na,11\na,18\na,32\na,47\na,55\na,71\na,90\na,104\na,118\na,131\na,150\na,167\na,188\nb,5\nb,12\nb,27\nb,33\nb,58\nb,69\nb,74\nb,108\nb,140\nb,149\nb,171\nb,176\n"
+ },
+ "kaplan_meier_restricted_mean_survival": {
+  "data": "synthetic",
+  "question": "Rows give subject, time, status (0 censored, 1 or 2 are two kinds of event) and group (0/1). Treat any status>0 as the event. For each group compute the Kaplan-Meier curve (subjects censored at an event time are still at risk) and the restricted mean survival time to tau=15: area under the step curve from 0 to 15. Its variance is sum over event times t_i<=15 of A_i^2*d_i/(n_i*(n_i-d_i)), where A_i is the area under the curve from t_i to 15. Output rows for group 0 then 1: group (integer), rmst (number), std_error (number).",
+  "input_csv": "subject,time,status,group\n1,2,1,0\n2,3,1,0\n3,4,0,0\n4,5,1,0\n5,5,2,0\n6,7,1,0\n7,8,0,0\n8,9,2,0\n9,11,1,0\n10,12,0,0\n11,13,1,0\n12,16,0,0\n13,4,2,1\n14,6,1,1\n15,8,0,1\n16,9,1,1\n17,12,2,1\n18,14,1,1\n19,15,0,1\n20,17,1,1\n21,18,0,1\n22,20,0,1\n23,21,1,1\n24,22,0,1\n"
+ },
+ "aalen_johansen_competing_risks_incidence": {
+  "data": "synthetic",
+  "question": "Rows give subject, time, status (0 censored, 1 event of interest, 2 competing event) and group. Pool both groups. Using the Aalen-Johansen estimator, CIF_k(t)=sum_{t_i<=t} S(t_i-)*d_ki/n_i, where S is the all-cause Kaplan-Meier survival and censored subjects at t_i are still at risk. Output rows for t=5, 10, 15, 21: time (integer), cif_1 (number), cif_2 (number), event_free (number).",
+  "input_csv": "subject,time,status,group\n1,2,1,0\n2,3,1,0\n3,4,0,0\n4,5,1,0\n5,5,2,0\n6,7,1,0\n7,8,0,0\n8,9,2,0\n9,11,1,0\n10,12,0,0\n11,13,1,0\n12,16,0,0\n13,4,2,1\n14,6,1,1\n15,8,0,1\n16,9,1,1\n17,12,2,1\n18,14,1,1\n19,15,0,1\n20,17,1,1\n21,18,0,1\n22,20,0,1\n23,21,1,1\n24,22,0,1\n"
+ },
+ "logrank_two_group_test": {
+  "data": "synthetic",
+  "question": "Rows give subject, time, status (0 censored, any positive value is an event) and group (0/1). Perform the two-group log-rank test: at each distinct event time use the hypergeometric expectation and variance of group-1 events (censored subjects at that time are at risk; skip variance contribution when only one subject is at risk). Output one row of numbers: observed_1, expected_1, variance, chi_square ((O-E)^2/V).",
+  "input_csv": "subject,time,status,group\n1,2,1,0\n2,3,1,0\n3,4,0,0\n4,5,1,0\n5,5,2,0\n6,7,1,0\n7,8,0,0\n8,9,2,0\n9,11,1,0\n10,12,0,0\n11,13,1,0\n12,16,0,0\n13,4,2,1\n14,6,1,1\n15,8,0,1\n16,9,1,1\n17,12,2,1\n18,14,1,1\n19,15,0,1\n20,17,1,1\n21,18,0,1\n22,20,0,1\n23,21,1,1\n24,22,0,1\n"
+ },
+ "cox_partial_likelihood_efron_ties": {
+  "data": "synthetic",
+  "question": "Rows give subject, time, status (0 censored, any positive value is an event) and group (0/1). Fit a Cox proportional hazards model with the single covariate group using Efron's handling of tied event times, maximizing the partial likelihood to full convergence. Output one row of numbers: log_hazard_ratio, std_error (from the inverse observed information), hazard_ratio.",
+  "input_csv": "subject,time,status,group\n1,2,1,0\n2,3,1,0\n3,4,0,0\n4,5,1,0\n5,5,2,0\n6,7,1,0\n7,8,0,0\n8,9,2,0\n9,11,1,0\n10,12,0,0\n11,13,1,0\n12,16,0,0\n13,4,2,1\n14,6,1,1\n15,8,0,1\n16,9,1,1\n17,12,2,1\n18,14,1,1\n19,15,0,1\n20,17,1,1\n21,18,0,1\n22,20,0,1\n23,21,1,1\n24,22,0,1\n"
+ },
+ "spearman_karber_median_effective_dose": {
+  "data": "synthetic",
+  "question": "Rows give dose, subjects tested and responders, in increasing dose; response proportions start at 0 and end at 1. If proportions are not nondecreasing, first pool adjacent violators using subject-count weights. Apply the Spearman-Karber estimator on x=log10(dose): m=sum_i (p_{i+1}-p_i)*(x_i+x_{i+1})/2, with variance sum over interior doses i=2..k-1 of p_i(1-p_i)/(n_i-1)*((x_{i+1}-x_{i-1})/2)^2, using pooled p_i and original n_i. Output one row of numbers: log10_ed50, std_error, ed50.",
+  "input_csv": "dose,subjects,responders\n1,20,0\n2,20,3\n4,18,2\n8,20,9\n16,22,15\n32,20,18\n64,15,15\n"
+ },
+ "probit_dose_response_maximum_likelihood": {
+  "data": "synthetic",
+  "question": "Rows give dose, subjects and responders. Fit the binomial probit model P(response)=Phi(b0+b1*log10(dose)) by maximum likelihood (full convergence). Phi is the standard normal CDF. Output one row of numbers: intercept, slope, ed50 (10^(-b0/b1)), deviance (2*sum[y ln(y/(n p))+(n-y) ln((n-y)/(n(1-p)))], terms with zero count are 0).",
+  "input_csv": "dose,subjects,responders\n1,30,1\n2,30,4\n4,30,8\n8,30,17\n16,30,23\n32,30,29\n"
+ },
+ "weibull_right_censored_maximum_likelihood": {
+  "data": "synthetic",
+  "question": "Rows give unit, time and event (1 failure, 0 right-censored). Fit a two-parameter Weibull distribution S(t)=exp(-(t/scale)^shape) by maximum likelihood to full convergence. Output one row of numbers: shape, scale, median_lifetime, log_likelihood (sum over failures of ln density plus sum over censored of ln S; natural log).",
+  "input_csv": "unit,time,event\n1,12,1\n2,20,1\n3,24,0\n4,31,1\n5,35,1\n6,41,1\n7,47,0\n8,52,1\n9,55,1\n10,63,1\n11,70,0\n12,74,1\n13,88,1\n14,90,0\n15,90,0\n16,90,0\n"
+ },
+ "eisenthal_cornish_bowden_direct_linear": {
+  "data": "synthetic",
+  "question": "Rows give substrate concentration s and initial rate v of an enzyme. Apply the direct linear plot: for every pair i<j compute the intersection Vmax=(s_i-s_j)/(s_i/v_i-s_j/v_j) and Km=(v_j-v_i)/(v_i/s_i-v_j/s_j). Report the median of the pairwise Vmax values and the median of the pairwise Km values (mean of the two middle values when the count is even). Output one row: pairs (integer), vmax (number), km (number).",
+  "input_csv": "s,v\n0.5,9.1\n1,17.5\n2,27.9\n3,37.2\n5,48.8\n8,59.5\n12,66.1\n20,77.0\n40,85.2\n"
+ },
+ "michaelis_menten_nonlinear_least_squares": {
+  "data": "synthetic",
+  "question": "Rows give substrate concentration s and initial rate v. Fit v=Vmax*s/(Km+s) by unweighted nonlinear least squares to full convergence. Output one row of numbers: vmax, km, se_vmax, se_km (square roots of the diagonal of s2*(J'J)^-1 at the solution, s2=RSS/(n-2)), rss.",
+  "input_csv": "s,v\n0.5,9.1\n1,17.5\n2,27.9\n3,37.2\n5,48.8\n8,59.5\n12,66.1\n20,77.0\n40,85.2\n"
+ },
+ "york_correlated_axis_error_line_fit": {
+  "data": "synthetic",
+  "question": "Rows give x, y and their standard errors sx, sy (errors uncorrelated). Fit a straight line by York's method for errors in both coordinates, iterating the slope to full convergence (it minimizes sum W_i*(y_i-a-b*x_i)^2 with W_i=1/(sy_i^2+b^2*sx_i^2), a=weighted ybar - b*weighted xbar). Output one row of numbers: slope, intercept, mswd (the minimized sum divided by n-2).",
+  "input_csv": "x,y,sx,sy\n0.2,5.9,0.05,0.2\n0.9,5.4,0.1,0.3\n1.8,4.4,0.2,0.2\n2.6,4.6,0.15,0.4\n3.3,3.5,0.3,0.2\n4.4,3.7,0.2,0.5\n5.2,2.8,0.4,0.3\n6.1,2.8,0.25,0.2\n6.5,2.4,0.5,0.4\n7.4,1.5,0.3,0.6\n"
+ },
+ "noncompartmental_linear_up_log_down_pharmacokinetics": {
+  "data": "synthetic",
+  "question": "Rows give time (h) and plasma concentration after one 100 mg oral dose. Compute AUC to the last sample with the linear-up/log-down rule (trapezoid when concentration does not decrease; (C1-C2)*dt/ln(C1/C2) when it decreases). Compute AUMC with the same rule applied to intervals: increasing: dt*(t1*C1+t2*C2)/2; decreasing, with k=ln(C1/C2)/dt: (t1*C1-t2*C2)/k+(C1-C2)/k^2. The terminal rate lambda_z is minus the OLS slope of ln(C) on time over the last 4 samples. Extrapolate AUCinf=AUC+Clast/lambda_z and AUMCinf=AUMC+tlast*Clast/lambda_z+Clast/lambda_z^2. Output one row of numbers: auc_inf, half_life, clearance_f (dose/AUCinf, L/h), mrt (AUMCinf/AUCinf).",
+  "input_csv": "time_h,conc_mg_L\n0,0\n0.25,1.4\n0.5,2.6\n1,4.1\n2,4.9\n3,4.4\n4,3.8\n6,2.6\n8,1.85\n12,0.9\n16,0.47\n24,0.12\n"
+ },
+ "alexandersson_standard_normal_homogeneity": {
+  "data": "synthetic",
+  "question": "Rows give year and annual mean temperature. Perform Alexandersson's standard normal homogeneity test for one mean shift: standardize z_i=(x_i-mean)/sd with the sample sd (denominator n-1). For k=1..n-1, T_k=k*mean(z_1..z_k)^2+(n-k)*mean(z_{k+1}..z_n)^2. Output one row: t0 (number, max T_k), last_year_before_break (integer, year k of the first maximum), shift (number, mean of x after minus before).",
+  "input_csv": "year,temperature\n1961,8.1\n1962,8.4\n1963,7.9\n1964,8.2\n1965,8.0\n1966,8.6\n1967,8.3\n1968,7.8\n1969,8.1\n1970,8.2\n1971,8.5\n1972,8.0\n1973,8.3\n1974,8.9\n1975,9.1\n1976,8.7\n1977,9.3\n1978,9.0\n1979,8.8\n1980,9.4\n1981,9.2\n1982,8.9\n1983,9.5\n1984,9.1\n1985,9.6\n"
+ },
+ "mann_kendall_hamed_rao_trend": {
+  "data": "synthetic",
+  "question": "Rows give year and annual mean temperature. Compute the Mann-Kendall S and the tie-corrected variance V=[n(n-1)(2n+5)-sum_ties t(t-1)(2t+5)]/18. Apply the Hamed-Rao autocorrelation correction using lags 1 to 3 only (all three, no significance screening): detrend x by subtracting b*i (i=1..n, b the Sen median slope per year), rank the detrended values with average ranks, compute the autocorrelation r_k=sum_{i<=n-k}(R_i-Rbar)(R_{i+k}-Rbar)/sum(R_i-Rbar)^2, and factor=1+2/(n(n-1)(n-2))*sum_{k=1}^{3}(n-k)(n-k-1)(n-k-2)*r_k. Round detrended values to 10 decimals before ranking. z=(S-sign(S))/sqrt(V*factor). Output one row: s (integer), correction_factor (number), z (number).",
+  "input_csv": "year,temperature\n1961,8.1\n1962,8.4\n1963,7.9\n1964,8.2\n1965,8.0\n1966,8.6\n1967,8.3\n1968,7.8\n1969,8.1\n1970,8.2\n1971,8.5\n1972,8.0\n1973,8.3\n1974,8.9\n1975,9.1\n1976,8.7\n1977,9.3\n1978,9.0\n1979,8.8\n1980,9.4\n1981,9.2\n1982,8.9\n1983,9.5\n1984,9.1\n1985,9.6\n"
+ },
+ "d8_steepest_descent_flow_accumulation": {
+  "data": "synthetic",
+  "question": "Rows give a 6x6 elevation grid (row, col, elevation), square cells of size 1. Using D8 routing, each cell drains to the one of its up-to-8 neighbours with the largest positive drop/distance (distance 1 or sqrt(2)); ties go to the smallest (row, col). A cell with no lower neighbour is an outlet. Accumulation of a cell is the number of cells draining through it including itself. Output the 5 cells with the largest accumulation, ordered by accumulation descending then row then col: row (integer), col (integer), accumulation (integer).",
+  "input_csv": "row,col,elevation\n0,0,50\n0,1,48\n0,2,47\n0,3,49\n0,4,52\n0,5,55\n1,0,46\n1,1,43\n1,2,41\n1,3,44\n1,4,48\n1,5,51\n2,0,44\n2,1,40\n2,2,36\n2,3,39\n2,4,43\n2,5,47\n3,0,42\n3,1,37\n3,2,33\n3,3,31\n3,4,38\n3,5,44\n4,0,41\n4,1,35\n4,2,30\n4,3,27\n4,4,32\n4,5,40\n5,0,39\n5,1,34\n5,2,28\n5,3,22\n5,4,29\n5,5,37\n"
+ }
+}

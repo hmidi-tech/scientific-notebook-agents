@@ -1,0 +1,12 @@
+{
+  "mandelbrot_smooth_escape_potential": "TRIVIAL: two closed-form expressions applied to the escape-time iterate; same escape potential underlying the distance estimate case.",
+  "lorenz_benettin_largest_exponent": "DUPLICATE: single-vector special case of lorenz_kaplan_yorke_qr_spectrum.",
+  "weibull_median_rank_regression": "LOOSE: cited cell only samples and plots theoretical pdf/cdf overlays; it performs no estimation, so the link is by distribution name.",
+  "gamma_minka_generalized_newton_ml": "LOOSE: cited cell only samples and plots theoretical pdf/cdf overlays; it performs no estimation, so the link is by distribution name.",
+  "lognormal_finney_umvu_mean": "LOOSE: cited cell only samples and plots theoretical pdf/cdf overlays; it performs no estimation, so the link is by distribution name.",
+  "cramer_von_mises_specified_normal": "TRIVIAL: one-formula EDF statistic plus a scalar correction, closely akin to existing anderson_darling_fitted_normal.",
+  "polder_leakage_response_functions": "TRIVIAL: direct evaluation of one closed-form erfc step response and its one-day difference.",
+  "dragon_lsystem_perron_frobenius_growth": "TRIVIAL: a linear integer recursion on symbol counts.",
+  "teager_kaiser_desa2_demodulation": "DUPLICATE: same DESA-2 algorithm as g01 teager_kaiser_desa2_fm_demodulation.",
+  "complex_step_derivative_gradient": "TRIVIAL: gradient of x^2+2y+sin(z) is elementary; cited cell is a single symbolic diff call."
+}

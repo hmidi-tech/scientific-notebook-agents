@@ -1,0 +1,127 @@
+{
+ "standardized_major_axis_allometry": {
+  "data": "penguins",
+  "question": "Fit the static allometry of body mass on flipper length for each species by standardized major axis (SMA) regression of y=log10(body_mass_g) on x=log10(flipper_length_mm). Use only rows in which flipper_length_mm and body_mass_g are both not the string NA. slope = sign(r)*s_y/s_x, intercept = mean(y)-slope*mean(x). Confidence limits use B = F*(1-r^2)/(n-2) with the fixed critical value F=3.9: slope_lower = slope*(sqrt(B+1)-sqrt(B)), slope_upper = slope*(sqrt(B+1)+sqrt(B)). Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), n (integer), slope, intercept, slope_lower, slope_upper (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "warton_weber_common_sma_slope": {
+  "data": "penguins",
+  "question": "Estimate the common standardized-major-axis slope of y=log10(body_mass_g) on x=log10(flipper_length_mm) shared by the three species (Warton-Weber likelihood ratio method). Use only rows in which flipper_length_mm and body_mass_g are both not the string NA. For species i and a trial slope b>0, let r_i(b) be the Pearson correlation between u=y-b*x and v=y+b*x within that species. Define S(b) = -sum_i (n_i-2.5)*ln(1-r_i(b)^2). The common slope b_c is the minimizer of S over b>0 (solve S'(b)=0 to full double precision; it lies between the smallest and largest species SMA slopes s_y/s_x). Output one row with keys common_slope (number), lr_statistic (number, S(b_c)), degrees_of_freedom (integer, number of species minus 1).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "mosimann_log_shape_ratios": {
+  "data": "penguins",
+  "question": "Apply Mosimann's geometric-mean size correction. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. Transform body mass to its cube root so all four measurements are linear dimensions. For each individual, size is the geometric mean of bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g^(1/3), and each shape variable is ln(measurement/size). Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), n (integer), mean_size (arithmetic mean of individual sizes), shape_bill_length, shape_bill_depth, shape_flipper, shape_mass (species means of the log shape ratios; numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "burnaby_size_projection_distances": {
+  "data": "penguins",
+  "question": "Perform Burnaby's size correction. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. Take natural logs of the four measurements (body mass in g, not transformed otherwise). Compute the pooled within-species covariance matrix (sum of within-species cross-product deviations divided by N-3). Let v be its unit-length leading eigenvector. Project every log observation with P = I - v v^T, then compute the species centroids of the projected data. Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order) and distance (number, Euclidean distance between projected centroids).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "jolicoeur_multivariate_allometry": {
+  "data": "penguins",
+  "question": "Compute Jolicoeur's multivariate allometry coefficients for each species. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. For each species take natural logs of bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g^(1/3), form the sample covariance matrix (denominator n-1), and take its unit leading eigenvector v oriented so the sum of its entries is positive. The allometry coefficient of trait j is v_j*sqrt(4) (isometry equals 1). Also report the angle in degrees between v and the isometric vector (1,1,1,1)/2. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), coef_bill_length, coef_bill_depth, coef_flipper, coef_mass, isometry_angle_deg (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "peig_green_scaled_mass_index": {
+  "data": "penguins",
+  "question": "Compute the Peig-Green scaled mass index of body condition. Use only rows in which flipper_length_mm, body_mass_g and sex are all not the string NA. Within each species (both sexes pooled), b_SMA = s(ln mass)/s(ln flipper) (sample standard deviations; the correlation is positive) and L0 is the arithmetic mean flipper length. Each bird's index is mass*(L0/flipper)^b_SMA, in grams. Output one row per species and sex, species in the order Adelie, Chinstrap, Gentoo and within species female then male, with keys species, sex (strings), exponent (number, b_SMA of the species), mean_smi (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "lovich_gibbons_dimorphism_index": {
+  "data": "penguins",
+  "question": "Compute the Lovich-Gibbons sexual size dimorphism index for each species and each of the four traits. Use only rows in which sex and the four measurements are all not the string NA. With female mean F and male mean M of a trait, if F >= M then SDI = F/M - 1; otherwise SDI = -(M/F - 1) (positive means female larger). Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), sdi_bill_length, sdi_bill_depth, sdi_flipper, sdi_mass (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "chakraborty_majumder_sex_overlap": {
+  "data": "penguins",
+  "question": "Quantify sexual dimorphism of body mass by the Chakraborty-Majumder overlap of fitted normal densities. Use only rows in which sex and body_mass_g are both not the string NA. For each species fit a normal density to each sex using the sample mean and sample standard deviation (n-1). The overlap O is the exact integral over the real line of min(f_female(x), f_male(x)), obtained from the intersection point(s) of the two densities and normal cumulative distribution functions (unequal variances). The dimorphism index is D = 1 - O. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), overlap (number), dimorphism (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "smith_ft_niche_breadth": {
+  "data": "penguins",
+  "question": "Compute Smith's FT niche breadth of each species over body-mass resource classes. Use only rows in which body_mass_g is not the string NA. The resource class of a bird is floor(body_mass_g/500). p_j is the proportion of the species' birds in class j and a_j is the proportion of all birds (all species) in class j. FT = sum_j sqrt(p_j*a_j) over all classes. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), ft (number), classes_used (integer, number of classes with p_j>0).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "pianka_niche_overlap": {
+  "data": "penguins",
+  "question": "Compute Pianka's symmetric niche overlap between species using body-mass resource classes. Use only rows in which body_mass_g is not the string NA. The class is floor(body_mass_g/500) and p_ij is the proportion of species i in class j. O_ik = sum_j p_ij p_kj / sqrt(sum_j p_ij^2 * sum_j p_kj^2). Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order) and overlap (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "schoener_d_kernel_overlap": {
+  "data": "penguins",
+  "question": "Compute Schoener's D niche overlap on the bill-depth axis from kernel densities. Use only rows in which bill_depth_mm is not the string NA. For each species build a Gaussian kernel density with bandwidth h = 1.06*s*n^(-1/5) (s sample standard deviation). Evaluate it on the 201 equally spaced points 11.0, 11.065, ..., 24.0 (point k = 11 + 13*k/200, k=0..200) and divide the values by their sum to get probabilities z. D = 1 - 0.5*sum_k |z_ik - z_jk|. Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order) and schoener_d (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "hurlbert_rarefaction_flipper_morphotypes": {
+  "data": "penguins",
+  "question": "Compare morphotype richness among species by Hurlbert's individual-based rarefaction. A morphotype is a distinct flipper_length_mm value. Use only rows in which flipper_length_mm is not the string NA. For a species with N birds and N_i birds of morphotype i, the expected number of morphotypes in a random subsample of m=50 birds without replacement is E = sum_i [1 - C(N-N_i, m)/C(N, m)], with C(a,m)=0 if a<m. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), n (integer), observed_morphotypes (integer), expected_at_50 (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "mao_tau_sample_rarefaction": {
+  "data": "penguins",
+  "question": "Compute the sample-based (Mao Tau, Colwell et al. 2004) rarefaction curve of species richness, where each sampling unit is one flipper-length class floor(flipper_length_mm/3) that contains at least one bird. Use only rows in which flipper_length_mm is not the string NA. With H sampling units and Y_i the number of units in which species i occurs, tau(h) = S_obs - sum_i C(H-Y_i, h)/C(H, h), with C(a,h)=0 if a<h. Output rows for h = 1, 2, 4, 8 in that order with keys h (integer), total_units (integer, H), expected_species (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "jost_hill_beta_diversity": {
+  "data": "penguins",
+  "question": "Partition species diversity among the three islands with Jost's multiplicative Hill-number decomposition using equal island weights. Use all rows (species and island are never missing). With p_ij the proportion of species i on island j, gamma diversity of order q is the Hill number of the averaged proportions pbar_i = mean_j p_ij. Alpha diversity is ((1/3) sum_j sum_i p_ij^q)^(1/(1-q)) for q != 1 and exp((1/3) sum_j (-sum_i p_ij ln p_ij)) for q=1. Beta = gamma/alpha. Zero proportions are omitted from all sums. Output rows for q = 0, 1, 2 in that order with keys q (integer), alpha, gamma, beta (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "stone_roberts_checkerboard_score": {
+  "data": "penguins",
+  "question": "Compute the Stone-Roberts checkerboard score (C-score) of species co-occurrence. Sites are the body-mass classes floor(body_mass_g/250) that contain at least one bird; a species is present at a site if at least one of its birds falls in it. Use only rows in which body_mass_g is not the string NA. For species i and j with occurrence totals R_i, R_j and S_ij shared sites, C_ij = (R_i - S_ij)*(R_j - S_ij). Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order), shared_sites (integer), checkerboard_units (integer, C_ij), standardized_units (number, C_ij/(R_i*R_j)).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "wagner_cheverud_integration_index": {
+  "data": "penguins",
+  "question": "Measure phenotypic integration of each species by the variance of correlation-matrix eigenvalues. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. For the 4x4 Pearson correlation matrix with eigenvalues lambda_k, V = sum_k (lambda_k-1)^2/4. The sampling-corrected value is V_corr = V - (p-1)/n with p=4 and n the species sample size. The relative integration is V_rel = V_corr/(p-1). Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), n (integer), eigenvalue_variance, corrected_variance, relative_integration (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "escoufier_rv_modularity": {
+  "data": "penguins",
+  "question": "Compute Escoufier's RV coefficient between the bill module (bill_length_mm, bill_depth_mm) and the body module (flipper_length_mm, body_mass_g) within each species. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. With sample covariance blocks S11, S22, S12, RV = trace(S12 S21)/sqrt(trace(S11^2)*trace(S22^2)), using the raw units. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), rv (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "krzanowski_subspace_similarity": {
+  "data": "penguins",
+  "question": "Compare the orientation of phenotypic covariance matrices between species with Krzanowski's common subspace method. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. For each species compute the sample covariance of the natural logs of the four measurements and take the two unit eigenvectors with the largest eigenvalues, giving a 4x2 matrix A. For a pair, the similarity is trace(A^T B B^T A) (between 0 and 2). The principal angles have squared cosines equal to the eigenvalues of A^T B B^T A. Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order), similarity (number), cos2_first (number, larger eigenvalue), cos2_second (number, smaller eigenvalue).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "hansen_houle_evolvability": {
+  "data": "penguins",
+  "question": "Compute Hansen-Houle evolvability statistics from the mean-scaled phenotypic covariance matrix of each species. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. The matrix P has entries cov(z_i,z_j)/(mean_i*mean_j) with sample covariance (n-1). Mean evolvability over random unit directions is trace(P)/4. For each trait axis, the conditional evolvability is c_i = 1/(P^-1)_ii and the autonomy is c_i/P_ii. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), mean_evolvability, mean_conditional_evolvability (average of c_i over the four axes), mean_autonomy (average autonomy) (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "convex_hull_morphospace_overlap": {
+  "data": "penguins",
+  "question": "Compute convex-hull morphospace overlap in the plane (bill_length_mm, bill_depth_mm), in raw mm. Use only rows in which both bill measurements are not the string NA. Build each species' convex hull, compute hull areas, and the exact area of the intersection polygon of each pair of hulls (0 if they do not intersect). Jaccard overlap = intersection/(area_a + area_b - intersection). Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order), area_a, area_b, intersection_area, jaccard (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "bhattacharyya_bivariate_niche_affinity": {
+  "data": "penguins",
+  "question": "Compute the Bhattacharyya affinity between bivariate normal niches fitted to (bill_length_mm, flipper_length_mm) for each species. Use only rows in which both of these measurements are not the string NA. Use sample means and sample covariances (n-1). With S=(S_a+S_b)/2 and d the mean difference, distance = d^T S^-1 d/8 + 0.5*ln(det S/sqrt(det S_a det S_b)); affinity = exp(-distance). Output one row per unordered species pair in the order (Adelie, Chinstrap), (Adelie, Gentoo), (Chinstrap, Gentoo), with keys species_a and species_b (strings, in that order), bhattacharyya_distance, affinity (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "siber_corrected_standard_ellipse": {
+  "data": "penguins",
+  "question": "Compute the small-sample corrected standard ellipse area (SEAc, as in SIBER) in the (bill_length_mm, bill_depth_mm) plane for each species. Use only rows in which both bill measurements are not the string NA. With sample covariance matrix eigenvalues l1>=l2, SEA = pi*sqrt(l1*l2) and SEAc = SEA*(n-1)/(n-2). Also report eccentricity sqrt(1-l2/l1) and the major-axis angle in degrees from the bill-length axis, in (-90, 90]. Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), seac, eccentricity, major_axis_angle_deg (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "villeger_functional_evenness": {
+  "data": "penguins",
+  "question": "Compute the Villeger functional evenness (FEve) of the penguin assemblage on each island. Functional units are the species-by-sex groups. Use only rows in which sex and the four measurements are all not the string NA. Trait values of a unit are its mean over all islands of each of the four measurements, standardized per trait by subtracting the mean and dividing by the sample standard deviation of all retained birds. On each island, the S units present have abundance weights w equal to their bird counts there. Build the Euclidean minimum spanning tree on those units; for each branch l=(i,j) set EW_l = d_ij/(w_i+w_j) and PEW_l = EW_l/sum EW. FEve = (sum_l min(PEW_l, 1/(S-1)) - 1/(S-1))/(1 - 1/(S-1)). FEve is undefined for fewer than 3 units, so omit such islands. Output one row per remaining island in alphabetical order with keys island (string), units (integer, S), feve (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "van_valen_multivariate_variation": {
+  "data": "penguins",
+  "question": "Compute Van Valen's multivariate coefficient of variation for each species, together with the Albert-Zhang coefficient. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. Use the raw four measurements with mean vector m and sample covariance S (n-1). Van Valen: sqrt(trace(S)/(m^T m)). Albert-Zhang: sqrt(m^T S m/(m^T m)^2). Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), van_valen_cv, albert_zhang_cv (numbers, as fractions not percentages).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "foote_partial_disparity": {
+  "data": "penguins",
+  "question": "Decompose morphological disparity into Foote's partial disparities by species. Use only rows in which bill_length_mm, bill_depth_mm, flipper_length_mm and body_mass_g are all not the string NA. Standardize each of the four measurements by the pooled mean and pooled sample standard deviation (n-1). With grand centroid c (mean of all standardized birds) and N birds, the partial disparity of a species is sum over its birds of ||z - c||^2/(N-1). Output one row per species in the order Adelie, Chinstrap, Gentoo, with key species (string), partial_disparity (number), proportion (number, share of the total over species).",
+  "input_file": ".local/packs/data/penguins.csv"
+ }
+}

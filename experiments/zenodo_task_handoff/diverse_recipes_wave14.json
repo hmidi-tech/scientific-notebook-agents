@@ -1,0 +1,514 @@
+{
+  "datasets": {
+    "adult": {
+      "path": "inputs/shap/adult.data",
+      "header": [
+        "age",
+        "workclass",
+        "fnlwgt",
+        "education",
+        "education-num",
+        "marital-status",
+        "occupation",
+        "relationship",
+        "race",
+        "sex",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week",
+        "native-country",
+        "income"
+      ],
+      "required_integer_columns": [
+        "age",
+        "fnlwgt",
+        "education-num",
+        "capital-gain",
+        "capital-loss",
+        "hours-per-week"
+      ]
+    },
+    "routes": {
+      "path": "inputs/bokeh-reviewed/routes.csv"
+    },
+    "routes_alaska": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "routes_nyc": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "origin_city": [
+          "New York"
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "adult_age_summary_by_income",
+      "source": 3727,
+      "cells": [
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "age": [
+          "mean",
+          "median"
+        ]
+      },
+      "question": "For the Adult Census records used in the income-classification example, summarize the sample size and age center separately for each recorded income class."
+    },
+    {
+      "id": "adult_weekly_hours_by_income",
+      "source": 3733,
+      "cells": [
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "hours-per-week": [
+          "median",
+          "sample_stdev"
+        ]
+      },
+      "question": "Compare weekly work-hour distributions between the two recorded income classes, reporting each class size, median hours, and sample standard deviation."
+    },
+    {
+      "id": "adult_education_level_counts_by_income",
+      "source": 3745,
+      "cells": [
+        3,
+        5
+      ],
+      "dataset": "adult",
+      "group": [
+        "education-num",
+        "income"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "question": "Tabulate Adult Census records by education-num and recorded income class. Treat education-num as the integer code supplied in the dataset."
+    },
+    {
+      "id": "adult_capital_gain_summary_by_income",
+      "source": 3751,
+      "cells": [
+        1
+      ],
+      "dataset": "adult",
+      "group": [
+        "income"
+      ],
+      "statistics": {
+        "capital-gain": [
+          "nonzero_count",
+          "sum"
+        ]
+      },
+      "question": "For each recorded income class, count rows with nonzero capital gain and sum the capital-gain values."
+    },
+    {
+      "id": "adult_income_counts_by_sex",
+      "source": 3767,
+      "cells": [
+        1,
+        9
+      ],
+      "dataset": "adult",
+      "group": [
+        "sex",
+        "income"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "question": "Count Adult Census records for each sex and recorded income-class combination."
+    },
+    {
+      "id": "adult_age_hours_correlation_by_income",
+      "source": 3768,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "income"
+      ],
+      "correlation": [
+        "age",
+        "hours-per-week"
+      ],
+      "statistics": {},
+      "question": "For each recorded income class, compute the Pearson correlation between age and hours worked per week."
+    },
+    {
+      "id": "adult_education_hours_fit_by_income",
+      "source": 3769,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "income"
+      ],
+      "regression": [
+        "education-num",
+        "hours-per-week"
+      ],
+      "statistics": {},
+      "question": "For each recorded income class, fit ordinary least squares for hours worked per week as a function of education-num."
+    },
+    {
+      "id": "adult_age_ecdf_by_income",
+      "source": 3772,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "income"
+      ],
+      "ecdf": "age",
+      "statistics": {},
+      "question": "Compare age distributions across the recorded income classes by computing the empirical cumulative distribution for every observed age in each class."
+    },
+    {
+      "id": "adult_workclass_counts_by_income",
+      "source": 3774,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "workclass",
+        "income"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "question": "Count records by workclass and recorded income class. Preserve the literal `?` value as its own workclass category."
+    },
+    {
+      "id": "adult_top_countries_by_income",
+      "source": 3776,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "native-country",
+        "income"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 25,
+      "question": "Return the 25 most frequent native-country and income-class combinations by record count. Preserve the literal `?` value as its own native-country category."
+    },
+    {
+      "id": "adult_relationship_hours_by_income",
+      "source": 3777,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "adult",
+      "group": [
+        "relationship",
+        "income"
+      ],
+      "statistics": {
+        "hours-per-week": [
+          "mean",
+          "median"
+        ]
+      },
+      "question": "Compare mean and median weekly work hours for each relationship and recorded income-class group."
+    },
+    {
+      "id": "adult_capital_loss_by_education_and_income",
+      "source": 3778,
+      "cells": [
+        1
+      ],
+      "dataset": "adult",
+      "group": [
+        "education-num",
+        "income"
+      ],
+      "statistics": {
+        "capital-loss": [
+          "median",
+          "maximum"
+        ]
+      },
+      "question": "For each education-num and recorded income-class group, report the median and maximum capital loss."
+    },
+    {
+      "id": "alaska_routes_by_destination_city",
+      "source": 20442,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_alaska",
+      "group": [
+        "destination_city"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 20,
+      "question": "For Alaska Airlines routes, rank destination cities by the number of route records arriving there."
+    },
+    {
+      "id": "alaska_destination_coordinates_by_origin",
+      "source": 20442,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_alaska",
+      "group": [
+        "origin_city"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "mean"
+        ],
+        "destination_lon": [
+          "mean"
+        ]
+      },
+      "question": "For each Alaska Airlines origin city, calculate the mean latitude and longitude of its destination airports."
+    },
+    {
+      "id": "origin_city_route_volume",
+      "source": 20449,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes",
+      "group": [
+        "origin_city"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 20,
+      "question": "Rank origin cities by their number of route records, keeping the 20 highest-volume cities."
+    },
+    {
+      "id": "carrier_destination_altitude_summary",
+      "source": 20449,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "mean",
+          "range"
+        ]
+      },
+      "question": "For each carrier, report the mean and range of destination-airport elevation in feet."
+    },
+    {
+      "id": "new_york_destination_city_counts",
+      "source": 20453,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_nyc",
+      "group": [
+        "destination_city"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 20,
+      "question": "For routes originating in New York City, rank destination cities by route-record count."
+    },
+    {
+      "id": "new_york_carrier_arrival_elevation",
+      "source": 20453,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_nyc",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "median",
+          "maximum"
+        ]
+      },
+      "question": "For each carrier operating routes from New York City, report median and maximum destination-airport elevation in feet."
+    },
+    {
+      "id": "alaska_destination_latitude_spread",
+      "source": 20483,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_alaska",
+      "group": [
+        "origin_city"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "range"
+        ]
+      },
+      "question": "For each Alaska Airlines origin city, report the north-south latitude range of its destination airports."
+    },
+    {
+      "id": "carrier_route_destination_latitude_span",
+      "source": 20483,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "range"
+        ]
+      },
+      "question": "For each carrier, report the latitude span covered by its destination airports."
+    },
+    {
+      "id": "destination_city_route_volume",
+      "source": 20488,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes",
+      "group": [
+        "destination_city"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 20,
+      "question": "Rank destination cities by their number of route records, keeping the 20 highest-volume cities."
+    },
+    {
+      "id": "city_pair_route_frequency",
+      "source": 20488,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes",
+      "group": [
+        "origin_city",
+        "destination_city"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 30,
+      "question": "Return the 30 most frequent origin-city and destination-city route pairs by record count."
+    },
+    {
+      "id": "new_york_carrier_route_counts",
+      "source": 20492,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_nyc",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "question": "Count route records by carrier for routes originating in New York City."
+    },
+    {
+      "id": "new_york_destination_coordinates",
+      "source": 20492,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "routes_nyc",
+      "group": [
+        "destination_city"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "destination_lat": [
+          "mean"
+        ],
+        "destination_lon": [
+          "mean"
+        ]
+      },
+      "top": 20,
+      "question": "For routes originating in New York City, report mean destination coordinates for the 20 destination cities with the most route records."
+    }
+  ]
+}

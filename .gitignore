@@ -101,3 +101,9 @@ __pycache__/
 
 # Private scientific pilot artifacts
 /experiments/zenodo_d3_factory/batch-sourcepilot01/
+
+# Task factory outputs and curator data restored from a private production kit.
+deliverables/HANDOFF_LATEST.txt
+deliverables/*.sha256
+deliverables/diversified-*/
+deliverables/handoff-*/

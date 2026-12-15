@@ -1,0 +1,177 @@
+{
+ "friedman_rafsky_mst_runs_test": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Keep only species versicolor and virginica (100 rows, data order). Run the Friedman-Rafsky two-sample test. Build the Euclidean minimum spanning tree of the pooled points with Kruskal's algorithm; compare edges by exact squared distance (measurements are multiples of 0.1), breaking ties by the smaller endpoint index then the larger endpoint index. R = 1 + number of tree edges joining different species. With m=n=50, N=m+n, E[R] = 2mn/N + 1. C = number of unordered pairs of tree edges sharing a node = sum_i d_i(d_i-1)/2. Var[R|C] = (2mn/(N(N-1))) * ((2mn-N)/N + (C-N+2)/((N-2)(N-3)) * (N(N-1)-4mn+2)). z=(R-E[R])/sqrt(Var). Return one row: runs (int), shared_node_pairs (int), expected_runs (number), z (number).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "szekely_rizzo_energy_distance": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Keep only species versicolor and virginica (100 rows, data order). Compute the Szekely-Rizzo energy two-sample statistic with Euclidean distance, using V-statistic means (all ordered pairs, including zero self-distances): A = mean distance versicolor-virginica, B = mean distance within versicolor, C = mean distance within virginica. energy = 2A-B-C, statistic = (n1*n2/(n1+n2))*energy, h = energy/(2A). Return one row: between_mean, within_versicolor, within_virginica, energy, statistic, h (all numbers).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "schilling_henze_neighbor_coincidence": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Keep only species versicolor and virginica (100 rows, data order). Compute the Schilling-Henze k-nearest-neighbor coincidence statistic with k=3. For each point find its 3 nearest other points by exact squared Euclidean distance (measurements are multiples of 0.1), ties broken by smaller row index. same = number of the n*k directed neighbor pairs whose two points share a species; T = same/(n*k). Under random labelling with fixed neighbor graph, mu = (n1(n1-1)+n2(n2-1))/(n(n-1)). Also report mutual_pairs = number of unordered pairs {i,j} that are in each other's neighbor lists, and max_indegree = largest number of lists any point appears in. Return one row: same (int), T (number), null_mean (number), excess = T - mu (number), mutual_pairs (int), max_indegree (int).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "mardia_multivariate_skewness": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). For each species separately compute Mardia's multivariate skewness b1 = (1/n^2) sum_i sum_j g_ij^3 with g_ij = (x_i-mean)' S^-1 (x_j-mean) and S the covariance with denominator n. statistic = n*b1/6, df = p(p+1)(p+2)/6. Return one row per species sorted alphabetically: species (string), skewness, statistic (numbers), df (int).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "mauchly_sphericity_test": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). For each species separately run Mauchly's sphericity test on the 4 raw features (no contrasts): S = sample covariance (denominator n-1), W = det(S)/(trace(S)/p)^p, p=4, correction c = 1 - (2p^2+p+2)/(6p(n-1)), chi_square = -(n-1)*c*ln(W), df = p(p+1)/2 - 1. Return one row per species sorted alphabetically: species (string), W, chi_square (numbers), df (int).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "kaiser_meyer_olkin_adequacy": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Using all 150 rows pooled, compute the Kaiser-Meyer-Olkin measure. R = Pearson correlation matrix, Q = R^-1, partial a_ij = -Q_ij/sqrt(Q_ii Q_jj). Per-feature MSA_i = sum_{j!=i} R_ij^2 / (sum_{j!=i} R_ij^2 + sum_{j!=i} a_ij^2); overall KMO uses the same ratio summed over all off-diagonal pairs. Return 5 rows in order sepal_length, sepal_width, petal_length, petal_width, overall: variable (string), msa (number).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "tomek_link_boundary_pairs": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Find all Tomek links using all 150 rows. Squared Euclidean distances must be exact (measurements are multiples of 0.1). The nearest neighbor of a row is the other row with smallest distance, ties broken by smaller index. A Tomek link is a pair i<j that are each other's nearest neighbor and have different species. Return one row per link sorted by i then j: i (int, 0-based), j (int), distance (Euclidean, number). If there are none return a single row with i=-1, j=-1, distance=0.0.",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "laplacian_score_feature_ranking": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Compute the unsupervised Laplacian Score. Neighbor lists: 5 nearest other rows by exact squared Euclidean distance on raw features (multiples of 0.1), ties by smaller index. W_ij = exp(-||x_i-x_j||^2 / 1.0) if j is in i's list or i is in j's list, else 0. D = diag(row sums of W), L = D-W. For each feature f: f_c = f - (f'D1/1'D1)1, score = (f_c' L f_c)/(f_c' D f_c). Return one row per feature sorted by ascending score: feature (string), score (number).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "centered_kernel_target_alignment": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). Using all 150 rows compute centered kernel-target alignment (Cortes et al.). K_ij = exp(-||x_i-x_j||^2/2) on raw features; Y_ij = 1 if same species else 0. Center both: Mc = H M H with H = I - 11'/n. alignment = <Kc,Yc>_F / sqrt(<Kc,Kc>_F <Yc,Yc>_F). Also report the uncentered alignment <K,Y>_F/sqrt(<K,K>_F <Y,Y>_F). Return one row: centered_alignment, uncentered_alignment (numbers).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "wilks_scatter_ratio_outlier": {
+  "data": "iris",
+  "question": "Features are, in this order, sepal_length, sepal_width, petal_length, petal_width (no missing values). Rows keep their data order (index 0 first). For each species separately apply Wilks' single-outlier statistic: A = sum of squares and cross-products about the mean of all n rows; A_(i) the same without row i (mean recomputed); Lambda_i = det(A_(i))/det(A). The suspect is the row with minimal Lambda (ties: smallest index). Also report D2 = squared Mahalanobis distance of that row from the full mean using covariance A/(n-1). Return one row per species sorted alphabetically: species (string), row_index (int, 0-based in the full data), wilks_lambda, d2 (numbers).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "goldfeld_quandt_variance_split": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Run the Goldfeld-Quandt test for the model mpg = b0 + b1*weight + b2*hp ordered by weight (stable sort: ties keep data order). Drop the central 78 observations, leaving the first 157 and last 157. Fit OLS separately; F = (RSS_high/df)/(RSS_low/df), df = 157-3. Return one row: rss_low, rss_high, F (numbers), df (int).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "chow_structural_break_test": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Run the Chow test for mpg = b0 + b1*weight between model years yr<=75 and yr>=76. The model has k=2 coefficients. F = ((RSS_pooled - RSS_1 - RSS_2)/k)/((RSS_1+RSS_2)/(n-2k)). Return one row: n_early, n_late (ints), slope_early, slope_late, rss_pooled, F (numbers).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "mallows_cp_exhaustive_subsets": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Response mpg; candidate predictors cyl, displ, hp, weight, accel, yr. Fit all 64 OLS subsets (always with an intercept). Cp = RSS_subset/s2 - n + 2q where q counts coefficients including intercept and s2 = RSS_full/(n-7). Return the 5 subsets with smallest Cp in ascending order: rank (int from 1), predictors (string: names joined by '+' in the order listed above, or 'none'), q (int), cp (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "cuzick_ordered_rank_trend": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Apply Cuzick's trend test to mpg across cylinder groups cyl = 4, 6, 8 (drop other cyl values) with scores 1,2,3. Rank mpg jointly with midranks. T = sum score_i * rank_i, L = sum score_i * 1 over observations, N the retained count, E = (N+1)L/2, Var = (N+1)/12 * (N*sum score_i^2 - L^2) (no tie correction), z = (T-E)/sqrt(Var). Return one row: n (int), T, expected, variance, z (numbers).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "van_der_waerden_normal_scores_location": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Run the van der Waerden test for acceleration (accel) across the three origin groups. Rank all values with midranks r, score a = Phi^-1(r/(N+1)). s2 = sum a^2/(N-1), T = sum_g n_g * mean_g(a)^2 / s2, df = 2. Return one row per origin in ascending order: origin (int), n (int), mean_score (number), statistic (the overall T, repeated), df (int).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "hoeffding_d_independence": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Compute Hoeffding's D between accel (x) and hp (y). R_i, S_i are midranks of x and y. With phi(a,b)=1 if a<b, 0.5 if a=b, 0 otherwise, Q_i = 1 + sum_{j!=i} phi(x_j,x_i)*phi(y_j,y_i). D1 = sum (Q-1)(Q-2), D2 = sum (R-1)(R-2)(S-1)(S-2), D3 = sum (R-2)(S-2)(Q-1). D = 30*((n-2)(n-3)D1 + D2 - 2(n-2)D3)/(n(n-1)(n-2)(n-3)(n-4)). Return one row: n (int), D1, D2, D3, D (numbers).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "chatterjee_rank_correlation": {
+  "data": "autompg",
+  "question": "Use all rows in data order (no missing values). Compute Chatterjee's xi in both directions between weight and mpg. For xi(x->y): sort rows by x ascending, ties kept in data order; r_i = number of observations with y <= y_(i), l_i = number with y >= y_(i); xi = 1 - n*sum_{i<n}|r_{i+1}-r_i| / (2*sum_i l_i(n-l_i)). Return two rows in order direction 'weight_to_mpg', 'mpg_to_weight': direction (string), xi (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "katz_attenuated_walk_centrality": {
+  "data": "airports",
+  "question": "Build an undirected simple unweighted graph: nodes are airport codes, and two airports are adjacent if any row has them as origin and destination in either direction (all carriers pooled, no self-loops, no multi-edges). Compute Katz centrality x solving x = alpha*A*x + 1 (vector of ones) with alpha = 0.01 (exact solution; it is below 1/lambda_max). Do not normalize. Return the 10 airports with largest x, descending (ties by code ascending): airport (string), katz (number).",
+  "input_file": ".local/packs/data/airports.csv"
+ },
+ "latora_marchiori_network_efficiency": {
+  "data": "airports",
+  "question": "Build an undirected simple unweighted graph: nodes are airport codes, and two airports are adjacent if any row has them as origin and destination in either direction (all carriers pooled, no self-loops, no multi-edges). Compute Latora-Marchiori efficiency. E(H) of a graph H with m nodes = sum over ordered pairs i!=j of 1/d_ij / (m(m-1)), with 1/d=0 if unreachable and E=0 if m<2. global = E(G). local = mean over all nodes i of E(G_i), where G_i is the subgraph induced on the neighbors of i (excluding i; distances measured within G_i). Return one row: nodes (int), edges (int), global_efficiency, local_efficiency (numbers).",
+  "input_file": ".local/packs/data/airports.csv"
+ },
+ "onion_decomposition_layers": {
+  "data": "airports",
+  "question": "Build an undirected simple unweighted graph: nodes are airport codes, and two airports are adjacent if any row has them as origin and destination in either direction (all carriers pooled, no self-loops, no multi-edges). Perform the onion decomposition (Hebert-Dufresne et al.): start with core=1 and layer=0. While nodes remain: let m be the minimum current degree; core = max(core, m); layer += 1; simultaneously remove all remaining nodes with current degree <= core, assigning them that layer and coreness, then update degrees. Return one row: max_coreness (int), layers (int), nodes_in_layer_1 (int), nodes_in_last_layer (int), mean_layer (number).",
+  "input_file": ".local/packs/data/airports.csv"
+ },
+ "estrada_subgraph_centrality": {
+  "data": "airports",
+  "question": "Use only rows with carrier AS. Build the undirected simple unweighted graph of airports (adjacent if a row links them in either direction) and keep the largest connected component. Compute Estrada-Rodriguez-Velazquez subgraph centrality SC(i) = [exp(A)]_ii and the Estrada index EE = sum_i SC(i). Return the 8 airports with largest SC, descending (ties by code ascending): airport (string), subgraph_centrality (number), estrada_index (the overall EE, repeated).",
+  "input_file": ".local/packs/data/airports.csv"
+ },
+ "kemeny_constant_random_walk": {
+  "data": "airports",
+  "question": "Use only rows with carrier DL. Build the undirected simple unweighted graph of airports (adjacent if a row links them in either direction) and keep the largest connected component. For the simple random walk P_ij = A_ij/deg_i with stationary pi_i = deg_i/sum deg, compute Kemeny's constant K = sum_{j != i} pi_j m_ij (mean first-passage times m_ij; independent of i; excludes the return term). Return one row: nodes (int), edges (int), kemeny_constant (number).",
+  "input_file": ".local/packs/data/airports.csv"
+ },
+ "multiplex_participation_coefficient": {
+  "data": "airports",
+  "question": "Treat each carrier as a layer of a multiplex network: within a layer, airports are adjacent (undirected, simple) if that carrier has a row linking them in either direction. M = number of carriers in the data. k_a(i) = degree of i in layer a, o_i = sum_a k_a(i). Participation P_i = M/(M-1) * (1 - sum_a (k_a(i)/o_i)^2). Classify P<1/3 focused, 1/3<=P<=2/3 mixed, P>2/3 multiplex. Return 3 rows in order focused, mixed, multiplex: class (string), airports (int), mean_participation (0.0 if empty), mean_overlapping_degree (0.0 if empty) (numbers).",
+  "input_file": ".local/packs/data/airports.csv"
+ },
+ "spiegelhalter_funnel_overdispersion_limits": {
+  "data": "unemployment",
+  "question": "Each row is a county. Using all counties, target p0 = sum(unemployed)/sum(civilian_labor_force). n_i = civilian_labor_force, z_i = (unemployed_i/n_i - p0)/sqrt(p0(1-p0)/n_i). Winsorise z at 10% per tail: with g = floor(0.1*N), set the g smallest to the (g+1)-th smallest and the g largest to the (g+1)-th largest. phi = mean of squared winsorised z. Flag counties with |z_i| > 1.959963984540054*sqrt(phi) (adjusted) and |z_i| > 1.959963984540054 (naive). Return one row: p0, phi (numbers), naive_flags, adjusted_high, adjusted_low (ints).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "atkinson_welfare_inequality": {
+  "data": "unemployment",
+  "question": "Each row is one county. Use the column civilian_labor_force (positive integers, no missing values). Compute the Atkinson index of county labor-force size for inequality aversion epsilon = 0.5, 1 and 2: A = 1 - ede/mean, where ede = (mean of x^(1-eps))^(1/(1-eps)) for eps != 1 and the geometric mean for eps = 1. Return 3 rows in increasing epsilon: epsilon, equally_distributed_equivalent, atkinson (numbers).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "dalenius_hodges_cum_root_f_strata": {
+  "data": "unemployment",
+  "question": "Each row is a county. Stratify unemployment_rate (percent) into 4 strata by the Dalenius-Hodges cumulative-sqrt(f) rule. Work with the rate in integer tenths t = round(10*rate). Use bins of width 5 tenths: bin index b = t // 5, for all b from the minimum to maximum observed (empty bins have f=0). c_b = cumulative sum of sqrt(f_b); total T. For h=1,2,3 choose the bin whose c_b is closest to h*T/4 (ties: lower bin); the boundary is that bin's upper edge (5*(b+1))/10 in percent. Strata are t < first edge, then [edge, next edge), last t >= third edge. Return 4 rows by stratum 1..4: stratum (int), upper_boundary (number; for stratum 4 the maximum observed rate), counties (int), mean_rate (number).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "huntington_hill_equal_proportions": {
+  "data": "unemployment",
+  "question": "Aggregate civilian_labor_force by the state column (all states and territories in the data). Apportion 435 seats by the Huntington-Hill method: give every state 1 seat, then repeatedly award the next seat to the state with largest L/sqrt(s(s+1)), s its current seats (ties: smaller state code). Return the 8 states with most seats, ordered by seats descending then state code: state (string, two-digit code), labor_force (int), seats (int), last_priority (L/sqrt((s-1)s) for its final seat, number).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "fisher_jenks_optimal_breaks": {
+  "data": "unemployment",
+  "question": "Each row is a county. Consider only counties whose state code is 48. Sort unemployment_rate ascending and split into 4 contiguous classes of the sorted sequence minimizing the total within-class sum of squared deviations from class means (Fisher-Jenks exact dynamic programming), with equal values constrained to the same class. Return 4 rows in class order: class_id (int 1..4), lower, upper (min and max rate, numbers), counties (int), gvf (overall goodness of variance fit 1 - SSW/SST, repeated, number).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "gabaix_ibragimov_rank_size_tail": {
+  "data": "unemployment",
+  "question": "Each row is one county. Use the column civilian_labor_force (positive integers, no missing values). Take the 200 largest county labor forces, sorted descending, with rank i = 1..200 (ties get consecutive ranks). Fit OLS ln(i - 1/2) = a - zeta*ln(size_i). Report zeta (positive), its Gabaix-Ibragimov standard error zeta*sqrt(2/200), intercept a, and R^2. Return one row: zeta, standard_error, intercept, r_squared (numbers).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "yang_zhang_drift_independent_volatility": {
+  "data": "stocks",
+  "question": "For ticker MSFT, sorted by date, use raw open, high, low, close (not adjusted). For days t=2..T: o=ln(O_t/C_{t-1}), u=ln(H_t/O_t), d=ln(L_t/O_t), c=ln(C_t/O_t), n = T-1. var_o, var_c = sample variances (denominator n-1) of o and c; var_rs = mean of u(u-c)+d(d-c). k = 0.34/(1.34+(n+1)/(n-1)). yz = var_o + k*var_c + (1-k)*var_rs. Return one row: n (int), overnight_variance, open_close_variance, rogers_satchell_variance, yang_zhang_variance, annualized_volatility=sqrt(252*yz) (all numbers).",
+  "input_file": ".local/packs/data/stocks.csv"
+ },
+ "lo_modified_rescaled_range": {
+  "data": "stocks",
+  "question": "For ticker IBM sorted by date, take x = absolute value of daily log returns of adjusted_close (n values). Compute Lo's modified rescaled range with q=20 lags: R = max_k S_k - min_k S_k, S_k = sum_{t<=k}(x_t - mean), k=1..n. gamma_j = (1/n) sum_{t>j} (x_t-mean)(x_{t-j}-mean). sigma2(q) = gamma_0 + 2 sum_{j=1}^q (1 - j/(q+1)) gamma_j. V(q) = R/(sqrt(sigma2(q))*sqrt(n)); classical V0 uses gamma_0 only. Return one row: n (int), range, classical_v, modified_v (numbers).",
+  "input_file": ".local/packs/data/stocks.csv"
+ },
+ "roll_effective_spread_autocovariance": {
+  "data": "stocks",
+  "question": "For each ticker AAPL, IBM, MSFT sorted by date, compute daily log returns r of adjusted_close and Roll's implied spread by calendar year of the later date: within each year form pairs of consecutive returns (r_t, r_{t-1}) both dated in that year, cov = sum (a-mean_a)(b-mean_b)/(m-1) with means taken over the m pairs' respective members. spread = 2*sqrt(-cov) if cov<0 else 0. Return one row per ticker in alphabetical order: ticker (string), years (int), negative_cov_years (int), mean_spread (mean over all years, zeros included, number).",
+  "input_file": ".local/packs/data/stocks.csv"
+ },
+ "serrano_disparity_filter_backbone": {
+  "data": "les_mis",
+  "question": "Treat rows as undirected weighted edges (each pair appears once). Apply the Serrano-Boguna-Vespignani disparity filter: for node i with degree k>1 and strength s, the edge to j has alpha_ij = (1 - w/s)^(k-1); for k=1 alpha_ij=1. Keep an edge if min(alpha_ij, alpha_ji) < 0.05. Return one row: backbone_edges (int), backbone_nodes (nodes with a kept edge, int), weight_fraction (kept weight / total weight, number), largest_component_nodes (int).",
+  "input_file": ".local/packs/data/les_mis.csv"
+ },
+ "barrat_weighted_clustering": {
+  "data": "les_mis",
+  "question": "Treat rows as undirected weighted edges. For node i with degree k>=2 and strength s, Barrat's coefficient is Cw_i = 1/(s(k-1)) * sum over ordered neighbor pairs (j,h) that are adjacent of (w_ij+w_ih)/2; C_i is the ordinary local clustering. Nodes with k<2 are excluded. Return the 8 nodes with largest degree (ties by name ascending), in that order, then one final row with node 'MEAN' holding averages over all nodes with k>=2: node (string), degree (number), weighted_clustering, clustering (numbers).",
+  "input_file": ".local/packs/data/les_mis.csv"
+ },
+ "tidal_diurnal_harmonic_analysis": {
+  "data": "sst",
+  "question": "Use all rows; t = hours elapsed since the first timestamp (computed from the time column). By ordinary least squares fit temperature_c = a0 + a1*cos(2*pi*t/8766) + a2*sin(2*pi*t/8766) (annual cycle) + sum over constituents [p*cos(2*pi*t/T) + q*sin(2*pi*t/T)], with periods T (hours) M2 = 12.4206012, S2 = 12.0, K1 = 23.93447213, solved jointly. For each constituent amplitude = sqrt(p^2+q^2), phase_deg = atan2(q,p) in degrees mapped to [0,360). Return 3 rows in order M2, S2, K1: constituent (string), amplitude, phase_deg, residual_rss (of the joint fit, repeated) (numbers).",
+  "input_file": ".local/packs/data/sst.csv"
+ }
+}

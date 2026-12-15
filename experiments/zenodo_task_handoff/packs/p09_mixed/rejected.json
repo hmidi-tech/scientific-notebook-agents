@@ -1,0 +1,7 @@
+{
+  "kaiser_meyer_olkin_adequacy": "DUPLICATE: same method as p08 kaiser_meyer_olkin_adequacy, only the dataset differs.",
+  "szekely_rizzo_energy_distance": "DUPLICATE: energy distance is mathematically MMD with the distance-induced kernel (existing gaussian_kernel_two_sample_mmd).",
+  "van_der_waerden_normal_scores_location": "DUPLICATE: Kruskal-Wallis linear rank statistic (existing kruskal_tie_corrected) with only the score function changed to normal scores.",
+  "atkinson_welfare_inequality": "TRIVIAL: one-formula power-mean over arithmetic-mean ratio evaluated at three parameter values.",
+  "fisher_jenks_optimal_breaks": "DUPLICATE: exact within-segment sum-of-squares dynamic programming on a sorted sequence, equivalent to existing fixed_segmentation."
+}

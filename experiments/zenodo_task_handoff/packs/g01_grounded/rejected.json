@@ -1,0 +1,6 @@
+{
+  "newton_equilibria_linear_stability_planar_flow": "LOOSE: cited cell is a Panel/Matplotlib streamplot display demo of a toy field; it computes no equilibria, index or manifold.",
+  "poincare_index_winding_number": "LOOSE: cited cell is a Panel/Matplotlib streamplot display demo of a toy field; it computes no equilibria, index or manifold.",
+  "saddle_unstable_manifold_rk4_tracing": "LOOSE: cited cell is a Panel/Matplotlib streamplot display demo of a toy field; it computes no equilibria, index or manifold.",
+  "pcm_truncation_quantization_noise": "TRIVIAL: truncate, decode and summarise the error; a uniform-quantizer bit-depth variation of existing quantization work (mu_law_companding_quantization)."
+}

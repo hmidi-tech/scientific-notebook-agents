@@ -1,0 +1,122 @@
+{
+ "goodman_kruskal_lambda_island_species": {
+  "data": "penguins",
+  "question": "Using all rows, cross-classify island by species. Compute Goodman-Kruskal's proportional-reduction-in-error lambda in both directions. For predicting species from island: E1 = n - (largest species total), E2 = sum over islands of (island total - largest species count in that island), lambda = (E1-E2)/E1. For predicting island from species, swap the roles. Also report symmetric lambda = (E1a-E2a + E1b-E2b)/(E1a+E1b), where a and b are the two directions. Return one row with numbers lambda_species_given_island, lambda_island_given_species, lambda_symmetric.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "goodman_kruskal_tau_concentration": {
+  "data": "penguins",
+  "question": "Using all rows, cross-classify island (predictor) by species (response) with proportions p_ij = n_ij/n. Compute the Goodman-Kruskal tau (concentration coefficient) for species given island: V = 1 - sum_j p_+j^2, W = 1 - sum_i sum_j p_ij^2/p_i+, tau = (V-W)/V. Also report the Light-Margolin CATANOVA statistic C = (n-1)*(J-1)*tau, where J = number of species. Return one row with numbers marginal_gini_variation (V), conditional_gini_variation (W), tau, catanova_statistic and integer degrees_of_freedom = (I-1)*(J-1), I = number of islands.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "theil_uncertainty_coefficient": {
+  "data": "penguins",
+  "question": "Using all rows, cross-classify species by island and compute Shannon entropies with natural logarithms (0 log 0 = 0): H_species, H_island, H_joint. Mutual information I = H_species + H_island - H_joint. Report uncertainty coefficients U(species|island) = I/H_species, U(island|species) = I/H_island and symmetric U = 2I/(H_species+H_island). Return one row with numbers mutual_information_nats, u_species_given_island, u_island_given_species, u_symmetric.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "cochran_armitage_trend_male_by_mass": {
+  "data": "penguins",
+  "question": "Keep rows whose sex and body_mass_g are not NA. Assign ordered mass classes by fixed cut points: class score 1 if mass < 3600, 2 if 3600 <= mass < 4200, 3 if 4200 <= mass < 4800, 4 if mass >= 4800. Perform the Cochran-Armitage test for a linear trend in the proportion male: with class totals n_i, male counts r_i, scores s_i, N total, p = sum r_i / N, T = sum s_i*(r_i - n_i*p), Var = p*(1-p)*(sum n_i*s_i^2 - (sum n_i*s_i)^2/N), z = T/sqrt(Var). Return one row with integer n, numbers pooled_male_proportion (p), trend_statistic (T), variance (Var), z.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "cohen_kappa_mass_rule_sex": {
+  "data": "penguins",
+  "question": "Keep rows whose sex and body_mass_g are not NA. Rater A is the recorded sex. Rater B labels a penguin male if its body_mass_g is strictly greater than the median body mass of the kept rows of its own species, otherwise female. Compute Cohen's kappa = (po-pe)/(1-pe), with po the observed agreement and pe the sum over the two labels of the product of the two raters' marginal proportions. Also report the simple large-sample standard error sqrt(po*(1-po)/(n*(1-pe)^2)). Return one row with integer n and numbers observed_agreement, expected_agreement, kappa, standard_error.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "krippendorff_alpha_three_measurement_raters": {
+  "data": "penguins",
+  "question": "Keep rows with non-NA species, bill_length_mm, bill_depth_mm and body_mass_g. For each species compute the median of each of these three measurements over its kept rows. Three binary raters label each penguin 1 if the measurement is strictly greater than its species median, else 0 (rater 1 bill length, rater 2 bill depth, rater 3 body mass). Compute Krippendorff's alpha for nominal data with no missing ratings: build the coincidence matrix where each penguin contributes every ordered pair of ratings from two different raters with weight 1/(3-1); with category totals n_c and n = sum n_c, Do = (off-diagonal sum)/n, De = sum_{c != k} n_c*n_k/(n*(n-1)), alpha = 1 - Do/De. Return one row with integer n_units, numbers observed_disagreement, expected_disagreement, alpha.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "one_way_intraclass_correlation_bill_depth": {
+  "data": "penguins",
+  "question": "Keep rows with non-NA bill_depth_mm. Treat each distinct (species, island, year) combination as a random group. Compute the one-way random-effects ANOVA intraclass correlation for unbalanced data: MSB = sum n_g*(mean_g - grand_mean)^2/(k-1), MSW = within-group sum of squares/(N-k), n0 = (N - sum n_g^2/N)/(k-1), ICC = (MSB-MSW)/(MSB+(n0-1)*MSW). Return one row with integers n_groups, n and numbers ms_between, ms_within, effective_group_size (n0), icc.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "woolf_homogeneity_of_odds_ratios": {
+  "data": "penguins",
+  "question": "Keep rows with non-NA sex and flipper_length_mm. Within each species form a 2x2 table: exposure = male (vs female), outcome = flipper length strictly greater than that species' median flipper length among kept rows. Add 0.5 to every cell of every table. For each species log odds ratio L = log(a*d/(b*c)) with a = male and long, b = male and not long, c = female and long, d = female and not long; weight w = 1/(1/a+1/b+1/c+1/d). Woolf's pooled log OR = sum w*L / sum w; homogeneity statistic X = sum w*(L - pooled)^2 with 2 degrees of freedom and p-value exp(-X/2). Natural logs. Return one row per species in alphabetical order with string species, numbers log_odds_ratio, weight, pooled_log_odds_ratio, homogeneity_statistic, p_value (the last three repeated on every row).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "haberman_adjusted_residuals_island_year": {
+  "data": "penguins",
+  "question": "Using all rows, cross-classify island by year. For each cell compute expected count E = row_total*column_total/n and Haberman's adjusted standardized residual (O-E)/sqrt(E*(1-row_total/n)*(1-column_total/n)). Return 9 rows ordered by island (alphabetical) then year (ascending) with strings island, year, integer observed, numbers expected, adjusted_residual.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "dirichlet_multinomial_independence_bayes_factor": {
+  "data": "penguins",
+  "question": "Keep rows with non-NA sex and cross-classify island (3 rows) by sex (2 columns). Compute natural-log marginal likelihoods of the observed ordered sequence (no multinomial coefficient). Saturated model: a uniform Dirichlet(1,...,1) prior on all 6 cell probabilities, ML = Gamma(6)/Gamma(n+6) * product over cells Gamma(n_ij+1). Independence model: independent uniform Dirichlet priors on row and column probabilities, ML = [Gamma(3)/Gamma(n+3) * product_i Gamma(n_i+ + 1)] * [Gamma(2)/Gamma(n+2) * product_j Gamma(n_+j + 1)]. Return one row with numbers log_ml_independence, log_ml_saturated, log_bayes_factor_01 (independence minus saturated), posterior_probability_independence assuming equal prior model odds.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "beta_posterior_superiority_probability": {
+  "data": "penguins",
+  "question": "Keep rows with non-NA sex. Let pA be the probability of male among Chinstrap penguins on Dream island and pB the probability of male among Adelie penguins on Dream island. Give each a uniform Beta(1,1) prior and binomial likelihood. Compute exactly (no simulation) the posterior probability P(pA > pB) for independent posteriors Beta(aA,bA), Beta(aB,bB), and the posterior means of pA and pB. Return one row with integers male_a, total_a, male_b, total_b and numbers posterior_mean_a, posterior_mean_b, probability_a_exceeds_b.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "beta_equal_tailed_credible_interval": {
+  "data": "penguins",
+  "question": "Restrict to rows on Torgersen island. Separately for each year (2007, 2008, 2009), let x be the number of female penguins and m the number with non-NA sex. With a uniform Beta(1,1) prior the posterior for the female proportion is Beta(x+1, m-x+1). Compute its exact equal-tailed 95% credible interval (the 0.025 and 0.975 quantiles of the Beta posterior, solved to full double precision; not a normal approximation). Return 3 rows ordered by year with string year, integers female, known_sex, numbers lower, upper.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "normal_inverse_gamma_conjugate_update": {
+  "data": "penguins",
+  "question": "For each species use non-NA flipper_length_mm. Model data as Normal(mu, s2) with a Normal-Inverse-Gamma prior: mu | s2 ~ Normal(m0=200, s2/k0) with k0=1, s2 ~ Inverse-Gamma(shape a0=2, scale b0=50). Compute the posterior: kn = k0+n, mn = (k0*m0 + n*xbar)/kn, an = a0 + n/2, bn = b0 + 0.5*sum(x-xbar)^2 + k0*n*(xbar-m0)^2/(2*kn). The posterior predictive for a new observation is Student-t with 2*an degrees of freedom, location mn and squared scale bn*(kn+1)/(an*kn). Return one row per species alphabetically with string species, integer n, numbers posterior_mean, posterior_shape, posterior_scale, predictive_scale (square root of the squared scale).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "schwarz_bic_model_weights_adelie_flipper": {
+  "data": "penguins",
+  "question": "Keep Adelie rows with non-NA flipper_length_mm and sex. Compare four Gaussian linear models for flipper_length_mm with common error variance, fitted by maximum likelihood: 'null' (one mean), 'sex' (one mean per sex), 'island' (one mean per island), 'year' (one mean per year). BIC = -2*loglik + k*log(n), loglik = -n/2*(log(2*pi*RSS/n)+1), k = number of means + 1 (variance). delta = BIC - min BIC; Schwarz weight = exp(-delta/2)/sum exp(-delta/2). Return 4 rows in the order listed with string model, integer parameters, numbers bic, delta_bic, weight.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "waic_beta_bernoulli_sex_ratio": {
+  "data": "penguins",
+  "question": "Keep rows with non-NA sex; outcome y=1 if male. Compare two Bernoulli models with uniform Beta(1,1) priors: 'pooled' (one probability) and 'by_island_species' (one probability per observed island-species combination). Compute WAIC exactly from the Beta posteriors (no sampling). For an observation in a group with posterior Beta(a,b): its pointwise predictive density is a/(a+b) if y=1, else b/(a+b); its penalty is the posterior variance of the log likelihood, trigamma(a)-trigamma(a+b) if y=1, else trigamma(b)-trigamma(a+b). lppd = sum of log predictive densities, p_waic = sum of penalties, WAIC = -2*(lppd - p_waic). Return 2 rows in the order listed with string model, numbers lppd, p_waic, waic.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "manski_worst_case_bounds_male_share": {
+  "data": "penguins",
+  "question": "For each species, some sex values are NA. Without any assumption on the missingness mechanism, compute Manski's worst-case identification bounds on the proportion male: lower = males/N, upper = (males + missing)/N, where N counts all rows of the species. Also report the complete-case estimate males/(N-missing). Then bound the contrast Gentoo minus Adelie: [lower_Gentoo - upper_Adelie, upper_Gentoo - lower_Adelie]. Return 4 rows: the three species alphabetically then a row named 'Gentoo_minus_Adelie'. Keys: string quantity, numbers lower, upper, complete_case (for the contrast row the difference of complete-case estimates).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "response_propensity_cell_weighting": {
+  "data": "penguins",
+  "question": "A unit responds if its sex is not NA. Consider only rows with non-NA body_mass_g. Form adjustment cells by (species, island). In each cell the response propensity is responders/all. Estimate the mean body mass of the full set of rows using responders only with the Hajek inverse-propensity estimator sum(y/p)/sum(1/p). Also report the unweighted responder mean, the full-data mean over all rows considered, and Kish's effective sample size (sum w)^2/sum w^2 with w = 1/p over responders. Return one row with integers n_all, n_respondents and numbers ipw_mean, respondent_mean, full_mean, effective_sample_size.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "fractional_hot_deck_sex_imputation": {
+  "data": "penguins",
+  "question": "Consider rows with non-NA body_mass_g. Use fully efficient fractional hot-deck imputation for missing sex within (species, island) cells: each row with NA sex is split into a male record with fractional weight q and a female record with weight 1-q, where q is the proportion male among rows with known sex in its cell; rows with known sex have weight 1 for their sex. Return 2 rows for sex 'female' then 'male' with string sex, number total_weight, number weighted_mean_body_mass, number complete_case_mean_body_mass.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "delta_adjusted_tipping_point_male_share": {
+  "data": "penguins",
+  "question": "Let n be all rows, m the rows with NA sex, and p_obs the proportion male among rows with known sex. Under a pattern-mixture model the male probability among missing rows is expit(logit(p_obs) + delta), natural log odds. For delta = -2, -1, 0, 1, 2 compute the overall male proportion (males_observed + m*p_missing)/n. Return 5 rows in that order with integer delta, numbers missing_male_probability, overall_male_proportion.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "hartley_ross_unbiased_ratio_estimator": {
+  "data": "penguins",
+  "question": "Population: rows with non-NA body_mass_g and flipper_length_mm, in data order, N of them. Sample: the population rows at 1-based positions 1, 8, 15, ... (every 7th). Auxiliary x = flipper length with known population mean Xbar; y = body mass. With r_i = y_i/x_i, rbar = mean of r_i over the sample, ybar, xbar sample means: Hartley-Ross estimate of the population mean of y = rbar*Xbar + n*(N-1)/(N*(n-1))*(ybar - rbar*xbar). Also report the classical ratio estimate Xbar*ybar/xbar. Return one row with integers population_size, sample_size and numbers hartley_ross_mean, classical_ratio_mean, mean_of_ratios_estimate (rbar*Xbar).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "neyman_optimal_allocation_variance": {
+  "data": "penguins",
+  "question": "Population: rows with non-NA body_mass_g, stratified by species. Total sample size n=60, simple random sampling without replacement within strata. With N_h, W_h = N_h/N and S_h (standard deviation with denominator N_h-1): Neyman allocation n_h = n*N_h*S_h/sum(N_k*S_k), proportional allocation n_h = n*W_h; keep both unrounded. Variance of the stratified mean = sum W_h^2*S_h^2/n_h*(1 - n_h/N_h). Also compute the SRS variance S^2/n*(1-n/N) for the unstratified population. Return one row per species alphabetically with string species, numbers neyman_n, proportional_n, variance_neyman, variance_proportional, variance_srs (variances repeated on each row).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "hansen_hurwitz_pps_systematic": {
+  "data": "penguins",
+  "question": "Population: rows with non-NA body_mass_g and flipper_length_mm in data order. Size measure x = flipper length; X = total of x. Draw n=25 units by systematic probability-proportional-to-size selection: step = X/n, selection points step/2 + k*step for k=0..n-1; a point selects the first unit whose cumulative size is greater than or equal to it. Estimate the population total of body mass with the Hansen-Hurwitz estimator (1/n)*sum y_i/p_i, p_i = x_i/X, with the with-replacement variance approximation sum (y_i/p_i - estimate)^2/(n*(n-1)). Return one row with numbers estimated_total, standard_error, true_total and integer sum_of_selected_positions (1-based population positions).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "cluster_ratio_estimator_design_effect": {
+  "data": "penguins",
+  "question": "Population-as-sample: rows with non-NA body_mass_g. Treat each distinct (species, island, year) combination as a sampled cluster (k clusters, N elements, no finite population correction). Ratio-to-size estimate of the mean ybar = total y / N. Linearised cluster variance = k/(k-1) * sum_c (y_c - ybar*n_c)^2 / N^2, with y_c the cluster total and n_c its size. Element-sampling variance = s^2/N with s^2 using denominator N-1. Design effect = cluster variance / element variance. Return one row with integers clusters, elements and numbers mean, cluster_variance, srs_variance, design_effect, effective_sample_size = N/design_effect.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "successive_difference_systematic_variance": {
+  "data": "penguins",
+  "question": "Population: rows with non-NA bill_length_mm in data order, N of them. Take the systematic sample at 1-based positions 3, 9, 15, ... (every 6th), n units. Estimate the variance of the sample mean two ways: successive-difference estimator (1-n/N)/n * sum_{i=2}^{n} (y_i - y_{i-1})^2 / (2*(n-1)), and the SRS formula (1-n/N)*s^2/n with s^2 using denominator n-1. Return one row with integer sample_size and numbers sample_mean, successive_difference_variance, srs_formula_variance.",
+  "input_file": ".local/packs/data/penguins.csv"
+ }
+}

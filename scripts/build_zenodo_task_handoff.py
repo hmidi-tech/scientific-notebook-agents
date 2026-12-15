@@ -9,12 +9,14 @@ import json
 import tempfile
 import zipfile
 from bisect import bisect_right
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal, InvalidOperation, localcontext
 from itertools import groupby
 from pathlib import Path
 
 from scientific_notebook_agents.d3.isolation import export_solver_inputs
+from scripts.package_notebook_additions import CAP, prior_tasks
 
 from experiments.track_b_recovery_estimate.replay import docker, isolated_run
 
@@ -90,11 +92,24 @@ def project_csv(content, spec, fields, *, right=None):
 def exact_stat(values, method):
     if method == "nonzero_count":
         return sum(value != 0 for value in values)
+    if method == "sum":
+        return float(sum(values, Decimal(0)))
     if not values or (method == "sample_stdev" and len(values) < 2):
         return None
     if method == "median":
         midpoint = len(values) // 2
         return float((values[midpoint] + values[~midpoint]) / Decimal(2))
+    if method == "range":
+        return float(values[-1] - values[0])
+    if method in {"minimum", "maximum"}:
+        return float(values[0] if method == "minimum" else values[-1])
+    if method == "iqr":
+        end = len(values) - 1
+        def quartile(numerator):
+            low, remainder = divmod(numerator * end, 4)
+            high = min(low + 1, end)
+            return (values[low] * (4 - remainder) + values[high] * remainder) / 4
+        return float(quartile(3) - quartile(1))
     average = sum(values, Decimal(0)) / len(values)
     if method == "mean":
         return float(average)
@@ -116,6 +131,19 @@ def exact_fit(rows, x_index, y_index):
     xy = n * sum(x * y for x, y in pairs) - sx * sy
     slope = xy / xx
     return {"intercept": float((sy - slope * sx) / n), "slope": float(slope)}
+
+
+def exact_correlation(rows, x_index, y_index):
+    pairs = [(Decimal(row[x_index]), Decimal(row[y_index])) for row in rows
+             if row[x_index] and row[y_index]]
+    if len(pairs) < 2:
+        return None
+    x, y = zip(*pairs, strict=True)
+    n = len(pairs)
+    xx = n * sum(v * v for v in x) - sum(x)**2
+    yy = n * sum(v * v for v in y) - sum(y)**2
+    xy = n * sum(a * b for a, b in pairs) - sum(x) * sum(y)
+    return float(xy / (xx * yy).sqrt()) if xx and yy else None
 
 
 def independent_oracle(csv_text, spec):
@@ -148,6 +176,9 @@ def independent_oracle(csv_text, spec):
             if "regression" in spec:
                 x, y = (header.index(field) for field in spec["regression"])
                 answer.update(exact_fit(group_rows, x, y))
+            if "correlation" in spec:
+                x, y = (header.index(field) for field in spec["correlation"])
+                answer["pearson_r"] = exact_correlation(group_rows, x, y)
             for field, operations in spec["statistics"].items():
                 if field == "*":
                     if operations != ["count"]:
@@ -167,7 +198,10 @@ def independent_oracle(csv_text, spec):
                 if not all(value.is_finite() for value in values):
                     raise ValueError("Numeric input contains a nonfinite value")
                 for operation in operations:
-                    answer[f"{field}_{operation}"] = exact_stat(values, operation)
+                    answer[f"{field}_{operation}"] = (
+                        len(group_rows) - len(values) if operation == "missing_count"
+                        else exact_stat(values, operation)
+                    )
             result.append(answer)
     if "top" in spec:
         result.sort(key=lambda row: (-row["count"], tuple(row[field] for field in spec["group"])))
@@ -207,9 +241,19 @@ def task_instruction(recipe):
     definitions = {
         "count": "Count all rows in the group.",
         "nonzero_count": "Count nonzero numeric values, excluding missing values.",
+        "sum": "Add nonblank numeric values. Return zero when all values are blank.",
         "mean": "Take the arithmetic mean of the nonblank numeric values.",
         "median": "Take the sample median of the nonblank numeric values.",
         "sample_stdev": "Use sample standard deviation with denominator n minus 1.",
+        "range": "Subtract the minimum observed value from the maximum observed value.",
+        "minimum": "Return the smallest nonblank numeric value.",
+        "maximum": "Return the largest nonblank numeric value.",
+        "iqr": (
+            "Subtract the first quartile from the third. For quantile fraction q, "
+            "linearly interpolate between the sorted observations at the floor and ceiling "
+            "of the zero-based index q times (n minus 1)."
+        ),
+        "missing_count": "Count blank measurements in the group.",
         "files_with_short_names": (
             "Count a file once if its nonblank semicolon-delimited name list has at least "
             "one name shorter than three characters, ignoring the names r and R."
@@ -230,6 +274,12 @@ def task_instruction(recipe):
             "values are present. Write null for both if fewer than two distinct predictor "
             "values remain."
         )
+    if "correlation" in recipe:
+        left, right = recipe["correlation"]
+        stats.append(
+            f"- `pearson_r`. Compute Pearson's correlation of `{left}` and `{right}` using "
+            "complete pairs only. Return null if there are fewer than two pairs or either field is constant."
+        )
     group_text = (
         "Group by " + ", ".join(f"`{value}`" for value in groups)
         + ". Include those keys in each output object as strings."
@@ -242,7 +292,7 @@ def task_instruction(recipe):
         "`pred_results/result.json` as an array with one object per retained group.\n\n"
         f"{group_text} {missing} {ranking}\n\n"
         "Use exactly the required keys and write counts as JSON integers. "
-        "Write JSON null for a mean or median with zero observations or "
+        "Write JSON null for a mean, median, range, minimum, maximum or interquartile range with zero observations or "
         "sample standard deviation with fewer than two observations.\n\n"
         + "\n".join(stats) + "\n"
     )
@@ -259,12 +309,16 @@ def recipe_task(archive, recipe, datasets, source_catalog, data_catalog, templat
         raise ValueError("Missing source code license")
     dataset = datasets[recipe["dataset"]]
     info = data_catalog[dataset["path"]]
-    if info["license"] not in {"CC0-1.0", "CC-BY-4.0"} or not info.get("terms_url"):
+    reviewed_licenses = {
+        "CC0-1.0", "CC-BY-2.0", "CC-BY-4.0", "US_GOVERNMENT_PUBLIC_DOMAIN",
+        "PUBLIC_DOMAIN", "LicenseRef-NERACOOS",
+    }
+    if info["license"] not in reviewed_licenses or not info.get("terms_url"):
         raise ValueError("Dataset is outside the reviewed license set")
     stats = recipe["statistics"]
     distribution = (recipe["ecdf"],) if "ecdf" in recipe else ()
     columns = tuple(dict.fromkeys([
-        *recipe["group"], *recipe.get("regression", []), *distribution,
+        *recipe["group"], *recipe.get("regression", []), *recipe.get("correlation", []), *distribution,
         *(field for field in stats if field != "*"),
     ]))
     original = check_bytes(archive, dataset["path"], info["sha256"])
@@ -278,7 +332,8 @@ def recipe_task(archive, recipe, datasets, source_catalog, data_catalog, templat
         right = check_bytes(archive, path, supporting["sha256"])
     projection, excluded, excluded_by_scope = project_csv(original, dataset, columns, right=right)
     spec = {
-        name: recipe[name] for name in ("group", "statistics", "top", "missing_groups", "regression", "ecdf")
+        name: recipe[name]
+        for name in ("group", "statistics", "top", "missing_groups", "regression", "correlation", "ecdf")
         if name in recipe
     }
     oracle = independent_oracle(projection, spec)
@@ -361,14 +416,18 @@ def stage_task(task, work, receipt):
     write_file(curator, public_data, task["files"][data_path])
     write_file(curator, "provenance.json", encoded(task["provenance"]))
     public_paths = ["task_instruction.txt", "input_preview.txt", public_data]
+    input_receipt = task["provenance"]["input"]
+    synthetic = str(input_receipt.get("evidence_type", "")).startswith("SYNTHETIC")
+    evidence_type = "SYNTHETIC" if synthetic else "REAL"
     manifest = {
         "schema_version": 1, "task_id": task_id, "source_repo": task["provenance"]["source_url"],
-        "evidence_type": "REAL", "instruction": "task_instruction.txt",
+        "evidence_type": evidence_type, "instruction": "task_instruction.txt",
         "previews": ["input_preview.txt"], "datasets": [public_data],
         "environment": {"kind": "offline", "tested_image": IMAGE_ID},
-        "restricted": {"reference_code": ["gold_program.py", "computation.json"],
+        "restricted": {"reference_code": [name for name in ("gold_program.py", "computation.json")
+                                         if name in task["files"]],
                        "gold": ["gold_results/result.json"], "eval": ["eval_script.py"]},
-        "licenses": {"repository_code": "VERIFIED", "datasets": "VERIFIED"},
+        "licenses": {"repository_code": "VERIFIED", "datasets": "SYNTHETIC" if synthetic else "VERIFIED"},
         "run_status": "PASS", "error_category": None,
     }
     write_file(curator, "manifest.json", encoded(manifest))
@@ -382,7 +441,7 @@ def stage_task(task, work, receipt):
     result = {"task_id": task_id, "public_files_sha256": hashes,
               "fingerprint": task["provenance"]["task_fingerprint"],
               "source_notebook_id": task["provenance"]["source_notebook_id"],
-              "dataset": task["provenance"]["input"],
+              "dataset": input_receipt, "evidence_type": evidence_type,
               "validation": receipt["status"],
               "independent_model_solver": "NOT_RUN", "upstream_workflow": "NOT_RUN"}
     if "analysis_origin" in task["provenance"]:
@@ -414,19 +473,51 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--minimum", type=int, default=1000)
+    parser.add_argument("--recipes", type=Path, default=FACTORY / "recipes.json")
+    parser.add_argument("--archive", type=Path, default=ARCHIVE)
+    parser.add_argument("--prior-coverage", type=Path)
+    parser.add_argument("--prior-additions", type=Path, nargs="+")
+    parser.add_argument("--baseline", type=Path, default=ROOT / "deliverables/handoff-2000-target")
     args = parser.parse_args()
     out = args.output.resolve()
     if ROOT not in out.parents or out.exists() or args.minimum < 1:
         parser.error("Use a new output directory within the project and a positive minimum")
+    if args.prior_coverage and args.prior_additions:
+        parser.error("Select either the legacy coverage inventory or the cumulative reports")
     if docker("image", "inspect", "--format", "{{.Id}}", IMAGE_TAG).strip() != IMAGE_ID:
         raise ValueError("Recorded Docker image is unavailable")
-    recipes = json.loads((FACTORY / "recipes.json").read_text())
+    recipes = json.loads(args.recipes.read_text())
+    by_notebook = Counter()
+    prior_ids = set()
+    prior_fingerprints = set()
+    if args.prior_additions:
+        prior_ids, prior_fingerprints, counts = prior_tasks(args.baseline)
+        by_notebook.update({int(source): n for source, n in counts.items()})
+        for path in args.prior_additions:
+            for row in json.loads(path.read_text())["tasks"]:
+                task = row["task_id"]
+                fingerprint = row["fingerprint"]
+                if task in prior_ids or fingerprint in prior_fingerprints:
+                    parser.error(f"Duplicate task in the prior additions: {task}")
+                prior_ids.add(task)
+                prior_fingerprints.add(fingerprint)
+                by_notebook[int(row["source_notebook_id"])] += 1
+    if args.prior_coverage:
+        coverage = json.loads(args.prior_coverage.read_text())
+        by_notebook.update({
+            row["notebook_id"]: len(set(row["accepted_team_tasks"] + row["validated_track_b_tasks"]))
+            for row in coverage
+        })
+        requested = Counter(recipe["source"] for recipe in recipes["tasks"])
+        if any(by_notebook[source] + count > 10 for source, count in requested.items()):
+            parser.error("The requested tasks would exceed ten per source notebook")
     templates = {name: (FACTORY / name).read_text() for name in ("reference.py", "evaluator.py")}
     worker = (FACTORY / "verification_worker.py").read_text()
     accepted, rejected = [], []
-    seen = set()
+    seen = prior_fingerprints.copy()
+    selected_by_source = Counter()
     tasks = []
-    with zipfile.ZipFile(ARCHIVE) as archive:
+    with zipfile.ZipFile(args.archive) as archive:
         manifest = json.loads(archive.read("manifest.json"))
         sources = {row["notebook_id"]: row for row in manifest["notebooks"]}
         input_catalog = json.loads(archive.read("inputs/index.json"))
@@ -437,10 +528,15 @@ def main():
                 rejected.append({"id": recipe["id"], "status": "INPUT_CHECK_FAILED", "reason": str(error)})
                 continue
             fingerprint = task["provenance"]["task_fingerprint"]
-            if fingerprint in seen:
+            if fingerprint in seen or task["id"] in prior_ids:
                 rejected.append({"id": task["id"], "status": "DUPLICATE"})
                 continue
+            source_id = recipe["source"]
+            if args.prior_additions and by_notebook[source_id] + selected_by_source[source_id] >= CAP:
+                rejected.append({"id": task["id"], "status": "CAP_REACHED", "source_notebook_id": source_id})
+                continue
             seen.add(fingerprint)
+            selected_by_source[source_id] += 1
             tasks.append(task)
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".task-build-", dir=out.parent) as scratch:
@@ -460,9 +556,16 @@ def main():
             "remaining": max(0, args.minimum - len(accepted)),
             "sources_with_local_notebooks": len(sources),
             "reviewed_recipes": len(recipes["tasks"]),
-            "source_package_sha256": sha(ARCHIVE.read_bytes()),
+            "source_package_sha256": sha(args.archive.read_bytes()),
             "tasks": accepted, "unresolved": rejected,
         }
+        if args.prior_coverage or args.prior_additions:
+            additions = Counter(row["source_notebook_id"] for row in accepted)
+            report["notebook_task_counts"] = {
+                source: {"previous": by_notebook[source], "new": count,
+                         "total": by_notebook[source] + count}
+                for source, count in sorted(additions.items())
+            }
         attribution = {row["task_id"]: row["dataset"] for row in accepted}
         write_file(work / "solver", "ATTRIBUTION.json", encoded(attribution))
         write_file(work / "solver", "README.md", (

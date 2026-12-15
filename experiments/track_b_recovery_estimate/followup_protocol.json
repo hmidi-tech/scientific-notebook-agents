@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "date": "2026-11-27",
+  "design": "Follow-up on the original fixed sample of 20. Retain the original strata, population weights and IDs. This protocol was set after the first pilot.",
+  "execution": "Use reviewed pinned sources in fresh offline containers. Assign analytical cells by reading source before executing. Keep empty cells, imports, configuration, definitions, display and export out of the analytical denominator. Preserve original code cell indices.",
+  "coverage": "Record which analytical cells executed successfully, which errored and which were not run. A diagnostic can continue past an error. A later failure may be a consequence of earlier missing state. Setup-only progress does not count as analytical coverage.",
+  "budget": "Up to two follow-up attempts on each executable notebook, apart from independent confirmation replays. Use the existing 45 second container and 12 second cell limits. Use public, reviewed inputs and local images without host mounts or network during notebook execution.",
+  "primary_endpoint": "Main analysis recovered on its available original inputs, with more than half of the analytical cells running and a main output validated against an independent calculation or a credible archived target. Record absent branches or data subsets separately.",
+  "secondary_endpoint": "At least one substantive numerical subtask from the pinned source validated on its actual inputs, or on a reproducibly seeded input when the original notebook is explicitly a simulation. Label simulated measurements SYNTHETIC and report the real-input results separately.",
+  "rights": "Technical recovery and eligibility for distribution are separate. Report code and data terms independently. Record unknown license, missing input, unavailable environment and scope decisions separately. Preserve unknown outcomes in all projections.",
+  "inference": "Use the original population weights. Report the projection under confirmed outcomes alone and the range from worst-case assignments to unresolved cases. Count failures of evidence as unresolved."
+}

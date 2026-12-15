@@ -1,0 +1,127 @@
+{
+ "complementary_loglog_regression": {
+  "data": "autompg",
+  "question": "Fit a binomial GLM with complementary log-log link by maximum likelihood for y = 1 if mpg >= 25, else 0: P(y=1) = 1 - exp(-exp(b0 + b1*z_weight + b2*z_hp)). Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms intercept, z_weight, z_hp, then deviance (-2 times the natural log likelihood). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "inverse_gaussian_log_link_glm": {
+  "data": "autompg",
+  "question": "Fit an inverse Gaussian GLM (variance function V(mu) = mu^3) with log link, log mu = b0 + b1*z_weight + b2*z_hp, for response mpg, by solving the likelihood score equations. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms intercept, z_weight, z_hp, then pearson_dispersion = sum((y - mu)^2 / mu^3) / (n - 3). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "proportional_odds_ordinal_logit": {
+  "data": "autompg",
+  "question": "Fit McCullagh's proportional-odds model by maximum likelihood. The ordinal outcome is class 1 if mpg < 20, class 2 if 20 <= mpg < 28, class 3 if mpg >= 28. Model: P(Y <= k) = 1 / (1 + exp(-(theta_k - beta*z_weight))), k = 1, 2. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms theta_1, theta_2, beta, then log_likelihood (natural log). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "multinomial_baseline_category_logit": {
+  "data": "autompg",
+  "question": "Fit a multinomial (baseline-category) logit by unpenalized maximum likelihood for the three origin codes with origin 1 as reference: log(P(origin=k)/P(origin=1)) = a_k + b_k*z_weight + c_k*z_accel for k = 2, 3. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms a_2, b_2, c_2, a_3, b_3, c_3, then log_likelihood (natural log). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "firth_bias_reduced_logistic": {
+  "data": "autompg",
+  "question": "Fit Firth's bias-reduced logistic regression for y = 1 if origin equals 3, else 0, with logit p = b0 + b1*z_weight + b2*z_hp: maximize loglik + 0.5*log det(X' W X), W = diag(p(1-p)). Equivalently solve X'(y - p + h*(0.5 - p)) = 0, h the diagonal of the weighted hat matrix. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms intercept, z_weight, z_hp, then penalized_log_likelihood (natural log). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "tobit_right_censored_regression": {
+  "data": "autompg",
+  "question": "Fit a Type I Tobit model by maximum likelihood. Treat mpg values >= 34 as right-censored at 34 (latent y* >= 34); other values are observed. Latent model y* = b0 + b1*z_weight + b2*z_yr + e, e ~ N(0, sigma^2). Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms intercept, z_weight, z_yr, sigma, then censored_count (number of censored rows, given as a number). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "huber_m_estimator_regression": {
+  "data": "autompg",
+  "question": "Fit mpg = b0 + b1*z_weight + b2*z_hp by Huber's M-estimator with tuning constant c = 1.345 using iteratively reweighted least squares started from ordinary least squares. At each iteration set s = median(|r_i - median(r)|) / 0.6745 from current residuals r (median of an even count = mean of the two middle values), weights w_i = min(1, c*s/|r_i|) (1 if r_i = 0), and refit by weighted least squares. Iterate to the fixed point. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). Return rows for terms intercept, z_weight, z_hp, scale (s at the final residuals), then downweighted_count (number of final weights below 1, as a number). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "siegel_repeated_median_line": {
+  "data": "autompg",
+  "question": "Fit mpg versus weight with Siegel's repeated median estimator. For each observation i take the median of slopes (mpg_j - mpg_i)/(weight_j - weight_i) over all j with weight_j != weight_i; the slope is the median of these n values. The intercept is the median of mpg_i - slope*weight_i. Every median of an even count is the mean of the two middle values. Use all rows in file order. Return rows for terms slope, intercept. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "jaeckel_wilcoxon_rank_regression": {
+  "data": "autompg",
+  "question": "Fit the simple rank-based (R) regression of mpg on hp that minimizes Jaeckel's dispersion with Wilcoxon scores, i.e. sum over pairs i<j of |(y_j - y_i) - b*(x_j - x_i)|. The exact minimizer is the weighted median of the pairwise slopes (pairs with x_i != x_j) with weights |x_j - x_i|: sort slopes ascending and take the first whose cumulative weight reaches half the total weight; if the cumulative weight there equals exactly half, average it with the next slope. The intercept is the median of y - b*x (even count: mean of the two middle values). Also report dispersion = sum over pairs i<j of |e_j - e_i| divided by n(n-1)/2, where e = y - b*x. Use all rows in file order. Return rows for terms slope, intercept, dispersion. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "passing_bablok_method_comparison": {
+  "data": "autompg",
+  "question": "Apply Passing-Bablok regression with x = hp and y = displ. For every pair i<j compute S = (y_j - y_i)/(x_j - x_i); omit pairs with both differences zero; if only the x difference is zero set S = +infinity; omit slopes exactly equal to -1. Let N be the number of kept slopes, K the number below -1, and S_(1..N) the ascending order. Slope b = S_((N+1)/2 + K) if N is odd, else the arithmetic mean of S_(N/2 + K) and S_(N/2 + 1 + K). Intercept a = median(y - b*x). For the 95 percent slope interval use C = 1.959963984540054 * sqrt(n(n-1)(2n+5)/18), M1 = round((N - C)/2) to the nearest integer, M2 = N - M1 + 1, lower = S_(M1 + K), upper = S_(M2 + K). Use all rows in file order. Return rows for terms slope, intercept, slope_lower, slope_upper. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "box_tidwell_power_transformation": {
+  "data": "autompg",
+  "question": "Estimate the Box-Tidwell power alpha in mpg = b0 + b1*u^alpha + e with u = weight/1000. Start at alpha = 1. Each iteration: regress mpg on (1, u^alpha) to get b1; regress mpg on (1, u^alpha, u^alpha*ln u) to get the coefficient g of the last term; update alpha <- alpha + g/b1. Iterate until |g/b1| < 1e-12, then refit the two-parameter model. Use all rows in file order. Return rows for terms alpha, intercept, slope, residual_sum_squares. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "duan_smearing_retransformation": {
+  "data": "autompg",
+  "question": "Fit by ordinary least squares ln(mpg) = b0 + b1*(weight/1000) + b2*(hp/100). Apply Duan's smearing estimator to retransform: smearing factor = mean(exp(residual)); smeared prediction = exp(linear predictor) * factor. Use all rows in file order. Return rows for terms smearing_factor, prediction_3000_100 (smeared prediction at weight 3000 and hp 100), mean_smeared_prediction (average over the rows), mean_bias_vs_observed (mean smeared prediction minus mean mpg). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "ramsey_reset_specification_test": {
+  "data": "autompg",
+  "question": "Run Ramsey's RESET test on the linear model mpg ~ 1 + weight + hp. Augment it with the squared and cubed fitted values and compute F = ((RSS_r - RSS_u)/2) / (RSS_u/(n - 5)). Use all rows in file order. Return rows for terms rss_restricted, rss_augmented, f_statistic. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "harvey_collier_recursive_residuals": {
+  "data": "autompg",
+  "question": "Run the Harvey-Collier linearity test for mpg ~ 1 + weight/1000. Sort rows by weight ascending (stable, ties keep file order). For t = 3..n compute the recursive residual w_t = (y_t - x_t'b_(t-1)) / sqrt(1 + x_t'(X_(t-1)'X_(t-1))^(-1) x_t), where b_(t-1) is OLS on the first t-1 sorted rows. t statistic = mean(w) / (sd(w)/sqrt(m)), m = n - 2, sd with divisor m - 1. Return rows for terms mean_recursive_residual, sum_squared_recursive_residuals, t_statistic. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "davidson_mackinnon_j_test": {
+  "data": "autompg",
+  "question": "Compare the non-nested linear models A: mpg ~ 1 + weight + accel and B: mpg ~ 1 + displ + hp with the Davidson-MacKinnon J test. To test A, add B's fitted values to A and report their OLS coefficient and its t statistic (classical standard error, residual variance with divisor n - number of columns); do the reverse to test B. Use all rows in file order. Return rows for terms coefficient_test_a, t_test_a, coefficient_test_b, t_test_b. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "belsley_collinearity_decomposition": {
+  "data": "autompg",
+  "question": "Perform the Belsley-Kuh-Welsch collinearity diagnostics on the design matrix with columns intercept, displ, hp, weight, accel (not centered). Scale every column to unit Euclidean length, take eigenvalues l_j and unit eigenvectors v_j of the scaled X'X, condition index eta_j = sqrt(l_max/l_j), and variance-decomposition proportion of coefficient k on component j: (v_kj^2/l_j) / sum_m(v_km^2/l_m). Use all rows in file order. Return one row per component ordered by condition index ascending, with keys component (integer, from 1), condition_index, prop_intercept, prop_displ, prop_hp, prop_weight, prop_accel (numbers).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "restricted_natural_cubic_spline": {
+  "data": "autompg",
+  "question": "Fit by ordinary least squares a natural cubic regression spline (cubic between knots, linear beyond the boundary knots, with intercept) of mpg on u = weight/1000 with the five knots 2.0, 2.4, 2.8, 3.5, 4.4. Use all rows in file order. Return rows for terms fit_1.8, fit_2.2, fit_3.0, fit_4.0, fit_4.8 (fitted mpg at those u values), then residual_sum_squares. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "eilers_marx_pspline_gcv": {
+  "data": "autompg",
+  "question": "Fit an Eilers-Marx P-spline of mpg on hp. Use cubic B-splines on equally spaced knots with 20 intervals between min(hp) and max(hp), extended by 3 equal steps on each side (23 basis functions), and penalty lambda*||D2 a||^2 with D2 the second-difference matrix. For lambda in {0.01, 0.1, 1, 10, 100, 1000, 10000} minimize ||y - B a||^2 + penalty, compute edf = trace(B (B'B + lambda D2'D2)^(-1) B') and GCV = n*RSS/(n - edf)^2, and keep the lambda with smallest GCV. Use all rows in file order. Return rows for terms lambda, edf, gcv, fit_75, fit_100, fit_150, fit_200 (fitted mpg at those hp). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "gasser_muller_kernel_regression": {
+  "data": "autompg",
+  "question": "Estimate E[mpg | weight] with the Gasser-Muller convolution kernel estimator, Gaussian kernel, bandwidth h = 150. First average mpg over rows sharing a weight, giving distinct sorted x_1<...<x_m with means ybar_i. Set interval ends s_0 = -infinity, s_i = (x_i + x_(i+1))/2, s_m = +infinity. Estimate fhat(t) = sum_i ybar_i * (Phi((t - s_(i-1))/h) - Phi((t - s_i)/h)). Return one row for each t in 2000, 2500, 3000, 3500, 4000, 4500 in that order, with keys weight (integer) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "normal_inverse_gamma_bayesian_regression": {
+  "data": "autompg",
+  "question": "Do conjugate Bayesian linear regression of mpg on X = (1, z_weight, z_hp, z_accel) with prior beta | s2 ~ N(0, s2*100*I) (all four coefficients) and s2 ~ Inverse-Gamma(shape 2, scale 10). Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Compute the Normal-Inverse-Gamma posterior. Return rows for terms mean_intercept, mean_z_weight, mean_z_hp, mean_z_accel (posterior means), sd_intercept, sd_z_weight, sd_z_hp, sd_z_accel (marginal Student-t posterior standard deviations), posterior_shape, posterior_scale, log_marginal_likelihood (natural log, all constants included). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "mackay_evidence_approximation_regression": {
+  "data": "autompg",
+  "question": "Run MacKay's evidence approximation for Bayesian linear regression of centered mpg on the standardized predictors cyl, displ, hp, weight, accel, yr (no intercept): prior w ~ N(0, I/alpha), noise precision beta. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Iterate from alpha = 1, beta = 1: S = (alpha I + beta X'X)^(-1), m = beta S X'y, gamma = 6 - alpha*trace(S), alpha <- gamma/(m'm), beta <- (n - gamma)/||y - X m||^2, until both relative changes are below 1e-13. Return rows for terms alpha, beta, effective_parameters (gamma), w_cyl, w_displ, w_hp, w_weight, w_accel, w_yr (posterior mean at the converged alpha and beta). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "hajek_inverse_probability_weighting": {
+  "data": "autompg",
+  "question": "Estimate the average effect on mpg of treatment T = 1 if origin differs from 1, else 0, by normalized (Hajek) inverse probability weighting. The propensity e(x) is an unpenalized maximum-likelihood logistic regression of T on 1, z_weight, z_accel, z_yr. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). mu1 = sum(T y/e)/sum(T/e), mu0 = sum((1-T) y/(1-e)) / sum((1-T)/(1-e)). Effective sample size per arm = (sum w)^2 / sum w^2. No trimming. Return rows for terms mu1, mu0, ate (mu1 - mu0), ess_treated, ess_control. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "augmented_ipw_doubly_robust": {
+  "data": "autompg",
+  "question": "Estimate the average effect on mpg of T = 1 if origin differs from 1, else 0, with the augmented inverse probability weighted (doubly robust) estimator. Propensity e: unpenalized logistic regression of T on 1, z_weight, z_accel, z_yr. Outcome models m1, m0: separate OLS of mpg on the same four columns within treated and control rows, predicted for all rows. Standardize each named predictor over all rows as z = (x - mean) / sd, with the sample sd (divisor n - 1). Use all rows in file order. Report the fully converged solution (coefficient changes below 1e-12). psi_i = m1 - m0 + T(y - m1)/e - (1-T)(y - m0)/(1-e). ate = mean(psi); standard_error = sqrt(sum((psi - ate)^2) / (n(n-1))). Also report regression_only = mean(m1 - m0). Return rows for terms ate, standard_error, regression_only. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "limited_information_maximum_likelihood": {
+  "data": "autompg",
+  "question": "Estimate mpg = b0 + b1*(weight/1000) + b2*yr + e by limited information maximum likelihood (LIML), treating weight as endogenous, with intercept and yr exogenous and excluded instruments displ and cyl. With W = [mpg, weight/1000], M1 the residual maker of (1, yr) and M the residual maker of (1, yr, displ, cyl), kappa is the smallest root of det(W'M1 W - kappa W'M W) = 0; the estimator is the k-class estimator (X'(I - kappa M)X)^(-1) X'(I - kappa M) y with X = (1, weight/1000, yr). Use all rows in file order. Return rows for terms kappa, intercept, weight_thousands, yr. Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "zellner_seemingly_unrelated_regressions": {
+  "data": "autompg",
+  "question": "Fit Zellner's two-equation SUR system by one-step feasible GLS: equation 1: mpg ~ 1 + weight/1000; equation 2: accel ~ 1 + hp/100. Estimate the 2x2 error covariance from equation-by-equation OLS residuals with divisor n, then apply GLS to the stacked system with covariance Sigma kron I. Use all rows in file order. Return rows for terms mpg_intercept, mpg_weight, accel_intercept, accel_hp, residual_correlation (from the OLS residual covariance). Return one row per term, in the order listed, with keys term (string) and estimate (number).",
+  "input_file": ".local/packs/data/autompg.csv"
+ }
+}

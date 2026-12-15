@@ -1,0 +1,6 @@
+{
+  "differential_evolution_ensemble_move": "DUPLICATE: alternative ensemble Metropolis proposal for the same target density and sampling objective as goodman_weare_stretch_move.",
+  "differential_evolution_snooker_move": "DUPLICATE: further ensemble proposal variant (projected DE difference, 2D data) for the same sampling objective as goodman_weare_stretch_move.",
+  "sequential_domain_reduction": "LOOSE: cited cell 3 of notebook 5297 only instantiates SequentialDomainReductionTransformer; no bounds update or optimisation is computed there.",
+  "currie_exact_poisson_detection_limit": "LOOSE: cited cell 0 of notebook 20918 computes a Gaussian-style SNR and least-squares area uncertainties, not Poisson tail probabilities, critical counts or detection limits."
+}

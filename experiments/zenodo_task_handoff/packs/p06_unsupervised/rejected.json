@@ -1,0 +1,4 @@
+{
+ "kozachenko_leonenko_entropy": "Same estimator as the earlier kozachenko_leonenko_differential_entropy (p02), with different data, k and scaling.",
+ "stahel_donoho_outlyingness": "Same projection outlyingness as the earlier stahel_donoho_projection_outlyingness (p02), with different data and direction grid."
+}

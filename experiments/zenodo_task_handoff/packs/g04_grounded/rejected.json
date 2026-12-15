@@ -1,0 +1,13 @@
+{
+ "repair_grammar_compression": "DUPLICATE: alternative dictionary/grammar compression of the same bit string as lempel_ziv_1976_exhaustive_complexity.",
+ "percolation_cluster_labeling_mean_size": "DUPLICATE: connected-component labeling as in alaska_components, on grid data with size summaries.",
+ "matteson_james_e_divisive_energy": "DUPLICATE: alternative algorithm for multiple change-point segmentation of a piecewise-constant signal (fixed_segmentation).",
+ "ordinary_kriging_exponential_variogram": "LOOSE: cited cell only defines f(x,y)=x+y/3.1 and a coordinate grid; no scattered-data or spatial-covariance modelling.",
+ "moving_least_squares_surface": "LOOSE: cited cell only evaluates a linear function on a 5x5 grid; no local surface fitting.",
+ "unser_cubic_bspline_prefilter_interpolation": "LOOSE: cited cell only samples one image value at a point; no spline model or 1D signal.",
+ "centripetal_catmull_rom_spline": "LOOSE: cited cell draws a Bezier-type spline and polyline; it computes no Catmull-Rom interpolation.",
+ "marsaglia_tsang_ziggurat_construction": "LOOSE: cited cell draws variates through NumPy and plots densities; no sampler construction (legacy np.random.normal is not a ziggurat).",
+ "levinson_durbin_linear_prediction": "DUPLICATE: alternative solver for the Yule-Walker equations of ar2_yule_walker_system at a higher order.",
+ "ima_adpcm_waveform_coding": "DUPLICATE: adaptive-step differential waveform coding, alternative algorithm to adaptive_delta_modulation_jayant.",
+ "halton_quasi_monte_carlo_integration": "LOOSE: cited cell is a one-line symbolic antiderivative in z; no definite or numerical cubature."
+}

@@ -1,0 +1,152 @@
+{
+ "johnson_two_machine_flowshop_makespan": {
+  "data": "synthetic",
+  "question": "Each row is a job processed first on machine 1 (time m1) and then on machine 2 (time m2); each machine handles one job at a time. Apply Johnson's rule: jobs with m1 < m2 come first in increasing m1, then all other jobs in decreasing m2; ties go to the smaller job number. Output one row per job in processed order with keys position (integer, from 1), job (integer), start2 (integer start time on machine 2) and finish2 (integer completion time on machine 2), with time starting at 0.",
+  "input_csv": "job,m1,m2\n1,7,3\n2,2,9\n3,8,8\n4,4,6\n5,11,2\n6,3,5\n7,9,12\n8,6,4\n9,5,10\n10,12,7\n"
+ },
+ "moore_hodgson_minimum_tardy_jobs": {
+  "data": "synthetic",
+  "question": "Single machine, all jobs available at time 0, each with processing time p and due date d. Use the Moore-Hodgson algorithm to minimise the number of late jobs: scan jobs by increasing due date (ties: smaller job number), add each to the on-time set, and whenever the set's total processing time exceeds the current due date, remove the job with the largest p in the set (ties: larger job number). Rejected jobs are late. Output one row with keys on_time_count (integer), late_count (integer), on_time_work (integer total p of on-time jobs) and late_job_id_sum (integer sum of late job numbers).",
+  "input_csv": "job,p,d\n1,6,8\n2,4,9\n3,7,15\n4,8,20\n5,3,21\n6,5,22\n7,9,30\n8,2,31\n9,10,34\n10,4,36\n11,6,38\n12,5,40\n"
+ },
+ "weighted_interval_scheduling_dynamic_program": {
+  "data": "synthetic",
+  "question": "Each row is a request occupying the half-open interval [start, end) with a value. Select a set of non-overlapping requests (one may start exactly when another ends) of maximum total value by dynamic programming; the optimum is unique. Output one row per selected request ordered by start with keys request (integer), start (integer), end (integer) and cumulative_value (integer running total of selected values).",
+  "input_csv": "request,start,end,value\n1,0,4,11\n2,2,6,17\n3,5,9,13\n4,6,11,22\n5,8,12,9\n6,10,15,19\n7,12,14,8\n8,13,18,16\n9,16,20,14\n10,17,23,25\n11,19,22,7\n12,3,5,6\n13,9,13,15\n14,21,26,12\n"
+ },
+ "critical_path_method_total_float": {
+  "data": "synthetic",
+  "question": "Rows give project activities with duration and predecessors (activity letters joined by ';', or '-' for none). Apply the critical path method with project start 0: earliest start is the maximum earliest finish of predecessors; the latest finish of an activity without successors is the project duration, otherwise the minimum latest start of its successors. Output one row per activity in alphabetical order with keys activity (string), earliest_start (integer), latest_start (integer), total_float (integer, latest minus earliest start) and free_float (integer: minimum successor earliest start, or project duration if none, minus the activity's earliest finish).",
+  "input_csv": "activity,duration,predecessors\nA,4,-\nB,6,-\nC,3,A\nD,7,A\nE,5,B;C\nF,2,B\nG,6,D;E\nH,9,F\nI,3,E;F\nJ,4,G;I\nK,2,H;I\nL,5,J;K\n"
+ },
+ "longest_processing_time_parallel_machines": {
+  "data": "synthetic",
+  "question": "Schedule all jobs on 4 identical machines (numbered 1 to 4) with the Longest Processing Time list rule: take jobs by decreasing p (ties: smaller job number) and assign each to the machine with the smallest current load (ties: smaller machine number). Output one row per machine in numerical order with keys machine (integer), job_count (integer), load (integer) and idle_before_makespan (integer, makespan minus load).",
+  "input_csv": "job,p\n1,23\n2,17\n3,31\n4,8\n5,26\n6,14\n7,19\n8,29\n9,11\n10,22\n11,7\n12,16\n13,13\n14,27\n15,9\n"
+ },
+ "round_robin_quantum_scheduling": {
+  "data": "synthetic",
+  "question": "Simulate preemptive round-robin CPU scheduling on one processor with time quantum 4 and no switching cost. A process joins the tail of the ready queue at its arrival time (equal arrivals in increasing process number). When a slice ends, processes that arrived during or exactly at the end of the slice are queued before the preempted process. If the queue is empty the processor waits for the next arrival. Output one row per process in increasing process number with keys process (integer), completion (integer time), waiting (integer: completion minus arrival minus burst) and response (integer: first start minus arrival).",
+  "input_csv": "process,arrival,burst\n1,0,11\n2,1,5\n3,3,9\n4,4,3\n5,8,13\n6,12,2\n7,15,7\n8,60,6\n9,62,10\n"
+ },
+ "erlang_c_staffing_level": {
+  "data": "synthetic",
+  "question": "Each row is a service station modelled as an M/M/c queue with arrival_rate and service_rate per server (same time unit). For each station find the smallest integer number of servers c with c*service_rate > arrival_rate such that the Erlang C expected waiting time in queue Wq = C/(c*service_rate - arrival_rate) is at most target_wait, where C is the Erlang C probability of waiting. Output one row per station in input order with keys station (string), servers (integer), wait_probability (number C) and mean_queue_length (number arrival_rate*Wq).",
+  "input_csv": "station,arrival_rate,service_rate,target_wait\nA,12,5,0.05\nB,30,4,0.02\nC,7.5,2,0.25\nD,55,6,0.01\nE,3,1.25,0.4\nF,18,2.5,0.1\n"
+ },
+ "lindley_recursion_single_server_waits": {
+  "data": "synthetic",
+  "question": "Rows list customers in arrival order of a first-come first-served single-server queue, with interarrival (time since the previous customer; for the first customer it is the arrival time from 0) and service time. Compute waiting times with Lindley's recursion: W1=0, W(n+1)=max(0, W(n)+S(n)-A(n+1)). Output one row with keys mean_wait (number, over all customers), max_wait (number), delayed_count (integer with W>0), busy_period_count (integer number of customers with W=0) and utilisation (number: total service divided by the departure time of the last customer).",
+  "input_csv": "interarrival,service\n1.5,2.25\n1.0,3.0\n2.5,1.75\n0.75,2.0\n4.0,1.25\n6.5,3.5\n1.25,2.75\n0.5,1.5\n2.0,4.25\n3.0,0.75\n7.5,2.0\n0.25,3.25\n1.75,1.0\n2.25,2.5\n5.0,1.5\n0.5,2.0\n8.0,4.0\n1.5,1.25\n"
+ },
+ "exact_mean_value_analysis_closed_network": {
+  "data": "synthetic",
+  "question": "A closed single-class product-form queueing network has stations with visit_ratio and mean service_time; kind 'queue' is a single-server FCFS station and kind 'delay' is an infinite-server station. Run exact Mean Value Analysis for population 1 to 12: residence R_k = S_k*(1+Q_k(n-1)) at queues and S_k at delays, throughput X = n / sum(V_k*R_k), Q_k(n)=X*V_k*R_k, with Q_k(0)=0. Output one row per station in input order, evaluated at population 12, with keys station (string), residence_time (number R_k per visit), mean_customers (number Q_k) and utilisation (number X*V_k*S_k; for the delay station this is its mean number of busy servers).",
+  "input_csv": "station,kind,visit_ratio,service_time\ncpu,queue,5,0.04\ndisk1,queue,2,0.09\ndisk2,queue,1.5,0.11\nnet,queue,1,0.07\nthink,delay,1,1.8\n"
+ },
+ "jackson_open_network_traffic_equations": {
+  "data": "synthetic",
+  "question": "An open Jackson network has single-server nodes 1..5. Each row gives node, external Poisson arrival rate gamma, service rate mu and routing probabilities to1..to5 (the remainder of a row leaves the network). Solve the traffic equations lambda_j = gamma_j + sum_i lambda_i P_ij exactly, then treat every node as M/M/1. Output one row per node in numerical order with keys node (integer), throughput (number lambda), utilisation (number lambda/mu), mean_number (number rho/(1-rho)) and mean_sojourn_per_visit (number 1/(mu-lambda)).",
+  "input_csv": "node,gamma,mu,to1,to2,to3,to4,to5\n1,3,12,0,0.4,0.3,0,0\n2,1,9,0.1,0,0,0.5,0.2\n3,0.5,7,0,0.2,0,0.3,0.1\n4,0,10,0.15,0,0,0,0.45\n5,0.8,8,0,0,0.25,0,0\n"
+ },
+ "wagner_whitin_dynamic_lot_sizing": {
+  "data": "synthetic",
+  "question": "Rows give demand per period with a fixed setup_cost charged in every period with an order and a holding_cost per unit carried from one period to the next. Starting with zero inventory and with no shortages, find the minimum total setup plus holding cost plan (Wagner-Whitin); the optimum is unique. Output one row per ordering period in increasing order with keys period (integer), quantity (integer), covers_until (integer last period served) and cost (number: setup plus holding cost of that order).",
+  "input_csv": "period,demand,setup_cost,holding_cost\n1,69,206,1.3\n2,29,206,1.3\n3,36,206,1.3\n4,61,206,1.3\n5,61,206,1.3\n6,26,206,1.3\n7,34,206,1.3\n8,67,206,1.3\n9,45,206,1.3\n10,67,206,1.3\n11,79,206,1.3\n12,56,206,1.3\n"
+ },
+ "newsvendor_empirical_critical_fractile": {
+  "data": "synthetic",
+  "question": "Each row is one historical daily demand for a product with unit price, cost and salvage value (constant per product). For each product take the empirical demand distribution and choose the order quantity Q as the smallest observed demand whose empirical CDF is at least the critical ratio (price-cost)/(price-salvage). Output one row per product in alphabetical order with keys product (string), critical_ratio (number), order_quantity (integer), expected_profit (number: mean over observed demands D of price*min(Q,D) + salvage*max(Q-D,0) - cost*Q) and expected_lost_sales (number: mean of max(D-Q,0)).",
+  "input_csv": "product,demand,price,cost,salvage\nbagel,41,3.5,1.2,0.3\nbagel,55,3.5,1.2,0.3\nbagel,38,3.5,1.2,0.3\nbagel,62,3.5,1.2,0.3\nbagel,47,3.5,1.2,0.3\nbagel,51,3.5,1.2,0.3\nbagel,33,3.5,1.2,0.3\nbagel,70,3.5,1.2,0.3\nbagel,44,3.5,1.2,0.3\nbagel,58,3.5,1.2,0.3\nbagel,49,3.5,1.2,0.3\ncake,7,18,11,4\ncake,12,18,11,4\ncake,9,18,11,4\ncake,4,18,11,4\ncake,15,18,11,4\ncake,10,18,11,4\ncake,8,18,11,4\ncake,13,18,11,4\ncake,6,18,11,4\ncake,11,18,11,4\ncake,5,18,11,4\npaper,120,2.0,1.5,0.1\npaper,95,2.0,1.5,0.1\npaper,143,2.0,1.5,0.1\npaper,108,2.0,1.5,0.1\npaper,131,2.0,1.5,0.1\npaper,88,2.0,1.5,0.1\npaper,117,2.0,1.5,0.1\npaper,150,2.0,1.5,0.1\npaper,102,2.0,1.5,0.1\npaper,126,2.0,1.5,0.1\npaper,99,2.0,1.5,0.1\n"
+ },
+ "all_units_quantity_discount_order_size": {
+  "data": "synthetic",
+  "question": "Each row is a price break of an item: ordering Q >= min_quantity (integer units) gives unit_price on all units, until the next break. Annual cost is demand*unit_price + demand*setup_cost/Q + holding_rate*unit_price*Q/2. For each item find the cost-minimising real-valued Q over all price ranges (a range's candidate is its EOQ sqrt(2*demand*setup_cost/(holding_rate*unit_price)) clipped to [min_quantity, next min_quantity]; a candidate clipped to the upper boundary may be ignored since the next range is cheaper). Output one row per item in alphabetical order with keys item (string), order_quantity (number), unit_price (number) and annual_cost (number).",
+  "input_csv": "item,demand,setup_cost,holding_rate,min_quantity,unit_price\nbolt,12000,75,0.25,1,4.0\nbolt,12000,75,0.25,1000,3.8\nbolt,12000,75,0.25,2500,3.7\ngear,3000,120,0.2,1,30\ngear,3000,120,0.2,200,29.5\ngear,3000,120,0.2,800,27\nseal,50000,40,0.3,1,1.2\nseal,50000,40,0.3,5000,1.15\nseal,50000,40,0.3,20000,1.1\n"
+ },
+ "zero_one_knapsack_capacity_values": {
+  "data": "synthetic",
+  "question": "Each row is an item with integer weight and value, usable at most once. Solve the 0/1 knapsack problem exactly for capacities 50, 90 and 130. Output one row per capacity in increasing order with keys capacity (integer), best_value (integer), min_weight (integer: smallest total weight achieving best_value) and greedy_gap (integer: best_value minus the value of the greedy solution that scans items by decreasing value/weight, ties by smaller item number, and takes every item that still fits).",
+  "input_csv": "item,weight,value\n1,23,92\n2,31,57\n3,29,49\n4,44,68\n5,53,60\n6,38,43\n7,63,67\n8,17,41\n9,11,24\n10,27,52\n11,35,71\n12,19,29\n13,41,83\n14,13,22\n"
+ },
+ "greedy_weighted_set_cover_harmonic": {
+  "data": "synthetic",
+  "question": "Each row says that a set (with a positive cost, constant per set) contains an element. Run Chvatal's greedy weighted set cover: repeatedly pick the set minimising cost divided by the number of still uncovered elements it contains (ties: alphabetically smaller set) until all elements are covered. Output one row per picked set in pick order with keys step (integer from 1), set (string), newly_covered (integer), price_per_element (number) and cumulative_cost (number).",
+  "input_csv": "set,cost,element\ns1,7,1\ns1,7,2\ns1,7,3\ns1,7,4\ns1,7,5\ns2,4,4\ns2,4,6\ns2,4,7\ns3,9,5\ns3,9,8\ns3,9,9\ns3,9,10\ns3,9,11\ns3,9,12\ns4,3,1\ns4,3,8\ns5,6.5,2\ns5,6.5,6\ns5,6.5,9\ns5,6.5,13\ns6,5,10\ns6,5,13\ns6,5,14\ns7,8,3\ns7,8,7\ns7,8,11\ns7,8,14\ns7,8,15\ns8,2.5,12\ns8,2.5,15\ns9,11,1\ns9,11,6\ns9,11,10\ns9,11,12\ns9,11,15\n"
+ },
+ "schulze_beatpath_ranking": {
+  "data": "synthetic",
+  "question": "Each row gives count voters sharing a complete strict ranking of candidates A-E (best first, separated by '>'). Apply the Schulze method with winning votes: d(x,y) is the number preferring x to y; a direct link x->y of strength d(x,y) exists only if d(x,y)>d(y,x); path strength is its weakest link and p(x,y) is the strongest path strength (0 if no path). x beats y if p(x,y)>p(y,x). Output one row per candidate ordered by decreasing number of candidates beaten (ties alphabetical) with keys candidate (string), beaten_count (integer) and total_path_strength (integer sum of p(x,y) over other y).",
+  "input_csv": "count,ranking\n9,A>C>B>E>D\n7,A>D>E>C>B\n11,B>E>D>A>C\n5,C>A>B>E>D\n10,C>A>E>B>D\n3,C>B>A>D>E\n8,D>C>E>B>A\n6,E>B>A>D>C\n4,B>D>C>E>A\n"
+ },
+ "instant_runoff_vote_transfers": {
+  "data": "synthetic",
+  "question": "Each row gives count voters sharing a complete strict ranking of candidates A-E (best first, separated by '>'). Count by instant-runoff voting: in each round every ballot counts for its highest-ranked remaining candidate; eliminate the candidate with the fewest votes (ties: alphabetically last is eliminated), and continue eliminating until one candidate remains. Output one row per elimination round in order with keys round (integer from 1), eliminated (string), eliminated_votes (integer), leader (string: most votes in that round, ties alphabetically first) and leader_votes (integer).",
+  "input_csv": "count,ranking\n14,A>C>B>D>E\n12,B>D>A>E>C\n9,C>E>D>B>A\n8,D>C>E>A>B\n6,E>D>C>B>A\n5,E>B>A>C>D\n3,A>B>E>D>C\n"
+ },
+ "kemeny_young_consensus_ranking": {
+  "data": "synthetic",
+  "question": "Each row gives count voters sharing a complete strict ranking of candidates A-E (best first, separated by '>'). Compute the Kemeny-Young consensus: over all 120 orderings, maximise the sum over ordered pairs (x above y in the ordering) of the number of voters preferring x to y (ties between orderings: lexicographically smallest ordering). Output one row per candidate in consensus order with keys position (integer from 1), candidate (string), pairwise_support (integer: sum over candidates below it of voters preferring it to them) and total_score (integer score of the consensus, repeated on every row).",
+  "input_csv": "count,ranking\n9,A>C>B>E>D\n7,A>D>E>C>B\n11,B>E>D>A>C\n5,C>A>B>E>D\n10,C>A>E>B>D\n3,C>B>A>D>E\n8,D>C>E>B>A\n6,E>B>A>D>C\n4,B>D>C>E>A\n"
+ },
+ "dhondt_highest_averages_apportionment": {
+  "data": "synthetic",
+  "question": "Each row gives a district, a party and its votes. In each district allocate 11 seats by the D'Hondt method (quotients votes/(s+1); ties go to the alphabetically first party), with only parties reaching at least 5 percent of that district's votes eligible. Output one row per party in alphabetical order with keys party (string), seats (integer total over districts), vote_share (number: its fraction of all votes) and seat_share (number).",
+  "input_csv": "district,party,votes\nnorth,P,41200\nnorth,Q,33800\nnorth,R,12900\nnorth,S,6100\nnorth,T,3900\nsouth,P,18700\nsouth,Q,29500\nsouth,R,21100\nsouth,S,3300\nsouth,T,9800\neast,P,52300\neast,Q,17600\neast,R,8800\neast,S,11900\neast,T,4100\n"
+ },
+ "shapley_shubik_weighted_voting_power": {
+  "data": "synthetic",
+  "question": "Each row is a voter with an integer weight in a weighted majority game whose quota is the smallest integer strictly greater than half the total weight; a coalition wins if its weight reaches the quota. Compute each voter's Shapley-Shubik power index exactly (fraction of all orderings in which the voter is pivotal). Output one row per voter in input order with keys voter (string), weight (integer), power_index (number) and power_to_weight_ratio (number: power_index divided by weight share).",
+  "input_csv": "voter,weight\nA,29\nB,23\nC,17\nD,13\nE,9\nF,6\nG,4\nH,2\n"
+ },
+ "iterated_strict_dominance_pure_nash": {
+  "data": "synthetic",
+  "question": "Each row is one pure-strategy profile of a two-player game with payoffs u_row and u_col. First perform iterated elimination of strategies strictly dominated by another pure strategy (the surviving set does not depend on order). Then find the pure Nash equilibria of the reduced game. Output one row per surviving profile, sorted by row_strategy then col_strategy, with keys row_strategy (string), col_strategy (string), is_nash (integer 0 or 1), row_regret (number: best row payoff against that column among survivors minus u_row) and col_regret (number, analogously).",
+  "input_csv": "row_strategy,col_strategy,u_row,u_col\nr1,c1,7,4\nr1,c2,2,6\nr1,c3,5,3\nr1,c4,1,2\nr2,c1,4,3\nr2,c2,8,7\nr2,c3,3,5\nr2,c4,0,1\nr3,c1,3,8\nr3,c2,1,2\nr3,c3,6,9\nr3,c4,2,0\nr4,c1,2,5\nr4,c2,1,4\nr4,c3,2,6\nr4,c4,9,1\n"
+ },
+ "gale_shapley_deferred_acceptance": {
+  "data": "synthetic",
+  "question": "Each row gives an agent, its side (student or lab) and its complete strict preference list over the other side (best first, separated by '>'). Run student-proposing Gale-Shapley deferred acceptance with one position per lab. Output one row per student in alphabetical order with keys student (string), lab (string), student_rank (integer, 1 = first choice), lab_rank (integer rank of the student in the lab's list) and proposals_made (integer number of proposals that student made).",
+  "input_csv": "agent,side,preferences\ns1,student,L2>L1>L3>L4>L5>L6\ns2,student,L2>L3>L1>L6>L4>L5\ns3,student,L1>L2>L5>L3>L6>L4\ns4,student,L3>L2>L4>L1>L5>L6\ns5,student,L1>L3>L2>L5>L4>L6\ns6,student,L2>L1>L6>L3>L5>L4\nL1,lab,s4>s2>s6>s1>s5>s3\nL2,lab,s3>s5>s4>s6>s1>s2\nL3,lab,s1>s6>s5>s2>s3>s4\nL4,lab,s2>s3>s1>s4>s6>s5\nL5,lab,s6>s1>s4>s3>s2>s5\nL6,lab,s5>s4>s3>s2>s1>s6\n"
+ },
+ "vcg_position_auction_payments": {
+  "data": "synthetic",
+  "question": "Rows list either advertising slots (kind 'slot', value = click-through rate) or bidders (kind 'bidder', value = bid per click). Allocate slots efficiently (highest bid to highest click rate, one slot per bidder) and charge Vickrey-Clarke-Groves total payments (the externality on other bidders' bid-weighted clicks). Output one row per winning bidder in slot order with keys bidder (string), click_rate (number), vcg_payment (number, total), vcg_price_per_click (number) and gsp_price_per_click (number: the next-highest bid).",
+  "input_csv": "kind,name,value\nslot,top,0.31\nslot,second,0.22\nslot,third,0.13\nslot,fourth,0.07\nbidder,ann,4.2\nbidder,bo,6.8\nbidder,cy,2.9\nbidder,di,5.5\nbidder,ed,1.7\nbidder,fi,3.6\nbidder,gu,0.9\n"
+ },
+ "discounted_markov_decision_optimal_policy": {
+  "data": "synthetic",
+  "question": "Each row gives a transition of a finite Markov decision process: state, action, next_state, probability and reward received on that transition. With discount factor 0.9, compute the exact optimal value function (fixed point of the Bellman optimality equation, converged to machine precision) and the optimal policy (ties: alphabetically first action). Output one row per state in alphabetical order with keys state (string), action (string), value (number) and advantage_gap (number: optimal action value minus the second-best action value in that state).",
+  "input_csv": "state,action,next_state,probability,reward\ngood,run,good,0.7,10\ngood,run,worn,0.3,8\ngood,service,good,0.95,5\ngood,service,worn,0.05,5\nworn,run,worn,0.6,7\nworn,run,bad,0.4,4\nworn,service,good,0.8,1\nworn,service,worn,0.2,1\nbad,run,bad,0.7,2\nbad,run,failed,0.3,-1\nbad,service,worn,0.75,-3\nbad,service,bad,0.25,-3\nfailed,run,failed,1.0,-5\nfailed,service,failed,0.5,-6\nfailed,replace,good,1.0,-20\nfailed,run,bad,0.0,0\nbad,replace,good,1.0,-14\n"
+ },
+ "kemeny_constant_mean_first_passage": {
+  "data": "synthetic",
+  "question": "Each row gives a transition probability of an irreducible Markov chain (missing pairs are 0). Compute the stationary distribution pi, the mean first passage times m(i,j) for i!=j, and Kemeny's constant K = sum over j!=i of pi_j*m(i,j) (the same for every start i; excluding the return term). Output one row per state in numerical order with keys state (integer), stationary_probability (number), mean_return_time (number 1/pi), mean_passage_from_state_1 (number m(1,state), and 0 for state 1) and kemeny_constant (number, repeated).",
+  "input_csv": "from_state,to_state,probability\n1,1,0.5\n1,2,0.3\n1,4,0.2\n2,2,0.4\n2,3,0.45\n2,1,0.15\n3,3,0.25\n3,4,0.5\n3,5,0.25\n4,1,0.1\n4,5,0.6\n4,4,0.3\n5,1,0.35\n5,2,0.25\n5,5,0.4\n"
+ },
+ "huffman_optimal_prefix_code": {
+  "data": "synthetic",
+  "question": "Each row is a symbol with its occurrence count. Build a binary Huffman code. Output one row with keys symbol_count (integer), total_encoded_bits (integer sum of count times code length), mean_code_length (number per symbol occurrence), entropy_bits (number, Shannon entropy of the count distribution, log base 2) and redundancy_bits (number: mean length minus entropy).",
+  "input_csv": "symbol,count\ne,127\nt,91\na,82\no,75\ni,70\nn,67\ns,63\nh,61\nr,60\nd,43\nl,40\nc,28\nu,27\nm,24\nw,23\nf,22\ng,20\ny,19\np,18\nb,15\nv,10\nk,8\nj,2\nx,1\n"
+ },
+ "burrows_wheeler_run_length_transform": {
+  "data": "synthetic",
+  "question": "Each row is a text of lowercase letters. For each, append the terminator '$' (sorting before all letters), form the Burrows-Wheeler transform from the sorted cyclic rotations, and count maximal runs of equal characters. Output one row per input in order with keys id (integer), bwt (string, including '$'), primary_index (integer, 0-based row of the sorted rotation equal to the terminated original), runs_before (integer runs in the terminated text) and runs_after (integer runs in the transform).",
+  "input_csv": "id,text\n1,mississippi\n2,abracadabraabracadabra\n3,thethemethenthere\n4,bananabandana\n5,tobeornottobeortobeornot\n"
+ },
+ "damerau_optimal_string_alignment_distance": {
+  "data": "synthetic",
+  "question": "The columns query and word are two independent lists (not row pairs; empty cells are ignored): typed queries and dictionary words. For each query compute the optimal string alignment distance (unit-cost insertion, deletion, substitution and adjacent transposition, no substring edited twice) to every dictionary word, and plain Levenshtein distance too. Output one row per query in input order with keys query (string), best_word (string: minimum alignment distance, ties alphabetically first), distance (integer), levenshtein_to_best (integer) and candidates_at_minimum (integer).",
+  "input_csv": "query,word\nbioolgy,biology\nchmeistry,chemistry\npyhsics,physics\nmathmatics,mathematics\ngeorgaphy,geography\necnoomy,economy\n,ecology\n,geology\n,geometry\n,astronomy\nstaitstics,statistics\n,statics\n,biometry\ngelogy,\n"
+ },
+ "smith_waterman_local_alignment_score": {
+  "data": "synthetic",
+  "question": "Each row is a pair of strings. Compute the Smith-Waterman local alignment with match score +3, mismatch -2 and linear gap penalty -2 per gap symbol. Take the end cell as the maximum score cell with smallest i (position in first), then smallest j; trace back until a zero cell, preferring diagonal, then up (consumes first), then left. Output one row per pair with keys pair (integer), score (integer), end_first (integer 1-based), end_second (integer), aligned_columns (integer) and matches (integer).",
+  "input_csv": "pair,first,second\n1,turquoiseviolet,purplequiseolive\n2,aquamarinecoral,marinacoralline\n3,chartreusegreen,treasuregreed\n4,lavendermagenta,vendormargin\n5,goldenrodyellow,oldrodmellow\n"
+ },
+ "minimum_cost_transportation_plan": {
+  "data": "synthetic",
+  "question": "Each row is a shipping lane with its unit cost, the supply of its source and the demand of its target (total supply equals total demand). Solve the balanced transportation linear programme minimising total cost; the optimal plan is unique. Output one row per lane with positive flow, sorted by source then target, with keys source (string), target (string), flow (integer) and total_cost (integer cost of the whole plan, repeated).",
+  "input_csv": "source,target,unit_cost,supply,demand\nA,V,19,35,30\nA,W,30,35,41\nA,X,50,35,27\nA,Y,12,35,33\nA,Z,41,35,24\nB,V,70,50,30\nB,W,32,50,41\nB,X,40,50,27\nB,Y,60,50,33\nB,Z,23,50,24\nC,V,40,42,30\nC,W,11,42,41\nC,X,73,42,27\nC,Y,20,42,33\nC,Z,37,42,24\nD,V,55,28,30\nD,W,47,28,41\nD,X,14,28,27\nD,Y,33,28,33\nD,Z,65,28,24\n"
+ }
+}

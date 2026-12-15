@@ -1,0 +1,281 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "mpg": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "dataset_years": {
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv",
+      "join": {
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv",
+        "key": "doi",
+        "column": "publicationDate",
+        "first_year": 2015
+      }
+    },
+    "rfiles": {
+      "path": "inputs/dataverse/analysis/data/rfile_stats.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "encoding",
+        "total_lines"
+      ],
+      "required_integer_columns": [
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "total_lines"
+      ]
+    },
+    "iris": {
+      "path": "inputs/seaborn/iris.csv"
+    }
+  },
+  "tasks": [
+    {
+      "id": "displacement_acceleration_fit",
+      "source": 3362,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "mpg",
+      "question": "Quantify the trend between engine displacement and acceleration time in the notebook scatter plot.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "displacement",
+        "acceleration"
+      ]
+    },
+    {
+      "id": "origin_weight_horsepower_fit",
+      "source": 3362,
+      "cells": [
+        1,
+        11
+      ],
+      "dataset": "mpg",
+      "question": "Compare the relationship between weight and horsepower across the plotted vehicle origins.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {},
+      "regression": [
+        "weight",
+        "horsepower"
+      ]
+    },
+    {
+      "id": "origin_horsepower_distribution",
+      "source": 3372,
+      "cells": [
+        0,
+        10
+      ],
+      "dataset": "mpg",
+      "question": "Summarize the horsepower distribution along the origin categories in the jittered plot.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "horsepower": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "species_mass_dispersion",
+      "source": 3384,
+      "cells": [
+        0,
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the center and dispersion of body mass underlying the jittered observations by penguin species.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "species_flipper_mass_fit",
+      "source": 3389,
+      "cells": [
+        0,
+        2,
+        12,
+        20
+      ],
+      "dataset": "penguins",
+      "question": "Quantify how penguin body mass relates to flipper length in the multivariate grid, separately by species.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "regression": [
+        "flipper_length_mm",
+        "body_mass_g"
+      ]
+    },
+    {
+      "id": "bill_joint_marginal_centers",
+      "source": 3391,
+      "cells": [
+        2,
+        14
+      ],
+      "dataset": "penguins",
+      "question": "Report the median dimensions represented by the marginal bill box plots.",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "median"
+        ],
+        "bill_depth_mm": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "species_depth_mass_fit",
+      "source": 3393,
+      "cells": [
+        2,
+        42
+      ],
+      "dataset": "penguins",
+      "question": "Compare the association between bill depth and body mass across groups in the bivariate histogram.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "regression": [
+        "bill_depth_mm",
+        "body_mass_g"
+      ]
+    },
+    {
+      "id": "island_species_bill_summary",
+      "source": 3409,
+      "cells": [
+        0,
+        8
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the bill lengths displayed in the distribution facets.",
+      "group": [
+        "island",
+        "species"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "iris_species_feature_scales",
+      "source": 3413,
+      "cells": [
+        2,
+        6,
+        14
+      ],
+      "dataset": "iris",
+      "question": "Summarize the sepal and petal feature scales by species for the annotated cluster visualization.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "mean",
+          "sample_stdev"
+        ],
+        "sepal_width": [
+          "mean",
+          "sample_stdev"
+        ],
+        "petal_length": [
+          "mean",
+          "sample_stdev"
+        ],
+        "petal_width": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "iris_petal_length_ecdf",
+      "source": 3431,
+      "cells": [
+        6
+      ],
+      "dataset": "iris",
+      "question": "Describe the same petal-length sample plotted by the kernel density example using its empirical cumulative distribution.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "petal_length"
+    },
+    {
+      "id": "dataset_year_file_size_fit",
+      "source": 7912,
+      "cells": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "dataset": "dataset_years",
+      "question": "For each publication year, quantify the relationship between file count and archived dataset size.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {},
+      "regression": [
+        "files_count",
+        "sizeMB"
+      ]
+    },
+    {
+      "id": "dependency_distribution_by_encoding",
+      "source": 7913,
+      "cells": [
+        2,
+        25,
+        61,
+        63
+      ],
+      "dataset": "rfiles",
+      "question": "Compare dependency counts by archived R source encoding.",
+      "group": [
+        "encoding"
+      ],
+      "statistics": {
+        "dep_no": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    }
+  ]
+}

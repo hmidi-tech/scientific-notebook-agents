@@ -1,0 +1,117 @@
+{
+ "mandelbrot_exterior_distance_estimate": {
+  "data": "synthetic",
+  "question": "Each row is a parameter c = cre + i*cim of the Mandelbrot map z <- z^2 + c. Compute the exterior distance estimate. Start z=0, dz=0. For n=1..200 update dz <- 2*z*dz + 1 using the old z, then z <- z^2 + c; stop at the first n with |z| > 1000000. If the orbit escapes: escaped=1, iterations=n, distance = |z|*ln|z|/|dz|. Otherwise escaped=0, iterations=200, distance=0. Output one row per input row in input order with keys id (integer), escaped (integer), iterations (integer), distance (number).",
+  "input_csv": "id,cre,cim\n1,0.5,0.5\n2,-0.75,0.2\n3,0.3,0.0\n4,-1.0,0.0\n5,-1.8,0.1\n6,0.0,1.1\n7,-0.1,0.9\n8,0.36,0.36\n"
+ },
+ "mandelbrot_smooth_escape_potential": {
+  "data": "synthetic",
+  "question": "For each c = cre + i*cim iterate z <- z^2 + c from z=0, counting n=1,2,... until |z| > 256 (at most 1000 iterations; every row escapes). Report the escape iteration n, the continuous (normalized) iteration count nu = n + 1 - log2(ln|z_n|/ln 2), and the Douady-Hubbard potential estimate G = ln|z_n| / 2^n. Output rows in input order with keys id (integer), iterations (integer), smooth_count (number), potential (number).",
+  "input_csv": "id,cre,cim\n1,0.4,0.4\n2,-0.8,0.3\n3,0.26,0.0\n4,1.0,1.0\n5,-2.1,0.0\n6,0.1,0.8\n7,-1.5,0.2\n8,0.45,-0.2\n"
+ },
+ "mandelbrot_component_nucleus_newton": {
+  "data": "synthetic",
+  "question": "Locate nuclei of Mandelbrot hyperbolic components. For period p, F(c)=z_p where z_0=0 and z_{k+1}=z_k^2+c; its derivative follows d_0=0, d_{k+1}=2*z_k*d_k+1. Run complex Newton iteration c <- c - F(c)/d_p(c) from the guess until the step modulus is below 1e-14 or 60 iterations. Then report the modulus |c| and the derivative modulus |d_p(c)| at the converged c. Output rows in input order with keys id (integer), nucleus_re, nucleus_im, modulus, derivative_modulus (numbers).",
+  "input_csv": "id,period,guess_re,guess_im\n1,2,-0.9,0.05\n2,3,-0.1,0.8\n3,3,-1.7,0.02\n4,4,-1.3,0.01\n5,4,0.3,0.55\n6,4,-0.15,1.0\n7,5,-0.5,0.55\n"
+ },
+ "logistic_ulam_invariant_density": {
+  "data": "synthetic",
+  "question": "Approximate the invariant density of the logistic map f(x)=r*x*(1-x) for each growth r by Ulam's method with 8 equal cells I_j=[j/8,(j+1)/8], j=0..7. Transition P[i][j] = length{x in I_i : f(x) in I_j} / (1/8), computed exactly from the inverse branches x=0.5 -/+ sqrt(0.25 - y/r) (for y >= r/4 both inverse branches equal 0.5). Find the stationary row vector m (m=mP, sum 1) by starting uniform and applying m <- mP 5000 times, renormalizing the sum each time. The density in cell j is 8*m_j. Output rows ordered by input row then cell, with keys growth (number), cell (integer 0..7), density (number).",
+  "input_csv": "growth\n3.7\n3.8\n4.0\n"
+ },
+ "logistic_periodic_orbit_multiplier": {
+  "data": "synthetic",
+  "question": "For the logistic map f(x)=r*x*(1-x), solve g(x)=f^p(x)-x=0 by Newton iteration from the guess, with g'(x) = product over the p orbit points of r*(1-2*x_k), minus 1. Stop when |step|<1e-14 or after 60 iterations. At the root compute the Floquet multiplier (product of r*(1-2*x_k) along the orbit), the per-iterate Lyapunov value ln|multiplier|/p, and stable=1 if |multiplier|<1 else 0. Output rows in input order with keys id (integer), point (number, converged x), multiplier, exponent (numbers), stable (integer).",
+  "input_csv": "id,growth,period,guess\n1,2.8,1,0.6\n2,3.2,2,0.5\n3,3.5,4,0.38\n4,3.5,2,0.43\n5,3.835,3,0.15\n6,3.835,3,0.17\n7,3.7,1,0.7\n"
+ },
+ "logistic_lap_number_topological_entropy": {
+  "data": "synthetic",
+  "question": "Estimate the topological entropy of the logistic map f(x)=r*x*(1-x) on [0,1] by the Misiurewicz-Szlenk lap number of f^12. The turning points of f^12 are the distinct points x with f^k(x)=0.5 for some k in 0..11. Build them by backward iteration: level 0 is {0.5}; each level k+1 contains 0.5 -/+ sqrt(0.25 - y/r) for every y of level k with y < r/4. Levels do not overlap for these inputs except that repeated points must be counted once (treat points closer than 1e-12 as identical). laps = 1 + number of distinct turning points; entropy = ln(laps)/12. Output rows in input order with keys growth (number), laps (integer), entropy (number).",
+  "input_csv": "growth\n2.8\n3.2\n3.5\n3.7\n3.9\n4.0\n"
+ },
+ "lorenz_benettin_largest_exponent": {
+  "data": "synthetic",
+  "question": "Estimate the largest Lyapunov exponent of the Lorenz system (sigma=10, beta=8/3, rho per row) by the Benettin renormalization method. Integrate the state together with one tangent vector obeying the variational equation, using classical RK4 with h=0.01 on the joint 6-vector, from the row's initial state and tangent (1,0,0). Take 600 steps; after every 10 steps record ln of the tangent Euclidean norm and rescale the tangent to norm 1. exponent = sum of the logs / 6.0. Output rows in input order with keys id (integer), exponent (number), final_x (number).",
+  "input_csv": "id,rho,x0,y0,z0\n1,28,-10,-7,35\n2,28,1,1,20\n3,15,5,5,15\n4,35,-5,-8,30\n5,10,2,3,8\n"
+ },
+ "lorenz_routh_hurwitz_hopf_threshold": {
+  "data": "synthetic",
+  "question": "For the Lorenz system apply the Routh-Hurwitz criterion at the nontrivial equilibria x=y=+/-sqrt(beta*(rho-1)), z=rho-1. Write the Jacobian characteristic polynomial as l^3 + a2*l^2 + a1*l + a0. Report a2, a1, a0, the Hurwitz margin a2*a1-a0, stable=1 if all a_i>0 and margin>0 else 0, the critical Hopf value rho_H of rho (same sigma, beta; every row has sigma>beta+1) at which the margin vanishes, and the angular frequency sqrt(a1) evaluated at rho=rho_H. Output rows in input order with keys id (integer), a2, a1, a0, margin (numbers), stable (integer), rho_hopf, hopf_frequency (numbers).",
+  "input_csv": "id,sigma,beta,rho\n1,10,2.6666666666666665,28\n2,10,2.6666666666666665,20\n3,16,4,45.92\n4,10,1,15\n5,14,2,30\n6,6,1.5,12\n"
+ },
+ "lorenz_taylor_series_integrator": {
+  "data": "synthetic",
+  "question": "Integrate the Lorenz system (sigma=10, rho=28, beta=8/3) with a fixed-order Taylor series method of order 10 and step h=0.01. At each step set the order-0 coefficients to the state and build X[k+1]=sigma*(Y[k]-X[k])/(k+1), Y[k+1]=(rho*X[k]-Y[k]-sum_{j=0..k} X[j]*Z[k-j])/(k+1), Z[k+1]=(sum_{j=0..k} X[j]*Y[k-j]-beta*Z[k])/(k+1) for k=0..9, then advance each variable by sum_{k=0..10} coefficient*h^k. Output rows in input order with keys id (integer), x, y, z (numbers) after the row's number of steps.",
+  "input_csv": "id,x0,y0,z0,steps\n1,-10,-7,35,25\n2,-10,-7,35,50\n3,1,1,1,50\n4,5,5,25,40\n5,-3,2,20,60\n"
+ },
+ "lorenz_kaplan_yorke_qr_spectrum": {
+  "data": "synthetic",
+  "question": "Compute the finite-time Lyapunov spectrum of the Lorenz system (sigma=10, beta=8/3) by the QR method and the Kaplan-Yorke dimension. Integrate state plus three tangent vectors (initially the identity columns) with classical RK4, h=0.005, 1000 steps. After every 10 steps apply modified Gram-Schmidt to the tangent vectors in order, add ln of each norm (diagonal of R) to its accumulator, and continue with the orthonormal vectors. exponent_i = accumulator_i/5.0 in column order. With j the largest index such that the sum of the first j exponents is >= 0, dimension = j + (that sum)/|exponent_{j+1}| (for these inputs 1<=j<3). Output rows in input order with keys id (integer), lambda1, lambda2, lambda3, dimension (numbers).",
+  "input_csv": "id,rho,x0,y0,z0\n1,28,-10,-7,35\n2,28,3,4,22\n3,40,-8,-8,40\n4,32,1,2,25\n"
+ },
+ "lorenz_implicit_midpoint_newton": {
+  "data": "synthetic",
+  "question": "Integrate the Lorenz system (sigma=10, rho=28, beta=8/3) with the implicit midpoint rule y_new = y + h*f((y+y_new)/2). Solve each step by Newton's method with the exact Jacobian, initial guess y, until the maximum absolute update is below 1e-13 (at most 30 iterations). Output rows in input order with keys id (integer), x, y, z (numbers) after the given steps.",
+  "input_csv": "id,x0,y0,z0,h,steps\n1,-10,-7,35,0.01,100\n2,-10,-7,35,0.02,50\n3,1,1,1,0.02,60\n4,6,8,27,0.015,80\n"
+ },
+ "lorenz_sindy_sequential_thresholding": {
+  "data": "synthetic",
+  "question": "The rows are states (x,y,z) of a Lorenz-type system with noisy time derivatives (dx,dy,dz). Recover the equations by SINDy with sequentially thresholded least squares. Library columns in order: 1, x, y, z, x^2, x*y, x*z, y^2, y*z, z^2 (no scaling or centering). For each derivative: fit ordinary least squares on all columns; then repeat 10 times: set coefficients with absolute value < 0.5 to zero and refit ordinary least squares using only the remaining columns. Output one row per nonzero coefficient, ordered by equation (dx, dy, dz) then library order, with keys equation (string dx/dy/dz), term (string, exactly as listed above), coefficient (number).",
+  "input_csv": "x,y,z,dx,dy,dz\n-10.0,-7.0,35.0,29.9613,77.0428,-23.3793\n-6.128,-2.555,29.839,35.7742,13.7839,-63.8777\n-3.822,-2.786,23.867,10.3101,-12.9612,-53.0445\n-3.83,-4.795,19.475,-9.6997,-27.8073,-33.6147\n-5.743,-8.663,17.684,-29.2298,-50.5579,2.5768\n-9.645,-14.246,21.464,-45.96,-48.8434,80.2137\n-13.124,-14.05,32.109,-9.2255,67.9372,98.8114\n-10.351,-4.916,34.788,54.36,75.1618,-41.8592\n-5.273,-1.465,28.431,38.1155,3.7075,-68.0669\n-3.067,-2.256,22.352,8.0851,-15.0478,-52.698\n-3.254,-4.344,17.978,-10.8646,-28.3076,-33.7621\n-5.289,-8.379,16.101,-30.8687,-54.5803,1.3997\n-9.56,-14.801,20.038,-52.3694,-61.36,88.11\n-13.776,-15.169,32.559,-13.9709,78.0102,122.1129\n-10.639,-4.23,35.908,64.1299,88.3279,-50.7218\n-4.73,-0.378,28.633,43.4704,3.4203,-74.6127\n-2.163,-1.064,22.088,10.9631,-11.703,-56.6139\n-1.968,-2.52,17.216,-5.5668,-18.6541,-40.9998\n-3.222,-5.279,14.042,-20.5433,-39.7261,-20.399\n-6.465,-11.116,14.193,-46.5578,-78.0969,33.9669\n-12.342,-18.5,23.819,-61.53,-33.1514,164.8577\n"
+ },
+ "weibull_median_rank_regression": {
+  "data": "synthetic",
+  "question": "Fit a two-parameter Weibull distribution by median rank regression on the probability plot. Sort the values ascending, give rank i=1..n the Benard median rank F_i=(i-0.3)/(n+0.4), and regress Y=ln(-ln(1-F_i)) on X=ln(value) by ordinary least squares with intercept (Y on X). shape = slope, scale = exp(-intercept/slope). Also report r_squared of that line. Output one row with keys shape, scale, r_squared (numbers).",
+  "input_csv": "value\n0.42\n1.31\n0.87\n2.05\n0.19\n1.02\n0.66\n1.58\n0.93\n2.71\n0.55\n1.17\n0.31\n1.84\n0.76\n"
+ },
+ "gamma_minka_generalized_newton_ml": {
+  "data": "synthetic",
+  "question": "Compute the maximum likelihood shape k and scale theta of a gamma distribution (location 0). Let s = ln(mean(x)) - mean(ln x). Initialize k=(3-s+sqrt((s-3)^2+24*s))/(12*s) and iterate Minka's generalized Newton update 1/k_new = 1/k + (mean(ln x) - ln(mean x) + ln k - digamma(k)) / (k^2*(1/k - trigamma(k))) to convergence (relative change below 1e-14). theta = mean(x)/k. digamma and trigamma must be accurate to 1e-13. Also report the maximized total log likelihood. Output one row with keys shape, scale, log_likelihood (numbers).",
+  "input_csv": "value\n1.9\n0.4\n3.2\n5.1\n0.9\n2.4\n7.8\n1.3\n2.9\n0.7\n4.0\n1.6\n3.6\n0.2\n2.1\n6.2\n"
+ },
+ "lognormal_finney_umvu_mean": {
+  "data": "synthetic",
+  "question": "Assume the values are lognormal. With y=ln x, n values, ybar the mean of y and s2 the sample variance with denominator n-1, compute Finney's uniformly minimum variance unbiased estimator of the lognormal mean: exp(ybar)*g(s2/2), where g(t) = 1 + (n-1)*t/n + sum_{k>=2} (n-1)^(2k-1) * t^k / (n^k * (n+1)*(n+3)*...*(n+2k-3) * k!). Sum until a term is below 1e-17. Also report the plug-in ML estimate exp(ybar + s2*(n-1)/(2n)). Output one row with keys umvu_mean, ml_mean (numbers).",
+  "input_csv": "value\n0.71\n1.45\n0.93\n2.30\n0.55\n1.08\n0.82\n1.77\n3.10\n0.64\n1.21\n0.98\n"
+ },
+ "cramer_von_mises_specified_normal": {
+  "data": "synthetic",
+  "question": "Test the sample against the fully specified normal distribution with mu=0 and sigma=0.5 (no parameters estimated) with the Cramer-von Mises statistic W2 = 1/(12n) + sum_i (F(x_(i)) - (2i-1)/(2n))^2 over the ascending order statistics, with F the normal CDF via erf. Also report Stephens' modified statistic (W2 - 0.4/n + 0.6/n^2)*(1 + 1/n). Output one row with keys w2, w2_modified (numbers).",
+  "input_csv": "value\n-0.61\n0.12\n0.45\n-0.08\n0.93\n-0.33\n0.27\n1.10\n-0.95\n0.05\n0.58\n-0.19\n0.71\n0.36\n-0.47\n0.22\n"
+ },
+ "polder_leakage_response_functions": {
+  "data": "synthetic",
+  "question": "Evaluate a Polder leaky-aquifer response to a step in boundary water level at each time t in days, with parameters gain A, a and b. With u=sqrt(t/a) and q=sqrt(b), the step response is S(t) = (A/2)*( exp(2q)*erfc(q/u + u) + exp(-2q)*erfc(q/u - u) ), which tends to A*exp(-2q) for large t. Report S(t), the one-day block response B(t)=S(t)-S(t-1) (all t>1), and the fraction S(t)/(A*exp(-2q)). Output rows in input order with keys id (integer), step, block, fraction (numbers).",
+  "input_csv": "id,gain,a,b,time\n1,1.0,100,1.0,5\n2,1.0,100,1.0,50\n3,1.0,100,1.0,200\n4,2.5,40,0.25,10\n5,2.5,40,0.25,80\n6,0.8,300,4.0,30\n7,0.8,300,4.0,150\n"
+ },
+ "exponential_response_variable_projection_fit": {
+  "data": "synthetic",
+  "question": "Calibrate a transfer-function noise-free groundwater model with exponential response: head_t = d + A*c_t(a), where c_t(a)=sum_{k=0..t} (exp(-k/a) - exp(-(k+1)/a))*recharge_{t-k} (zero recharge before day 0). Use least squares over all days with variable projection: for fixed a, obtain d and A by ordinary linear regression; minimize the resulting residual sum of squares over a in [1,30] to full double precision (the profile is unimodal), locating the minimizer by solving for the zero of its derivative rather than relying on flat function values: d SSE/da = -2*A*sum_t resid_t * dc_t/da. Output one row with keys a, gain, base, sse (numbers).",
+  "input_csv": "day,recharge,head\n0,3,13.105\n1,0,12.995\n2,0,12.713\n3,5,14.559\n4,1,14.513\n5,0,14.042\n6,0,13.863\n7,0,13.483\n8,8,16.194\n9,2,16.393\n10,0,15.586\n11,0,15.106\n12,4,16.142\n13,0,15.384\n14,0,14.988\n15,0,14.486\n16,0,14.038\n17,6,16.068\n18,0,15.334\n19,1,15.204\n20,0,14.803\n21,0,14.238\n22,7,16.562\n23,0,15.879\n24,0,15.172\n25,0,14.816\n26,2,15.057\n27,0,14.542\n28,0,14.277\n29,0,13.806\n"
+ },
+ "four_parameter_response_step_quadrature": {
+  "data": "synthetic",
+  "question": "Pastas' four-parameter response has impulse shape theta(t) = t^(n-1)*exp(-t/a - a*b/t), t>0. For each row compute the normalized step value S(time) = integral_0^time theta / integral_0^infinity theta, accurate to 1e-11 relative (for example by substituting t=exp(v) and using a fine trapezoidal rule or adaptive quadrature). Also report the mean response time of theta over (0,infinity), integral t*theta / integral theta. Output rows in input order with keys id (integer), step_fraction, mean_time (numbers).",
+  "input_csv": "id,n,a,b,time\n1,1.5,10,1,5\n2,1.5,10,1,20\n3,2.0,15,2,40\n4,0.5,30,1,10\n5,3.0,5,0.5,25\n6,1.0,20,3,60\n"
+ },
+ "dragon_lsystem_perron_frobenius_growth": {
+  "data": "synthetic",
+  "question": "The dragon-curve L-system has axiom FX and productions X -> X+YF+ and Y -> -FX-Y (F, +, - unchanged). Without building strings, use the substitution (incidence) matrix on symbol counts to obtain, after each number of iterations, the counts of F, X, Y, plus and minus signs, the total string length, and the ratio length(n)/length(n-1). Output rows in input order with keys iterations, forward_count, x_count, y_count, plus_count, minus_count, length (integers), growth_ratio (number).",
+  "input_csv": "iterations\n4\n7\n10\n13\n16\n24\n"
+ },
+ "dragon_curve_box_counting_dimension": {
+  "data": "synthetic",
+  "question": "Generate the dragon-curve L-system (axiom FX; X -> X+YF+, Y -> -FX-Y) for the given iterations. A turtle starts at (0,0) heading 0 degrees; F moves one unit, + turns by -90 degrees, - turns by +90 degrees, X and Y do nothing. Use exact integer coordinates. Take the midpoints of all unit segments and, for each box side s, count distinct boxes (floor((mx+0.25)/s), floor((my+0.25)/s)). Estimate the box-counting dimension as minus the least-squares slope (with intercept) of ln(count) on ln(s). Output one row per box size in input order with keys box (integer), occupied (integer), dimension (number, the same fitted value on every row).",
+  "input_csv": "iterations,box\n12,1\n12,2\n12,4\n12,8\n12,16\n"
+ },
+ "teager_kaiser_desa2_demodulation": {
+  "data": "synthetic",
+  "question": "The signal is a frequency-modulated sinusoid sampled at 2000 Hz. Demodulate it with the DESA-2 energy separation algorithm. Teager-Kaiser operator: Psi[x](n)=x(n)^2 - x(n-1)*x(n+1). Let y(n)=x(n+1)-x(n-1). Omega(n)=0.5*arccos(1 - Psi[y](n)/(2*Psi[x](n))), frequency_hz=Omega*2000/(2*pi), amplitude=2*Psi[x](n)/sqrt(Psi[y](n)). Apply no smoothing. Output rows for n = 4, 8, 12, 16, 20, 24, 28, 32 with keys n (integer), frequency_hz, amplitude (numbers).",
+  "input_csv": "n,signal\n0,0.0000000000\n1,0.1873407130\n2,0.3678172670\n3,0.5348856747\n4,0.6826220541\n5,0.8059837603\n6,0.9010163351\n7,0.9649952419\n8,0.9964964398\n9,0.9953951714\n10,0.9627973981\n11,0.9009126811\n12,0.8128806377\n13,0.7025651983\n14,0.5743316853\n15,0.4328213006\n16,0.2827361258\n17,0.1286454605\n18,-0.0251784484\n19,-0.1748902007\n20,-0.3171643712\n21,-0.4492523753\n22,-0.5690056208\n23,-0.6748690908\n24,-0.7658505412\n25,-0.8414709848\n26,-0.9017021667\n27,-0.9468963801\n28,-0.9777133548\n29,-0.9950481606\n30,-0.9999632030\n31,-0.9936265303\n32,-0.9772578680\n33,-0.9520831009\n34,-0.9192973419\n35,-0.8800362842\n36,-0.8353552091\n37,-0.7862148198\n38,-0.7334729567\n39,-0.6778812262\n"
+ },
+ "complex_step_derivative_gradient": {
+  "data": "synthetic",
+  "question": "For f(x,y,z) = x^2 + 2*y + sin(z), compute the gradient at each point by the complex-step method, df/dv = Im f(v + i*h)/h with h=1e-20 in one variable at a time. For comparison also compute the forward-difference estimate of df/dz with step 0.001 and its absolute error against the complex-step value. Output rows in input order with keys id (integer), dfdx, dfdy, dfdz, forward_dfdz_error (numbers).",
+  "input_csv": "id,x,y,z\n1,0.5,1.0,0.3\n2,-1.2,0.4,2.0\n3,2.5,-1.0,-0.7\n4,0.1,3.0,1.4\n5,-3.0,0.0,4.0\n"
+ }
+}

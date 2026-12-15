@@ -1,0 +1,788 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "mpg": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "dataset_years": {
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv",
+      "join": {
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv",
+        "key": "doi",
+        "column": "publicationDate",
+        "first_year": 2015
+      }
+    },
+    "iris": {
+      "path": "inputs/seaborn/iris.csv"
+    },
+    "mpg_468": {
+      "path": "inputs/seaborn/mpg.csv",
+      "include_values": {
+        "cylinders": [
+          "4",
+          "6",
+          "8"
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "displacement_horsepower_association",
+      "source": 3362,
+      "cells": [
+        5
+      ],
+      "dataset": "mpg",
+      "question": "Measure how closely engine displacement predicts reported horsepower across the paired scatter plot.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "displacement",
+        "horsepower"
+      ]
+    },
+    {
+      "id": "acceleration_horsepower_fit",
+      "source": 3362,
+      "cells": [
+        7
+      ],
+      "dataset": "mpg",
+      "question": "Use acceleration time as a predictor of horsepower for the aligned panels in the notebook.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "acceleration",
+        "horsepower"
+      ]
+    },
+    {
+      "id": "efficiency_cylinder_fit",
+      "source": 3362,
+      "cells": [
+        9
+      ],
+      "dataset": "mpg",
+      "question": "Fit a linear fuel-economy trend against cylinder count for the corresponding panel.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "cylinders",
+        "mpg"
+      ]
+    },
+    {
+      "id": "sex_species_mass_medians",
+      "source": 3364,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the central body mass of each sex within each species shown by the dash plot.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "bill_measurement_correlation_species",
+      "source": 3368,
+      "cells": [
+        3
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the association of bill length with bill depth within each species facet.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "bill_aspect_fit_island",
+      "source": 3368,
+      "cells": [
+        7
+      ],
+      "dataset": "penguins",
+      "question": "Compare fitted depth against length across sampled islands.",
+      "group": [
+        "island"
+      ],
+      "statistics": {},
+      "regression": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "power_economy_association",
+      "source": 3372,
+      "cells": [
+        2
+      ],
+      "dataset": "mpg",
+      "question": "Quantify the strength and direction of the association in the horsepower and fuel-economy scatter plot.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "horsepower",
+        "mpg"
+      ]
+    },
+    {
+      "id": "horsepower_origins_robust_spread",
+      "source": 3372,
+      "cells": [
+        10
+      ],
+      "dataset": "mpg",
+      "question": "Use robust quartile spread to compare the horsepower variability shown by vehicle origin.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "horsepower": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "horsepower_origin_missingness",
+      "source": 3372,
+      "cells": [
+        10
+      ],
+      "dataset": "mpg",
+      "question": "Audit horsepower measurement coverage across origins before comparing the plotted distributions.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "horsepower": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "mass_acceleration_association_origin",
+      "source": 3377,
+      "cells": [
+        20
+      ],
+      "dataset": "mpg_468",
+      "question": "Assess whether the mass and acceleration association changes with origin, encoded as the marker style.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {},
+      "correlation": [
+        "weight",
+        "acceleration"
+      ]
+    },
+    {
+      "id": "mass_acceleration_fit_cylinders",
+      "source": 3377,
+      "cells": [
+        20
+      ],
+      "dataset": "mpg_468",
+      "question": "Fit acceleration time versus mass within each cylinder class, represented by color in the plot.",
+      "group": [
+        "cylinders"
+      ],
+      "statistics": {},
+      "regression": [
+        "weight",
+        "acceleration"
+      ]
+    },
+    {
+      "id": "bill_depth_ecdf",
+      "source": 3378,
+      "cells": [
+        6
+      ],
+      "dataset": "penguins",
+      "question": "Recover the empirical distribution of bill depth shown with the bill measurement curves.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "bill_depth_mm"
+    },
+    {
+      "id": "body_mass_middle_half",
+      "source": 3388,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Recover the width of the middle 50 percent of body masses displayed by the shifted interval markers.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "mass_flipper_association_by_species",
+      "source": 3389,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the body-mass versus flipper-length association in the species-colored pair grid.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "body_mass_g",
+        "flipper_length_mm"
+      ]
+    },
+    {
+      "id": "bill_depth_flipper_association_by_species",
+      "source": 3389,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Measure whether deeper bills are associated with longer flippers within each species in the pair grid.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_depth_mm",
+        "flipper_length_mm"
+      ]
+    },
+    {
+      "id": "body_mass_pooled_marginal_distribution",
+      "source": 3389,
+      "cells": [
+        6
+      ],
+      "dataset": "penguins",
+      "question": "Recover the pooled empirical CDF for the body-mass diagonal of the pair grid.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "body_mass_g"
+    },
+    {
+      "id": "economy_weight_linear_baseline",
+      "source": 3390,
+      "cells": [
+        4
+      ],
+      "dataset": "mpg",
+      "question": "Compute the straight-line baseline for the notebook's quadratic model of mpg against weight.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "weight",
+        "mpg"
+      ]
+    },
+    {
+      "id": "displacement_economy_linear_baseline",
+      "source": 3390,
+      "cells": [
+        6
+      ],
+      "dataset": "mpg",
+      "question": "Compute the linear baseline in original displacement units for comparing against the notebook's log-predictor model.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "displacement",
+        "mpg"
+      ]
+    },
+    {
+      "id": "weight_horsepower_unweighted_baseline",
+      "source": 3390,
+      "cells": [
+        12
+      ],
+      "dataset": "mpg",
+      "question": "Compute an ordinary least-squares baseline for the notebook's robust weight model.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "horsepower",
+        "weight"
+      ]
+    },
+    {
+      "id": "bill_pooled_marginal_spread",
+      "source": 3391,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Compare the robust dispersion of the two bill measurements in the pooled marginal panels.",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "iqr"
+        ],
+        "bill_depth_mm": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "bill_allometry_sex_species_fit",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "penguins",
+      "question": "Recover the stratified bill-depth trend for each species and sex in the regression facets.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {},
+      "regression": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "bill_measurement_coverage_in_facets",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "penguins",
+      "question": "Count missing bill measurements within the species and sex groups shown in the regression facets.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "missing_count"
+        ],
+        "bill_depth_mm": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "flipper_dispersion_by_species",
+      "source": 3393,
+      "cells": [
+        14
+      ],
+      "dataset": "penguins",
+      "question": "Compare between-species variation in the length represented by the separated flipper histograms.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "island_mass_dispersion",
+      "source": 3398,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Recover the spread used for the island body-mass error bars.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "island_mass_middle_half",
+      "source": 3398,
+      "cells": [
+        22
+      ],
+      "dataset": "penguins",
+      "question": "Calculate the width of the central 50 percent body-mass interval for each island.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "mass_sex_species_standard_deviation",
+      "source": 3399,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Compute the standard deviations used for the error ranges of species-sex groups.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "bill_range_measurement_coverage",
+      "source": 3399,
+      "cells": [
+        6
+      ],
+      "dataset": "penguins",
+      "question": "Inspect missing endpoints for the paired bill dimensions shown by island.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "missing_count"
+        ],
+        "bill_length_mm": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "bill_length_species_island_ecdf",
+      "source": 3409,
+      "cells": [
+        8
+      ],
+      "dataset": "penguins",
+      "question": "Replace histogram bins with an empirical distribution for each species and island panel combination.",
+      "group": [
+        "island",
+        "species"
+      ],
+      "statistics": {},
+      "ecdf": "bill_length_mm"
+    },
+    {
+      "id": "iris_feature_scaling_ranges",
+      "source": 3413,
+      "cells": [
+        12
+      ],
+      "dataset": "iris",
+      "question": "Recover the four observed feature ranges needed for the min-max scaled cluster map.",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "range"
+        ],
+        "sepal_width": [
+          "range"
+        ],
+        "petal_length": [
+          "range"
+        ],
+        "petal_width": [
+          "range"
+        ]
+      }
+    },
+    {
+      "id": "iris_standardization_parameters",
+      "source": 3413,
+      "cells": [
+        14
+      ],
+      "dataset": "iris",
+      "question": "Recover the four feature centers and sample standard deviations needed for column standardization.",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "mean",
+          "sample_stdev"
+        ],
+        "sepal_width": [
+          "mean",
+          "sample_stdev"
+        ],
+        "petal_length": [
+          "mean",
+          "sample_stdev"
+        ],
+        "petal_width": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "iris_species_baseline_dimensions",
+      "source": 3413,
+      "cells": [
+        6
+      ],
+      "dataset": "iris",
+      "question": "Summarize the central flower dimensions for the three species identified by row colors.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "median"
+        ],
+        "sepal_width": [
+          "median"
+        ],
+        "petal_length": [
+          "median"
+        ],
+        "petal_width": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "bill_flipper_pooled_predictors",
+      "source": 3416,
+      "cells": [
+        8
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the pooled association in the bill-length and flipper-length panel that shares its axis with bill depth.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "flipper_length_mm"
+      ]
+    },
+    {
+      "id": "bill_measurement_correlation_sex",
+      "source": 3419,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the association of bill length and depth inside the sex facets.",
+      "group": [
+        "sex"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "flipper_robust_bandwidth_inputs",
+      "source": 3421,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Calculate the pooled sample standard deviation and IQR for comparing bandwidth rules for the displayed density.",
+      "group": [],
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "bill_depth_mass_species_association",
+      "source": 3429,
+      "cells": [
+        4
+      ],
+      "dataset": "penguins",
+      "question": "Compare the association of bill depth and body mass between species in the colored pair plot.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_depth_mm",
+        "body_mass_g"
+      ]
+    },
+    {
+      "id": "bill_length_mass_species_association",
+      "source": 3429,
+      "cells": [
+        4
+      ],
+      "dataset": "penguins",
+      "question": "Compare the association of bill length and body mass between species in the colored pair plot.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "body_mass_g"
+      ]
+    },
+    {
+      "id": "iris_marginal_robust_spread",
+      "source": 3431,
+      "cells": [
+        6
+      ],
+      "dataset": "iris",
+      "question": "Compare the shape of the Iris marginal densities by their robust spreads in the original feature units.",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "iqr"
+        ],
+        "sepal_width": [
+          "iqr"
+        ],
+        "petal_length": [
+          "iqr"
+        ],
+        "petal_width": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "flipper_bill_pooled_linear_fit",
+      "source": 3435,
+      "cells": [
+        10
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the trend in the joint flipper-length and bill-length distribution with a straight-line fit.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "flipper_length_mm",
+        "bill_length_mm"
+      ]
+    },
+    {
+      "id": "bill_flipper_by_sex_fit",
+      "source": 3438,
+      "cells": [
+        22
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the two relation facets by fitting bill length against flipper length separately by sex.",
+      "group": [
+        "sex"
+      ],
+      "statistics": {},
+      "regression": [
+        "flipper_length_mm",
+        "bill_length_mm"
+      ]
+    },
+    {
+      "id": "flipper_ecdf_sex",
+      "source": 3443,
+      "cells": [
+        24
+      ],
+      "dataset": "penguins",
+      "question": "Compare the empirical flipper-length curves for the sexes distinguished by the dodged histograms.",
+      "group": [
+        "sex"
+      ],
+      "statistics": {},
+      "ecdf": "flipper_length_mm"
+    },
+    {
+      "id": "annual_package_breadth",
+      "source": 7912,
+      "cells": [
+        3
+      ],
+      "dataset": "dataset_years",
+      "question": "Compare typical unique-library counts and package-usage dispersion by publication year.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "unique_libs_no": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "annual_archive_footprint",
+      "source": 7912,
+      "cells": [
+        3
+      ],
+      "dataset": "dataset_years",
+      "question": "Compare typical archive size and variability by publication year.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "sizeMB": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "libraries_vs_dataset_size",
+      "source": 7912,
+      "cells": [
+        3
+      ],
+      "dataset": "dataset_years",
+      "question": "Compare the scale relationship between archive size and dependency count across publication cohorts.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {},
+      "correlation": [
+        "sizeMB",
+        "unique_libs_no"
+      ]
+    }
+  ]
+}

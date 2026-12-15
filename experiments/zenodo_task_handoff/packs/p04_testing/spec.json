@@ -1,0 +1,127 @@
+{
+ "brunner_munzel_relative_effect": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Brunner-Munzel analysis of accel: sample X = Europe (n values), sample Y = Japan (m values). Ranks are ascending from 1 and tied values receive the average (mid) rank. Let R be ranks in the pooled sample, I ranks within each sample, Rx_bar and Ry_bar the mean pooled ranks. S_X^2 = sum over X of (R - I - Rx_bar + (n+1)/2)^2 / (n-1), and S_Y^2 likewise with m. relative_effect = P(X<Y)+0.5P(X=Y) = (Ry_bar - (m+1)/2)/n. statistic = n*m*(Ry_bar - Rx_bar)/((n+m)*sqrt(n*S_X^2 + m*S_Y^2)). df = (n S_X^2 + m S_Y^2)^2 / ((n S_X^2)^2/(n-1) + (m S_Y^2)^2/(m-1)). 95% interval: relative_effect -/+ t_{0.975,df}*sqrt(S_X^2/(n*m^2) + S_Y^2/(m*n^2)), not truncated. Output one row with numbers relative_effect, statistic, df, ci_low, ci_high.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "jonckheere_terpstra_ordered_alternative": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Jonckheere-Terpstra test of accel for the ordered alternative origin 1 <= 2 <= 3. J = sum over group pairs i<j of the number of pairs (a in group i, b in group j) with b>a, counting ties as 0.5. null_mean = (N^2 - sum n_i^2)/4. Use the tie-corrected null variance (Hollander-Wolfe): [f(N)-sum f(n_i)-sum f(t_j)]/72 + [sum h(n_i)][sum h(t_j)]/(36 h(N)) + [sum d(n_i)][sum d(t_j)]/(8 d(N)), where f(a)=a(a-1)(2a+5), h(a)=a(a-1)(a-2), d(a)=a(a-1), t_j are pooled tie-group sizes. z = (J - mean)/sqrt(variance), no continuity correction. One row with numbers j_statistic, null_mean, null_variance, z.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "mack_wolfe_known_peak_umbrella": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Mack-Wolfe umbrella test of mpg across the 13 model years 70..82 with known peak at year 80. Let U(a,b) = number of pairs with the observation from year b larger than that from year a (ties 0.5). A_p = sum over years i<j<=80 of U(i,j) plus sum over years 80<=i<j of U(j,i). With N1 = number of cars in years 70..80, N2 = in years 80..82 (peak counted in both), np = cars in year 80, N all cars: null_mean = (N1^2+N2^2-sum n_i^2-np^2)/4; null_variance = [2(N1^3+N2^3)+3(N1^2+N2^2)-sum n_i^2(2n_i+3)-np^2(2np+3)+12 np N1 N2-12 np^2 N]/72 (no tie correction). z=(A_p-mean)/sqrt(variance). One row with numbers a_p, null_mean, null_variance, z.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "ansari_bradley_dispersion": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Ansari-Bradley test of equal scale for accel, Europe versus Japan. First subtract each group's own median and round the deviations to 6 decimals. Sort the pooled N deviations; position r gets score min(r, N+1-r); tied deviations share the average score of their positions. ab_statistic = sum of Europe scores. Use the exact conditional permutation moments: null_mean = n*mean(all scores), null_variance = n(N-n)/(N(N-1))*sum (score - mean)^2, n = Europe count. z = (statistic-mean)/sqrt(variance). One row with numbers ab_statistic, null_mean, null_variance, z.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "fligner_killeen_median_normal_scores": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Fligner-Killeen (median-centred) test of homogeneity of accel variance across the three origins. z = |accel - origin median| rounded to 6 decimals; rank all N values of z together. Ranks are ascending from 1 and tied values receive the average (mid) rank. Normal score a = Phi^-1(0.5 + rank/(2(N+1))). chi_square = sum_j n_j (mean_j - overall mean)^2 / s^2, s^2 the sample variance (N-1) of all scores; p from chi-square with 2 df. Three rows ordered by origin with integer origin and numbers mean_score, chi_square, p_value (last two repeated).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "conover_squared_ranks_variance": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Conover squared-ranks test of equal variances of mpg across the three origins. U = |mpg - origin mean| rounded to 6 decimals; rank all U together. Ranks are ascending from 1 and tied values receive the average (mid) rank. S_j = sum of squared ranks in origin j, Sbar = mean of all squared ranks, D^2 = (sum rank^4 - N Sbar^2)/(N-1), T = (sum S_j^2/n_j - N Sbar^2)/D^2. Three rows ordered by origin: integer origin, numbers squared_rank_sum, t_statistic (same T in each row).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "lepage_location_scale": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Lepage joint location-scale test on weight, Europe (first sample, size n) versus Japan, without any centring. For the sorted pooled N values, position r has Wilcoxon score r and Ansari-Bradley score min(r,N+1-r); tied values share the average score of their positions (separately for each score type). For each score type, z = (Europe score sum - n*mean score)/sqrt(n(N-n)/(N(N-1))*sum(score-mean)^2). lepage_d = z_wilcoxon^2 + z_ansari^2, p = chi-square(2) upper tail. One row with numbers z_wilcoxon, z_ansari, lepage_d, p_value.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "baumgartner_weiss_schindler": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Baumgartner-Weiss-Schindler two-sample statistic for hp, Europe (n) versus Japan (m). Ranks are ascending from 1 and tied values receive the average (mid) rank. Let R_(1)<=...<=R_(n) be the sorted pooled ranks of Europe. B_X = (1/n) sum_i (R_(i) - (n+m)/n * i)^2 / [ (i/(n+1)) (1 - i/(n+1)) m(n+m)/n ]. B_Y is the same for Japan with n and m exchanged. bws_statistic = (B_X+B_Y)/2. One row with numbers b_europe, b_japan, bws_statistic.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "anderson_darling_k_sample_midrank": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Scholz-Stephens k-sample Anderson-Darling statistic (midrank version A2akN) comparing accel across the three origins. For each distinct pooled value z_j: l_j = pooled multiplicity, B_j = number of pooled values < z_j plus l_j/2, M_ij = number in group i < z_j plus half the number equal to z_j. group_component_i = (1/n_i) sum_j (l_j/N)(N M_ij - n_i B_j)^2/(B_j(N-B_j) - N l_j/4). a2_akn = (N-1)/N * sum_i group_component_i. Three rows ordered by origin: integer origin, numbers group_component, a2_akn (repeated).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "cliff_delta_asymmetric_interval": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Cliff's delta for accel, Europe (x, n) versus USA (y, m), with Cliff's asymmetric 95% interval. d_ij = sign(x_i - y_j), delta = mean of d_ij. Unbiased variance estimate: [m^2 sum_i (d_i. - delta)^2 + n^2 sum_j (d_.j - delta)^2 - sum_ij (d_ij - delta)^2] / [n m (n-1)(m-1)], where d_i. and d_.j are row and column means. With z = Phi^-1(0.975), v = variance: limits = [delta - delta^3 -/+ z sqrt(v) sqrt((1-delta^2)^2 + z^2 v)] / (1 - delta^2 + z^2 v). One row with numbers delta, variance, ci_low, ci_high.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "noncentral_f_eta_squared_interval": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. One-way ANOVA effect size of accel across the three origins with a 95% confidence interval by inverting the noncentral F distribution (df1=2, df2=N-3). eta_squared = SS_between/SS_total. lambda_low solves P(F'(df1,df2,lambda) <= F_obs) = 0.975 and lambda_high solves it = 0.025 (solve to full precision). Convert eta = lambda/(lambda+N). One row with numbers f_statistic, eta_squared, lambda_low, lambda_high, eta_low, eta_high.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "yuen_trimmed_mean_welch": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Yuen's test for accel, Europe minus Japan, with 20% trimming: g = floor(0.2 n) values removed from each tail, h = n-2g. Winsorize by clamping to the (g+1)th smallest and (g+1)th largest values; d = sum of squared deviations of winsorized values from their mean / (h(h-1)). t = difference of trimmed means / sqrt(d1+d2); df = (d1+d2)^2/(d1^2/(h1-1)+d2^2/(h2-1)); 95% interval difference -/+ t_{0.975,df} sqrt(d1+d2). One row with numbers trimmed_difference, t_statistic, df, ci_low, ci_high.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "alexander_govern_heteroscedastic_anova": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Alexander-Govern test of equal mean accel across origins. s_j = sd/sqrt(n_j) (sd with n-1); weights proportional to 1/s_j^2, summing to 1; mu = weighted mean of group means; t_j = (mean_j - mu)/s_j; v=n_j-1, a=v-0.5, b=48a^2, c=sqrt(a ln(1+t_j^2/v)); z = c + (c^3+3c)/b - (4c^7+33c^5+240c^3+855c)/(10b^2+8bc^4+1000b), then give z the sign of t_j. statistic = sum z^2.  Three rows ordered by origin: integer origin, numbers t, z, statistic.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "dunn_rank_pairwise_holm": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Dunn's post-hoc comparisons of accel between origins after pooled ranking. Ranks are ascending from 1 and tied values receive the average (mid) rank. z = (mean rank a - mean rank b)/sqrt([N(N+1)/12 - sum(t^3-t)/(12(N-1))](1/n_a+1/n_b)); two-sided normal p_raw; Holm step-down adjustment over the three pairs (monotone, capped at 1) gives p_holm. Rows ordered (1,2),(1,3),(2,3): integers origin_a, origin_b; numbers z, p_raw, p_holm.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "quade_weighted_block_ranks": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Quade test with model years 70..82 as blocks and the three origins as treatments; each cell value is the median accel for that year and origin (rounded to 6 decimals). Rank the block ranges (max-min of the three cells, rounded to 6 decimals) giving Q_i; rank cells within each block r_ij (average ranks for ties in both). S_ij = Q_i (r_ij - 2); S_j = sum_i S_ij; A = sum S_ij^2; B = sum_j S_j^2 / b; F = (b-1)B/(A-B), p from F(2, 2(b-1)). Three rows ordered by origin: integer origin, numbers weighted_rank_sum, f_statistic, p_value.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "hommel_closed_testing_adjustment": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. For each pair of consecutive model years (y, y+1), y=70..81, compute a two-sided Wilcoxon rank-sum normal-approximation p-value for accel (pooled midranks; z = (W - n*mean rank)/sqrt(n(N-n)/(N(N-1))*sum(rank-mean rank)^2), W = rank sum of year y; no continuity correction). Adjust the 12 p-values with Hommel's (1988) closed-testing procedure based on Simes tests (as R p.adjust method 'hommel'). 12 rows ordered by year: integer year_from, numbers p_raw, p_hommel.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "fisher_pitman_exact_permutation": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Exact Fisher-Pitman permutation test of mpg: 3-cylinder cars versus 5-cylinder cars. Enumerate every assignment of the pooled values to a group of the 3-cylinder size (positions distinct even if values repeat). Two-sided: an assignment is extreme if |difference of means| >= observed |difference| (equality counts; compare exactly, mpg has one decimal). One row: number mean_difference (3-cyl minus 5-cyl), integers n_assignments, n_extreme, number p_value.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "shapiro_francia_royston_normality": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Shapiro-Francia normality test of accel within each origin. m_i = Phi^-1((i-0.375)/(n+0.25)); W' = squared Pearson correlation between sorted data and m. Royston (1993): u=ln n, v=ln u, mu=-1.2725+1.0521(v-u), sigma=1.0308-0.26758(v+2/u), z=(ln(1-W')-mu)/sigma, p = upper normal tail. Three rows ordered by origin: integer origin, numbers w_prime, z, p_value.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "dagostino_pearson_omnibus_normality": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. D'Agostino-Pearson K^2 omnibus normality test on accel (all cars). skewness = m3/m2^1.5 and kurtosis = m4/m2^2 (central moments with divisor n; kurtosis not excess). z_skew by D'Agostino's (1970) Johnson SU transformation; z_kurtosis by the Anscombe-Glynn (1983) cube-root transformation (as in the standard skewtest/kurtosistest). k_squared = z_skew^2+z_kurtosis^2, p from chi-square(2). One row with numbers skewness, kurtosis, z_skew, z_kurtosis, k_squared, p_value.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "gev_l_moment_fit": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Fit a generalized extreme value distribution to accel (all cars) by the method of L-moments (Hosking), with CDF F(x)=exp(-(1-k(x-xi)/alpha)^(1/k)). Use unbiased probability weighted moments b_r = (1/n) sum_i C(i-1,r)/C(n-1,r) x_(i); l1=b0, l2=2b1-b0, l3=6b2-6b1+b0, t3=l3/l2. Solve 2(1-3^-k)/(1-2^-k) - 3 = t3 exactly (root find, not the polynomial approximation). alpha = l2 k/((1-2^-k) Gamma(1+k)), xi = l1 - alpha(1-Gamma(1+k))/k; quantile_99 = xi + alpha/k (1-(-ln 0.99)^k). One row with numbers l1, l2, t3, shape_k, scale, location, quantile_99.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "trimmed_l_moments_tl11": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Elamir-Seheult trimmed L-moments TL(1,1) of hp (all cars), unbiased sample version. Let E(j,r) = sum_i C(i-1,j-1) C(n-i,r-j) x_(i) / C(n,r) (estimate of the expected j-th order statistic in samples of size r). tl1 = E(2,3); tl2 = (E(3,4)-E(2,4))/2; l3 = (E(4,5)-2E(3,5)+E(2,5))/3; l4 = (E(5,6)-3E(4,6)+3E(3,6)-E(2,6))/4. tl_skewness = l3/tl2, tl_kurtosis = l4/tl2. One row with numbers tl1, tl2, tl_skewness, tl_kurtosis.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "paule_mandel_between_year_variance": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Random-effects pooling of the 13 model-year mean accel values with within-year variances v_i = s_i^2/n_i. Paule-Mandel estimator: tau_squared >= 0 solves sum w_i (y_i - mu)^2 = k-1 with w_i = 1/(v_i+tau^2), mu = weighted mean (set 0 if the left side at 0 is <= k-1); solve to full precision. One row with numbers tau_squared, pooled_mean, standard_error = 1/sqrt(sum w_i).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "james_stein_make_mean_shrinkage": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Positive-part James-Stein (Efron-Morris) shrinkage of mean mpg by make. make = first whitespace-separated token of name, exactly as written (no spelling corrections); keep makes with at least 15 cars (k makes). sigma^2 = pooled within-make variance of the kept makes (divisor total n - k). mu = precision-weighted grand mean sum n_i ybar_i / sum n_i. S = sum n_i (ybar_i - mu)^2 / sigma^2. c = max(0, 1 - (k-3)/S). shrunk_mean = mu + c (ybar_i - mu). Rows ordered by make alphabetically: string make, numbers raw_mean, shrunk_mean, shrinkage_factor.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "harrell_davis_quantiles": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. Harrell-Davis quantile estimates of weight for Japanese cars at p = 0.1, 0.5, 0.9: estimate = sum_i W_i x_(i), W_i = I_{i/n}(a,b) - I_{(i-1)/n}(a,b), I the regularized incomplete beta, a=(n+1)p, b=(n+1)(1-p). Three rows in increasing p: numbers probability, estimate.",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "hettmansperger_sheather_median_interval": {
+  "data": "autompg",
+  "question": "Use all rows of the data. Origin codes: 1 = USA, 2 = Europe, 3 = Japan; yr is the model year; cyl is the cylinder count. 95% confidence interval for the median mpg of each origin by Hettmansperger-Sheather interpolation. The interval [x_(d), x_(n-d+1)] has coverage g_d = 1 - 2 P(Bin(n,0.5) <= d-1); take the largest d with g_d >= 0.95. I = (g_d - 0.95)/(g_d - g_{d+1}), lambda = (n-d)I/(d+(n-2d)I). ci_low = (1-lambda)x_(d)+lambda x_(d+1); ci_high = (1-lambda)x_(n-d+1)+lambda x_(n-d). Three rows ordered by origin: integers origin, depth (=d); numbers lambda, ci_low, ci_high.",
+  "input_file": ".local/packs/data/autompg.csv"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "mood_median_test_body_mass": {
+  "data": "penguins",
+  "question": "Run Mood's median test of body_mass_g across the three species. Drop rows with body_mass_g equal to NA. Compute the grand median of all retained values (average of the two middle values if the count is even). Classify each observation as above (strictly greater than the grand median) or not above (less than or equal). Form the 2 x 3 table and compute the Pearson chi-square statistic without continuity correction. Return one row per species in ascending alphabetical order with keys species (string), grand_median (number), above (integer), not_above (integer), chi_square (number, same on every row).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "williams_dependent_correlation_test": {
+  "data": "penguins",
+  "question": "Among Gentoo penguins with non-NA flipper_length_mm, bill_length_mm and body_mass_g, use the Williams (Steiger 1980) t test to compare two dependent Pearson correlations sharing body mass: r12 = cor(body_mass_g, flipper_length_mm), r13 = cor(body_mass_g, bill_length_mm), r23 = cor(flipper_length_mm, bill_length_mm). With n rows, detR = 1 - r12^2 - r13^2 - r23^2 + 2 r12 r13 r23, rbar = (r12+r13)/2, t = (r12-r13) * sqrt((n-1)(1+r23) / (2 detR (n-1)/(n-3) + rbar^2 (1-r23)^3)), degrees of freedom n-3. Return one row with keys n (integer), r12, r13, r23, t_statistic (numbers), df (integer).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "vasicek_spacing_entropy_normality": {
+  "data": "penguins",
+  "question": "Apply Vasicek's sample-entropy normality statistic to bill_depth_mm of Chinstrap penguins (drop NA). Sort the n values ascending as x(1..n). For window m = 4, H = (1/n) * sum_{i=1..n} ln( (n/(2m)) * (x(min(i+m,n)) - x(max(i-m,1))) ), natural log. Let s be the standard deviation with divisor n and K = exp(H)/s. Also report the value for a normal law, sqrt(2*pi*e), and the ratio K divided by that value. Return one row with keys n (integer), entropy, k_statistic, normal_limit, ratio (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "epps_pulley_characteristic_normality": {
+  "data": "penguins",
+  "question": "Compute the Epps-Pulley characteristic-function normality statistic for body_mass_g of female Adelie penguins (sex equals female; drop NA mass). With n values x_j, mean xbar and central second moment m2 (divisor n): T = 1 + n/sqrt(3) + (2/n) * sum_{j<k} exp(-(x_j-x_k)^2/(2 m2)) - sqrt(2) * sum_j exp(-(x_j-xbar)^2/(4 m2)). Return one row with keys n (integer), second_moment (number), t_statistic (number).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "kuiper_two_sample_circular_statistic": {
+  "data": "penguins",
+  "question": "Compute the two-sample Kuiper statistic comparing flipper_length_mm of male versus female Adelie penguins (drop NA sex or flipper length). F is the male empirical CDF (proportion <= x), G the female one. Evaluate at every distinct pooled value. D_plus = max(0, max(F-G)), D_minus = max(0, max(G-F)), V = D_plus + D_minus. With Ne = n m/(n+m) and lambda = (sqrt(Ne) + 0.155 + 0.24/sqrt(Ne)) * V, also report lambda. Return one row with keys n_male, n_female (integers), d_plus, d_minus, v_statistic, lambda_statistic (numbers).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "johnson_neyman_significance_region": {
+  "data": "penguins",
+  "question": "Use the Johnson-Neyman technique for body_mass_g regressed on flipper_length_mm in Adelie (group 0) and Gentoo (group 1), dropping NA. Fit the OLS model y = b0 + b1 g + b2 x + b3 g x with pooled residual variance (divisor n-4). The group difference at x is b1 + b3 x with variance V11 + 2 x V13 + x^2 V33, where V is the OLS coefficient covariance matrix. Using the fixed critical value 1.96, solve (b1 + b3 x)^2 = 1.96^2 * Var(b1 + b3 x) for its two real roots. Return one row with keys b1, b3, lower_boundary, upper_boundary (numbers, roots in ascending order), quadratic_leading_coefficient (number: b3^2 - 1.96^2 V33).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "krishnamoorthy_yu_multivariate_behrens_fisher": {
+  "data": "penguins",
+  "question": "Test equality of the mean vectors of (bill_length_mm, bill_depth_mm, flipper_length_mm) between male and female Chinstrap penguins without assuming equal covariances, using the Krishnamoorthy-Yu modified Nel-Van der Merwe test (drop NA). Let Ai = Si/ni (Si has divisor ni-1), A = A1+A2, d = mean_male - mean_female, T2 = d' A^-1 d, p = 3, nu = (p + p^2) / sum_i [ ( tr((Ai A^-1)^2) + (tr(Ai A^-1))^2 ) / (ni - 1) ], F = (nu-p+1) T2/(nu p). Return one row with keys t_squared, nu, f_statistic, df2 (numbers; df2 = nu-p+1), df1 (integer).",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "neyman_smooth_goodness_of_fit": {
+  "data": "penguins",
+  "question": "Apply Neyman's smooth test of order 4 to bill_length_mm of Gentoo penguins (drop NA) against a fitted normal. Let u_i = Phi((x_i - mean)/s), s with divisor n-1, Phi the standard normal CDF computed with erf. With y = 2u-1, the orthonormal shifted Legendre functions are h1 = sqrt(3) y, h2 = sqrt(5)(3y^2-1)/2, h3 = sqrt(7)(5y^3-3y)/2, h4 = 3(35y^4-30y^2+3)/8. For j=1..4 the component is V_j = sum_i h_j(u_i)/sqrt(n). Return four rows ordered by j with keys order (integer), component (number V_j), cumulative_statistic (number: sum of V_k^2 for k<=j). Do not adjust for parameter estimation.",
+  "input_file": ".local/packs/data/penguins.csv"
+ },
+ "huntington_hill_unemployed_apportionment": {
+  "data": "unemployment",
+  "question": "Apportion 435 seats among all state codes in the data (column state) in proportion to the state total of unemployed, using the Huntington-Hill method: give every state 1 seat, then repeatedly award the next seat to the state with the largest priority P/sqrt(a(a+1)), where P is its total and a its current seats (ties: smaller state code as a string). Return the 10 states with most seats (ties by state code ascending) with keys state (string), unemployed_total (integer), seats (integer), next_priority (number: P/sqrt(a(a+1)) at the final a).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "esteban_ray_polarization_index": {
+  "data": "unemployment",
+  "question": "Compute the Esteban-Ray polarization of county unemployment across states. Each state is a group with population share p_i = state civilian_labor_force sum / national sum and location y_i = 100 * state unemployed sum / state civilian_labor_force sum. Let mu = sum p_i y_i. For alpha in {0, 1, 1.6}: ER = sum_i sum_j p_i^(1+alpha) p_j |y_i - y_j| / mu (no further normalization). Return three rows in increasing alpha with keys alpha (number), polarization (number), mean_rate (number mu).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "kitagawa_rate_difference_decomposition": {
+  "data": "unemployment",
+  "question": "Decompose the difference in aggregate unemployment rate between state code 48 and state code 06 (48 minus 06) with Kitagawa's method. Strata are county civilian_labor_force classes: small (< 25000), medium (25000 to 99999), large (>= 100000). Within state and stratum, share c = stratum labor force / state labor force and rate r = unemployed / labor force (a proportion). Composition effect per stratum = (c48 - c06)(r48 + r06)/2; rate effect = (r48 - r06)(c48 + c06)/2. Every stratum is non-empty in both states. Return three rows in order small, medium, large with keys stratum (string), composition_effect, rate_effect, total_difference (numbers; the last is the aggregate rate difference, same on every row).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "zenga_point_inequality_index": {
+  "data": "unemployment",
+  "question": "Compute Zenga's (2007) inequality index of the county variable unemployed. Sort the n values ascending (all rows). For i = 1..n-1 let L_i be the mean of the i smallest values and U_i the mean of the remaining n-i values, and I_i = 1 - L_i/U_i; set I_n = 1 - (overall mean)/x_(n). The index is the mean of I_1..I_n. Return one row with keys n (integer), zenga_index, i_at_first_quartile (I at i = floor(n/4)), i_at_median (I at i = floor(n/2)), i_at_third_quartile (I at i = floor(3n/4)) (numbers).",
+  "input_file": ".local/packs/data/unemployment.csv"
+ },
+ "rao_additional_information_test": {
+  "data": "iris",
+  "question": "Using only versicolor (group 1) and virginica (group 2), apply Rao's test of whether petal_length and petal_width add discriminating information beyond sepal_length and sepal_width. D2_p and D2_q are squared Mahalanobis distances between group means using all p=4 variables and the q=2 sepal variables, with pooled covariance (divisor n1+n2-2). F = ((n1+n2-p-1)/(p-q)) * n1 n2 (D2_p - D2_q) / ((n1+n2)(n1+n2-2) + n1 n2 D2_q). Return one row with keys d2_all, d2_sepal, f_statistic (numbers), df1, df2 (integers; df2 = n1+n2-p-1).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "tyler_m_estimator_shape": {
+  "data": "iris",
+  "question": "Compute Tyler's M-estimator of shape for the four iris measurements of all 150 rows, centred at the sample mean vector. Starting from the identity V, iterate V <- (p/n) sum_i z_i z_i' / (z_i' V^-1 z_i), p=4, then rescale V so that trace(V) = p, until the largest absolute elementwise change is below 1e-13. No row equals the mean. Return four rows in column order sepal_length, sepal_width, petal_length, petal_width with keys variable (string) and shape_sepal_length, shape_sepal_width, shape_petal_length, shape_petal_width (numbers).",
+  "input_file": ".local/packs/data/iris.csv"
+ },
+ "utts_rainbow_linearity_test": {
+  "data": "autompg",
+  "question": "Apply Utts' rainbow test to the OLS regression of mpg on an intercept, weight and hp (all rows). Compute leverages from the full fit, order rows by leverage ascending (ties by original row order), and take the first m = floor(n/2) rows as the central subset. Refit on the subset. With k = 3, F = ((SSE_full - SSE_central)/(n-m)) / (SSE_central/(m-k)). Return one row with keys sse_full, sse_central, f_statistic (numbers), df1 (integer n-m), df2 (integer m-k).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "yatchew_differencing_specification_test": {
+  "data": "autompg",
+  "question": "Apply Yatchew's differencing test of linearity of mpg in weight (all n rows). Sort rows by weight ascending, ties by original row order. s2_diff = sum_{i=2..n} (mpg_i - mpg_{i-1})^2 / (2n). s2_linear = residual sum of squares of the OLS line mpg ~ weight divided by n. V = sqrt(n) (s2_linear - s2_diff)/s2_diff. Return one row with keys n (integer), s2_diff, s2_linear, v_statistic (numbers).",
+  "input_file": ".local/packs/data/autompg.csv"
+ },
+ "yang_zhang_range_volatility": {
+  "data": "stocks",
+  "question": "For ticker AAPL, sorted by date, compute the Yang-Zhang volatility estimator from raw open, high, low, close (not adjusted_close), separately for calendar years 2001, 2002 and 2003. Use days within each year that have a previous trading row within the same year (so the first row of each year is excluded from all terms); n is their number. o = ln(open_t/close_{t-1}), c = ln(close_t/open_t), u = ln(high_t/open_t), d = ln(low_t/open_t). var_o and var_c are sample variances (divisor n-1) of o and c; var_rs = mean of u(u-c) + d(d-c). k = 0.34/(1.34 + (n+1)/(n-1)); variance = var_o + k var_c + (1-k) var_rs. Do not annualize. Return three rows by year with keys year (integer), n (integer), overnight_variance, open_close_variance, rogers_satchell_variance, yang_zhang_volatility (numbers; the last is the square root).",
+  "input_file": ".local/packs/data/stocks.csv"
+ },
+ "leaderrank_ground_node_ranking": {
+  "data": "airports",
+  "question": "Compute LeaderRank on the directed airport graph with one unweighted edge per distinct (origin, destination) pair (ignore carriers and self-loops). Add a ground node linked in both directions with every airport. Give each airport score 1 and the ground node 0, and iterate the random walk s_new(j) = sum over edges i->j of s(i)/outdegree(i) (degrees include ground links) to its stationary point (until max absolute change < 1e-13). Finally add the ground node's score divided equally among all airports to each airport. Return the 10 highest airports (score descending, ties by code ascending) with keys airport (string), score (number).",
+  "input_file": ".local/packs/data/airports.csv"
+ }
+}

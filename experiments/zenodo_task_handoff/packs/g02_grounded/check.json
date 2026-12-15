@@ -1,0 +1,10 @@
+{
+ "binary_segmentation_l2_changepoints": "OK",
+ "bottom_up_merging_segmentation": "OK",
+ "sliding_window_discrepancy_peaks": "OK",
+ "bayesian_online_changepoint_run_length": "OK",
+ "subpixel_permittivity_smoothing_cylinder": "OK",
+ "yee_grid_numerical_dispersion_anisotropy": "OK",
+ "graded_pml_reflection_design": "OK",
+ "exact_ray_trace_cylindrical_lens_aberration": "OK"
+}

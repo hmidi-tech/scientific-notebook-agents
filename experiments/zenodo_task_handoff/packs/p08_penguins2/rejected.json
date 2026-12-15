@@ -1,0 +1,7 @@
+{
+  "rasch_conditional_maximum_likelihood": "MEANINGLESS: items are mean-split morphometric measurements, so Rasch difficulties mainly reflect the arbitrary cut and column skew, not item calibration of a latent trait.",
+  "western_electric_zone_rules": "MEANINGLESS: species-pooled bill depth in file order is not a process sequence; run-rule signals mostly reflect the species blocking of the file.",
+  "laney_p_prime_overdispersion_chart": "DUPLICATE: overdispersion-rescaled binomial z-score limits, equivalent in purpose and form to p09 spiegelhalter_funnel_overdispersion_limits.",
+  "genest_remillard_independence_cvm": "DUPLICATE: Cramer-von Mises functional of the empirical independence process, essentially p09 hoeffding_d_independence with a different integrating measure.",
+  "rao_canonical_discriminant_roots": "DUPLICATE: same W^-1 B eigenproblem as existing multivariate_pillai_trace (Pillai trace is the sum of squared canonical correlations)."
+}

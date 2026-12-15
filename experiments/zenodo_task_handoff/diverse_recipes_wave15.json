@@ -1,0 +1,1926 @@
+{
+  "datasets": {
+    "penguins": {
+      "path": "inputs/seaborn/penguins.csv"
+    },
+    "mpg": {
+      "path": "inputs/seaborn/mpg.csv"
+    },
+    "dataset_years": {
+      "path": "inputs/dataverse/analysis/data/dataset_level.csv",
+      "join": {
+        "right_path": "inputs/dataverse/analysis/data/metadata_merged.csv",
+        "key": "doi",
+        "column": "publicationDate",
+        "first_year": 2015
+      }
+    },
+    "rfiles": {
+      "path": "inputs/dataverse/analysis/data/rfile_stats.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "encoding",
+        "total_lines"
+      ],
+      "required_integer_columns": [
+        "comments_no",
+        "dep_no",
+        "func_no",
+        "test_no",
+        "class_no",
+        "total_lines"
+      ]
+    },
+    "county": {
+      "path": "inputs/local-surveys/us_county_data.csv"
+    },
+    "state": {
+      "path": "inputs/local-surveys/US_Unemployment_Oct2012.csv"
+    },
+    "iris": {
+      "path": "inputs/seaborn/iris.csv"
+    },
+    "mpg_468": {
+      "path": "inputs/seaborn/mpg.csv",
+      "include_values": {
+        "cylinders": [
+          "4",
+          "6",
+          "8"
+        ]
+      }
+    },
+    "readability": {
+      "path": "inputs/dataverse/analysis/data/readability_metrics.csv",
+      "delimiter": "\t",
+      "header": [
+        "doi",
+        "filename",
+        "line_no",
+        "avg_line_len",
+        "max_line_len",
+        "avg_indentation",
+        "max_indentation",
+        "avg_numbers",
+        "avg_comments",
+        "max_numbers",
+        "avg_periods",
+        "avg_commas",
+        "avg_spaces",
+        "avg_parentheses",
+        "avg_arithmetic_operators",
+        "avg_comparison_operators",
+        "avg_assignments",
+        "avg_branches",
+        "avg_loops",
+        "avg_keywords",
+        "max_keywords",
+        "avg_blank_lines",
+        "max_occurrence_of_character",
+        "avg_vars_len",
+        "max_vars_len",
+        "avg_vars_count",
+        "max_vars_count",
+        "max_occurence_of_var",
+        "vars"
+      ],
+      "required_integer_columns": [
+        "line_no",
+        "max_line_len",
+        "max_indentation"
+      ]
+    },
+    "gap": {
+      "path": "inputs/bokeh-reviewed/gapminder.csv",
+      "include_values": {
+        "region": [
+          "South Asia",
+          "East Asia & Pacific"
+        ]
+      }
+    },
+    "sst": {
+      "path": "inputs/bokeh-reviewed/sst.csv"
+    },
+    "texas": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv",
+      "include_values": {
+        "state": [
+          "48"
+        ]
+      }
+    },
+    "counties": {
+      "path": "inputs/bokeh-reviewed/county_unemployment.csv"
+    },
+    "routes": {
+      "path": "inputs/bokeh-reviewed/routes.csv"
+    },
+    "alaska": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "carrier": [
+          "AS"
+        ]
+      }
+    },
+    "nyc_out": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "origin": [
+          "JFK",
+          "LGA"
+        ]
+      }
+    },
+    "nyc_in": {
+      "path": "inputs/bokeh-reviewed/routes.csv",
+      "include_values": {
+        "destination": [
+          "JFK",
+          "LGA"
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "county_labor_force_distribution",
+      "source": 24585,
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "county",
+      "question": "Audit the distribution of county labor-force counts shown in the map setup. Report the county-level median and sample standard deviation for each state, including DC.",
+      "group": [
+        "State"
+      ],
+      "statistics": {
+        "Civilian_labor_force_2011": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "county_unemployment_income_fit",
+      "source": 24585,
+      "cells": [
+        2
+      ],
+      "dataset": "county",
+      "question": "Extend the notebook\u2019s county labor-market analysis by fitting unemployment rate against median household income within each state. Use the county rows only.",
+      "group": [
+        "State"
+      ],
+      "statistics": {},
+      "regression": [
+        "Median_Household_Income_2011",
+        "Unemployment_rate_2011"
+      ]
+    },
+    {
+      "id": "county_unemployment_by_state",
+      "source": 24585,
+      "cells": [
+        2,
+        6
+      ],
+      "dataset": "county",
+      "question": "Summarize the distribution of county unemployment rates within each state. Treat counties equally, regardless of the size of their labor force.",
+      "group": [
+        "State"
+      ],
+      "statistics": {
+        "Unemployment_rate_2011": [
+          "mean",
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "state_unemployment_color_scale_distribution",
+      "source": 24599,
+      "cells": [
+        16,
+        18,
+        33
+      ],
+      "dataset": "state",
+      "question": "Calculate the empirical cumulative distribution of state unemployment values underlying the map\u2019s color scale. Include every row in the supplied snapshot.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "Unemployment"
+    },
+    {
+      "id": "state_unemployment_baseline_spread",
+      "source": 24602,
+      "cells": [
+        1,
+        3
+      ],
+      "dataset": "state",
+      "question": "Quantify the center and dispersion of the unemployment rates used to color the map. Treat each row equally.",
+      "group": [],
+      "statistics": {
+        "Unemployment": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "island_bill_length_ecdf",
+      "source": 3435,
+      "cells": [
+        2,
+        16
+      ],
+      "dataset": "penguins",
+      "question": "Use an empirical cumulative distribution to compare the displayed bill lengths across islands.",
+      "group": [
+        "island"
+      ],
+      "statistics": {},
+      "ecdf": "bill_length_mm"
+    },
+    {
+      "id": "penguin_island_species_bill_spread",
+      "source": 3393,
+      "cells": [
+        2,
+        22
+      ],
+      "dataset": "penguins",
+      "question": "For each island in the notebook comparison, quantify the dispersion of observed penguin bill lengths.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "mpg_model_year_weight_fit",
+      "source": 3377,
+      "cells": [
+        0,
+        2
+      ],
+      "dataset": "mpg",
+      "question": "Investigate how vehicle weight changes with model year in the plotting dataset. Return a separate linear fit for each origin.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {},
+      "regression": [
+        "model_year",
+        "weight"
+      ]
+    },
+    {
+      "id": "auto_weight_by_cylinder",
+      "source": 3390,
+      "cells": [
+        0,
+        16
+      ],
+      "dataset": "mpg",
+      "question": "Summarize the vehicle weights shown in the cylinder categories with a median and sample standard deviation.",
+      "group": [
+        "cylinders"
+      ],
+      "statistics": {
+        "weight": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "acceleration_distribution_by_cylinder",
+      "source": 3390,
+      "cells": [
+        0,
+        18
+      ],
+      "dataset": "mpg",
+      "question": "Summarize the observed acceleration times behind the notebook\u2019s estimates by cylinder count.",
+      "group": [
+        "cylinders"
+      ],
+      "statistics": {
+        "acceleration": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "model_year_fuel_economy_ecdf",
+      "source": 3362,
+      "cells": [
+        1,
+        15
+      ],
+      "dataset": "mpg",
+      "question": "Extend the automobile comparison by tracing how the empirical distribution of mileage changes across model years.",
+      "group": [
+        "model_year"
+      ],
+      "statistics": {},
+      "ecdf": "mpg"
+    },
+    {
+      "id": "irislike_pairplot_species_size_means",
+      "source": 3429,
+      "cells": [
+        2,
+        4
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the species-level centers of the body mass and flipper length variables shown in the pair plot.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "mean"
+        ],
+        "body_mass_g": [
+          "mean"
+        ]
+      }
+    },
+    {
+      "id": "dataverse_file_size_annual_distribution",
+      "source": 7912,
+      "cells": [
+        2,
+        3,
+        7,
+        10
+      ],
+      "dataset": "dataset_years",
+      "question": "Quantify changes in the dispersion of dataset sizes by publication year for the same joined datasets as in the notebook.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "sizeMB": [
+          "sample_stdev"
+        ],
+        "files_count": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "rfile_comment_dependency_fit",
+      "source": 7913,
+      "cells": [
+        2,
+        19,
+        25
+      ],
+      "dataset": "rfiles",
+      "question": "Check whether R files with more dependencies also contain more comment lines. Fit one line for the source-file sample.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "dep_no",
+        "comments_no"
+      ]
+    },
+    {
+      "id": "displacement_horsepower_association",
+      "source": 3362,
+      "cells": [
+        5
+      ],
+      "dataset": "mpg",
+      "question": "Measure how closely engine displacement predicts reported horsepower across the paired scatter plot.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "displacement",
+        "horsepower"
+      ]
+    },
+    {
+      "id": "acceleration_horsepower_fit",
+      "source": 3362,
+      "cells": [
+        7
+      ],
+      "dataset": "mpg",
+      "question": "Use acceleration time as a predictor of horsepower for the aligned panels in the notebook.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "acceleration",
+        "horsepower"
+      ]
+    },
+    {
+      "id": "efficiency_cylinder_fit",
+      "source": 3362,
+      "cells": [
+        9
+      ],
+      "dataset": "mpg",
+      "question": "Fit a linear fuel-economy trend against cylinder count for the corresponding panel.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "cylinders",
+        "mpg"
+      ]
+    },
+    {
+      "id": "sex_species_mass_medians",
+      "source": 3364,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the central body mass of each sex within each species shown by the dash plot.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "bill_measurement_correlation_species",
+      "source": 3368,
+      "cells": [
+        3
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the association of bill length with bill depth within each species facet.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "bill_aspect_fit_island",
+      "source": 3368,
+      "cells": [
+        7
+      ],
+      "dataset": "penguins",
+      "question": "Compare fitted depth against length across sampled islands.",
+      "group": [
+        "island"
+      ],
+      "statistics": {},
+      "regression": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "power_economy_association",
+      "source": 3372,
+      "cells": [
+        2
+      ],
+      "dataset": "mpg",
+      "question": "Quantify the strength and direction of the association in the horsepower and fuel-economy scatter plot.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "horsepower",
+        "mpg"
+      ]
+    },
+    {
+      "id": "horsepower_origins_robust_spread",
+      "source": 3372,
+      "cells": [
+        10
+      ],
+      "dataset": "mpg",
+      "question": "Use robust quartile spread to compare the horsepower variability shown by vehicle origin.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "horsepower": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "horsepower_origin_missingness",
+      "source": 3372,
+      "cells": [
+        10
+      ],
+      "dataset": "mpg",
+      "question": "Audit horsepower measurement coverage across origins before comparing the plotted distributions.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "horsepower": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "mass_acceleration_association_origin",
+      "source": 3377,
+      "cells": [
+        20
+      ],
+      "dataset": "mpg_468",
+      "question": "Assess whether the mass and acceleration association changes with origin, encoded as the marker style.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {},
+      "correlation": [
+        "weight",
+        "acceleration"
+      ]
+    },
+    {
+      "id": "mass_acceleration_fit_cylinders",
+      "source": 3377,
+      "cells": [
+        20
+      ],
+      "dataset": "mpg_468",
+      "question": "Fit acceleration time versus mass within each cylinder class, represented by color in the plot.",
+      "group": [
+        "cylinders"
+      ],
+      "statistics": {},
+      "regression": [
+        "weight",
+        "acceleration"
+      ]
+    },
+    {
+      "id": "bill_depth_ecdf",
+      "source": 3378,
+      "cells": [
+        6
+      ],
+      "dataset": "penguins",
+      "question": "Recover the empirical distribution of bill depth shown with the bill measurement curves.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "bill_depth_mm"
+    },
+    {
+      "id": "body_mass_middle_half",
+      "source": 3388,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Recover the width of the middle 50 percent of body masses displayed by the shifted interval markers.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "mass_flipper_association_by_species",
+      "source": 3389,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the body-mass versus flipper-length association in the species-colored pair grid.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "body_mass_g",
+        "flipper_length_mm"
+      ]
+    },
+    {
+      "id": "bill_depth_flipper_association_by_species",
+      "source": 3389,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Measure whether deeper bills are associated with longer flippers within each species in the pair grid.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_depth_mm",
+        "flipper_length_mm"
+      ]
+    },
+    {
+      "id": "body_mass_pooled_marginal_distribution",
+      "source": 3389,
+      "cells": [
+        6
+      ],
+      "dataset": "penguins",
+      "question": "Recover the pooled empirical CDF for the body-mass diagonal of the pair grid.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "body_mass_g"
+    },
+    {
+      "id": "economy_weight_linear_baseline",
+      "source": 3390,
+      "cells": [
+        4
+      ],
+      "dataset": "mpg",
+      "question": "Compute the straight-line baseline for the notebook's quadratic model of mpg against weight.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "weight",
+        "mpg"
+      ]
+    },
+    {
+      "id": "displacement_economy_linear_baseline",
+      "source": 3390,
+      "cells": [
+        6
+      ],
+      "dataset": "mpg",
+      "question": "Compute the linear baseline in original displacement units for comparing against the notebook's log-predictor model.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "displacement",
+        "mpg"
+      ]
+    },
+    {
+      "id": "weight_horsepower_unweighted_baseline",
+      "source": 3390,
+      "cells": [
+        12
+      ],
+      "dataset": "mpg",
+      "question": "Compute an ordinary least-squares baseline for the notebook's robust weight model.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "horsepower",
+        "weight"
+      ]
+    },
+    {
+      "id": "bill_pooled_marginal_spread",
+      "source": 3391,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Compare the robust dispersion of the two bill measurements in the pooled marginal panels.",
+      "group": [],
+      "statistics": {
+        "bill_length_mm": [
+          "iqr"
+        ],
+        "bill_depth_mm": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "bill_allometry_sex_species_fit",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "penguins",
+      "question": "Recover the stratified bill-depth trend for each species and sex in the regression facets.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {},
+      "regression": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "bill_measurement_coverage_in_facets",
+      "source": 3392,
+      "cells": [
+        7
+      ],
+      "dataset": "penguins",
+      "question": "Count missing bill measurements within the species and sex groups shown in the regression facets.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "bill_length_mm": [
+          "missing_count"
+        ],
+        "bill_depth_mm": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "flipper_dispersion_by_species",
+      "source": 3393,
+      "cells": [
+        14
+      ],
+      "dataset": "penguins",
+      "question": "Compare between-species variation in the length represented by the separated flipper histograms.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "island_mass_dispersion",
+      "source": 3398,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Recover the spread used for the island body-mass error bars.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "island_mass_middle_half",
+      "source": 3398,
+      "cells": [
+        22
+      ],
+      "dataset": "penguins",
+      "question": "Calculate the width of the central 50 percent body-mass interval for each island.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "mass_sex_species_standard_deviation",
+      "source": 3399,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Compute the standard deviations used for the error ranges of species-sex groups.",
+      "group": [
+        "species",
+        "sex"
+      ],
+      "statistics": {
+        "body_mass_g": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "bill_range_measurement_coverage",
+      "source": 3399,
+      "cells": [
+        6
+      ],
+      "dataset": "penguins",
+      "question": "Inspect missing endpoints for the paired bill dimensions shown by island.",
+      "group": [
+        "island"
+      ],
+      "statistics": {
+        "bill_depth_mm": [
+          "missing_count"
+        ],
+        "bill_length_mm": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "bill_length_species_island_ecdf",
+      "source": 3409,
+      "cells": [
+        8
+      ],
+      "dataset": "penguins",
+      "question": "Replace histogram bins with an empirical distribution for each species and island panel combination.",
+      "group": [
+        "island",
+        "species"
+      ],
+      "statistics": {},
+      "ecdf": "bill_length_mm"
+    },
+    {
+      "id": "iris_feature_scaling_ranges",
+      "source": 3413,
+      "cells": [
+        12
+      ],
+      "dataset": "iris",
+      "question": "Recover the four observed feature ranges needed for the min-max scaled cluster map.",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "range"
+        ],
+        "sepal_width": [
+          "range"
+        ],
+        "petal_length": [
+          "range"
+        ],
+        "petal_width": [
+          "range"
+        ]
+      }
+    },
+    {
+      "id": "iris_standardization_parameters",
+      "source": 3413,
+      "cells": [
+        14
+      ],
+      "dataset": "iris",
+      "question": "Recover the four feature centers and sample standard deviations needed for column standardization.",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "mean",
+          "sample_stdev"
+        ],
+        "sepal_width": [
+          "mean",
+          "sample_stdev"
+        ],
+        "petal_length": [
+          "mean",
+          "sample_stdev"
+        ],
+        "petal_width": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "id": "iris_species_baseline_dimensions",
+      "source": 3413,
+      "cells": [
+        6
+      ],
+      "dataset": "iris",
+      "question": "Summarize the central flower dimensions for the three species identified by row colors.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "median"
+        ],
+        "sepal_width": [
+          "median"
+        ],
+        "petal_length": [
+          "median"
+        ],
+        "petal_width": [
+          "median"
+        ]
+      }
+    },
+    {
+      "id": "bill_flipper_pooled_predictors",
+      "source": 3416,
+      "cells": [
+        8
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the pooled association in the bill-length and flipper-length panel that shares its axis with bill depth.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "flipper_length_mm"
+      ]
+    },
+    {
+      "id": "bill_measurement_correlation_sex",
+      "source": 3419,
+      "cells": [
+        12
+      ],
+      "dataset": "penguins",
+      "question": "Quantify the association of bill length and depth inside the sex facets.",
+      "group": [
+        "sex"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "bill_depth_mm"
+      ]
+    },
+    {
+      "id": "flipper_robust_bandwidth_inputs",
+      "source": 3421,
+      "cells": [
+        2
+      ],
+      "dataset": "penguins",
+      "question": "Calculate the pooled sample standard deviation and IQR for comparing bandwidth rules for the displayed density.",
+      "group": [],
+      "statistics": {
+        "flipper_length_mm": [
+          "sample_stdev",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "bill_depth_mass_species_association",
+      "source": 3429,
+      "cells": [
+        4
+      ],
+      "dataset": "penguins",
+      "question": "Compare the association of bill depth and body mass between species in the colored pair plot.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_depth_mm",
+        "body_mass_g"
+      ]
+    },
+    {
+      "id": "bill_length_mass_species_association",
+      "source": 3429,
+      "cells": [
+        4
+      ],
+      "dataset": "penguins",
+      "question": "Compare the association of bill length and body mass between species in the colored pair plot.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "bill_length_mm",
+        "body_mass_g"
+      ]
+    },
+    {
+      "id": "iris_marginal_robust_spread",
+      "source": 3431,
+      "cells": [
+        6
+      ],
+      "dataset": "iris",
+      "question": "Compare the shape of the Iris marginal densities by their robust spreads in the original feature units.",
+      "group": [],
+      "statistics": {
+        "sepal_length": [
+          "iqr"
+        ],
+        "sepal_width": [
+          "iqr"
+        ],
+        "petal_length": [
+          "iqr"
+        ],
+        "petal_width": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "flipper_bill_pooled_linear_fit",
+      "source": 3435,
+      "cells": [
+        10
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the trend in the joint flipper-length and bill-length distribution with a straight-line fit.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "flipper_length_mm",
+        "bill_length_mm"
+      ]
+    },
+    {
+      "id": "bill_flipper_by_sex_fit",
+      "source": 3438,
+      "cells": [
+        22
+      ],
+      "dataset": "penguins",
+      "question": "Summarize the two relation facets by fitting bill length against flipper length separately by sex.",
+      "group": [
+        "sex"
+      ],
+      "statistics": {},
+      "regression": [
+        "flipper_length_mm",
+        "bill_length_mm"
+      ]
+    },
+    {
+      "id": "flipper_ecdf_sex",
+      "source": 3443,
+      "cells": [
+        24
+      ],
+      "dataset": "penguins",
+      "question": "Compare the empirical flipper-length curves for the sexes distinguished by the dodged histograms.",
+      "group": [
+        "sex"
+      ],
+      "statistics": {},
+      "ecdf": "flipper_length_mm"
+    },
+    {
+      "id": "annual_package_breadth",
+      "source": 7912,
+      "cells": [
+        3
+      ],
+      "dataset": "dataset_years",
+      "question": "Compare typical unique-library counts and package-usage dispersion by publication year.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "unique_libs_no": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "annual_archive_footprint",
+      "source": 7912,
+      "cells": [
+        3
+      ],
+      "dataset": "dataset_years",
+      "question": "Compare typical archive size and variability by publication year.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "sizeMB": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "id": "libraries_vs_dataset_size",
+      "source": 7912,
+      "cells": [
+        3
+      ],
+      "dataset": "dataset_years",
+      "question": "Compare the scale relationship between archive size and dependency count across publication cohorts.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {},
+      "correlation": [
+        "sizeMB",
+        "unique_libs_no"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "line_width_distribution",
+      "dataset": "readability",
+      "question": "Measure the typical average line length and variability of maximum line length between R scripts.",
+      "group": [],
+      "statistics": {
+        "avg_line_len": [
+          "median"
+        ],
+        "max_line_len": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "script_length_indentation_association",
+      "dataset": "readability",
+      "question": "Test whether longer R scripts have higher maximum indentation in the notebook's readability table.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "line_no",
+        "max_indentation"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "branch_and_loop_frequency",
+      "dataset": "readability",
+      "question": "Compare branching and looping frequency across scripts. Count scripts with nonzero use and summarize per-script averages.",
+      "group": [],
+      "statistics": {
+        "avg_branches": [
+          "nonzero_count",
+          "mean"
+        ],
+        "avg_loops": [
+          "nonzero_count",
+          "mean"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "variable_name_dispersion",
+      "dataset": "readability",
+      "question": "Summarize typical average variable-name length and dispersion of the longest names per script.",
+      "group": [],
+      "statistics": {
+        "avg_vars_len": [
+          "median"
+        ],
+        "max_vars_len": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "operator_frequency_association",
+      "dataset": "readability",
+      "question": "Check whether per-script arithmetic-operator and comparison-operator frequencies are associated.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_arithmetic_operators",
+        "avg_comparison_operators"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "numeric_literal_keyword_association",
+      "dataset": "readability",
+      "question": "Assess whether code dense in numeric literals is also dense in keywords, using the per-script frequencies.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_numbers",
+        "avg_keywords"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "variable_count_assignments_association",
+      "dataset": "readability",
+      "question": "Quantify the relationship between average variable count and assignment frequency in the readability measurements.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_vars_count",
+        "avg_assignments"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "indentation_intensity_fit",
+      "dataset": "readability",
+      "question": "Fit a model of average indentation against average line length across scripts.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "avg_line_len",
+        "avg_indentation"
+      ]
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "style_missingness_audit",
+      "dataset": "readability",
+      "question": "Measure missing values in the code-layout quantities before downstream comparisons.",
+      "group": [],
+      "statistics": {
+        "avg_indentation": [
+          "missing_count"
+        ],
+        "avg_blank_lines": [
+          "missing_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 7906,
+      "cells": [
+        1
+      ],
+      "id": "comment_whitespace_association",
+      "dataset": "readability",
+      "question": "Assess the script-level association between comment frequency and blank-line frequency.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "avg_comments",
+        "avg_blank_lines"
+      ]
+    },
+    {
+      "source": 7913,
+      "cells": [
+        17
+      ],
+      "id": "script_comments_size_by_encoding",
+      "dataset": "rfiles",
+      "question": "Compare the relationship between file length and comment count among encodings.",
+      "group": [
+        "encoding"
+      ],
+      "statistics": {},
+      "correlation": [
+        "total_lines",
+        "comments_no"
+      ]
+    },
+    {
+      "source": 7913,
+      "cells": [
+        23
+      ],
+      "id": "dependency_load_by_encoding",
+      "dataset": "rfiles",
+      "question": "Compare typical dependency counts and their variability by source file encoding.",
+      "group": [
+        "encoding"
+      ],
+      "statistics": {
+        "dep_no": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7913,
+      "cells": [
+        49
+      ],
+      "id": "function_load_per_script",
+      "dataset": "rfiles",
+      "question": "Assess whether longer files define more functions, using a per-script comparison.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "total_lines",
+        "func_no"
+      ]
+    },
+    {
+      "source": 7913,
+      "cells": [
+        57
+      ],
+      "id": "tests_vs_dependencies",
+      "dataset": "rfiles",
+      "question": "Check whether scripts that reference more dependencies contain more test mentions.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "dep_no",
+        "test_no"
+      ]
+    },
+    {
+      "source": 7912,
+      "cells": [
+        7
+      ],
+      "id": "archive_file_count_trends",
+      "dataset": "dataset_years",
+      "question": "Compare the typical number of files archived per replication dataset across publication cohorts.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "files_count": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 7912,
+      "cells": [
+        7
+      ],
+      "id": "workflow_metadata_and_test_indicators",
+      "dataset": "dataset_years",
+      "question": "Count datasets with nonzero workflow-library and test indicators by publication year, along with the cohort size.",
+      "group": [
+        "publicationDate"
+      ],
+      "statistics": {
+        "wflow_lib": [
+          "nonzero_count"
+        ],
+        "test": [
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "regional_longevity_typical",
+      "dataset": "gap",
+      "question": "Compare typical country life expectancy and dispersion in the two plotted regions each year. Give each country equal weight.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {
+        "life_expectancy": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "fertility_and_longevity_by_cohort",
+      "dataset": "gap",
+      "question": "Extend the regional longevity comparison by measuring the association between fertility and life expectancy across countries in each region and year.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {},
+      "correlation": [
+        "fertility",
+        "life_expectancy"
+      ]
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "regional_longevity_observation_coverage",
+      "dataset": "gap",
+      "question": "Audit country coverage in the longevity curves. Return the number of country rows and the number with missing life expectancy for each regional year.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ],
+        "life_expectancy": [
+          "missing_count"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "population_represented_by_regional_year",
+      "dataset": "gap",
+      "question": "Evenly weighted country curves do not describe how many residents are represented. Compute the summed population of the countries in each regional year.",
+      "group": [
+        "region",
+        "year"
+      ],
+      "statistics": {
+        "population": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "longevity_linear_change_by_country",
+      "dataset": "gap",
+      "question": "Fit a descriptive linear change in life expectancy in years per calendar year for each country. Group country histories by the supplied region and country.",
+      "group": [
+        "region",
+        "country"
+      ],
+      "statistics": {},
+      "regression": [
+        "year",
+        "life_expectancy"
+      ]
+    },
+    {
+      "source": 20448,
+      "cells": [
+        2
+      ],
+      "id": "country_longevity_spread_over_time",
+      "dataset": "gap",
+      "question": "Identify the historical within-country range of life expectancy in these two regions.",
+      "group": [
+        "region",
+        "country"
+      ],
+      "statistics": {
+        "life_expectancy": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_monthly_distribution",
+      "dataset": "sst",
+      "question": "Compare typical shelf water temperatures and robust spread by calendar year and month in the historical record.",
+      "group": [
+        "year_month"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_daily_spread",
+      "dataset": "sst",
+      "question": "Compare observed within-day temperature changes by calculating the range for each UTC date. A day with a single observation has zero range.",
+      "group": [
+        "day"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_hour_profile",
+      "dataset": "sst",
+      "question": "Calculate the pooled mean and sample standard deviation of temperature by UTC hour, including both half-hour readings when present.",
+      "group": [
+        "hour"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_temperature_cadence_coverage",
+      "dataset": "sst",
+      "question": "Audit the number of valid half-hour readings actually available per calendar day. Do not infer missing samples.",
+      "group": [
+        "day"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 986,
+      "cells": [
+        2
+      ],
+      "id": "shelf_monthly_dispersion",
+      "dataset": "sst",
+      "question": "Compare seasonal temperature dispersion using the interquartile range by calendar month number across both years.",
+      "group": [
+        "month"
+      ],
+      "statistics": {
+        "temperature_c": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_unemployment_tail",
+      "dataset": "texas",
+      "question": "Recover the full empirical distribution of 2009 Texas county unemployment rates, giving counties equal weight.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "unemployment_rate"
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_size_rate_association",
+      "dataset": "texas",
+      "question": "Quantify the association between county labor-force size and reported unemployment rate in the Texas map.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "civilian_labor_force",
+        "unemployment_rate"
+      ]
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_jobless_totals",
+      "dataset": "texas",
+      "question": "Recover the total civilian labor force and unemployed population across the included Texas counties.",
+      "group": [],
+      "statistics": {
+        "civilian_labor_force": [
+          "sum"
+        ],
+        "unemployed": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "source": 20431,
+      "cells": [
+        3
+      ],
+      "id": "texas_county_rate_dispersion",
+      "dataset": "texas",
+      "question": "Summarize the Texas county unemployment rate distribution with a median, sample standard deviation, and range.",
+      "group": [],
+      "statistics": {
+        "unemployment_rate": [
+          "median",
+          "sample_stdev",
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_county_unemployment_dispersion",
+      "dataset": "counties",
+      "question": "Compare the typical county unemployment rate and variability within each state or territory. Use the reported 2009 rates and weight each county equally.",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "unemployment_rate": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_labor_market_counts",
+      "dataset": "counties",
+      "question": "Summarize how many workers were employed and unemployed in the counties represented in each state or territory.",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "employed": [
+          "sum"
+        ],
+        "unemployed": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_county_labor_force_range",
+      "dataset": "counties",
+      "question": "Compare the range of county labor-force sizes across geographic reporting groups.",
+      "group": [
+        "state"
+      ],
+      "statistics": {
+        "civilian_labor_force": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20441,
+      "cells": [
+        3
+      ],
+      "id": "state_size_unemployment_associations",
+      "dataset": "counties",
+      "question": "Measure whether larger county labor markets tended to have higher unemployment rates within each state or territory.",
+      "group": [
+        "state"
+      ],
+      "statistics": {},
+      "correlation": [
+        "civilian_labor_force",
+        "unemployment_rate"
+      ]
+    },
+    {
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "id": "alaska_outbound_service_counts",
+      "dataset": "alaska",
+      "question": "Count distinct Alaska Airlines directional services by origin in the July 2026 snapshot. Counts refer to listed connections.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "id": "alaska_arrival_elevation_profile",
+      "dataset": "alaska",
+      "question": "Summarize destination airport elevation across Alaska Airlines services from each origin. Weight each listed directional service equally.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20442,
+      "cells": [
+        3
+      ],
+      "id": "alaska_northsouth_coverage",
+      "dataset": "alaska",
+      "question": "Determine the latitude range of Alaska Airlines destinations available directly from each source airport.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "id": "top_airports_by_route_carrier_rows",
+      "dataset": "routes",
+      "question": "Recover the top twenty departure airports by number of listed carrier-directional routes. Multiple carriers on the same route count separately.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 20
+    },
+    {
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "id": "carrier_service_latitude_span",
+      "dataset": "routes",
+      "question": "Compare the geographical span of carrier destination networks using the minimum-to-maximum latitude range across their listed inbound destinations.",
+      "group": [
+        "carrier"
+      ],
+      "statistics": {
+        "destination_lat": [
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 20449,
+      "cells": [
+        3
+      ],
+      "id": "route_carrier_competition_counts",
+      "dataset": "routes",
+      "question": "Find the 30 directional airport pairs served by the most distinct carriers in the July route table.",
+      "group": [
+        "origin",
+        "destination"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      },
+      "top": 30
+    },
+    {
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "id": "nyc_inbound_carrier_market",
+      "dataset": "nyc_in",
+      "question": "Compare carrier presence in the JFK and LaGuardia inbound networks. Count listed inbound services for each airport and carrier.",
+      "group": [
+        "destination",
+        "carrier"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "id": "nyc_outbound_altitude_comparison",
+      "dataset": "nyc_out",
+      "question": "For each New York airport and carrier, compare the typical field elevation among the carrier's direct destination airports.",
+      "group": [
+        "origin",
+        "carrier"
+      ],
+      "statistics": {
+        "destination_alt_ft": [
+          "median"
+        ]
+      }
+    },
+    {
+      "source": 20453,
+      "cells": [
+        3
+      ],
+      "id": "nyc_network_longitudinal_span",
+      "dataset": "nyc_out",
+      "question": "Quantify the longitudinal spread of the direct destination network at each New York airport.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {
+        "destination_lon": [
+          "range"
+        ]
+      }
+    }
+  ]
+}

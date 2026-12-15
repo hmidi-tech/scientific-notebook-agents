@@ -1,0 +1,152 @@
+{
+ "thin_film_characteristic_matrix_reflectance": {
+  "data": "synthetic",
+  "question": "Rows are lossless dielectric layers listed in increasing 'layer' order from the incidence medium (air, index 1.0) to the substrate (index 1.52). Using the optical characteristic-matrix (Abeles) method at normal incidence, for each layer delta = 2*pi*n*d/wavelength and M = [[cos(delta), i*sin(delta)/n], [i*n*sin(delta), cos(delta)]]; multiply the matrices in layer order, then [B, C] = M_total [1, 1.52], r = (B - C)/(B + C), R = |r|^2, T = 1 - R. Evaluate vacuum wavelengths 450, 550 and 650 nm. Output one object per wavelength in ascending order with keys wavelength_nm (integer), reflectance (number), transmittance (number).",
+  "input_csv": "layer,refractive_index,thickness_nm\n1,2.35,58.5\n2,1.46,94.2\n3,2.35,58.5\n4,1.46,94.2\n5,2.35,61.0\n6,1.38,99.6\n"
+ },
+ "slab_waveguide_te_mode_solver": {
+  "data": "synthetic",
+  "question": "Each row is a symmetric dielectric slab waveguide with full core thickness 2*half_width_um. Solve the guided TE modes exactly. Let V = (2*pi/wavelength)*half_width*sqrt(n_core^2 - n_clad^2). The number of guided TE modes is floor(2V/pi) + 1. The fundamental (even) mode has u in (0, min(V, pi/2)) solving u*tan(u) = sqrt(V^2 - u^2). Its effective index is n_eff = sqrt(n_core^2 - (u/(k0*half_width))^2), k0 = 2*pi/wavelength, and with w = sqrt(V^2-u^2) the fraction of guided power inside the core is Gamma = (1 + sin(2u)/(2u)) / (1 + sin(2u)/(2u) + cos(u)^2/w). Solve to full double precision. Output rows in input order with keys guide (string), mode_count (integer), effective_index (number), core_confinement (number).",
+  "input_csv": "guide,core_index,clad_index,half_width_um,wavelength_um\na,1.50,1.45,2.0,1.55\nb,2.20,1.45,0.40,1.31\nc,3.48,1.44,0.35,1.55\nd,1.60,1.50,3.0,0.85\n"
+ },
+ "bruggeman_effective_medium_permittivity": {
+  "data": "synthetic",
+  "question": "For every mixture compute the symmetric Bruggeman effective permittivity e for spherical inclusions: the unique positive root of sum_i f_i*(e_i - e)/(e_i + 2e) = 0, where f_i are volume fractions (they sum to 1). Also compute the isotropic Hashin-Shtrikman bounds HS(e_h) = 1/(sum_i f_i/(e_i + 2*e_h)) - 2*e_h with e_h equal to the smallest phase permittivity (lower bound) and the largest (upper bound). Output rows sorted by mixture with keys mixture (string), bruggeman (number), hs_lower (number), hs_upper (number).",
+  "input_csv": "mixture,phase,volume_fraction,permittivity\nm1,1,0.55,1.0\nm1,2,0.30,2.89\nm1,3,0.15,12.0\nm2,1,0.20,1.77\nm2,2,0.45,5.5\nm2,3,0.35,11.7\nm3,1,0.70,2.25\nm3,2,0.20,16.0\nm3,3,0.10,1.0\n"
+ },
+ "cauchy_dispersion_abbe_group_index": {
+  "data": "synthetic",
+  "question": "Fit the Cauchy dispersion law n(L) = A + B/L^2 + C/L^4 (L = wavelength in micrometres) to all rows by unweighted linear least squares. From the fitted curve compute Abbe number V_d = (n(0.5876) - 1)/(n(0.4861) - n(0.6563)), the group index n_g = n - L*dn/dL at L = 0.5876, and the Brewster angle in degrees atan(n(0.5876)) for incidence from vacuum. Output a single object with keys A, B, C, abbe_number, group_index, brewster_deg (all numbers; B in um^2, C in um^4).",
+  "input_csv": "wavelength_nm,refractive_index\n404.7,1.53024\n435.8,1.52668\n486.1,1.52238\n546.1,1.51872\n587.6,1.51680\n632.8,1.51509\n656.3,1.51432\n706.5,1.51289\n852.1,1.50980\n"
+ },
+ "cooper_jacob_pumping_test": {
+  "data": "synthetic",
+  "question": "Analyse this confined-aquifer constant-rate pumping test with the Cooper-Jacob straight-line method. Pumping rate Q = 0.015 m^3/s, observation distance r = 30 m. Use only rows with time_min >= 10. Fit drawdown = a + b*log10(time in seconds) by least squares. Then transmissivity T = ln(10)*Q/(4*pi*b), zero-drawdown time t0 = 10^(-a/b) seconds, storativity S = 2.25*T*t0/r^2. Also report u_max = r^2*S/(4*T*t) at the earliest used time (seconds). Output one object with keys n_used (integer), transmissivity_m2_s, t0_s, storativity, u_max (numbers).",
+  "input_csv": "time_min,drawdown_m\n1,0.12\n2,0.19\n5,0.36\n10,0.52\n20,0.68\n40,0.87\n60,0.97\n100,1.11\n200,1.30\n400,1.49\n800,1.69\n1440,1.84\n"
+ },
+ "theis_variable_rate_superposition": {
+  "data": "synthetic",
+  "question": "A well in a confined aquifer (transmissivity T = 12 m^2/h, storativity S = 0.0004) follows the piecewise-constant pumping schedule in the rows (each rate applies from start_h until the next start; the last continues). Using the Theis solution with time superposition, the drawdown at radius r = 50 m and time t is the sum over rate steps with start_h < t of (Q_k - Q_(k-1))/(4*pi*T) * W(u_k), Q before the first step = 0, u_k = r^2*S/(4*T*(t - start_k)), and W(u) is the exponential integral E1(u) = -0.5772156649015329 - ln(u) + sum_(m>=1) (-1)^(m+1) u^m/(m*m!), summed to machine precision. Evaluate t = 5, 12, 20, 28 and 36 h. Output one object per time in ascending order with keys time_h (integer), drawdown_m (number).",
+  "input_csv": "start_h,rate_m3_h\n0,40\n6,65\n14,20\n24,0\n30,50\n"
+ },
+ "state_vector_orbital_elements": {
+  "data": "synthetic",
+  "question": "Each row is a heliocentric planar state vector of a bound two-body orbit with mu = 0.0002959122082855911 AU^3/day^2. Compute semi-major axis from vis-viva 1/a = 2/r - v^2/mu, eccentricity vector e = ((v^2 - mu/r)*r_vec - (r_vec.v_vec)*v_vec)/mu, eccentricity |e|, argument of periapsis atan2(e_y, e_x) in degrees in [0,360), and period 2*pi*sqrt(a^3/mu) in days. Output rows in input order with keys body (string), semi_major_axis_au, eccentricity, periapsis_deg, period_days (numbers).",
+  "input_csv": "body,x_au,y_au,vx_au_per_day,vy_au_per_day\nb1,1.20,0.10,-0.0021,0.0162\nb2,-0.55,0.80,-0.0150,-0.0085\nb3,0.30,-1.90,0.0118,0.0034\nb4,2.60,1.40,-0.0058,0.0079\n"
+ },
+ "kepler_equation_ephemeris": {
+  "data": "synthetic",
+  "question": "Propagate each Keplerian orbit. Mean motion n = k*a^(-1.5) rad/day with k = 0.01720209895. Mean anomaly M = M0 + n*elapsed, reduced to [0, 2*pi). Solve Kepler's equation M = E - e*sin(E) to full double precision. Report radius r = a*(1 - e*cos E) and true anomaly nu = 2*atan2(sqrt(1+e)*sin(E/2), sqrt(1-e)*cos(E/2)) expressed in degrees in [0,360). Output rows in input order with keys object (string), eccentric_anomaly_rad (number, in [0,2*pi)), radius_au (number), true_anomaly_deg (number).",
+  "input_csv": "object,a_au,eccentricity,mean_anomaly0_deg,elapsed_days\nc1,1.52,0.093,19.4,200\nc2,5.20,0.048,100.0,1500\nc3,2.77,0.62,5.0,90\nc4,17.8,0.967,0.4,400\nc5,0.72,0.007,300.0,55\n"
+ },
+ "polar_conic_orbit_fit": {
+  "data": "synthetic",
+  "question": "The rows are polar positions (focus at origin) on a Keplerian ellipse. Fit 1/r = c0 + c1*cos(theta) + c2*sin(theta) by unweighted linear least squares in 1/r. Derive semi-latus rectum p = 1/c0, eccentricity e = sqrt(c1^2+c2^2)/c0, periapsis angle atan2(c2,c1) in degrees in [0,360), periapsis distance p/(1+e), apoapsis distance p/(1-e). Output one object with keys semi_latus_rectum, eccentricity, periapsis_deg, periapsis_distance, apoapsis_distance (numbers).",
+  "input_csv": "theta_deg,r\n0,1.0911\n30,0.9703\n60,0.9226\n90,0.9494\n125,1.0897\n160,1.3262\n195,1.5400\n230,1.6010\n270,1.5103\n315,1.3002\n"
+ },
+ "gibbs_three_position_orbit_determination": {
+  "data": "synthetic",
+  "question": "Apply Gibbs' method to the three coplanar geocentric position vectors r1, r2, r3 (rows by index), mu = 398600.4418 km^3/s^2. Let N = |r1|(r2 x r3) + |r2|(r3 x r1) + |r3|(r1 x r2), D = r1 x r2 + r2 x r3 + r3 x r1, S = r1(|r2|-|r3|) + r2(|r3|-|r1|) + r3(|r1|-|r2|). Velocity at r2 is v2 = sqrt(mu/(|N||D|)) * ((D x r2)/|r2| + S). Then compute from r2, v2: speed, semi-major axis (vis-viva), eccentricity |S|/|D|, and inclination in degrees acos(h_z/|h|), h = r2 x v2. Output one object with keys vx_km_s, vy_km_s, vz_km_s, speed_km_s, semi_major_axis_km, eccentricity, inclination_deg (numbers).",
+  "input_csv": "index,x_km,y_km,z_km\n1,5887.0,3400.0,1200.0\n2,2630.5,6215.0,2193.5\n3,-1590.0,6700.0,2364.7\n"
+ },
+ "zernike_wavefront_least_squares": {
+  "data": "synthetic",
+  "question": "Fit the wavefront samples by unweighted least squares with the unnormalised Zernike basis Z1=1, Z2=r*cos(t), Z3=r*sin(t), Z4=2r^2-1, Z5=r^2*cos(2t), Z6=r^2*sin(2t), Z7=(3r^3-2r)*cos(t), Z8=(3r^3-2r)*sin(t), Z9=6r^4-6r^2+1 (r = rho, t = theta). Output nine objects in order j = 1..9 with keys j (integer), coefficient (number), rms_contribution (number), where rms_contribution = |coefficient|*(norm) with norm the disk RMS of that basis function: 1, 1/2, 1/2, 1/sqrt(3), 1/sqrt(6), 1/sqrt(6), 1/sqrt(8), 1/sqrt(8), 1/sqrt(5).",
+  "input_csv": "rho,theta_deg,wavefront_waves\n0.25,0,0.118\n0.25,90,0.012\n0.25,180,-0.071\n0.25,270,0.034\n0.60,30,0.096\n0.60,100,-0.085\n0.60,170,-0.152\n0.60,240,-0.047\n0.60,310,0.121\n1.00,0,0.602\n1.00,45,0.431\n1.00,90,0.117\n1.00,135,0.043\n1.00,180,0.214\n1.00,225,0.322\n1.00,270,0.188\n1.00,315,0.355\n"
+ },
+ "strain_rosette_principal_stress": {
+  "data": "synthetic",
+  "question": "Each row is a rectangular (0/45/90 degree) strain rosette reading in microstrain on a free surface of an isotropic solid with Young modulus 70000 MPa and Poisson ratio 0.33. Compute eps_x = eps_0, eps_y = eps_90, gamma_xy = 2*eps_45 - eps_0 - eps_90 (convert to strain by 1e-6), plane-stress Hooke law, principal stresses s1 >= s2, von Mises stress sqrt(s1^2-s1*s2+s2^2), Tresca equivalent max(s1,s2,0) - min(s1,s2,0), and angle of the s1 direction from the 0-degree gauge 0.5*atan2(gamma_xy, eps_x-eps_y) in degrees. Output rows in input order with keys gauge (string), s1_mpa, s2_mpa, von_mises_mpa, tresca_mpa, angle_deg (numbers).",
+  "input_csv": "gauge,eps_0,eps_45,eps_90\ng1,420,180,-110\ng2,-250,60,300\ng3,800,650,120\ng4,90,-340,-60\n"
+ },
+ "lame_thick_cylinder_inverse_pressure": {
+  "data": "synthetic",
+  "question": "A thick-walled cylinder with inner radius 50 mm and outer radius 100 mm obeys the Lame solution sigma_theta(r) = A + B/r^2 and sigma_r(r) = A - B/r^2. Fit A and B to the measured hoop stresses by unweighted least squares (regressor 1/r^2). Infer internal pressure p_i = -sigma_r(50) and external pressure p_o = -sigma_r(100), the maximum in-plane shear stress at the inner wall |B|/50^2, and the RMS fit residual sqrt(mean(residual^2)). Output one object with keys A_mpa, B_n, p_inner_mpa, p_outer_mpa, max_shear_mpa, rmse_mpa (numbers; B in MPa*mm^2).",
+  "input_csv": "radius_mm,hoop_stress_mpa\n50,131.2\n55,112.9\n60,99.1\n68,83.0\n76,72.4\n85,63.9\n92,59.1\n100,54.6\n"
+ },
+ "coulomb_superposition_field_probes": {
+  "data": "synthetic",
+  "question": "Rows of kind 'charge' are point charges (nanocoulomb) in a plane; rows of kind 'probe' are field points. With k = 8.9875517923e9 N m^2/C^2, compute at each probe by superposition the electric potential (zero at infinity), field components, field magnitude, and field direction atan2(Ey,Ex) in degrees in [0,360). Output probes in input order with keys id (string), potential_v, ex_v_per_m, ey_v_per_m, magnitude_v_per_m, angle_deg (numbers).",
+  "input_csv": "kind,id,x_m,y_m,charge_nc\ncharge,q1,0.0,0.0,5.0\ncharge,q2,0.4,0.1,-3.0\ncharge,q3,-0.2,0.3,2.0\ncharge,q4,0.1,-0.35,-1.5\nprobe,p1,0.2,0.2,0\nprobe,p2,-0.3,-0.1,0\nprobe,p3,0.6,-0.2,0\nprobe,p4,0.05,0.5,0\n"
+ },
+ "biot_savart_polygon_loop_field": {
+  "data": "synthetic",
+  "question": "The vertices (in order, closed back to vertex 1) form a planar polygonal wire loop in z = 0 carrying 12 A in vertex order. Using the exact Biot-Savart result for finite straight segments, B = (mu0*I/(4*pi)) * (a x b)*(|a|+|b|)/(|a||b|(|a||b| + a.b)), where a and b are vectors from the field point to segment start and end, and mu0 = 4*pi*1e-7, compute the total field at points (0,0,0), (0,0,0.1) and (0.05,0.02,0.25) m. Output rows in that order with keys point (integer 1..3), bx_ut, by_ut, bz_ut (numbers, in microtesla).",
+  "input_csv": "vertex,x_m,y_m\n1,0.20,0.00\n2,0.10,0.18\n3,-0.15,0.12\n4,-0.18,-0.09\n5,0.04,-0.21\n"
+ },
+ "cartesian_multipole_moments": {
+  "data": "synthetic",
+  "question": "For the point-charge distribution (convert nC and cm to C and m) compute about the origin the total charge Q, dipole vector p = sum q r, and traceless quadrupole Q_ij = sum q (3 x_i x_j - r^2 delta_ij). Then evaluate the potential at R = (0.30, 0.20, 0.40) m from the multipole expansion k*(Q/R + p.Rhat/R^2 + (1/2) Rhat.Qij.Rhat/R^3), k = 8.9875517923e9, and the exact Coulomb potential. Output one object with keys total_charge_nc, dipole_magnitude_nc_cm, qxx, qyy, qxy, qxz, qyz, potential_multipole_v, potential_exact_v (numbers). Report the charge in nC, the dipole magnitude in nC*cm and the quadrupole components in nC*cm^2; potentials in volts.",
+  "input_csv": "q_nc,x_cm,y_cm,z_cm\n2.0,1.0,0.0,0.5\n-1.0,0.0,1.5,-0.5\n3.0,-1.0,-0.5,1.0\n-2.5,0.5,-1.0,-1.5\n0.5,2.0,1.0,0.0\n"
+ },
+ "magnetic_dipole_assembly_energy": {
+  "data": "synthetic",
+  "question": "Each row is a point magnetic dipole with moment (mx,my)*2e-19 A m^2 at (x,y) nanometres. The pair energy is U = -(mu0/(4*pi r^3)) * (3 (m1.rhat)(m2.rhat) - m1.m2), mu0 = 4*pi*1e-7. Compute for each dipole the interaction energy summed over all other dipoles (the sum of pair energies involving that dipole), and the z component of the torque tau = m x B, where B at dipole i is the sum of (mu0/(4 pi r^3))*(3(m_j.rhat)rhat - m_j) from other dipoles. Output rows in input order with keys id (string), interaction_energy_zj, torque_z_zj (numbers; both converted to units of 1e-21 J = 1e-21 N*m).",
+  "input_csv": "id,x_nm,y_nm,mx,my\nd1,0,0,1.0,0.0\nd2,12,1,0.6,0.8\nd3,3,11,-0.8,0.6\nd4,15,13,0.0,-1.0\nd5,-9,7,0.28,0.96\n"
+ },
+ "cylinder_surface_pressure_force_integration": {
+  "data": "synthetic",
+  "question": "Pressure coefficients are measured around a circular cylinder at equally spaced angles (theta from the front stagnation direction, i.e. the surface outward normal is (-cos theta, sin theta) with the free stream along +x). Integrate by the periodic trapezoidal rule: drag coefficient Cd = (1/2) * integral of Cp*cos(theta) dtheta and lift coefficient Cl = -(1/2) * integral of Cp*sin(theta) dtheta, theta in radians over [0,2 pi). Also, using the Kutta-Joukowski theorem, give the equivalent nondimensional circulation Gamma/(U*D) = Cl/2. Output one object with keys cd, cl, circulation_ud (numbers).",
+  "input_csv": "theta_deg,cp\n0,0.98\n20,0.62\n40,-0.31\n60,-1.52\n80,-2.30\n100,-2.05\n120,-1.35\n140,-1.10\n160,-1.02\n180,-1.00\n200,-1.05\n220,-1.20\n240,-1.90\n260,-3.10\n280,-3.40\n300,-2.35\n320,-0.80\n340,0.45\n"
+ },
+ "boundary_layer_integral_thicknesses": {
+  "data": "synthetic",
+  "question": "From this boundary-layer velocity profile with edge velocity U = 20 m/s compute by the trapezoidal rule on the (non-uniform) y points: displacement thickness integral(1-u/U), momentum thickness integral((u/U)(1-u/U)), kinetic-energy thickness integral((u/U)(1-(u/U)^2)), shape factor H = displacement/momentum, and momentum-thickness Reynolds number U*theta/nu with nu = 1.5e-5 m^2/s. Output one object with keys displacement_mm, momentum_mm, energy_mm, shape_factor, re_theta (numbers).",
+  "input_csv": "y_mm,u_m_s\n0.0,0.0\n0.2,3.9\n0.4,6.8\n0.7,9.6\n1.0,11.4\n1.5,13.5\n2.0,15.1\n3.0,17.4\n4.0,18.9\n5.0,19.7\n6.0,20.0\n"
+ },
+ "schiller_naumann_terminal_velocity": {
+  "data": "synthetic",
+  "question": "For each sphere (SI densities and dynamic viscosity; diameter in micrometres; g = 9.81) solve the steady settling force balance v = sqrt(4 g d (rho_p - rho_f)/(3 Cd rho_f)) with the Schiller-Naumann drag law Cd = (24/Re)(1 + 0.15 Re^0.687), Re = rho_f v d/mu (use this law for all rows). Solve to full convergence. Also report the Stokes-law velocity g d^2 (rho_p-rho_f)/(18 mu). Output rows in input order with keys particle (string), terminal_velocity_m_s, reynolds, stokes_velocity_m_s (numbers).",
+  "input_csv": "particle,diameter_um,particle_density,fluid_density,viscosity\ns1,80,2650,998,0.001\ns2,300,2650,998,0.001\ns3,1000,1200,998,0.001\ns4,50,1000,1.2,0.000018\ns5,400,7800,1260,0.05\n"
+ },
+ "stokes_polarimetry_ellipse": {
+  "data": "synthetic",
+  "question": "Reconstruct Stokes parameters from six analyser intensities: S0 = ((i0+i90) + (i45+i135) + (ircp+ilcp))/3, S1 = i0-i90, S2 = i45-i135, S3 = ircp-ilcp. Report degree of polarisation sqrt(S1^2+S2^2+S3^2)/S0, azimuth psi = 0.5*atan2(S2,S1) in degrees, ellipticity angle chi = 0.5*asin(S3/sqrt(S1^2+S2^2+S3^2)) in degrees. Output rows in input order with keys beam (string), s0, dop, azimuth_deg, ellipticity_deg (numbers).",
+  "input_csv": "beam,i0,i45,i90,i135,ircp,ilcp\nb1,0.82,0.61,0.20,0.40,0.70,0.31\nb2,0.33,0.15,0.69,0.88,0.40,0.62\nb3,0.50,0.92,0.52,0.11,0.55,0.48\nb4,0.74,0.30,0.28,0.71,0.15,0.88\n"
+ },
+ "jones_calculus_waveplate_train": {
+  "data": "synthetic",
+  "question": "Propagate horizontally polarised light E = (1, 0) through the elements in 'order'. A polarizer at angle a has Jones matrix [[c^2, cs],[cs, s^2]]. A retarder with fast axis angle a and retardance d is R(a) diag(exp(-i d/2), exp(i d/2)) R(-a), R(a) = [[c,-s],[s,c]]. After each element report intensity |Ex|^2+|Ey|^2 and Stokes ratios s1 = (|Ex|^2-|Ey|^2)/I, s2 = 2 Re(Ex* Ey)/I, s3 = 2 Im(Ex* Ey)/I. Output one object per element with keys order (integer), intensity, s1, s2, s3 (numbers).",
+  "input_csv": "order,element,angle_deg,retardance_deg\n1,polarizer,10,0\n2,retarder,45,90\n3,retarder,-20,180\n4,retarder,70,63\n5,polarizer,55,0\n"
+ },
+ "water_wave_dispersion_group_velocity": {
+  "data": "synthetic",
+  "question": "For each linear surface gravity wave solve the dispersion relation omega^2 = g k tanh(k h) (g = 9.81, omega = 2 pi / period) for k to full precision. Report wavelength 2 pi/k, phase speed omega/k, group speed (c/2)(1 + 2kh/sinh(2kh)), and the shoaling coefficient sqrt(c0g/cg) where c0g = g*period/(4 pi) is the deep-water group speed. Output rows in input order with keys case (string), wavelength_m, phase_speed, group_speed, shoaling_coefficient (numbers).",
+  "input_csv": "case,period_s,depth_m\nw1,4,2\nw2,8,10\nw3,12,5\nw4,6,50\nw5,15,25\nw6,2,0.5\n"
+ },
+ "ising_lattice_energy_flip_acceptance": {
+  "data": "synthetic",
+  "question": "The rows form a 6x6 Ising spin lattice with periodic boundaries, J = 1, external field h = 0.25, H = -J sum_<ij> s_i s_j - h sum s_i (each bond once). Compute total energy, magnetisation per spin, and for temperatures T = 1.5, 2.269 and 4.0 (k_B = 1) the mean over all 36 sites of the Metropolis single-flip acceptance probability min(1, exp(-dE/T)) from this fixed configuration. Output one object per temperature ascending with keys temperature, energy, magnetization, mean_acceptance (numbers).",
+  "input_csv": "row,c0,c1,c2,c3,c4,c5\n0,1,1,-1,1,-1,-1\n1,1,1,1,-1,-1,1\n2,-1,1,1,1,-1,-1\n3,-1,-1,1,-1,1,-1\n4,1,-1,-1,-1,1,1\n5,1,1,-1,1,1,1\n"
+ },
+ "canonical_ensemble_level_thermodynamics": {
+  "data": "synthetic",
+  "question": "For a system with the listed energy levels (meV) and degeneracies in the canonical ensemble, with k_B = 0.08617333262 meV/K, compute at T = 50, 150, 300 and 900 K: partition function Z = sum g exp(-E/kT), mean energy U, heat capacity (<E^2>-<E>^2)/(k T^2) in units of k_B (i.e. divide by k_B), entropy S/k_B = ln Z + U/(kT). Output one object per temperature ascending with keys temperature_k (integer), partition_function, mean_energy_mev, heat_capacity_kb, entropy_kb (numbers).",
+  "input_csv": "energy_mev,degeneracy\n0,2\n6.5,4\n18,2\n31,6\n55,4\n90,8\n"
+ },
+ "finite_square_well_bound_states": {
+  "data": "synthetic",
+  "question": "For each symmetric finite square well find all bound states. With half-width L = width/2, effective mass m = mass_ratio*9.1093837015e-31 kg, V = depth*1.602176634e-19 J, hbar = 1.054571817e-34, let z0 = L sqrt(2 m V)/hbar. State n (n = 1,2,...) exists if (n-1) pi/2 < z0, and its z lies in ((n-1) pi/2, min(n pi/2, z0)), solving z tan z = sqrt(z0^2-z^2) for odd n and -z cot z = sqrt(z0^2 - z^2) for even n. Energy above the well bottom is (hbar z/L)^2/(2m) in eV. Output one object per well in input order with keys well (string), state_count (integer), ground_ev (number), highest_ev (number).",
+  "input_csv": "well,depth_ev,width_nm,mass_ratio\na,0.30,10,0.067\nb,1.00,2,1.0\nc,5.00,1,1.0\nd,0.20,8,0.40\n"
+ },
+ "detuned_rabi_level_dynamics": {
+  "data": "synthetic",
+  "question": "Apply the pulses sequentially in row order, coherently and without relaxation, to a two-level atom starting in the ground state (amplitudes cg=1, ce=0). Frequencies are ordinary MHz, so multiply by 2 pi (rad/us). In the rotating frame H/hbar = (1/2)[[Delta, Omega], [Omega, -Delta]] in basis (cg, ce) ordering, and U = cos(W t/2) I - i sin(W t/2)(Delta sz + Omega sx)/W with W = sqrt(Omega^2+Delta^2), where sz = diag(1,-1), sx = [[0,1],[1,0]] and t is the pulse duration. After each pulse report excited population and Bloch components u = 2 Re(cg* ce), v = 2 Im(cg* ce). Output one object per pulse with keys pulse (string), excited_population, u, v (numbers).",
+  "input_csv": "pulse,rabi_mhz,detuning_mhz,duration_us\np1,2.0,0.0,0.20\np2,2.0,1.5,0.35\np3,0.8,-2.2,0.90\np4,5.0,3.0,0.12\n"
+ },
+ "nelson_riley_cubic_lattice_parameter": {
+  "data": "synthetic",
+  "question": "Powder diffraction peaks of a cubic crystal measured with wavelength 1.5406 angstrom. For each peak a_hkl = wavelength*sqrt(h^2+k^2+l^2)/(2 sin theta). Extrapolate by ordinary least squares of a_hkl against the Nelson-Riley function F = 0.5*(cos^2 theta/sin theta + cos^2 theta/theta), theta in radians; the intercept is the lattice parameter. Output one object with keys lattice_parameter_a, slope, rmse_a (numbers; rmse = sqrt(mean residual^2)).",
+  "input_csv": "h,k,l,two_theta_deg\n1,1,1,38.405\n2,0,0,44.633\n2,2,0,64.968\n3,1,1,78.047\n2,2,2,82.249\n4,0,0,98.917\n3,3,1,111.834\n4,2,0,116.407\n"
+ },
+ "williamson_hall_size_strain": {
+  "data": "synthetic",
+  "question": "Separate crystallite size and microstrain by Williamson-Hall analysis with wavelength 0.15406 nm. Correct instrumental broadening in quadrature, beta = sqrt(measured^2 - instrument^2) in radians. Fit beta*cos(theta) = K*wavelength/D + 4*eps*sin(theta) by ordinary least squares, K = 0.9. Also report the single-peak Scherrer size K*wavelength/(beta cos theta) of the first row. Output one object with keys crystallite_size_nm, microstrain, scherrer_first_nm (numbers).",
+  "input_csv": "two_theta_deg,fwhm_measured_deg,fwhm_instrument_deg\n28.44,0.231,0.080\n47.30,0.268,0.085\n56.12,0.292,0.088\n69.13,0.335,0.093\n76.38,0.362,0.097\n88.03,0.414,0.104\n"
+ },
+ "virial_theorem_cluster_mass": {
+  "data": "synthetic",
+  "question": "Estimate a galaxy-cluster mass with the projected virial estimator. Line-of-sight velocity dispersion sigma uses the sample variance (n-1) of velocities. Harmonic projected radius R_H = N(N-1)/2 / sum_(i<j) 1/R_ij using projected separations. Mass M = 3 pi sigma^2 R_H/(2 G), G = 4.30091e-9 Mpc (km/s)^2 / Msun. Also report the crossing time R_H/(sqrt(3) sigma) in Gyr using 1 Mpc/(km/s) = 977.79222 Gyr. Output one object with keys sigma_km_s, harmonic_radius_mpc, virial_mass_msun, crossing_time_gyr (numbers).",
+  "input_csv": "galaxy,x_mpc,y_mpc,velocity_km_s\ng01,0.12,0.05,6820\ng02,-0.30,0.22,7450\ng03,0.55,-0.10,6310\ng04,0.02,-0.41,7980\ng05,-0.62,-0.33,6650\ng06,0.25,0.60,7120\ng07,-0.15,0.08,5890\ng08,0.80,0.45,7300\ng09,-0.48,0.57,6980\ng10,0.33,-0.72,6540\n"
+ }
+}

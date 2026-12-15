@@ -1,0 +1,1061 @@
+{
+  "datasets": {
+    "diamond": {
+      "path": "inputs/bokeh-reviewed/diamonds.csv"
+    },
+    "anscombe": {
+      "path": "inputs/bokeh-reviewed/anscombe.csv"
+    },
+    "iris": {
+      "path": "inputs/bokeh-reviewed/bokeh_iris.csv"
+    },
+    "mpg": {
+      "path": "inputs/bokeh-reviewed/bokeh_autompg.csv"
+    },
+    "stock": {
+      "path": "inputs/bokeh-reviewed/stocks.csv"
+    },
+    "aapl": {
+      "path": "inputs/bokeh-reviewed/stocks.csv",
+      "include_values": {
+        "ticker": [
+          "AAPL"
+        ]
+      }
+    }
+  },
+  "tasks": [
+    {
+      "source": 3365,
+      "cells": [
+        5
+      ],
+      "id": "diamond_price_tail_by_clarity",
+      "dataset": "diamond",
+      "question": "Compare the observed extremes and central spread of diamond prices across the clarity grades in the boxen plot.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "price": [
+          "minimum",
+          "maximum",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 3365,
+      "cells": [
+        7
+      ],
+      "id": "diamond_carat_tail_by_cut",
+      "dataset": "diamond",
+      "question": "Compare observed carat extremes and dispersion across cut grades.",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "carat": [
+          "minimum",
+          "maximum",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 3365,
+      "cells": [
+        3
+      ],
+      "id": "diamond_pooled_price_sample",
+      "dataset": "diamond",
+      "question": "Summarize the pooled price distribution using its sample standard deviation, median, and range.",
+      "group": [],
+      "statistics": {
+        "price": [
+          "sample_stdev",
+          "median",
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 3368,
+      "cells": [
+        13
+      ],
+      "id": "carat_price_slope_by_color",
+      "dataset": "diamond",
+      "question": "Fit descriptive price-versus-carat lines separately within the color facets.",
+      "group": [
+        "color"
+      ],
+      "statistics": {},
+      "regression": [
+        "carat",
+        "price"
+      ]
+    },
+    {
+      "source": 3368,
+      "cells": [
+        13
+      ],
+      "id": "color_facet_observation_counts",
+      "dataset": "diamond",
+      "question": "Recover the number of observations behind each color facet.",
+      "group": [
+        "color"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 3368,
+      "cells": [
+        13
+      ],
+      "id": "color_facet_price_volatility",
+      "dataset": "diamond",
+      "question": "Compare variation in transaction prices within color facets using sample standard deviation.",
+      "group": [
+        "color"
+      ],
+      "statistics": {
+        "price": [
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "source": 3375,
+      "cells": [
+        8
+      ],
+      "id": "diamond_cut_price_middle_half",
+      "dataset": "diamond",
+      "question": "Compute the median and IQR of the price intervals depicted by cut grade.",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "price": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 3375,
+      "cells": [
+        2
+      ],
+      "id": "diamond_cut_price_value_total",
+      "dataset": "diamond",
+      "question": "Total the observed value of the transaction prices by cut grade and report the size of each group.",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "price": [
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 3376,
+      "cells": [
+        6
+      ],
+      "id": "carat_inference_sample_sizes",
+      "dataset": "diamond",
+      "question": "Before interpreting uncertainty intervals, compute the mean and sample standard deviation of carat and sample sizes by clarity.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "mean",
+          "sample_stdev"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 3376,
+      "cells": [
+        4
+      ],
+      "id": "typical_carat_by_clarity",
+      "dataset": "diamond",
+      "question": "Recover the median carat point estimates and observed minimum and maximum for each clarity grade.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "median",
+          "minimum",
+          "maximum"
+        ]
+      }
+    },
+    {
+      "source": 3377,
+      "cells": [
+        14
+      ],
+      "id": "diamond_price_baseline_fit",
+      "dataset": "diamond",
+      "question": "Fit the straight-line model of price versus carat in original units as a baseline for the plotted nonlinear trend.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "carat",
+        "price"
+      ]
+    },
+    {
+      "source": 3377,
+      "cells": [
+        4
+      ],
+      "id": "carat_price_association_by_clarity",
+      "dataset": "diamond",
+      "question": "Quantify the association between price and carat in each clarity group shown in the scatter plot.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {},
+      "correlation": [
+        "carat",
+        "price"
+      ]
+    },
+    {
+      "source": 3385,
+      "cells": [
+        8
+      ],
+      "id": "grade_interaction_carat",
+      "dataset": "diamond",
+      "question": "Recover mean carat for the cross-classification by cut and clarity visualized by dodged bars.",
+      "group": [
+        "clarity",
+        "cut"
+      ],
+      "statistics": {
+        "carat": [
+          "mean"
+        ]
+      }
+    },
+    {
+      "source": 3385,
+      "cells": [
+        8
+      ],
+      "id": "grade_interaction_price",
+      "dataset": "diamond",
+      "question": "Quantify price differences across combinations of cut and clarity using medians and sample counts.",
+      "group": [
+        "clarity",
+        "cut"
+      ],
+      "statistics": {
+        "price": [
+          "median"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 3385,
+      "cells": [
+        8
+      ],
+      "id": "grade_interaction_price_fit",
+      "dataset": "diamond",
+      "question": "Fit a price-versus-carat line within each cut and clarity combination to control for the group differences in carat.",
+      "group": [
+        "clarity",
+        "cut"
+      ],
+      "statistics": {},
+      "regression": [
+        "carat",
+        "price"
+      ]
+    },
+    {
+      "source": 3388,
+      "cells": [
+        4
+      ],
+      "id": "diamond_clarity_carat_measurement_spread",
+      "dataset": "diamond",
+      "question": "Recover the width of the central half of the observed carat values for each clarity category.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "carat": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 3400,
+      "cells": [
+        11
+      ],
+      "id": "carat_dimension_association",
+      "dataset": "diamond",
+      "question": "Relate the weights in the rug plot to physical stone length in millimeters using Pearson correlation.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "carat",
+        "x"
+      ]
+    },
+    {
+      "source": 3400,
+      "cells": [
+        11
+      ],
+      "id": "diamond_price_size_depth_association",
+      "dataset": "diamond",
+      "question": "Quantify the pooled association between diamond total depth percentage and price.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "depth",
+        "price"
+      ]
+    },
+    {
+      "source": 3406,
+      "cells": [
+        8
+      ],
+      "id": "relative_depth_clarity_profile",
+      "dataset": "diamond",
+      "question": "Summarize the relative depth measurements by clarity class to characterize structural differences between the plotted price groups.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "depth": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 3406,
+      "cells": [
+        4
+      ],
+      "id": "diamond_cut_face_width_distribution",
+      "dataset": "diamond",
+      "question": "Compare the table-width percentages by cut grade.",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "table": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 3406,
+      "cells": [
+        6
+      ],
+      "id": "widest_stones_by_cut",
+      "dataset": "diamond",
+      "question": "Audit maximum recorded width and counts by cut grade before combining the groups.",
+      "group": [
+        "cut"
+      ],
+      "statistics": {
+        "y": [
+          "maximum"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 3406,
+      "cells": [
+        8
+      ],
+      "id": "diamond_thickness_reporting",
+      "dataset": "diamond",
+      "question": "Assess the extent of zero-thickness entries separately by clarity. Return nonzero depth-in-mm counts and total rows.",
+      "group": [
+        "clarity"
+      ],
+      "statistics": {
+        "z": [
+          "nonzero_count"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 3431,
+      "cells": [
+        22
+      ],
+      "id": "diamond_price_size_association_by_cut",
+      "dataset": "diamond",
+      "question": "Quantify how strongly carat and price are linearly associated within each cut group, complementing the pooled density.",
+      "group": [
+        "cut"
+      ],
+      "statistics": {},
+      "correlation": [
+        "carat",
+        "price"
+      ]
+    },
+    {
+      "source": 3431,
+      "cells": [
+        22
+      ],
+      "id": "depth_variation_by_color",
+      "dataset": "diamond",
+      "question": "Measure whether price and the table-width fraction are related within the color strata.",
+      "group": [
+        "color"
+      ],
+      "statistics": {},
+      "correlation": [
+        "table",
+        "price"
+      ]
+    },
+    {
+      "source": 3443,
+      "cells": [
+        50
+      ],
+      "id": "diamond_carat_by_color",
+      "dataset": "diamond",
+      "question": "Compare typical carat size and variation by color as an extension of the pooled carat distribution.",
+      "group": [
+        "color"
+      ],
+      "statistics": {
+        "carat": [
+          "median",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "source": 3443,
+      "cells": [
+        50
+      ],
+      "id": "diamond_width_length_fit",
+      "dataset": "diamond",
+      "question": "Fit the overall relationship of recorded width to length for the measurements accompanying the carat distribution.",
+      "group": [],
+      "statistics": {},
+      "regression": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "id": "vehicle_weight_engine_size_by_origin",
+      "dataset": "mpg",
+      "question": "Check if vehicle weight and engine displacement are associated across modeled regions of origin.",
+      "group": [
+        "origin"
+      ],
+      "statistics": {},
+      "correlation": [
+        "weight",
+        "displ"
+      ]
+    },
+    {
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "id": "horsepower_accel_fit_by_cylinders",
+      "dataset": "mpg",
+      "question": "Fit acceleration time against horsepower within each cylinder count.",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {},
+      "regression": [
+        "hp",
+        "accel"
+      ]
+    },
+    {
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "id": "vehicle_displacement_observed_bounds",
+      "dataset": "mpg",
+      "question": "Compare minimum, maximum, and median engine displacement by cylinder count.",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {
+        "displ": [
+          "minimum",
+          "maximum",
+          "median"
+        ]
+      }
+    },
+    {
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "id": "year_origin_engine_size_change",
+      "dataset": "mpg",
+      "question": "Compare typical displacement by model-year code and origin.",
+      "group": [
+        "yr",
+        "origin"
+      ],
+      "statistics": {
+        "displ": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 938,
+      "cells": [
+        2
+      ],
+      "id": "horsepower_size_fit_by_cylinders",
+      "dataset": "mpg",
+      "question": "Within each cylinder count, fit horsepower against engine displacement.",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {},
+      "regression": [
+        "displ",
+        "hp"
+      ]
+    },
+    {
+      "source": 988,
+      "cells": [
+        1
+      ],
+      "id": "vehicle_weight_year_on_year",
+      "dataset": "mpg",
+      "question": "Summarize vehicle mass changes by model-year code using the mean and sample standard deviation.",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "weight": [
+          "mean",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "source": 988,
+      "cells": [
+        1
+      ],
+      "id": "fuel_efficiency_model_year_overlap",
+      "dataset": "mpg",
+      "question": "Recover the observed sample coverage by origin and model-year code.",
+      "group": [
+        "yr",
+        "origin"
+      ],
+      "statistics": {
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20429,
+      "cells": [
+        3
+      ],
+      "id": "annual_mpg_robust_spread",
+      "dataset": "mpg",
+      "question": "Compare the central half of the fuel-economy distribution between model years.",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "mpg": [
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20429,
+      "cells": [
+        3
+      ],
+      "id": "annual_mpg_feasible_range",
+      "dataset": "mpg",
+      "question": "Identify the observed fuel-economy bounds of each model year with the sample count.",
+      "group": [
+        "yr"
+      ],
+      "statistics": {
+        "mpg": [
+          "minimum",
+          "maximum"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20445,
+      "cells": [
+        5
+      ],
+      "id": "cylinder_fuel_ecdf",
+      "dataset": "mpg",
+      "question": "Recover the empirical fuel-economy distribution separately for each cylinder count from the plotted records.",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {},
+      "ecdf": "mpg"
+    },
+    {
+      "source": 20445,
+      "cells": [
+        5
+      ],
+      "id": "mpg_acceleration_cylinder_tradeoff",
+      "dataset": "mpg",
+      "question": "Check whether fuel economy and acceleration time are associated within cylinder counts.",
+      "group": [
+        "cyl"
+      ],
+      "statistics": {},
+      "correlation": [
+        "mpg",
+        "accel"
+      ]
+    },
+    {
+      "source": 20461,
+      "cells": [
+        3
+      ],
+      "id": "fuel_economy_cylinder_origin_iqr",
+      "dataset": "mpg",
+      "question": "Compute the median and interquartile range of fuel economy for the plotted origin-by-cylinder groups.",
+      "group": [
+        "cyl",
+        "origin"
+      ],
+      "statistics": {
+        "mpg": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 20461,
+      "cells": [
+        3
+      ],
+      "id": "cylinder_origin_mass_distributions",
+      "dataset": "mpg",
+      "question": "Compare typical vehicle mass and variability within the origin-by-cylinder groups.",
+      "group": [
+        "cyl",
+        "origin"
+      ],
+      "statistics": {
+        "weight": [
+          "median",
+          "iqr"
+        ]
+      }
+    },
+    {
+      "source": 956,
+      "cells": [
+        5
+      ],
+      "id": "iris_sepal_association_species",
+      "dataset": "iris",
+      "question": "Quantify the relationship between the dashboard sepal features separately for each species.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "sepal_length",
+        "sepal_width"
+      ]
+    },
+    {
+      "source": 956,
+      "cells": [
+        5
+      ],
+      "id": "iris_allometry_species",
+      "dataset": "iris",
+      "question": "Fit petal length against sepal length separately by species in the dashboard.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "regression": [
+        "sepal_length",
+        "petal_length"
+      ]
+    },
+    {
+      "source": 20435,
+      "cells": [
+        3
+      ],
+      "id": "iris_petal_length_to_sepal_width",
+      "dataset": "iris",
+      "question": "Compare associations between petal length and sepal width within each species in the scatter-matrix setup.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "correlation": [
+        "petal_length",
+        "sepal_width"
+      ]
+    },
+    {
+      "source": 20435,
+      "cells": [
+        3
+      ],
+      "id": "iris_sepal_bounds",
+      "dataset": "iris",
+      "question": "Assess the species-specific support of sepal measurements using their observed bounds.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_length": [
+          "minimum",
+          "maximum"
+        ],
+        "sepal_width": [
+          "minimum",
+          "maximum"
+        ]
+      }
+    },
+    {
+      "source": 20436,
+      "cells": [
+        5
+      ],
+      "id": "iris_pooled_length_association",
+      "dataset": "iris",
+      "question": "Estimate the pooled correlation of the two length measurements used in the bivariate density grid.",
+      "group": [],
+      "statistics": {},
+      "correlation": [
+        "petal_length",
+        "sepal_length"
+      ]
+    },
+    {
+      "source": 20436,
+      "cells": [
+        5
+      ],
+      "id": "iris_pooled_sepal_width_ecdf",
+      "dataset": "iris",
+      "question": "Recover the pooled empirical distribution of sepal width for the diagonal of the density grid.",
+      "group": [],
+      "statistics": {},
+      "ecdf": "sepal_width"
+    },
+    {
+      "source": 20452,
+      "cells": [
+        3
+      ],
+      "id": "iris_petals_species_width_fit",
+      "dataset": "iris",
+      "question": "Fit petal width as a linear function of petal length, separately by species.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "regression": [
+        "petal_length",
+        "petal_width"
+      ]
+    },
+    {
+      "source": 20452,
+      "cells": [
+        3
+      ],
+      "id": "iris_petals_support_overlap",
+      "dataset": "iris",
+      "question": "Summarize petal measurement ranges separately by species to assess possible overlap.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "petal_length": [
+          "minimum",
+          "maximum"
+        ],
+        "petal_width": [
+          "minimum",
+          "maximum"
+        ]
+      }
+    },
+    {
+      "source": 20467,
+      "cells": [
+        5
+      ],
+      "id": "iris_species_petal_width_ecdf",
+      "dataset": "iris",
+      "question": "Recover the empirical petal-width CDF for each species in the grouped density grid.",
+      "group": [
+        "species"
+      ],
+      "statistics": {},
+      "ecdf": "petal_width"
+    },
+    {
+      "source": 20467,
+      "cells": [
+        5
+      ],
+      "id": "iris_sepal_width_variability",
+      "dataset": "iris",
+      "question": "Compare robust spread and sample deviation of sepal width by species.",
+      "group": [
+        "species"
+      ],
+      "statistics": {
+        "sepal_width": [
+          "iqr",
+          "sample_stdev"
+        ]
+      }
+    },
+    {
+      "source": 3373,
+      "cells": [
+        2
+      ],
+      "id": "quartet_linear_coefficients",
+      "dataset": "anscombe",
+      "question": "Recover the four least-squares trend lines shown in the facets.",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {},
+      "regression": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "source": 3373,
+      "cells": [
+        2
+      ],
+      "id": "quartet_x_shape_audit",
+      "dataset": "anscombe",
+      "question": "Compare the interquartile and observed ranges of the predictor across the four facets.",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {
+        "x": [
+          "iqr",
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 3447,
+      "cells": [
+        14
+      ],
+      "id": "quartet_correlation_vs_shape",
+      "dataset": "anscombe",
+      "question": "Compute within-dataset Pearson correlation for the four examples before comparing their scatterplots.",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {},
+      "correlation": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "source": 3447,
+      "cells": [
+        14
+      ],
+      "id": "quartet_outcome_support",
+      "dataset": "anscombe",
+      "question": "Compare outcome minimum, maximum, and median across the four regression examples.",
+      "group": [
+        "dataset"
+      ],
+      "statistics": {
+        "y": [
+          "minimum",
+          "maximum",
+          "median"
+        ]
+      }
+    },
+    {
+      "source": 997,
+      "cells": [
+        2
+      ],
+      "id": "monthly_price_summaries",
+      "dataset": "stock",
+      "question": "For each listed ticker and month summarize the observed closing price distribution using its median and observed range.",
+      "group": [
+        "ticker",
+        "month"
+      ],
+      "statistics": {
+        "close": [
+          "median",
+          "range"
+        ]
+      }
+    },
+    {
+      "source": 997,
+      "cells": [
+        2
+      ],
+      "id": "yearly_trading_volume_totals",
+      "dataset": "stock",
+      "question": "Count the recorded sessions and total shares traded by ticker and year in the dashboard archive.",
+      "group": [
+        "ticker",
+        "year"
+      ],
+      "statistics": {
+        "volume": [
+          "sum"
+        ],
+        "*": [
+          "count"
+        ]
+      }
+    },
+    {
+      "source": 20432,
+      "cells": [
+        3
+      ],
+      "id": "stock_adjusted_price_support",
+      "dataset": "stock",
+      "question": "Compare the observed support of adjusted closing prices by ticker and year.",
+      "group": [
+        "ticker",
+        "year"
+      ],
+      "statistics": {
+        "adjusted_close": [
+          "minimum",
+          "maximum"
+        ]
+      }
+    },
+    {
+      "source": 20432,
+      "cells": [
+        3
+      ],
+      "id": "volume_close_association",
+      "dataset": "stock",
+      "question": "Quantify the association between daily traded volume and close, separately by ticker and year.",
+      "group": [
+        "ticker",
+        "year"
+      ],
+      "statistics": {},
+      "correlation": [
+        "volume",
+        "close"
+      ]
+    },
+    {
+      "source": 20446,
+      "cells": [
+        3
+      ],
+      "id": "aapl_prices_dispersion_by_year",
+      "dataset": "aapl",
+      "question": "Summarize the historical AAPL closing-price distribution by calendar year using IQR and sample deviation.",
+      "group": [
+        "year"
+      ],
+      "statistics": {
+        "close": [
+          "iqr",
+          "sample_stdev"
+        ]
+      }
+    }
+  ]
+}
