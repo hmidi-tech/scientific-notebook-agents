@@ -142,18 +142,30 @@ repository.
 
 ## Seeded random task sample (any seed)
 
-With the handoff extracted as above, any reproducible random sample of the
-union can be re-checked in the sandbox:
+The simplest route needs only the archive file, Docker and the `sna-sci:v3`
+image (`docker build -t sna-sci:v3 -f docker/sna-sci.Dockerfile docker/`):
 
 ```bash
-python scripts/paper_sandbox_audit.py --handoff $H --curator $H/curator \
-    --image sna-sci:v3 --per-family 2 --seed 7 --output /tmp/sample.json
+bash examples/check_random_tasks.sh --archive "/path/to/SNA-handoff-1064-tasks-20261210.zip" \
+    --seed 42 --per-family 2
 ```
 
-Always pass `--output`; the default overwrites the tracked
-`paper/data/sandbox_audit.json`. On 16 December 2026 this command (6 tasks,
-about 9 s) reproduced all 6 archived outputs in two runs, and every applicable
-evaluator control gave the expected verdict.
+It verifies the archive SHA-256, all 46 entries of its `SHA256SUMS` and the
+inner task archive's hash; rejects members with absolute paths, `..` or
+symbolic links; extracts only the ledger, evaluators and task folders to
+`.local/handoff-cache/`; and calls `run_audit` in `scripts/paper_sandbox_audit.py`
+(the same code that produced the 60-task audit; `--seed 20261216 --per-family 20`
+selects the same 60 tasks). Selection uses the ledger sorted by task ID and never
+looks at outcomes. The receipt (`.local/random_check/<time>-seed<S>-n<N>/receipt.json`)
+holds task IDs and verdicts, no reference values or output hashes. Exit codes:
+0 all checks passed, 1 a task or control failed, 2 a prerequisite or integrity
+check failed.
+
+Measured on 16 December 2026: seed 42, 2 per family: 6/6 tasks passed (14 s
+including verification and first extraction; a repeat selected the same 6
+tasks and passed in 9 s); seed 2026, 5 per family: 15/15 passed (25 s). A wrong
+or truncated archive, a missing file or image, and invalid arguments stop with
+exit code 2 and a message.
 
 ## Solver results (curator run records)
 
@@ -164,8 +176,10 @@ in curator storage because their workspaces contain task data. Result on
 16 December 2026 (`MEASURED_FROM_RECORDS`): 117 tasks attempted from 36
 notebooks (8 duplicate `PREPARED` records ignored, 5 fixture records dropped),
 116 solved at the first attempt, one task wrong twice (later invalidated);
-Wilson 95% 95.3-99.8%, bootstrap over notebooks 97.3-100% (10,000 draws, seed
-42); median 16,238 tokens and 27 s per attempt; Codex CLI with the account
+Wilson 95% 95.3-99.8% (assumes independent tasks). The script also stores a
+bootstrap over notebooks (97.3-100%, 10,000 draws, seed 42), but the report does
+not use it: only one of 36 notebooks has a failure, so the percentile bootstrap
+is unreliable this close to 100%; median 16,238 tokens and 27 s per attempt; Codex CLI with the account
 default model and medium reasoning. Five validated ledger tasks were never
 attempted. Acceptance required a solve, so these rates are not a benchmark. No
 open-weight model was evaluated as a solver (`NOT_RUN`).

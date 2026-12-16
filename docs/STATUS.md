@@ -834,3 +834,13 @@ See [the task factory note](SCIENTIFIC_TASK_FACTORY.md).
   estimate (69.4%, 95% CI 59.9-78.9%). Seeded random union samples are
   documented (`paper_sandbox_audit.py --seed S --output`); the sandbox image
   recipe is `docker/sna-sci.Dockerfile` (rebuild `NOT_RUN`).
+- **Final quality review (16 December, night):** `examples/check_random_tasks.sh`
+  verifies the handoff archive (outer hash, 46 `SHA256SUMS` entries, inner task
+  archive hash), extracts it safely and re-checks any seeded sample through
+  `run_audit` in `scripts/paper_sandbox_audit.py` (seed 42 and seed 2026 passed
+  6/6 and 15/15; seed 1, 3/3, in an independent reviewer's fresh copy). The
+  README now opens with three grader demonstrations. Report corrections after
+  separate reviews: the creation export's redundancy is attributed to our
+  generators' input archive, the degenerate notebook bootstrap was dropped from
+  the text, the solver model is marked as not stored in the run records, and the
+  supervisor's training result is "unverified" rather than "encouraging".

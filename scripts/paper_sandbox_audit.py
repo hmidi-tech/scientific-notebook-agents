@@ -395,17 +395,27 @@ def wilson(k: int, n: int, z: float = 1.959964) -> list[float]:
     return [max(0.0, centre - half), min(1.0, centre + half)]
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--handoff", type=Path, required=True)
-    parser.add_argument("--curator", type=Path, required=True, help="Extracted curator archive")
-    parser.add_argument("--image", default="sna-sci:v3")
-    parser.add_argument("--per-family", type=int, default=20)
-    parser.add_argument("--seed", type=int, default=20261216)
-    parser.add_argument("--timeout", type=int, default=120)
-    parser.add_argument("--output", type=Path, default=OUT)
-    args = parser.parse_args()
+def run_audit(
+    handoff: Path,
+    curator: Path,
+    image: str = "sna-sci:v3",
+    per_family: int = 20,
+    seed: int = 20261216,
+    timeout: int = 120,
+    progress=print,
+) -> dict:
+    """Sample, re-execute and control-test tasks; return the result document.
 
+    ``progress`` receives one row dict per finished task.
+    """
+    args = argparse.Namespace(
+        handoff=handoff,
+        curator=curator,
+        image=image,
+        per_family=per_family,
+        seed=seed,
+        timeout=timeout,
+    )
     ledger = list(csv.DictReader((args.handoff / "evidence-ledger.PRIVATE.csv").open()))
     chosen = sample(ledger, args.per_family, args.seed)
     image_id = subprocess.run(
@@ -466,9 +476,7 @@ def main() -> None:
                     },
                 }
             )
-            print(
-                tid, rows[-1]["repeatable"], rows[-1]["matches_archived_gold"], rows[-1]["controls"]
-            )
+            progress(rows[-1])
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
@@ -539,6 +547,30 @@ def main() -> None:
         ),
         "tasks": rows,
     }
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("--handoff", type=Path, required=True)
+    parser.add_argument("--curator", type=Path, required=True, help="Extracted curator archive")
+    parser.add_argument("--image", default="sna-sci:v3")
+    parser.add_argument("--per-family", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=20261216)
+    parser.add_argument("--timeout", type=int, default=120)
+    parser.add_argument("--output", type=Path, default=OUT)
+    args = parser.parse_args()
+    result = run_audit(
+        args.handoff,
+        args.curator,
+        args.image,
+        args.per_family,
+        args.seed,
+        args.timeout,
+        progress=lambda r: print(
+            r["task_id"], r["repeatable"], r["matches_archived_gold"], r["controls"]
+        ),
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "tasks"}, indent=1))

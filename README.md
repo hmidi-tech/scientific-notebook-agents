@@ -9,6 +9,137 @@ Research software for EPFL CS-433 Machine Learning, ML4Science Project 2 (Fall 2
 **Report:** [`paper/main.pdf`](paper/main.pdf), *Scientific Notebook Agents:
 Building Verifiable Tasks from Research Notebooks*.
 
+## For graders: three demonstrations
+
+**Setup (once, about 1 minute with network access; the environment takes about
+450 MB).** Linux or macOS, Python 3.12 or later (`python3.12 --version`), Git.
+
+```bash
+git clone https://github.com/hmidi-tech/scientific-notebook-agents.git
+cd scientific-notebook-agents
+python3.12 -m venv .venv && source .venv/bin/activate
+python -m pip install -r requirements.txt   # pinned versions
+python -m pip install -e .                  # makes the project package importable
+```
+
+Run `source .venv/bin/activate` again in every new shell.
+
+None of the demonstrations calls a model, needs an API key or a GPU, or writes
+outside the repository folder. Each prints `PASS` or `FAIL` on its last line,
+exits with a non-zero code on failure and writes a JSON receipt under `.local/`
+(ignored by Git). Runtimes were measured on our laptop on 16 December 2026.
+
+### A. A real scientific task (offline, under 1 s)
+
+```bash
+bash examples/real_task.sh
+```
+
+The task comes from the analysis notebook of a published polymer-chemistry
+study (Aldeghi and Coley, *Chem. Sci.* 2022; repository
+`coleygroup/polymer-chemprop-data`, MIT code license, CC-BY-4.0 labels). It asks
+for the ten-fold macro ROC AUC and average precision of the authors' phase
+classifier, with mean and standard error across folds. We prepared this task by
+hand before; the script does not create it from the notebook. It checks the
+task files against their hashes, builds the solver's view (instruction and
+data only), runs our reference program twice, compares it with an independent
+exact-arithmetic oracle and with the values the authors' notebook printed, and
+tests the evaluator on the correct answer and 11 wrong or edge-case answers
+(one of them the notebook's two-decimal display, which must be rejected).
+
+Expected end of output:
+
+```text
+  roc_mean: ours 0.792022  notebook 0.79
+  roc_sem: ours 0.004686  notebook 0.00
+  prc_mean: ours 0.469977  notebook 0.47
+  prc_sem: ours 0.006988  notebook 0.01
+Receipt: .../.local/real_task/<time>/receipt.json
+REAL TASK task_zenodo_4083 PASS (no model calls)
+```
+
+To score your own solution, write `pred_results/diblock_metrics.json` from the
+instruction (`experiments/zenodo_d3_batch/matched_tasks/task_zenodo_4083/task_instruction.txt`)
+and the dataset only, then run `bash examples/real_task.sh --prediction <dir>`.
+
+### B. Task generation and evaluation (offline, under 1 s)
+
+```bash
+bash examples/quickstart.sh
+```
+
+This runs our pipeline on two SYNTHETIC tasks: it generates a small seeded
+table, writes each task (instruction, input, reference program, metadata) in
+the handoff layout, runs the reference twice, compares it with an independent
+oracle and tests the evaluator. One task uses the template group-by route, the
+other the named-method route (Theil-Sen slope). The data are synthetic, so this
+shows the mechanics, not a scientific result. Expected end of output:
+
+```text
+quickstart_groupby_mean_discharge: repeatable=True oracle=True controls=10/10
+quickstart_theil_sen_trend: repeatable=True oracle=True controls=11/11
+Receipt: .../.local/quickstart/<time>/receipt.json
+QUICKSTART PASS (SYNTHETIC; no model calls)
+```
+
+Without options, A and B run the reference as a `python -I` subprocess. This is
+not a security boundary; it is acceptable only because both references are our
+reviewed code. Add `--docker-image python:3.12-slim` (any local Python 3.12
+image, never pulled automatically) to use the network-less sandbox instead.
+
+### C. Random tasks from the frozen 1,064-task collection (archive and Docker, about 15 s)
+
+Prerequisites: the private archive `SNA-handoff-1064-tasks-20261210.zip`
+(274 MB, SHA-256
+`ae4a0de28cac8d278073b9acb91b02a6d666c3b8a3140db1288605d233b0eff3`; ask the
+authors, see [Data access](#data-access-for-graders)), Docker, the sandbox
+image, built once with `docker build -t sna-sci:v3 -f docker/sna-sci.Dockerfile docker/`
+(downloads the base image and scientific Python wheels), and about 300 MB of
+free disk space for the extracted files (`rm -rf .local/handoff-cache` removes
+them).
+
+```bash
+bash examples/check_random_tasks.sh --archive "/path/to/SNA-handoff-1064-tasks-20261210.zip" --seed 42 --per-family 2
+```
+
+Choose any seed; `--per-family N` draws N tasks from each of the three task
+families (template group-by, named method, shared-dispatcher method). The
+script verifies the archive and its 46 internal checksums, extracts only what it
+needs to `.local/handoff-cache/` (first run only), selects tasks from the ledger
+sorted by task ID (the same seed and size always select the same tasks), runs
+each reference program twice in the sandbox (no network, read-only, unprivileged,
+1 CPU, 1 GB), compares both outputs with the archived output, and tests the
+shared evaluator on the archived output and up to 11 derived wrong or edge-case
+answers. The first run spends a few seconds hashing the archive and
+extracting it; later runs reuse the verified files. Expected end of output for
+seed 42:
+
+```text
+6/6 tasks passed in 9 s.
+  control positive          6/6 as expected
+  ...
+Receipt: .../.local/random_check/<time>-seed42-n2/receipt.json
+RANDOM CHECK PASS (seed 42; no model calls)
+```
+
+This shows that the frozen tasks re-run deterministically and that the
+evaluator accepts the archived answer and rejects wrong ones. It does not show
+that a reference is scientifically correct, and it does not measure how well a
+model solves the tasks. The reference programs run only on the grader side; a
+solver would receive only `solver-inputs.zip` from the archive.
+
+### Full checks
+
+```bash
+python -m pytest -q                  # about 20 s: 711 passed, 66 skipped (skips need private data or the pinned D3-Gym checkout)
+bash scripts/reproduce_local.sh      # preflight, tests, Ruff and the demos, with receipts
+python scripts/paper_figures.py      # figures and every number of the report
+cd paper && latexmk -pdf main.tex    # the report (needs a TeX distribution)
+```
+
+Four provenance tests read Git metadata and fail in a ZIP download without
+`.git`; the demonstrations work from a ZIP.
+
 ## What this project does
 
 Coding agents for science need tasks whose answers can be checked
@@ -57,100 +188,6 @@ Read [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for what each status
 means and [`docs/DATASHEET.md`](docs/DATASHEET.md) for sources, rights and
 limitations.
 
-## Quickstart (5 minutes, offline, no private data)
-
-Requirements: Linux or macOS, Python 3.12 or later. Docker is optional; for
-the sandbox mode of both examples a stock `python:3.12-slim` image suffices, and
-the archive audits use the image built from `docker/sna-sci.Dockerfile`.
-
-```bash
-git clone https://github.com/hmidi-tech/scientific-notebook-agents.git
-cd scientific-notebook-agents
-python -m venv .venv && source .venv/bin/activate
-python -m pip install -r requirements.txt && python -m pip install -e .
-
-bash examples/real_task.sh           # one REAL task, end to end (about 2 s)
-bash examples/quickstart.sh          # two SYNTHETIC tasks, end to end
-python -m pytest -q                  # offline test suite (run in a git clone)
-python scripts/paper_figures.py      # figures and numbers of the report
-cd paper && latexmk -pdf main.tex    # the report (needs a TeX distribution)
-```
-
-Four provenance tests read Git metadata and fail in a ZIP download without
-`.git`; everything else, including both examples, works from a ZIP.
-
-### The real example: notebook 4083
-
-`examples/real_task.sh` uses one rights-reviewed task from
-[`experiments/zenodo_d3_batch/`](experiments/zenodo_d3_batch/). The source is
-the analysis notebook of `coleygroup/polymer-chemprop-data` (commit `2af92df9`,
-MIT code license; phase labels CC-BY-4.0; model scores reused with attribution;
-Aldeghi and Coley, Chem. Sci. 2022, DOI 10.1039/D2SC02839E). The task asks for
-the ten-fold macro ROC AUC and average precision of a published polymer-phase
-model, with their mean and standard error. The script:
-
-1. checks every task file against the SHA-256 in `candidates.json`;
-2. copies the **solver view** (instruction and dataset only) to `solver_view/`;
-3. runs the curator-side reference twice and checks that both outputs are
-   identical and equal to the hash recorded in the historical receipt;
-4. compares the result with an independent exact-arithmetic oracle;
-5. checks that it rounds to the values the authors' notebook prints
-   (`PRC = 0.47 +/- 0.01  ROC = 0.79 +/- 0.00`);
-6. runs the project's evaluator on the correct output and 11 derived wrong or
-   edge-case answers, plus a two-decimal answer that must be rejected.
-
-It prints `REAL TASK task_zenodo_4083 PASS` and writes a receipt under
-`.local/real_task/`. Options: `--docker-image sna-sci:v3` runs the reference in
-the network-less sandbox; `--prediction DIR` scores your own
-`pred_results/diblock_metrics.json`. The instruction is in
-`experiments/zenodo_d3_batch/matched_tasks/task_zenodo_4083/task_instruction.txt`.
-If you want to solve it yourself, read only the instruction and the dataset,
-not `gold_program.py`.
-
-**How this task was built.** It was curated, not generated by the script above.
-`python scripts/acquire_zenodo_d3_sources.py --notebook 4083 --inputs`
-downloads the pinned public source and rebuilds the reviewed input file
-(network required). We wrote the instruction and the reference program from the
-notebook, and `python scripts/zenodo_d3_batch.py prepare --task
-task_zenodo_4083 --run .local/task4083-prepare` checks the tracked task files in
-`experiments/zenodo_d3_batch/matched_tasks/` against `candidates.json` and lays
-them out in the D3-Gym task format (the run directory must be new and under
-`.local/` or `experiments/runs/`). The two commands are separate checks, not one
-pipeline: `prepare` does not read the downloaded files. Automatic generation from a recipe
-is shown by the synthetic quickstart below; the factory that produced the
-114 accepted tasks is described in
-[`docs/SCIENTIFIC_TASK_FACTORY.md`](docs/SCIENTIFIC_TASK_FACTORY.md).
-
-### A random task from the curator archive
-
-Authorized graders with the private handoff archive (see below) can draw and
-re-check any seeded random sample of the 1,064-task union. Each sampled
-reference program runs twice in the Docker sandbox, its output is compared with
-the archived gold output, and the shared evaluator is tested on the correct
-output and derived wrong answers:
-
-```bash
-H=<extracted SNA-handoff-1064 directory>   # extraction: docs/REPRODUCIBILITY.md
-python scripts/paper_sandbox_audit.py --handoff $H --curator $H/curator \
-    --image sna-sci:v3 --per-family 2 --seed 7 --output /tmp/sample.json
-```
-
-Change `--seed` and `--per-family` for another sample. Always pass `--output`,
-since the default overwrites the tracked `paper/data/sandbox_audit.json`. On
-16 December the command above (6 tasks, about 9 s) reproduced all 6 outputs
-twice and every evaluator control gave the expected verdict. Building the image:
-`docs/REPRODUCIBILITY.md`.
-
-`examples/quickstart.sh` runs the steps of the real example on two SYNTHETIC tasks (template
-group-by and named method). Without `--docker-image`, both examples use a
-`python -I` subprocess, which is not a security boundary; this is acceptable
-only because the references are reviewed project code. Untrusted code (model
-output, solver submissions) must run in the Docker sandbox.
-
-`bash scripts/reproduce_local.sh` runs preflight, tests, Ruff, the earlier
-SYNTHETIC demos and both examples, and stores receipts under
-`reports/local-runs/`.
-
 ## Reproducing the report
 
 | Step | Command | Needs |
@@ -162,7 +199,19 @@ SYNTHETIC demos and both examples, and stores receipts under
 | Generated-evaluator sample | `python scripts/paper_creation_evaluators.py --creation-zip <zip> --image sna-sci:v3` | private archive, Docker |
 | Union statistics | `python scripts/paper_union_audit.py --handoff <dir> --union <dir>` | private handoff |
 | Solver results (Sec. IV) | `python scripts/paper_solver_summary.py --runs <curator>/experiments/runs --output /tmp/solver.json` (default overwrites the tracked file) | curator run records |
-| Union sandbox audit | `python scripts/paper_sandbox_audit.py --handoff <dir> --curator <dir> --image sna-sci:v3 --per-family 20 --seed 20261216` | private handoff, Docker |
+| Union sandbox audit (60 tasks) | `bash examples/check_random_tasks.sh --archive <zip> --seed 20261216 --per-family 20` | private handoff, Docker |
+
+**How the real task was built.** `python scripts/acquire_zenodo_d3_sources.py
+--notebook 4083 --inputs` downloads the pinned public source and rebuilds the
+reviewed input file (network required). We wrote the instruction and the
+reference program from the notebook. `python scripts/zenodo_d3_batch.py prepare
+--task task_zenodo_4083 --run .local/task4083-prepare` checks the tracked task
+files against `experiments/zenodo_d3_batch/candidates.json` and lays them out in
+the D3-Gym format (the run folder must be new and under `.local/`). The factory
+that produced the 114 accepted tasks is described in
+[`docs/SCIENTIFIC_TASK_FACTORY.md`](docs/SCIENTIFIC_TASK_FACTORY.md).
+
+### Data access for graders
 
 The archives contain reference programs, gold outputs and evaluators, so they
 are not in Git. Authorized graders and mentors can obtain them from the team:

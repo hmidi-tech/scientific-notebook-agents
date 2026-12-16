@@ -14,14 +14,16 @@ candidates came from \texttt{Qwen3.8-27B} on the Swiss AI research platform.
 Open-weight drafting runs used Qwen2.5-Coder-14B-Instruct on the SCITAS
 cluster and a 4-billion-parameter Qwen model locally (Ollama).
 \item \textbf{Solving.} Blinded factory solves used a fresh Codex CLI session
-(account default model, recorded as \texttt{gpt-6.2-sol}; medium reasoning) that saw only the instruction and data.
+(account default model, not stored in the run records; our notes give \texttt{gpt-6.2-sol}; medium reasoning) that saw only the instruction and data.
 No open-weight model was evaluated as a solver.
 \item \textbf{Engineering and writing.} Codex and Claude Code assisted with
 code, tests, documentation and debugging throughout. For the final version,
 Claude Code (Claude Opus 5.5) wrote the creation-export audit, the sandboxed
-evaluator check and the real-task example, corrected one duplicate
-classification, and drafted this report from the repository's receipts for the
-authors to edit. The authors report using ChatGPT to plan work and review
+evaluator check, the real-task example, the solver summary and the
+random-task check, corrected one duplicate classification, drafted this report
+from the repository's receipts for the authors to edit, and ran separate
+reviewer agents (statistics, reproducibility, writing) whose findings we
+checked before applying. The authors report using ChatGPT to plan work and review
 drafts, and a Gemini transcription for internal notes of a mentor meeting.
 \end{itemize}
 Model agents are not independent experts; agreement between them is evidence,
@@ -49,8 +51,9 @@ measured number from \texttt{paper/data/}; \texttt{latexmk -pdf main.tex} in
 \texttt{scripts/paper\_creation\_evaluators.py -{}-image sna-sci:v3} (about
 4\,min, seed 20261216) recompute the creation-export results;
 \texttt{scripts/paper\_union\_audit.py} and
-\texttt{scripts/paper\_sandbox\_audit.py} recompute the union results; the
-latter re-checks any seeded random sample; \texttt{scripts/paper\_solver\_summary.py}
+\texttt{scripts/paper\_sandbox\_audit.py} recompute the union results;
+\texttt{examples/check\_random\_tasks.sh -{}-archive ZIP -{}-seed S} verifies the
+archive and re-checks any seeded random sample; \texttt{scripts/paper\_solver\_summary.py}
 recomputes the solver statistics from the curator's run records. Image recipe:
 \texttt{docker/sna-sci.Dockerfile}.
 \end{enumerate}

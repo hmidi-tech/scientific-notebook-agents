@@ -31,19 +31,17 @@
 Coding agents for science need tasks whose answers can be checked
 automatically. Our supervisor asked us to build such tasks from openly
 licensed research notebooks, using the authors' stored outputs as ground truth
-where possible and the open D3-Gym pipeline for task creation. We report what
-we built and measured. We traced a public corpus of 27{,}271 notebooks down to
+where possible and the open D3-Gym pipeline for task creation. We traced a public corpus of 27{,}271 notebooks down to
 879 whose archived re-execution reproduced the original results, ran 457
 further notebooks to completion in pinned offline environments, and adapted D3-Gym's
-four-stage creation workflow to hosted models. Run at scale, it produced
-{\nCrAllTasks} tasks, but they contain only {\nCrAllProg} reference programs
-and {\nCrAllSkel} program structures, and {\nCrEvalNotPython} of the generated
-evaluators ({\nCrEvalNotPythonPct}\%) are not executable code. In response to
-our supervisor's feedback we extended our task factory, which uses one
-reviewed evaluator, with method-level generation. Its frozen {\nAllTasks}-task collection
-has {\nAllSkel} program structures, and at an equal budget of 1{,}000 tasks it
-is expected to contain {\nSkelRatioThousand}$\times$ more than the creation
-export. Our supervisor then scaled the team's pipelines on lab infrastructure
+four-stage creation workflow to hosted models. Run at scale on our generators'
+archive, it produced {\nCrAllTasks} tasks that inherit their templates: only
+{\nCrAllProg} reference programs and {\nCrAllSkel} program structures, and {\nCrEvalNotPython} of the generated
+evaluators ({\nCrEvalNotPythonPct}\%) are not executable code. After our supervisor
+flagged this redundancy, we extended our task factory (one reviewed evaluator)
+with method-level generation. Its frozen {\nAllTasks}-task collection
+has {\nAllSkel} program structures, and a random 1{,}000-task subsample has on average
+{\nSkelRatioThousand}$\times$ as many structures as one from the creation export. Our supervisor then scaled the team's pipelines on lab infrastructure
 to {\svTasks} tasks and reported {\svTrainOutcome} after fine-tuning a model.
 An independent open-weight solver evaluation was not completed.
 \end{abstract}
@@ -77,7 +75,7 @@ notebook in early December. \emph{Early December:} the supervisor prioritized
 scale; generators and our task factory produced a 2{,}025-task archive, our
 creation runs turned it into {\nCrAllTasks} D3-Gym tasks, and the factory
 accepted 114 blindly solved tasks. \emph{From 10 December:} the supervisor
-found the 1{,}958 tasks highly redundant, we answered with method-level
+found these {\nCrAllTasks} tasks highly redundant, we answered with method-level
 generation and a frozen {\nAllTasks}-task collection, and he scaled the
 pipelines to {\svTasks} tasks on lab infrastructure.
 Fig.~\ref{fig:pipeline} shows the resulting pipeline.
@@ -118,11 +116,10 @@ A curator-side \emph{ledger} records which evidence each task has.
 \textbf{Track B: funnel and recovery.} The Samuel--Mietchen database records
 an archived re-execution of every notebook. We recomputed the funnel with
 explicit SQL definitions (Table~\ref{tab:stages}). The supervisor's initial
-figures (1{,}287 notebooks without error, 947 with identical results, 426 with
-a permissive license) are consistent with a looser criterion (a missing error
-reason) that also counts 84 and 68 timeout-marked records; an exploratory
-six-license filter returns 426, but the intended allowlist is unconfirmed, so
-we keep both definitions separate. For recovery, we reassembled code cells in
+figures (1{,}287 without error, 947 identical, 426 permissive) match a looser
+criterion (no error reason recorded) that also counts 84 and 68 timeout-marked
+records. A six-license filter also gives 426, but the intended allowlist is
+unconfirmed, so we report both definitions. For recovery, we reassembled code cells in
 order and ran each notebook twice in a fresh, read-only, network-less Docker
 container with compatible pinned dependencies and cached data.
 
@@ -173,7 +170,7 @@ Failed notebooks, stratified sample: usable task (20 of 14{,}614) & 1 & H \\
 \multicolumn{3}{@{}l}{\textit{Track A and D3-Gym creation}}\\
 Creation pilot, all four stages passed (20) & 20 & H \\
 Creation runs, all four stages passed (2{,}001 attempted) & {\nCrAllTasks} & H \\
-\quad generated evaluator parses as Python ({\nCrAllTasks}) & {\the\numexpr1958-528\relax} & M \\
+\quad generated evaluator parses as Python ({\nCrAllTasks}) & \nCrEvalPython{} & M \\
 \quad sample: evaluator behaves correctly on 4 controls ({\nCeSampled}) & {\nCeAllOk} & M \\
 \midrule
 \multicolumn{3}{@{}l}{\textit{Task factory and diversified collection}}\\
@@ -189,64 +186,64 @@ Collaborative scale-up on lab infrastructure & {\svTasks} & S \\
 
 \textbf{Notebooks and recovery.} Of the 27{,}271 notebooks, 879 (3.2\%) were
 reproduced by the archived re-execution (Table~\ref{tab:stages}). Our recovery
-campaign ran 457 notebooks completely, twice, that had no archived execution
-at all, and 45 more partially. A run that completes is not yet a task: for
-the failed notebooks, a stratified sample of 20 (four per failure category)
-reached baseline execution for nine (all stopped on a missing module), produced
-two validated numerical repairs and one task whose code and data rights we
-could verify. Missing dependencies and rights review, not compute, were the
-binding constraints.
+campaign ran 457 notebooks without any archived execution to completion, twice,
+and 45 more partially. A run that completes is not yet a task. In a stratified
+sample of 20 failed notebooks (four per failure category), only nine had verified code licenses to run,
+and all nine stopped on a missing module; we validated two numerical repairs
+and built one task whose code and data rights we could verify. In this sample,
+missing dependencies and rights review, not compute, limited recovery.
 
 \textbf{A real task with the authors' ground truth.} Notebook~4083 (MIT code,
 CC-BY-4.0 labels) evaluates a published model of diblock copolymer
 phases~\cite{aldeghi2022polymer}. Our task asks for the ten per-fold macro ROC AUC
 and average precision over five phases and their mean and standard error. The
 reference runs reproducibly, agrees with an exact rational oracle within
-$10^{-15}$, and rounds to the four values the notebook prints
+$10^{-15}$, and agrees with the four values the notebook prints to their two decimals
 (ROC $0.79\pm0.00$, PRC $0.47\pm0.01$; ours $0.7920\pm0.0047$ and
 $0.4700\pm0.0070$). D3-Gym's Codex-generated evaluator for this task passed 7
 of 8 controls; it rejected a value within the
-declared tolerance. A curator-corrected version passed all 8, and the
-project's shared evaluator passes all 12 controls in our example. This task is the executable example in our
-repository (Appendix~\ref{sec:repro}).
+declared tolerance. A curator-corrected version passed all 8, and our shared evaluator passes all 12 controls. This task is the
+repository's executable example (Appendix~\ref{sec:repro}).
 
 \textbf{Track A baselines.} For Task~290 we held out each geographic quadrant
 in turn (493 stations, models fitted on the other three). Kriging reached an
 RMSE of 2.129 against 2.969 for a latitude-only linear regression and 3.324 for
 the training mean, although each baseline beat kriging in one quadrant. For Task~95,
 the native evaluator accepted 2 correct outputs and rejected 14 of 17 wrong
-ones; the other 3 violate the stated output format but were accepted, so a task's
+ones (2 further controls need scientific review); the other 3 violate the
+stated output format but were accepted, so a task's
 evaluator can be weaker than its instruction.
 
 \textbf{D3-Gym creation at scale.}\label{sec:creation}
 The 20-task pilot passed all four stages with mean stage times of 51\,s
 (filter), 1.4\,s (reference), 6.6\,s (judge) and 60\,s (evaluator generation).
-Our teammate's two creation runs then attempted 2{,}001 tasks and {\nCrAllTasks}
+Mohamed Yebari's two creation runs then attempted 2{,}001 tasks and {\nCrAllTasks}
 passed all four stages: {\nCrNoaaTasks} NOAA and {\nCrZenodoTasks} Zenodo tasks.
 Our supervisor reviewed every evaluator and found the collection highly redundant: 11
-NOAA analysis patterns, 371 tasks from one battery record with 7 analyses, about
+NOAA analysis patterns, 371 tasks from one battery record with 7 analyses (6 labels in our audit), about
 18 templates and about 100 one-off tasks. Our static audit of the export agrees
 (Table~\ref{tab:compare}). The {\nCrNoaaTasks} NOAA tasks run only {\nCrNoaaProg}
 reference programs (one per variable) with {\nCrNoaaAnalyses} declared analyses,
 and one program structure covers {\nCrSkelLargest}\% of all tasks. The stage
 receipts also overstated evaluator quality: {\nCrEvalNotPython} of the
-{\nCrAllTasks} evaluator files ({\nCrEvalNotPythonPct}\%) contain the model's
-prose or a tool call written as text instead of code, so Stage~4 had passed
-without checking that the evaluator runs. In a stratified sample of
+{\nCrAllTasks} evaluator files ({\nCrEvalNotPythonPct}\%) do not parse as Python (those we inspected hold
+model prose or tool-call text), so Stage~4 did not check that the evaluator runs. In a stratified sample of
 {\nCeSampled} tasks ({\nCePerGroup} per source, seed 20261216), each generated
 evaluator ran in a network-less sandbox on the correct output, a wrong value, a
 missing file and malformed JSON. {\nCeAllOk} gave the expected verdict on all
-four (Wilson 95\% {\nCeAllOkLo}--{\nCeAllOkHi}\%, treating sampled tasks as
-independent). The sample has equal group sizes but the sources do not;
-weighting each group by its size gives {\nCeWeighted}\% (95\% CI
-{\nCeWeightedLo}--{\nCeWeightedHi}\%). All {\nCeNotPython} non-code
+four (sample Wilson 95\% {\nCeAllOkLo}--{\nCeAllOkHi}\%, treating tasks as
+independent). Because sources differ in size, weighting each group by its size
+gives {\nCeWeighted}\% (95\% CI
+{\nCeWeightedLo}--{\nCeWeightedHi}\%, normal approximation with
+finite-population correction). All {\nCeNotPython} non-code
 files crashed, and of the {\nCePython} evaluators that parse, one rejected the correct
 output.
 
 \begin{table}[t]
 \centering
 \caption{Baseline (D3-Gym creation export) versus the diversified union,
-measured with the same functions. Skeleton: abstract syntax tree of the
+measured with the same functions (different sources and generators, so
+descriptive). Skeleton: abstract syntax tree of the
 reference program with names and literals removed. $E[D_k]$: expected distinct
 skeletons among $k$ random tasks (exact rarefaction~\cite{hurlbert1971}).}
 \label{tab:compare}
@@ -262,7 +259,7 @@ Program skeletons & \nCrAllSkel & \nAllSkel \\
 Largest skeleton share (\%) & \nCrSkelLargest & \nUnSkelLargest \\
 Skeleton Shannon effective number & \nCrSkelShannon & \nUnSkelShannon \\
 $E[D_k]$ at $k=100$ / $400$ / $1000$ & \nCrExpSkelHundred{} / \nCrExpSkelFour{} / \nCrExpSkelThousand & \nUnExpSkelHundred{} / \nUnExpSkelFour{} / \nUnExpSkelThousand \\
-Distinct evaluators / parse as Python & \nCrEvalDistinct{} / {\the\numexpr1958-528\relax} & 1 / 1 \\
+Distinct evaluators / parse as Python & \nCrEvalDistinct{} / \nCrEvalPython{} & 1 / 1 \\
 Evaluator correct on all controls & \nCeAllOk/\nCeSampled{} (sample) & \nSbSampled/\nSbSampled{} (1 eval.) \\
 \bottomrule
 \end{tabular}
@@ -274,7 +271,7 @@ Evaluator correct on all controls & \nCeAllOk/\nCeSampled{} (sample) & \nSbSampl
 \caption{Expected distinct program skeletons when $k$ tasks are drawn at random
 from each collection. Dots mark the full collections. The creation
 export (grey) and the union's template group-by tasks (orange) saturate early;
-named-method tasks (blue) keep adding new program structures.}
+named-method tasks (blue) still add new program structures.}
 \label{fig:budget}
 \end{figure}
 
@@ -286,10 +283,10 @@ produced the frozen union of {\nAllTasks} tasks from {\nAllNb} notebooks
 for a method grounded in a notebook, {\nLabUnknown} unrecorded). It has
 {\nAllSkel} skeletons against {\nCrAllSkel} in the export, and at a budget of
 1{,}000 tasks the expected count is {\nUnExpSkelThousand} against
-{\nCrExpSkelThousand} (Fig.~\ref{fig:budget}). Inside the union, the same
-effect separates the two routes: at 400 tasks, template group-by tasks give
+{\nCrExpSkelThousand} (Fig.~\ref{fig:budget}). Inside the union, the two routes
+differ in the same way: at 400 tasks, template group-by tasks give
 {\nGbSkelAtFour} skeletons and named-method tasks {\nNmSkelAtFour}. On the
-{\nMsNotebooks} notebooks both routes share, the ratio falls to
+{\nMsNotebooks} notebooks both routes share, the method-to-template ratio falls to
 {\nMsSkelRatio}$\times$, and the method route uses {\nMsNmData} datasets
 against {\nMsGbData}, so part of the gain comes from source choice. Skeletons are structural proxies, not counts of scientific methods or of distinct behaviour: one shared program that selects its method from a
 parameter file serves 24 methods, and related
@@ -304,31 +301,29 @@ all share one evaluator, so these are not independent checks. Correctness eviden
 oracle, {\nEvArchived} only an output stored earlier by the pipeline (not the
 notebook's), and {\nEvNone} none.
 
-\textbf{Collaborative scale-up.} Antonio offered to run the team's task
-generation on lab infrastructure. He reported that running the team's
-pipelines there reached {\svTasks} tasks and that fine-tuning a model on them
-gave {\svTrainOutcome}. These are his preliminary results: the runs, the model
-and the scores are his, we did not reproduce them, and no training
-configuration, score or task manifest was communicated, so we report none.
+\textbf{Collaborative scale-up.} Our supervisor offered to run our task
+generation on lab infrastructure. He reported that our pipelines reached
+{\svTasks} tasks there and that fine-tuning a model on them gave
+{\svTrainOutcome}. These preliminary results are his and we did not reproduce
+them; no training configuration, score or task manifest was communicated, so we
+report none.
 
 \section{Model solving, lessons and limitations}\label{sec:discussion}
 \textbf{Solver evidence.} All recorded solver results come from proprietary
-agents. In the factory, a fresh Codex CLI session (account default model, recorded as
+agents. In the factory, a fresh Codex CLI session (account default model, not stored in the run records; our notes give
 \texttt{gpt-6.2-sol}; medium reasoning) that saw only the instruction and data was run on
 {\nSvAttempted} tasks from {\nSvNotebooks} notebooks; {\nSvNotRun} validated
-tasks were never attempted. It solved {\nSvSolved} of the {\nSvAttempted} at the first attempt (95\% lower bound
-{\nSvWilsonLo}\% by Wilson, {\nSvBootLo}\% by a bootstrap over notebooks;
-mean over notebooks {\nSvMacro}\%) with a median of {\nSvTokens} tokens and {\nSvSeconds}\,s per
+tasks were never attempted. It solved {\nSvSolved} of the {\nSvAttempted} at the first attempt (Wilson 95\%
+{\nSvWilsonLo}--{\nSvWilsonHi}\%, assuming independent tasks; mean over notebooks
+{\nSvMacro}\%) with a median of {\nSvTokens} tokens and {\nSvSeconds}\,s per
 attempt. The one failure gave a wrong output twice and its task was invalidated
 as ambiguous. Tasks reached this stage only after reference and oracle checks,
-and acceptance required a solve, so these rates show solvability of a selected
-set, well above the 5--95\% range our mentor suggested as a sign that tasks separate models; they do not
-measure difficulty. Our teammate's
+and acceptance required a solve, so these rates show that a selected set is
+solvable, not how hard it is. They lie above the indicative 5--95\% per-family range our course mentor suggested. Yebari's
 archived Task~95 prediction matches our trusted reference output byte for
 byte, but its execution receipt was not kept. We did not complete an
-open-weight solver evaluation. The hosted Qwen used for creation was not run as
-a solver; quota limits (an HTTP 429 response, Codex usage limits) interrupted
-runs; we never obtained access to an Apertus endpoint; and our own
+open-weight solver evaluation. The hosted Qwen creation model was not run as a
+solver, quota limits interrupted runs, we never obtained access to an Apertus endpoint; and our own
 sessions had seen the reference programs, so by our protocol they could not
 launch a blinded solver. A fair evaluation needs fixed models, budgets and
 tasks sampled per method and source, reported per family with intervals.
@@ -345,8 +340,7 @@ models were limited by hardware: a 4-billion-parameter model on a laptop GPU
 tasks, but few drafts passed validation, and every cluster session started
 with an interactive login. Missing libraries were a constant
 cost: we extended our sandbox image twice, and recovered notebooks often
-needed data or dependencies we could not obtain. These limits explain our main
-turns: deterministic generators where models were costly, one reviewed
+needed data or dependencies we could not obtain. These limits explain three choices: deterministic generators where models were costly, one reviewed
 evaluator instead of one generated per task, and a cheap static audit before
 any expensive validation.
 
@@ -357,8 +351,7 @@ few small public datasets, and each method needed its own review. Scientific
 correctness was the slowest axis to improve: reproducibility and controls are
 cheap, independent oracles are not. Counting programs, skeletons and analyses
 at an equal budget, and checking that every evaluator runs, exposed problems
-that task counts and stage receipts hid. Limitations: skeletons and analysis
-labels are proxies; reviewer, oracle and judge decisions come from language
+that task counts and stage receipts hid. Limitations: analysis labels are proxies; reviewer, oracle and judge decisions come from language
 models, not experts; {\nEvNone} union tasks lack a correctness record; and
 {\nLicUnknown} have an unknown data license.
 
@@ -369,7 +362,7 @@ reproduces the authors' published numbers. Our main lesson is that the number
 of tasks says little without the number of distinct programs and a check that
 every evaluator runs. Open-weight solving remains future work, and
 the supervisor's preliminary fine-tuning
-result is encouraging but not yet verified.
+result remains unverified.
 
 \clearpage
 \section*{Ethical risks}

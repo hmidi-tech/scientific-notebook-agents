@@ -215,6 +215,7 @@ def creation_macros() -> dict[str, object]:
         macros["CrEvalDistinct"] = cr["ALL"]["evaluator_bytes"]
         macros["CrEvalNotPython"] = cr["unparseable_evaluators"]
         macros["CrEvalNotPythonPct"] = 100 * cr["unparseable_evaluators"] / cr["ALL"]["tasks"]
+        macros["CrEvalPython"] = cr["ALL"]["tasks"] - cr["unparseable_evaluators"]
         macros["CrSkelShannon"] = cr["skeleton_concentration"]["shannon_effective"]
         macros["CrSkelLargest"] = 100 * cr["skeleton_concentration"]["largest_share"]
         macros["CrSkelLargestTasks"] = cr["skeleton_abundance"][0]
@@ -268,6 +269,7 @@ def creation_macros() -> dict[str, object]:
         macros["SvNotebooks"] = sv["notebooks"]
         macros["SvNotRun"] = sum(sv["ledger_tasks_not_attempted"].values())
         macros["SvWilsonLo"] = 100 * sv["micro_wilson95"][0]
+        macros["SvWilsonHi"] = 100 * sv["micro_wilson95"][1]
         macros["SvMacro"] = 100 * sv["macro_rate"]
         macros["SvBootLo"] = 100 * sv["grouped_bootstrap"]["micro95"][0]
         macros["SvTokens"] = round(sv["tokens_per_attempt"]["median"])

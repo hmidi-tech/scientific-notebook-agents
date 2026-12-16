@@ -1,5 +1,9 @@
 # Scientific Notebook Agents — start from the existing checkout
 
+> **Graders and new readers: start with [README.md](README.md).** This file is
+> an internal handoff note for the team's coding agents and refers to paths on
+> the authors' machine.
+
 The original setup brief preceded the local implementation. The repository now
 has code, tests and synthetic evidence; do not recreate it or initialize another
 Git repository. Current measurements and blockers are in docs/STATUS.md.
