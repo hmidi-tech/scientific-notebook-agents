@@ -1,0 +1,2139 @@
+{
+  "status": "MEASURED_IN_THIS_RUN",
+  "design": {
+    "population": 1958,
+    "per_group": 20,
+    "seed": 20261216,
+    "controls": {
+      "positive": true,
+      "wrong_value": false,
+      "missing_output": false,
+      "malformed_json": false
+    },
+    "image": "sna-sci:v3",
+    "timeout_seconds_per_control": 60
+  },
+  "summary": {
+    "ALL": {
+      "positive": {
+        "as_expected": 66,
+        "applicable": 100,
+        "wilson95": [
+          0.56277728776086,
+          0.7453847926330613
+        ]
+      },
+      "wrong_value": {
+        "as_expected": 67,
+        "applicable": 100,
+        "wilson95": [
+          0.5730534371634074,
+          0.754368773255134
+        ]
+      },
+      "missing_output": {
+        "as_expected": 67,
+        "applicable": 100,
+        "wilson95": [
+          0.5730534371634074,
+          0.754368773255134
+        ]
+      },
+      "malformed_json": {
+        "as_expected": 67,
+        "applicable": 100,
+        "wilson95": [
+          0.5730534371634074,
+          0.754368773255134
+        ]
+      },
+      "all_controls_as_expected": 66,
+      "tasks": 100
+    },
+    "noaa_air": {
+      "positive": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "wrong_value": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "missing_output": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "malformed_json": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "all_controls_as_expected": 11,
+      "tasks": 20
+    },
+    "noaa_ocean": {
+      "positive": {
+        "as_expected": 16,
+        "applicable": 20,
+        "wilson95": [
+          0.583982565906683,
+          0.9193423379822393
+        ]
+      },
+      "wrong_value": {
+        "as_expected": 16,
+        "applicable": 20,
+        "wilson95": [
+          0.583982565906683,
+          0.9193423379822393
+        ]
+      },
+      "missing_output": {
+        "as_expected": 16,
+        "applicable": 20,
+        "wilson95": [
+          0.583982565906683,
+          0.9193423379822393
+        ]
+      },
+      "malformed_json": {
+        "as_expected": 16,
+        "applicable": 20,
+        "wilson95": [
+          0.583982565906683,
+          0.9193423379822393
+        ]
+      },
+      "all_controls_as_expected": 16,
+      "tasks": 20
+    },
+    "noaa_precipitation": {
+      "positive": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "wrong_value": {
+        "as_expected": 12,
+        "applicable": 20,
+        "wilson95": [
+          0.3865814992347542,
+          0.7811934687282198
+        ]
+      },
+      "missing_output": {
+        "as_expected": 12,
+        "applicable": 20,
+        "wilson95": [
+          0.3865814992347542,
+          0.7811934687282198
+        ]
+      },
+      "malformed_json": {
+        "as_expected": 12,
+        "applicable": 20,
+        "wilson95": [
+          0.3865814992347542,
+          0.7811934687282198
+        ]
+      },
+      "all_controls_as_expected": 11,
+      "tasks": 20
+    },
+    "zenodo_8276087": {
+      "positive": {
+        "as_expected": 17,
+        "applicable": 20,
+        "wilson95": [
+          0.6395811333571357,
+          0.9476312545132735
+        ]
+      },
+      "wrong_value": {
+        "as_expected": 17,
+        "applicable": 20,
+        "wilson95": [
+          0.6395811333571357,
+          0.9476312545132735
+        ]
+      },
+      "missing_output": {
+        "as_expected": 17,
+        "applicable": 20,
+        "wilson95": [
+          0.6395811333571357,
+          0.9476312545132735
+        ]
+      },
+      "malformed_json": {
+        "as_expected": 17,
+        "applicable": 20,
+        "wilson95": [
+          0.6395811333571357,
+          0.9476312545132735
+        ]
+      },
+      "all_controls_as_expected": 17,
+      "tasks": 20
+    },
+    "zenodo_other": {
+      "positive": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "wrong_value": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "missing_output": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "malformed_json": {
+        "as_expected": 11,
+        "applicable": 20,
+        "wilson95": [
+          0.3420853410191274,
+          0.7418021429623598
+        ]
+      },
+      "all_controls_as_expected": 11,
+      "tasks": 20
+    },
+    "crash_timeout_or_non_boolean_verdicts": 132,
+    "evaluators_that_are_python": 67,
+    "python_evaluators_all_controls_as_expected": 66
+  },
+  "per_task": {
+    "task_noaa_air_tile_02_028_diurnal_range": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_16_044_cool_spell": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_08_008_diurnal_range": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_22_004_diurnal_range": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_20_032_diurnal_range": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_20_000_diurnal_range": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_18_030_horizontal_contrast": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_06_010_persistence": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_10_004_diurnal_range": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_02_012_diurnal_range": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_00_050_horizontal_contrast": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_18_018_persistence": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_20_006_persistence": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_12_010_horizontal_contrast": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_22_028_diurnal_range": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_16_014_persistence": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_12_016_diurnal_range": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_00_032_diurnal_range": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_air_tile_16_034_horizontal_contrast": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_air_tile_22_030_horizontal_contrast": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_54_170_ocean_anomalies": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_24_110_ocean_anomalies": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_74_004_ocean_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_46_036_ocean_anomalies": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_24_082_ocean_seasons": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_24_168_ocean_anomalies": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_54_174_ocean_seasons": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_62_082_ocean_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_32_168_ocean_anomalies": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_ocean_tile_66_006_ocean_seasons": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_70_022_ocean_seasons": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_54_094_ocean_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_14_010_ocean_trend": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_ocean_tile_22_098_ocean_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_22_068_ocean_anomalies": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_60_096_ocean_anomalies": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_ocean_tile_36_026_ocean_anomalies": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_72_172_ocean_trend": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_ocean_tile_34_114_ocean_seasons": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_ocean_tile_64_070_ocean_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_56_040_precip_forecasts": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_60_028_precip_seasonality": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_32_016_precip_dry_episodes": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_10_028_precip_seasonality": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_28_088_precip_annual_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_60_076_precip_seasonality": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_06_064_precip_dry_episodes": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_06_066_precip_annual_trend": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_42_138_precip_forecasts": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_06_078_precip_annual_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_58_040_precip_annual_trend": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_34_102_precip_dry_episodes": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_44_138_precip_forecasts": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_12_090_precip_forecasts": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_26_004_precip_seasonality": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": false,
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_56_112_precip_dry_episodes": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_64_098_precip_dry_episodes": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_28_124_precip_seasonality": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_noaa_precipitation_tile_10_138_precip_forecasts": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_noaa_precipitation_tile_58_054_precip_dry_episodes": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell112_signed_capacities": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell159_capacity_by_voltage": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell133_voltage_exposure": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell132_voltage_exposure": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell167_energy_flow": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell169_capacity_by_voltage": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell134_voltage_exposure": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell171_discharge_voltage_drops": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell169_clock_consistency": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_8276087_cell162_energy_flow": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell180_capacity_by_voltage": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_8276087_cell141_voltage_exposure": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_8276087_cell182_signed_capacities": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell106_discharge_voltage_drops": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell124_discharge_voltage_drops": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell163_charge_voltage_drops": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell133_signed_capacities": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell228_clock_consistency": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell136_discharge_voltage_drops": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_8276087_cell230_signed_capacities": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_19515_mp02_tmaxjul_gdd_correlation": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_19519_mp03b_growseason_precip_gdd_regression": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_20784_mp03b_region_midhorizon_by_rcp": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_18914_v2_growth_od_describe": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_19673_mp03_native_pocket_volume_describe": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_19515_mp02_corn_estimate_describe": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_6277_hum_by_season": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_2827_mp03_processed_aligned_correlation": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_22606": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_2827_mp02b_total_assigned_correlation": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_5862_mp05_pose_ligand_rmsd_describe": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_19676_mp05_design_stability_describe": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_19519_mp03_blue_constant_describe": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_11264_v2_mlst_runtime_describe": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_5862_mp05_rmsd_tanimoto_regression": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_22606_inertia": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_4678_regression_birds_xy": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_18912_mp03_ambient_o2_over_time_integration": {
+      "_evaluator_is_python": false,
+      "positive": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "wrong_value": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "missing_output": {
+        "verdict": "CRASH",
+        "as_expected": false
+      },
+      "malformed_json": {
+        "verdict": "CRASH",
+        "as_expected": false
+      }
+    },
+    "task_zenodo_19515": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    },
+    "task_zenodo_5862_mp05_rna_rmsd_describe": {
+      "_evaluator_is_python": true,
+      "positive": {
+        "verdict": true,
+        "as_expected": true
+      },
+      "wrong_value": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "missing_output": {
+        "verdict": false,
+        "as_expected": true
+      },
+      "malformed_json": {
+        "verdict": false,
+        "as_expected": true
+      }
+    }
+  }
+}

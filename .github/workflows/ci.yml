@@ -28,12 +28,15 @@ jobs:
         run: ruff format --check src tests scripts examples experiments/synthetic_solution
       - name: SYNTHETIC end-to-end quickstart
         run: python examples/quickstart.py --output .local/quickstart
+      - name: Real task end to end (notebook 4083)
+        run: python examples/real_task.py --output .local/real_task
       - name: Paper inputs are tracked
         run: >-
           git ls-files --error-unmatch
           paper/data/union_metrics.json paper/data/rarefaction.csv
           paper/data/pack_gate.json paper/data/sandbox_audit.json
           paper/data/robustness.json paper/data/abundances.json
+          paper/data/creation_audit.json paper/data/creation_evaluators.json
           paper/config/free_text_reasons.json
           paper/generated/numbers.tex paper/generated/rarefaction_check.csv
       - name: Rebuild paper figures and number macros from tracked data

@@ -136,6 +136,123 @@ def _fmt(value) -> str:
     return f"{value:,}".replace(",", "{,}")
 
 
+NOAA_GROUPS = ("noaa_air", "noaa_ocean", "noaa_precipitation")
+BUDGET_STYLE = (
+    ("creation", "D3-Gym creation export", "#555555", "-"),
+    ("union", "Frozen union", "#000000", "--"),
+    ("named_method", "Union: named methods", "#0072B2", "-"),
+    ("template_groupby", "Union: template group-by", "#D55E00", "-"),
+)
+
+
+def figure_budget() -> None:
+    """Expected distinct skeletons versus task budget (exact rarefaction)."""
+    path = DATA / "creation_audit.json"
+    if not path.exists():
+        return
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    audit = json.loads(path.read_text())
+    pools = json.loads((DATA / "abundances.json").read_text())["pools"]
+    vectors = {
+        "creation": audit["creation"]["skeleton_abundance"],
+        "union": audit["union"]["skeleton_abundance"],
+        **{name: pools[name]["program_skeleton"] for name in ("named_method", "template_groupby")},
+    }
+    plt.rcParams.update({"font.size": 8, "legend.fontsize": 7, "pdf.fonttype": 42})
+    fig, ax = plt.subplots(figsize=(3.45, 2.2), constrained_layout=True)
+    for key, label, color, style in BUDGET_STYLE:
+        counts = vectors[key]
+        total = sum(counts)
+        ks = sorted({*range(1, min(total, 50) + 1), *range(50, total + 1, 10), total})
+        ys = [expected_richness(counts, k) for k in ks]
+        ax.plot(ks, ys, color=color, linestyle=style, linewidth=1.3,
+                label=f"{label} ({total:,} tasks)")  # fmt: skip
+        ax.plot([total], [ys[-1]], marker="o", markersize=3, color=color)
+    ax.set_xlabel("Tasks drawn at random (budget $k$)")
+    ax.set_ylabel("Expected distinct skeletons")
+    ax.set_xlim(0, 2000)
+    ax.set_ylim(bottom=0)
+    ax.grid(alpha=0.3, linewidth=0.5)
+    ax.legend(loc="center right", frameon=False)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.savefig(FIGURES / "skeleton_budget.pdf")
+    plt.close(fig)
+
+
+def creation_macros() -> dict[str, object]:
+    """Macros for the 1,958-task creation export and its evaluator sample."""
+    macros: dict[str, object] = {}
+    path = DATA / "creation_audit.json"
+    if path.exists():
+        audit = json.loads(path.read_text())
+        cr = audit["creation"]
+        for group, tag in (
+            ("ALL", "All"),
+            ("noaa_air", "Air"),
+            ("noaa_ocean", "Ocean"),
+            ("noaa_precipitation", "Precip"),
+            ("zenodo_8276087", "Battery"),
+            ("zenodo_other", "Other"),
+        ):
+            for unit, utag in (
+                ("tasks", "Tasks"),
+                ("program_bytes", "Prog"),
+                ("program_skeleton", "Skel"),
+                ("analysis", "Analyses"),
+                ("dataset", "Data"),
+                ("records", "Records"),
+            ):
+                macros[f"Cr{tag}{utag}"] = cr[group][unit]
+        macros["CrNoaaTasks"] = sum(cr[g]["tasks"] for g in NOAA_GROUPS)
+        macros["CrNoaaProg"] = sum(cr[g]["program_bytes"] for g in NOAA_GROUPS)
+        macros["CrZenodoTasks"] = cr["zenodo_8276087"]["tasks"] + cr["zenodo_other"]["tasks"]
+        macros["CrNoaaAnalyses"] = cr["noaa_labelled_analyses"]
+        macros["CrBatteryAnalyses"] = cr["battery_labelled_analyses"]
+        macros["CrEvalDistinct"] = cr["ALL"]["evaluator_bytes"]
+        macros["CrEvalNotPython"] = cr["unparseable_evaluators"]
+        macros["CrEvalNotPythonPct"] = 100 * cr["unparseable_evaluators"] / cr["ALL"]["tasks"]
+        macros["CrSkelShannon"] = cr["skeleton_concentration"]["shannon_effective"]
+        macros["CrSkelLargest"] = 100 * cr["skeleton_concentration"]["largest_share"]
+        macros["CrSkelLargestTasks"] = cr["skeleton_abundance"][0]
+        macros["CrSkelTopFive"] = 100 * cr["skeleton_concentration"]["top5_share"]
+        un = audit["union"]
+        macros["UnSkelShannon"] = un["skeleton_concentration"]["shannon_effective"]
+        macros["UnSkelLargest"] = 100 * un["skeleton_concentration"]["largest_share"]
+        macros["UnSkelTopFive"] = 100 * un["skeleton_concentration"]["top5_share"]
+        for k in ("100", "400", "1000"):
+            word = {"100": "Hundred", "400": "Four", "1000": "Thousand"}[k]
+            macros[f"CrExpSkel{word}"] = cr["expected_skeletons"][k]
+            macros[f"UnExpSkel{word}"] = un["expected_skeletons"][k]
+        macros["SkelRatioThousand"] = (
+            un["expected_skeletons"]["1000"] / cr["expected_skeletons"]["1000"]
+        )
+        overlap = audit["overlap_distinct_units"]
+        macros["CrOverlapInstr"] = overlap["instruction_hash"]
+        macros["CrOverlapProg"] = overlap["program_bytes"]
+        macros["CrOverlapSkel"] = overlap["program_skeleton"]
+    path = DATA / "creation_evaluators.json"
+    if path.exists():
+        ev = json.loads(path.read_text())
+        summary = ev["summary"]
+        macros["CeSampled"] = summary["ALL"]["tasks"]
+        macros["CePerGroup"] = ev["design"]["per_group"]
+        macros["CeAllOk"] = summary["ALL"]["all_controls_as_expected"]
+        macros["CePython"] = summary["evaluators_that_are_python"]
+        macros["CeNotPython"] = summary["ALL"]["tasks"] - summary["evaluators_that_are_python"]
+        macros["CePythonOk"] = summary["python_evaluators_all_controls_as_expected"]
+        for name in ("positive", "wrong_value", "missing_output", "malformed_json"):
+            tag = "".join(part.capitalize() for part in name.split("_"))
+            macros[f"Ce{tag}Ok"] = summary["ALL"][name]["as_expected"]
+            macros[f"Ce{tag}App"] = summary["ALL"][name]["applicable"]
+        lo, hi = summary["ALL"]["positive"]["wilson95"]
+        macros["CeAllOkLo"], macros["CeAllOkHi"] = 100 * lo, 100 * hi
+    return macros
+
+
 def numbers(curves: dict, check: list[dict] | None = None) -> str:
     metrics = json.loads((DATA / "union_metrics.json").read_text())
     gate = json.loads((DATA / "pack_gate.json").read_text())
@@ -322,6 +439,7 @@ def numbers(curves: dict, check: list[dict] | None = None) -> str:
             tag = "".join(part.capitalize() for part in name.split("_"))
             macros[f"Sb{tag}App"] = row["applicable"]
             macros[f"Sb{tag}Ok"] = row["as_expected"]
+    macros.update(creation_macros())
     lines = ["% Generated by scripts/paper_figures.py from paper/data. Do not edit."]
     for name, value in macros.items():
         lines.append(f"\\newcommand{{\\n{name}}}{{{_fmt(value)}}}")
@@ -332,6 +450,7 @@ def main() -> None:
     curves = load_rarefaction()
     check = analytical_check(curves)
     figure_rarefaction(curves, check)
+    figure_budget()
     GENERATED.mkdir(parents=True, exist_ok=True)
     (GENERATED / "numbers.tex").write_text(numbers(curves, check))
     with (GENERATED / "rarefaction_check.csv").open("w", newline="") as handle:

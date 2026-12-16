@@ -1,215 +1,205 @@
 % Appendix of the CS-433 Project 2 report. Numbers come from generated/numbers.tex
-% or are quoted from the cited tracked reports.
+% (measured from paper/data/) or are quoted from the tracked reports in Table~\ref{tab:claims}.
 
 \section{Use of AI tools}\label{app:ai}
-Large language models were used throughout the project, and their outputs are
-part of the corpus that this paper audits.
+Language models were both tools and part of the object of study.
 \begin{itemize}
-\item \textbf{Task generation and checking.} Task packs were written by
-LLM coding agents (Codex CLI and Claude Code sessions): one agent wrote each
-instruction and reference program, a second agent that saw only the instruction
-and data wrote the oracle, and a reviewer agent accepted or rejected candidates.
-Two factory candidates were proposed by the model recorded as \texttt{Qwen3.8-27B} on the Swiss AI research
-platform, and two by a Codex CLI session (account-default model
-\texttt{gpt-6.2-sol}). The D3-Gym creation adaptation used the model recorded as Qwen~3.7~Plus for the
-filter and evaluator stages and a Codex model for the judge stage.
-\item \textbf{Solving.} Blinded factory solves (Sec.~\ref{sec:results}) used a
-fresh Codex CLI session (\texttt{gpt-6.2-sol}, medium reasoning) that saw only the
-instruction and input data.
-\item \textbf{Engineering and writing.} Codex and Claude Code assisted with code,
-tests, documentation and debugging. For this final version, Claude Code (model
-Claude Opus 5.5) fixed a failing test and the CI dependency set, wrote the
-analysis and figure scripts and the sandbox audit, proposed and implemented the
-analytical rarefaction check, the proxy-sensitivity and matched-source analyses
-and the additional evaluator controls, formatted legacy modules, ran read-only
-reviewer subagents (statistics, software, citations, reproducibility, writing)
-whose findings Claude Code implemented for the authors to review, verified the bibliography
-against publishers and DOIs, drafted the relationship classes of
-Appendix~\ref{app:dups} for author review, and drafted this report from the
-generated data files. A Gemini transcription of the mentor meeting was used for
-internal notes.
-\item \textbf{Research design.} The research questions, the choice of units and
-the statistical framing were developed in dialogue with these assistants and
-with our mentor; the final choices are the authors'.
+\item \textbf{Task creation.} D3-Gym Stages~1 and~4 used the hosted model
+\texttt{qwen3.7-plus} (Alibaba Model Studio, through the Claude Code CLI); the
+Stage~3 judge used a Codex CLI session (\texttt{gpt-6-sol}). Factory and pack
+tasks were written by Codex CLI and Claude Code agents: one wrote the
+instruction and reference, a second wrote the oracle from the instruction and
+data only, and a reviewer accepted or rejected candidates. Two factory
+candidates came from \texttt{Qwen3.8-27B} on the Swiss AI research platform.
+Open-weight drafting runs used Qwen2.5-Coder-14B-Instruct on the SCITAS
+cluster and a 4-billion-parameter Qwen model locally (Ollama).
+\item \textbf{Solving.} Blinded factory solves used a fresh Codex CLI session
+(\texttt{gpt-6.2-sol}, medium reasoning) that saw only the instruction and data.
+No open-weight model was evaluated as a solver.
+\item \textbf{Engineering and writing.} Codex and Claude Code assisted with
+code, tests, documentation and debugging throughout. For the final version,
+Claude Code (Claude Opus 5.5) wrote the creation-export audit, the sandboxed
+evaluator check and the real-task example, corrected one duplicate
+classification, and drafted this report from the repository's receipts for the
+authors to edit. The authors report using ChatGPT to plan work and review
+drafts, and a Gemini transcription for internal notes of a mentor meeting.
 \end{itemize}
-Model agents are not independent human experts. Agreement between them is useful
-evidence, but it does not establish scientific validity. Model versions are given only where recorded in our logs. The
-authors are responsible for the content of this report. Every number measured
-in this run is generated from \texttt{paper/data/} by
-\texttt{scripts/paper\_figures.py}; historical and reported counts are quoted
-from the tracked sources listed in Table~\ref{tab:claims}.
+Model agents are not independent experts; agreement between them is evidence,
+not proof. The authors are responsible for the content of this report.
 
-\section{Reproduction}\label{app:repro}
+\section{Reproduction}\label{sec:repro}
 {\raggedright
-Code:\\\url{https://github.com/hmidi-tech/scientific-notebook-agents}\\The
-environment used was Linux (WSL2), Python 3.12.14, Docker 29.9.3 and the local
-image \texttt{sna-sci:v3} (ID \texttt{sha256:60b4f5f9c677\ldots}; Python 3.12 with
-NumPy, SciPy and pandas). Tested package versions are pinned in
-\texttt{requirements.txt}.
+Code: \url{https://github.com/hmidi-tech/scientific-notebook-agents}. Tested on
+Linux (WSL2), Python 3.12.14, Docker 29.9.3; package versions are pinned in
+\texttt{requirements.txt}; the sandbox image \texttt{sna-sci:v3} adds NumPy,
+SciPy, pandas, scikit-learn and Matplotlib to Python~3.12.
 \begin{enumerate}
-\item Public, no private data: \texttt{python scripts/paper\_figures.py} rebuilds
-Fig.~\ref{fig:rarefaction}, the analytical check
-\texttt{generated/rarefaction\_check.csv} and the macros for every number
-measured in this run from \texttt{paper/data/} (other counts are quoted from
-tracked reports, Table~\ref{tab:claims});
-\texttt{latexmk -pdf main.tex} in \texttt{paper/} builds this PDF;
-\texttt{bash examples/quickstart.sh} runs the end-to-end SYNTHETIC demonstration
-of task construction, sandboxed reference execution, oracle comparison and
-evaluator controls.
-\item Private handoff (authorized curators only, SHA-256 of the archive
-\texttt{ae4a0de2\ldots}): \texttt{python scripts/paper\_union\_audit.py}
-\texttt{-{}-handoff <dir> -{}-union <dir>} recomputes \texttt{union\_metrics.json},
-\texttt{rarefaction.csv}, \texttt{pack\_gate.json}, \texttt{robustness.json} and
-\texttt{abundances.json} (about 40\,s);
-\texttt{python scripts/paper\_sandbox\_audit.py -{}-handoff <dir> -{}-curator <dir>}
-\texttt{-{}-per-family 20 -{}-seed 20261216} reruns the sandbox audit (about 2\,min).
+\item \texttt{bash examples/real\_task.sh} runs the real task of
+Sec.~\ref{sec:results} (notebook 4083) end to end: input hashes, solver view,
+two reference runs, exact oracle, comparison with the authors' printed values
+and 12 evaluator controls, in about 2\,s. Add \texttt{-{}-docker-image
+sna-sci:v3} for the sandbox, or \texttt{-{}-prediction DIR} to score a solution.
+\item \texttt{bash examples/quickstart.sh} runs two SYNTHETIC tasks through the
+same steps.
+\item \texttt{python scripts/paper\_figures.py} rebuilds both figures and every
+measured number from \texttt{paper/data/}; \texttt{latexmk -pdf main.tex} in
+\texttt{paper/} builds this PDF.
+\item With the private curator archives (access through the authors):
+\texttt{scripts/paper\_creation\_audit.py} (20\,s) and
+\texttt{scripts/paper\_creation\_evaluators.py -{}-image sna-sci:v3} (about
+4\,min, seed 20261216) recompute the creation-export results;
+\texttt{scripts/paper\_union\_audit.py} and
+\texttt{scripts/paper\_sandbox\_audit.py} recompute the union results.
 \end{enumerate}
-Seeds: rarefaction 42 with 2{,}000 replicates (the matched-source curves use
-the same seed); sandbox sample 20261216. Following the reproducibility
-checklist of Pineau et al.~\cite{pineau2021reproducibility}, data, code, seeds,
-software versions and evaluation protocol are documented in the repository
-(\texttt{docs/REPRODUCIBILITY.md}, \texttt{docs/DATASHEET.md}). The
-sandbox audit uses \texttt{-{}-network none -{}-read-only -{}-user 65534:65534
--{}-cap-drop ALL -{}-security-opt no-new-privileges -{}-cpus 1 -{}-memory 1g
--{}-pids-limit 128 -{}-tmpfs /tmp}.
-
+All sandbox runs use \texttt{-{}-network none -{}-read-only -{}-user
+65534:65534 -{}-cap-drop ALL -{}-security-opt no-new-privileges -{}-cpus 1
+-{}-memory 1g -{}-pids-limit 128}. Details: \texttt{docs/REPRODUCIBILITY.md}
+and \texttt{docs/DATASHEET.md}.
 \par}
 
-\section{Collections and their relationships}\label{app:collections}
-The team produced overlapping collections at different validation stages.
-Their sizes must not be added; overlaps were not measured except where stated.
+\section{Collections and how they relate}\label{app:collections}
+Sizes must not be added; they overlap and were measured at different stages.
 \begin{itemize}
-\item \textbf{1,064-task union} (10 December, frozen): the subject of this paper.
-\item \textbf{2,025-task curator archive} (early December) of template-generated
-instances; 1,917 locally verified references and evaluators are reported in
-\path{experiments/zenodo_task_handoff/README.md}.
-\item \textbf{1,958 D3-Gym creation outputs}: two creation runs by a teammate
-attempted 2,001 tasks of that archive and recorded 1,958 Stage-4 (final-stage) passes
-(\path{docs/D3_COLLABORATION_SETUP.md}); not reproduced here.
-\item \textbf{Factory acceptance ledger}: 122 rows (121 distinct IDs; one ID
-appears twice), 114 \texttt{FINAL\_ACCEPTED} tasks from 36 notebooks, 3
-deduplicated, 5 evaluator-validated but not solved. Two accepted packages are
-not in Git; the inventory reports them as accepted but unavailable.
-\item \textbf{157-task curated set} by a teammate: not available to this audit.
-\item \textbf{About 12,000 tasks} reported by our supervisor: not ours,
-composition and overlap with the union unknown, not used for training here.
+\item \textbf{2{,}025-task curator archive} (early December): NOAA and battery
+generator tasks (Omar), 24 recovered-notebook tasks and 108 factory ledger
+tasks; 1{,}917 locally re-validated references and evaluators.
+\item \textbf{1{,}958 D3-Gym creations} (Yebari): 106 accepted factory tasks
+plus 1{,}895 eligible archive tasks attempted, {\nCrAllTasks} passed all four
+stages. Antonio reviewed every evaluator and reported the redundancy.
+\item \textbf{Factory ledger}: 122 rows, 121 IDs, 114 accepted from 36 notebooks.
+\item \textbf{Responses to feedback}: Omar's curated 157 tasks from 91
+notebooks (normalized methods, caps); our diversified collection reported at
+500, 700 and finally the frozen {\nAllTasks}-task union handed to Antonio on
+10 December (milestones of one growing collection).
+\item \textbf{About 14{,}000 tasks}: reported by Antonio after running the
+team's pipelines on lab infrastructure; composition and overlap not available
+to us.
 \end{itemize}
+The export and the union share {\nCrOverlapInstr} instructions and
+{\nCrOverlapProg} programs.
 
-\section{Notebook recovery cohorts}\label{app:recovery}
+\section{Notebook recovery}\label{app:recovery}
 \begin{table}[H]
 \centering\small
-\caption{Recovery cohorts as recorded in \texttt{reports/track-b-*.md}
-(REPORTED IN HISTORICAL LOG, not re-run here).}
-\begin{tabular}{@{}p{2.6cm}rp{3.0cm}@{}}
+\caption{Recovery cohorts (\texttt{reports/track-b-*.md}, historical).}
+\begin{tabular}{@{}p{2.6cm}rp{3.1cm}@{}}
 \toprule
 Cohort & $N$ & Outcome \\
 \midrule
-Archived failures, stratified draw (5 categories $\times$ 4) & 20 of 14{,}614 &
-9 baselines run, 2 numerical repairs validated, 1 rights-cleared task \\
-Python cohorts, purposive & 4{,}524 & 457 all cells twice, 45 majority, 10
-with only a previously checked calculation, 91 unresolved, 3{,}921 not run \\
-Hand-picked notebook 22652 & 1 & 15 values checked in two runs \\
+Failed notebooks, stratified (5 categories $\times$ 4) & 20 of 14{,}614 &
+9 baselines, 2 numerical repairs, 1 rights-cleared task \\
+Python, no archived run & 4{,}524 & 603 tried: 457 all cells twice, 45
+majority, 10 checked calculation only, 91 unresolved \\
+Notebook 22652 & 1 & 15 values checked in two runs \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Evidence by family}
+\section{Creation export by source}
 \begin{table}[H]
 \centering\small
-\caption{Correctness evidence and input labels per family (ledger of the union; Disp.\ = shared dispatcher).}\label{tab:evidence}
+\caption{The {\nCrAllTasks}-task creation export by source (measured).}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Source & Tasks & Prog. & Skel. & Anal. & No code & OK \\
+\midrule
+NOAA air & \nCrAirTasks & 1 & 1 & 4 & 80 & 11/20 \\
+NOAA ocean & \nCrOceanTasks & 1 & 1 & 3 & 181 & 16/20 \\
+NOAA precip. & \nCrPrecipTasks & 1 & 1 & 4 & 139 & 11/20 \\
+Zenodo 8276087 & \nCrBatteryTasks & 3 & 3 & 6 & 99 & 17/20 \\
+Other Zenodo & \nCrOtherTasks & 106 & 25 & 106 & 29 & 11/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+``Anal.'' counts declared analysis labels (each other-Zenodo task has its own);
+Antonio counted 7 battery analyses where the labels give 6. ``No code'':
+evaluator file is prose or a tool call. ``OK'': sampled evaluators with all four controls as
+expected.
+
+\section{Diversity details}\label{app:diversity}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/rarefaction.pdf}
+\caption{Inside the union: mean distinct units over 2{,}000 random subsamples
+(bands: 2.5--97.5\% quantiles; dotted: exact expectation). Template group-by
+tasks cover datasets faster; named-method tasks cover programs and notebooks.}
+\end{figure}
+Skeletons merge and split real methods: one dispatcher skeleton serves 24
+methods selected by a parameter file, while {\nFlagDiffSkel} of {\nFlagPairs}
+model-flagged overlaps lie in different skeletons.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Examples of the {\nPackRejDup} candidates the reviewer agent rejected
+as duplicates, with our provisional reading (drafted with an AI assistant, to be
+confirmed in \texttt{docs/AUTHOR\_REVIEW\_SHEET.md}).}
+\label{tab:dups}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Rejected & Earlier method & Relationship \\
+\midrule
+KMO adequacy (p09) & KMO adequacy (p08) & same method, new data (exact flag) \\
+Kozachenko--Leonenko & same estimator & same method, other $k$ \\
+Cliff's $\delta$ & Brunner--Munzel $p$ & affine: $\delta=2p-1$ \\
+Energy distance & Gaussian-kernel MMD & related: MMD with a distance-induced kernel, not the Gaussian one \\
+Epps--Pulley test & Henze--Zirkler test & univariate special case \\
+Levinson--Durbin & Yule--Walker AR(2) & same equations, other solver \\
+Kuiper $V$ & two-sample KS & coincides on these data only \\
+\bottomrule
+\end{tabular}
+\end{table}
+Provisional classes over all {\nPackRejDup}: 11 same method, 9 algebraic
+relation, 7 related but distinct, 2 uncertain.
+
+\begin{table}[H]
+\centering\small
+\caption{Correctness evidence and input origin per union family (ledger).}\label{tab:evidence}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}rrr@{}}
 \toprule
- & Group-by & Per-task named & Disp. \\
+ & Group-by & Named, own & Dispatcher \\
 \midrule
 Separate-agent oracle & 0 & 281 & 0 \\
 Same-author oracle & 0 & 90 & 0 \\
-Archived receipt, not re-verified & 5 & 21 & 0 \\
-No per-task receipt & 409 & 80 & 178 \\
-\midrule
-Input real/synth./unknown & 383/0/31 & 330/103/39 & 109/59/10 \\
-Unknown dataset license & 0 & 17 & 0 \\
+Archived record only & 5 & 21 & 0 \\
+No correctness record & 409 & 80 & 178 \\
+Inputs real/synth./unknown & 383/0/31 & 330/103/39 & 109/59/10 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section{Duplicate decisions: examples}\label{app:dups}
-\begin{table}[H]
-\centering\footnotesize
-\caption{Examples of the {\nPackRejDup} candidates the model reviewer rejected as
-duplicated methods, with our provisional reading of the recorded reason (drafted
-with an AI assistant; to be confirmed by the authors in
-\texttt{docs/AUTHOR\_REVIEW\_SHEET.md}). L: explicit \texttt{DUPLICATE} label;
-F: free-text reason mapped in \texttt{free\_text\_reasons.json}.}
-\label{tab:dups}
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.9cm}c@{}}
-\toprule
-Rejected & Earlier method & Relationship & Src \\
-\midrule
-KMO adequacy (p09) & KMO adequacy (p08) & same method, new data (exact flag) & L \\
-Kozachenko--Leonenko entropy & same estimator & same method, other $k$ & F \\
-Mao tau rarefaction & Hurlbert rarefaction & same formula & F \\
-Cliff's $\delta$ & Brunner--Munzel effect $p$ & affine: $\delta=2p-1$ & F \\
-Energy distance & Gaussian-kernel MMD & equal for distance kernel & L \\
-Benettin exponent & QR Lyapunov spectrum & special case (one vector) & L \\
-Epps--Pulley test & Henze--Zirkler test & univariate special case & L \\
-Levinson--Durbin & Yule--Walker AR(2) & same equations, other solver & L \\
-Van der Waerden test & Kruskal--Wallis & other score function & L \\
-E-divisive change points & L2 segmentation & other cost, same task & L \\
-Kuiper $V$ & two-sample KS & coincides on these data only & L \\
-\bottomrule
-\end{tabular}
-\end{table}
-Provisional classes over all {\nPackRejDup}: 11 same method, 10 algebraic relation
-(special case, transform or same objective), 6 related but distinct, 2
-uncertain. Exact deduplication caught only the first row. Of the {\nFlagPairs}
-overlaps flagged inside the union, {\nFlagSameSkel} share a skeleton,
-{\nFlagSameData} share a dataset and none shares a program
-(\texttt{robustness.json}).
-
-\section{Solver ledger reconciliation}
-\texttt{reports/final-acceptance.json} (historical) has 122 rows: 114
-\texttt{FINAL\_ACCEPTED} (all solved at the first attempt), 3
-\texttt{DEDUPLICATED\_DUPLICATE} (2 solved, 1 not run) and 5
-\texttt{EVALUATOR\_VALIDATED} (not run), so 116 solved and 6 not run, with no
-recorded failure. Acceptance required a solve. One further blinded solve, of an
-ambiguous two-column task, failed (\texttt{WRONG\_ANSWER}); the task was
-invalidated and removed from the package before the ledger was built
-(\texttt{docs/STATUS.md}). None of these tasks is evidence about the union.
 
 \section{Claim-to-evidence map}
 \begin{table}[H]
 \centering\footnotesize
-\caption{Claims in the main text and their evidence (files in \texttt{paper/data/} unless a path is given).}\label{tab:claims}
-\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\caption{Main claims and their sources.}\label{tab:claims}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
 \toprule
 Claim & Source & Status \\
 \midrule
-Units, concentration, rarefaction & \path{union_metrics.json}, \path{rarefaction.csv} & Measured here \\
-Analytical $E[D_k]$ check & \path{abundances.json}, \path{generated/rarefaction_check.csv} & Measured here \\
-Proxy sensitivity, merges, splits, matched sources & \path{robustness.json} & Measured here \\
-Stored-output kinds (371/17) & \path{union_metrics.json} (\texttt{archive\_kind}) & Measured here \\
-Same-pool filters & \path{pack_gate.json} & Measured here \\
-Sandbox re-execution, controls & \path{sandbox_audit.json} & Measured here \\
-Two re-executions, controls for all tasks & handoff \path{summary.json} & Historical log \\
-116/116 blinded solves; 1 failed solve & \path{reports/final-acceptance.json}, \path{docs/STATUS.md} & Historical log \\
-Recovery cohorts & \path{reports/track-b-*.md} & Historical log \\
-19 possible overlaps & \path{docs/handoff/DUPLICATE_FLAGS.md} & Model audit \\
-45 tasks with a Zenodo record; caps & handoff \path{caps-check.json} & Historical log \\
-Evidence by family (409 group-by without receipt) & handoff ledger (Table~\ref{tab:evidence}) & Measured here \\
-18 packs, 426 candidates (469 with all packs) & tracked pack specifications, \path{pack_gate.json} & Measured here \\
-Duplicate relationship classes & \path{docs/AUTHOR_REVIEW_SHEET.md} & Provisional, AI-drafted \\
-About 12,000 tasks & supervisor e-mail & Supervisor reported \\
-Downstream transfer & -- & Not run \\
+Funnel 27{,}271/1{,}203/879 & \path{docs/FUNNEL_ANALYSIS.md} & Historical \\
+Recovery cohorts & \path{reports/track-b-*.md} & Historical \\
+Task 95, Task 290 & \path{docs/TASK95_REAL_RESULTS.md}, \path{docs/ADDITIONAL_TASKS_INSPECTION.md} & Historical \\
+Task 4083, evaluators 7/8 vs 8/8 & \path{experiments/zenodo_d3_batch/}, \path{examples/real_task.py} & Re-run here \\
+Creation pilot, 2{,}001 attempted & \path{docs/D3_ARCHIVE_2025_INTAKE.md} & Historical \\
+Export audit, evaluator sample & \path{paper/data/creation_*.json} & Measured here \\
+Union units, rarefaction, filters, sandbox & \path{paper/data/} & Measured \\
+116/116 factory solves & \path{reports/final-acceptance.json} & Historical \\
+Redundancy review; 14{,}000; training gain & supervisor e-mails & Supervisor-reported \\
+Open-weight solving & -- & Not run \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Contributions}
-As recorded in the repository history: Omar Marouane Bensaid led notebook
-discovery and recovery (the notebook 22652 pilot and the Zenodo recovery
-studies) and the NOAA, battery and diversified task generators. Mohamed Yebari
-adapted the D3-Gym creation workflow (Task 389) and produced the archived solver
-submissions. Mohamed Amine Hmidi built the Zenodo task factory, the task packs
-and handoff tooling, the evaluator audits and this final integration.
+Mohamed Amine Hmidi built the Zenodo task factory, task packs and handoffs,
+the isolated Codex judge and the notebook-to-D3-Gym curator batch (including
+Task 4083), the evaluator audits and the final integration. Omar Marouane
+Bensaid led notebook discovery and recovery (including notebook 22652), wrote
+the NOAA, battery and diversified generators and curated the 157-task set.
+Mohamed Yebari worked on D3-Gym solving (Tasks 95 and 290), wrote the Codex and
+Qwen adaptations of the D3-Gym creation workflow, created Task~389, and ran the
+creation runs that produced the 1{,}958 tasks. Antonio Lopardo supervised,
+reviewed every generated evaluator, and scaled the team's pipelines to about
+14{,}000 tasks and a first training run.

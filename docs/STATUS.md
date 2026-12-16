@@ -1,6 +1,6 @@
 # Project status — 3 December 2026
 
-> Latest entry: [Final report and audit (16 December 2026)](#final-report-and-audit-16-december-2026).
+> Latest entry: [Final submission (16 December 2026, evening)](#final-submission-16-december-2026-evening).
 > Sections below are kept as historical records.
 
 The team has a D3-Gym task-creation pilot, two archived solver submissions,
@@ -796,3 +796,32 @@ See [the task factory note](SCIENTIFIC_TASK_FACTORY.md).
   workflow on the union, and any fine-tuning or downstream evaluation. The
   supervisor's reported collection of about 12,000 tasks was not available for
   audit.
+
+## Final submission (16 December 2026, evening)
+
+- **Report rewritten as the project story:** `paper/main.pdf`, *Scientific
+  Notebook Agents: Building Verifiable Tasks from Research Notebooks* (Track A
+  and B, D3-Gym creation, diversification, scale-up with the supervisor). The
+  earlier audit-centred report remains in Git history.
+- **Supervisor-reported (16 December):** the scale-up of the team's pipelines on
+  lab infrastructure reached about 14,000 tasks (this corrects the earlier
+  "about 12,000"), and fine-tuning a model on it gave a small improvement. No
+  model, training size or score was shared; values live in
+  `paper/supervisor.tex`.
+- **Measured (creation export, `paper/data/creation_audit.json`):** the 1,958
+  D3-Gym creations contain 111 reference programs and 30 skeletons (the 1,481
+  NOAA tasks use 3 programs with 11 analysis labels). 528 generated evaluator
+  files (27.0%) are model prose or tool-call text, not code. Expected distinct
+  skeletons in 1,000 random tasks: 20.0 (export) versus 87.6 (union).
+- **Measured (`paper/data/creation_evaluators.json`):** 100 sampled generated
+  evaluators (20 per source, seed 20261216) ran in the Docker sandbox on four
+  controls; 66 behaved as expected, the 33 non-code files crashed, and one
+  executable evaluator rejected the correct output.
+- **Real example:** `bash examples/real_task.sh` runs notebook 4083 end to end;
+  the reference rounds to the notebook's printed `PRC = 0.47 +/- 0.01`,
+  `ROC = 0.79 +/- 0.00`.
+- **Correction:** the energy-distance duplicate is "related, distinct" (MMD with
+  a distance-induced kernel, not the Gaussian kernel of the earlier task);
+  provisional classes are now A 11, B 9, C 7, D 2.
+- **Still `NOT_RUN`:** an open-weight solver evaluation (project rule: these
+  sessions have seen references and may not launch a blinded solver).

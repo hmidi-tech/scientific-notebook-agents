@@ -17,7 +17,9 @@ decision category in the versioned file `paper/config/free_text_reasons.json`
 (14 free-text reasons: 9 duplicate, 5 trivial). The audit stops on any
 unmapped free-text reason instead of guessing.
 
-Provisional counts: A 11, B 10, C 6, D 2 (total 29). The candidates come from
+Provisional counts: A 11, B 9, C 7, D 2 (total 29). The energy-distance row was
+moved from B to C on 16 December 2026 because the reviewer's reason conflates the
+distance-induced and Gaussian kernels. The candidates come from
 11 of the 18 packs that contributed to the union.
 
 ## 1. The 29 candidates rejected as duplicated methods (18 contributing packs)
@@ -43,7 +45,7 @@ Provisional counts: A 11, B 10, C 6, D 2 (total 29). The candidates come from
 | p08_penguins2 | `laney_p_prime_overdispersion_chart` | DUPLICATE: overdispersion-rescaled binomial z-score limits, equivalent in purpose and form to p09 spiegelhalter_funnel_overdispersion_limits. | LABEL | no | D uncertain | [ ] agree / [ ] change |
 | p08_penguins2 | `genest_remillard_independence_cvm` | DUPLICATE: Cramer-von Mises functional of the empirical independence process, essentially p09 hoeffding_d_independence with a different integrating measure. | LABEL | no | C related, distinct | [ ] agree / [ ] change |
 | p08_penguins2 | `rao_canonical_discriminant_roots` | DUPLICATE: same W^-1 B eigenproblem as existing multivariate_pillai_trace (Pillai trace is the sum of squared canonical correlations). | LABEL | no | B shared eigenproblem | [ ] agree / [ ] change |
-| p09_mixed | `szekely_rizzo_energy_distance` | DUPLICATE: energy distance is mathematically MMD with the distance-induced kernel (existing gaussian_kernel_two_sample_mmd). | LABEL | no | B equivalent for one kernel | [ ] agree / [ ] change |
+| p09_mixed | `szekely_rizzo_energy_distance` | DUPLICATE: energy distance is mathematically MMD with the distance-induced kernel (existing gaussian_kernel_two_sample_mmd). | LABEL | no | C related, distinct (energy distance is MMD with a distance-induced kernel; the earlier task uses a Gaussian kernel, so the two are not equal) | [ ] agree / [ ] change |
 | p09_mixed | `kaiser_meyer_olkin_adequacy` | DUPLICATE: same method as p08 kaiser_meyer_olkin_adequacy, only the dataset differs. | LABEL | yes | A same method | [ ] agree / [ ] change |
 | p09_mixed | `van_der_waerden_normal_scores_location` | DUPLICATE: Kruskal-Wallis linear rank statistic (existing kruskal_tie_corrected) with only the score function changed to normal scores. | LABEL | no | C related, distinct | [ ] agree / [ ] change |
 | p09_mixed | `fisher_jenks_optimal_breaks` | DUPLICATE: exact within-segment sum-of-squares dynamic programming on a sorted sequence, equivalent to existing fixed_segmentation. | LABEL | no | B same objective | [ ] agree / [ ] change |

@@ -75,11 +75,19 @@ author review in `docs/AUTHOR_REVIEW_SHEET.md`.
 
 ## Related collections
 
-The union overlaps with other team collections at different validation stages
-(2,025-task curator archive, 1,958 D3-Gym creation outputs derived from it,
-114-task factory ledger, 157-task curated set). About 12,000 tasks reported by
-the supervisor are a separate collection with unknown overlap. Never add these
-sizes.
+The union overlaps with other team collections at different validation stages:
+the 2,025-task curator archive; the 1,958 D3-Gym creations derived from it
+(1,481 NOAA and 477 Zenodo tasks; they share 10 instructions and 5 reference
+programs with the union); the 114-task factory ledger; and Omar's 157-task
+curated set. Our supervisor ran the team's pipelines on lab infrastructure and
+reported about 14,000 tasks and a small improvement after fine-tuning a model
+on them (supervisor-reported; composition, overlap and scores not shared with
+us). Never add these sizes.
+
+The 1,958 creations are a cautionary baseline: they contain 111 reference
+programs and 30 program skeletons, and 528 of their generated evaluator files
+(27.0%) are model prose or tool-call text rather than code, although all four
+creation stages were recorded as passed (`paper/data/creation_audit.json`).
 
 ## Uses
 

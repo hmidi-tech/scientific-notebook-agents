@@ -8,474 +8,397 @@
 \usepackage{array}
 \usepackage{amsmath}
 \usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,fit}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={How Many Scientific Tasks Are in a Thousand? Redundancy and Verification Coverage in Notebook-Grounded Coding Tasks},
+\hypersetup{pdftitle={Scientific Notebook Agents: Building Verifiable Tasks from Research Notebooks},
   pdfauthor={Mohamed Amine Hmidi, Omar Marouane Bensaid, Mohamed Yebari}}
 \input{generated/numbers.tex}
+\input{supervisor.tex}
 
 \begin{document}
-\title{How Many Scientific Tasks Are in a Thousand?\\Redundancy and Verification Coverage in\\Notebook-Grounded Coding Tasks}
+\title{Scientific Notebook Agents:\\Building Verifiable Tasks from Research Notebooks}
 
 \author{
   Mohamed Amine Hmidi, Omar Marouane Bensaid, Mohamed Yebari\\
-  \textit{EPFL, Switzerland. CS-433 Machine Learning, ML4Science Project 2}
+  \textit{\{mohamed.hmidi, omar.bensaid, mohamed.yebari\}@epfl.ch}\\
+  \textit{CS-433 Machine Learning, ML4Science project with Antonio Lopardo (University of Basel)}
 }
 
 \maketitle
 
 \begin{abstract}
-Scientific coding agents are trained and evaluated on tasks with executable
-reference programs and automatic evaluators. When such tasks are generated from
-research notebooks, the task count can overstate what a corpus contains. We
-audit a {\nAllTasks}-task union built by our pipelines from public notebooks and
-datasets. All {\nAllInstr} instructions are distinct, but they share {\nAllProg}
-byte-distinct reference programs and {\nAllSkel} program skeletons (abstract
-syntax trees without literals). At an equal budget of 400 tasks, template
-expansion yields {\nGbSkelAtFour} skeletons and method-level generation
-{\nNmSkelAtFour} ({\nSkelRatioAtFour}$\times$; 2.5--97.5\% subsample quantiles
-{\nNmSkelAtFourLo}--{\nNmSkelAtFourHi}). The analytical expectation under
-subsampling (rarefaction) agrees with these Monte Carlo means within
-{\nRarMaxAbsDiff} units. On the {\nMsNotebooks} source notebooks that both routes
-share, the ratio is {\nMsSkelRatio}$\times$ (against {\nFullSkelRatioAtMs}$\times$ for
-the full pools at the same budget), and the method route covers far fewer
-datasets. Skeletons both merge different computations and split related ones,
-so they are proxies, not semantic fingerprints. On {\nPackCandidates} generated
-candidates, exact deduplication flags {\nPackExactAmongSem} of the
-{\nPackRejDup} duplicates identified by model reviewers, and duplicates are
-lexically \emph{less} similar to other candidates than accepted ones. A sandboxed re-execution of a stratified sample of
-{\nSbSampled} tasks reproduced every stored reference output, and the shared
-evaluator returned the expected verdict on all derived controls. This shows
-reproducibility, not correctness: {\nEvNone} tasks have no per-task correctness
-record, and transfer to unseen problems is untested.
+Coding agents for science need tasks whose answers can be checked
+automatically. Our supervisor asked us to build such tasks from openly
+licensed research notebooks, using the authors' stored outputs as ground truth
+where possible and the open D3-Gym pipeline for task creation. We report what
+we built and measured. We traced a public corpus of 27{,}271 notebooks down to
+879 whose archived re-execution reproduced the original results, ran 457
+further notebooks to completion in pinned offline environments, and adapted D3-Gym's
+four-stage creation workflow to hosted models. Run at scale, it produced
+{\nCrAllTasks} tasks, but they contain only {\nCrAllProg} reference programs
+and {\nCrAllSkel} program structures, and {\nCrEvalNotPython} of the generated
+evaluators ({\nCrEvalNotPythonPct}\%) are not executable code. In response to
+our supervisor's feedback we extended our task factory, which uses one
+reviewed evaluator, with method-level generation. Its frozen {\nAllTasks}-task collection
+has {\nAllSkel} program structures, and at an equal budget of 1{,}000 tasks it
+is expected to contain {\nSkelRatioThousand}$\times$ more than the creation
+export. Our supervisor then scaled the team's pipelines on lab infrastructure
+to {\svTasks} tasks and reported {\svTrainOutcome} after fine-tuning a model.
+An independent open-weight solver evaluation was not completed.
 \end{abstract}
 
-\section{Introduction}
-SciCode~\cite{tian2024scicode} (80 problems split into 338 subproblems) and
-ScienceAgentBench~\cite{chen2025scienceagentbench} (102 tasks from 44
-publications) rely on scientists to write and validate a limited number of
-tasks. D3-Gym~\cite{moussa2026d3gym} automates construction: starting from
-5{,}111 candidate tasks, it keeps 565 verifiable tasks from 239 repositories
-after data-integrity filtering, execution and judging, with generated
-evaluation scripts. Instruction data generated from open-source code helps code
-models~\cite{wei2024magicoder}. Duplicates, however, inflate dataset size and,
-through train--test overlap, evaluation results~\cite{lee2022dedup,
-allamanis2019duplication,riddell2024contamination}. When tasks come from
-templates, a large count can hide a few programs applied to many columns.
+\section{Goal and overview}\label{sec:goal}
+Benchmarks for scientific coding agents are small because experts write and
+check every task: SciCode has 80 problems~\cite{tian2024scicode} and
+ScienceAgentBench 102 tasks~\cite{chen2025scienceagentbench}. D3-Gym automates
+task creation from scientific code repositories with a four-stage workflow:
+filter a candidate, run a reference program, judge its output with a language
+model, and generate an evaluation script~\cite{moussa2026d3gym}. Our
+supervisor's goal was to apply this idea to executed research notebooks. A
+notebook stores the outputs the authors obtained, so a task derived from it can
+be checked against the authors' own numbers rather than only against a program
+we wrote. The supervisor asked us to use an existing open pipeline and
+open-weight models, keep results reproducible, and measure how well models
+solve the tasks.
 
-Unlike these works, we release no benchmark and report no agent scores. We
-measure what a generated corpus contains. \textbf{RQ1:} How redundant is a
-1{,}064-task union at the level of programs, operations, data and sources, and
-how do template expansion and method-level generation compare \emph{at an
-equal task budget}? \textbf{RQ2:} Can exact or lexical deduplication replace
-the semantic review applied to generated candidates? \textbf{RQ3:} Which
-verification evidence covers the corpus, and does it reproduce in a fresh,
-isolated environment?
+The project started with two tracks. In \emph{Track~A} we learned the D3-Gym
+pipeline: solve existing tasks from their instructions, data and previews
+alone, score them with its \texttt{run\_and\_eval} script, and adapt the
+creation stages to the Claude Code and Codex command-line agents. In
+\emph{Track~B} we reproduced the notebook funnel of Samuel and
+Mietchen~\cite{samuel2024notebooks,samuel2023dataset} and tried to recover
+notebooks that had failed, with pinned environments and cell-level comparisons.
+The project then moved in four steps. \emph{Mid-November:} both tracks ran
+on a handful of D3-Gym tasks and notebooks. \emph{Late November:} our first
+creation run from a notebook stopped on a model usage limit, so we built
+reproducible references and controls first and completed creation for a
+notebook in early December. \emph{Early December:} the supervisor prioritized
+scale; generators and our task factory produced a 2{,}025-task archive, our
+creation runs turned it into {\nCrAllTasks} D3-Gym tasks, and the factory
+accepted 114 blindly solved tasks. \emph{From 10 December:} the supervisor
+found the 1{,}958 tasks highly redundant, we answered with method-level
+generation and a frozen {\nAllTasks}-task collection, and he scaled the
+pipelines to {\svTasks} tasks on lab infrastructure.
+Fig.~\ref{fig:pipeline} shows the resulting pipeline.
 
-\textbf{Contributions.} (i)~Explicit units of diversity with a sensitivity
-analysis of structural proxies and real merge and split cases
-(Sec.~\ref{sec:measure}). (ii)~Equal-budget comparisons cross-checked against the
-analytical rarefaction expectation, including a matched-source comparison.
-(iii)~A same-pool comparison of exact, lexical and semantic filtering. (iv)~A
-sandboxed re-execution and evaluator-control study with explicit denominators.
-The pipeline (Sec.~\ref{sec:pipeline}) is the object of the audit, not a new
-contribution. We claim no downstream training gains.
-
-\section{Pipeline and corpus}\label{sec:pipeline}
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[node distance=2.5mm and 3mm, font=\scriptsize,
+\begin{tikzpicture}[node distance=2mm and 1.4mm, font=\scriptsize, inner sep=1.5pt,
   box/.style={draw, rounded corners=2pt, align=center, inner sep=2pt, minimum height=6mm},
-  arr/.style={-{Latex[length=1.5mm]}}]
-\node[box, fill=gray!10] (src) {Notebooks, pinned\\published data};
-\node[box, right=of src] (gen) {Generate: recovery,\\templates, method packs};
-\node[box, right=of gen] (ref) {Reference run\\twice, no network};
-\node[box, below=of ref] (chk) {Oracle and\\evaluator controls};
-\node[box, left=of chk] (gate) {Review, overlap gate,\\licenses, caps};
-\node[box, left=of gate, fill=gray!10] (out) {Curator-only files;\\solver inputs};
-\draw[arr] (src) -- (gen); \draw[arr] (gen) -- (ref); \draw[arr] (ref) -- (chk);
-\draw[arr] (chk) -- (gate); \draw[arr] (gate) -- (out);
+  arr/.style={-{Latex[length=1.4mm]}}]
+\node[box, fill=gray!10] (src) {Notebooks and\\published data};
+\node[box, right=of src] (rec) {Recover in pinned,\\offline containers};
+\node[box, right=of rec] (gen) {Create task:\\D3-Gym or factory};
+\node[box, below=of gen] (ref) {Reference run twice;\\oracle; evaluator};
+\node[box, left=of ref] (gate) {Review, rights,\\caps, ledger};
+\node[box, left=of gate, fill=gray!10] (out) {Solver inputs /\\curator files};
+\draw[arr] (src) -- (rec); \draw[arr] (rec) -- (gen); \draw[arr] (gen) -- (ref);
+\draw[arr] (ref) -- (gate); \draw[arr] (gate) -- (out);
 \end{tikzpicture}
-\caption{Task construction. The solver receives only the instruction, inputs
-and a preview; references, oracles, evaluators and ledgers stay with the
+\caption{Task pipeline. A solver receives only the instruction, input data and
+a preview; reference programs, oracles, evaluators and ledgers stay with the
 curator.}
 \label{fig:pipeline}
 \end{figure}
 
-\textbf{Task representation.} A task has an instruction, input files, a
-reference (gold) program that writes a JSON result, a parameter record
-(\texttt{computation.json}), an evaluator and provenance (source notebook,
-file hashes, license notices). The \emph{stored reference output} is the JSON
-that the reference program wrote when the union was frozen; evaluators compare
-solver answers with it. All {\nAllTasks} tasks use one byte-identical
-evaluator: strings, booleans and keys must match, lists are order-sensitive,
-and numbers must be finite and satisfy \texttt{math.isclose} with relative
-tolerance $10^{-8}$ and absolute tolerance $10^{-9}$.
+\section{What we implemented}\label{sec:impl}
+\textbf{Task format.} A task has an instruction, input files, a preview, a
+curator-side reference program that writes a JSON result, an evaluator and a
+provenance record (source, file hashes, code and data licenses). We separate
+four kinds of evidence: (a)~the reference runs twice in fresh network-less
+containers with identical output bytes; (b)~the evaluator accepts the correct
+output and rejects derived wrong answers (\emph{controls}); (c)~the output
+agrees with an independent implementation (an \emph{oracle}) or with the
+notebook authors' stored output; (d)~a separate agent that sees only the solver
+inputs produces an accepted answer. Only (c) speaks to correctness, and only
+an agreement with stored outputs is ground truth from the authors. Tasks built from new analyses of published data are \emph{reference-validated extensions}, not reproductions.
+A curator-side \emph{ledger} records which evidence each task has.
 
-\textbf{Construction routes} (Fig.~\ref{fig:pipeline}). Sources are public
-notebooks, including those catalogued by Samuel and
-Mietchen~\cite{samuel2024notebooks,samuel2023dataset}, and the data they load.
-\emph{Template expansion} instantiates a group-by aggregation over different
-inputs, keys and statistics. \emph{Named-method generation} writes one task per
-scientific method (an estimator, test or numerical scheme) grounded in a
-notebook's topic or data. Some of these share a \emph{dispatcher} program that
-selects the method from \texttt{computation.json}. We call group-by,
-per-task named-method and dispatcher tasks the three \emph{task families}. In the \emph{task packs},
-one model agent wrote the instruction and reference, a second agent that saw
-only the instruction and data wrote an independent oracle, and a reviewer agent
-rejected weakly grounded, trivial or duplicated methods. A rule-based
-\emph{overlap gate} held back methods similar to already covered ones until a
-curator recorded how they differ. Caps of 10 tasks per notebook and 30 per identified
-Zenodo record (a public data repository) are team curation choices.
+\textbf{Track B: funnel and recovery.} The Samuel--Mietchen database records
+an archived re-execution of every notebook. We recomputed the funnel with
+explicit SQL definitions (Table~\ref{tab:stages}). The supervisor's initial
+figures (1{,}287 notebooks without error, 947 with identical results, 426 with
+a permissive license) are consistent with a looser criterion (a missing error
+reason) that also counts 84 and 68 timeout-marked records; an exploratory
+six-license filter returns 426, but the intended allowlist is unconfirmed, so
+we keep both definitions separate. For recovery, we reassembled code cells in
+order and ran each notebook twice in a fresh, read-only, network-less Docker
+container with compatible pinned dependencies and cached data.
 
-\textbf{Validation levels.} (a)~Reference execution twice in fresh network-less
-containers; (b)~evaluator controls; (c)~agreement with a \emph{previously
-stored pipeline output} (a pack validation reference or an earlier oracle
-result, never an output of the original notebook); (d)~agreement with an
-independent oracle; (e)~blinded solving by a separate agent. Levels (a)--(c)
-test determinism and evaluator behaviour, not scientific correctness; (d) with
-model agents is useful but not human validation. The handoff \emph{ledger}
-records which levels have a stored record (a \emph{receipt}) per task.
+\textbf{Track A: solving and creating D3-Gym tasks.} We studied D3-Gym's
+stages on existing tasks. For Task~95 (protein RMSD) we wrote an exact
+reference and a set of 21 controls for its native evaluator. For Task~290
+(spatial interpolation of station temperatures) we compared the task's kriging
+method against a linear baseline. To create tasks, we patched the pinned
+D3-Gym workflow (commit \texttt{5c98135}) so that Stages~1 and~4 call a hosted
+Qwen model (\texttt{qwen3.7-plus}) through the Claude Code CLI and Stage~3 calls
+a Codex CLI judge in an isolated session. Stage~2 runs the reference twice in a
+pinned Python image without network. We added batch intake with
+license screening, resumable state and budget ceilings.
 
-\textbf{Corpus.} The frozen union (SHA-256 of its archive \texttt{b9e3a284\ldots}) holds
-{\nGbTasks} group-by tasks and {\nNmTasks} named-method tasks ({\nPtTasks} with
-per-task programs, {\nDispTasks} using dispatchers) from {\nAllNb} notebooks.
-Inputs are {\nLabReal} real, {\nLabSynthetic} synthetic (generated for
-method tasks grounded in a notebook's topic) and {\nLabUnknown} of unrecorded
-origin. Notebook recovery, a third route, is reported in
-Appendix~\ref{app:recovery}. Other team collections overlap with it at different
-validation stages; their sizes must not be added (Appendix~\ref{app:collections}).
-
-\section{Measurement}\label{sec:measure}
-\textbf{Structural units.} We hash (1)~the normalized instruction (case-folded,
-whitespace-collapsed), (2)~the reference program bytes, (3)~its canonical
-abstract syntax tree (AST), which drops comments, docstrings and annotations and
-renames local identifiers by first appearance while keeping imported names,
-builtins and attribute names such as \texttt{np.median}, and (4)~a
-\emph{skeleton}: the canonical AST with every string and numeric literal
-replaced. We also use (5)~the declared \emph{operation} (the method name, or the
-group-by operator plus extra steps such as correlation or regression), and
-(6)~the operation plus the chosen set of statistics. Datasets are identified by
-the hash of all input files. These units measure structural diversity. They do
-not measure scientific or functional diversity: a shared skeleton does not
-prove equivalence, and distinct skeletons do not prove distinct methods.
-
-\textbf{Concentration} uses richness, the Shannon effective number
-$\exp(-\sum_f p_f\log p_f)$~\cite{hill1973} and top-$k$ shares.
-
-\textbf{Equal-budget comparison.} The two routes produced different numbers of
-tasks, so we use rarefaction~\cite{hurlbert1971}. For budget $k$ we draw $k$
-tasks without replacement, count distinct units, and repeat 2{,}000 times for
-$k\in\{25,50,100,150,\dots,400\}$ (seed 42), reporting the mean and the
-2.5--97.5\% quantiles. These quantiles describe variability within the fixed
-corpus. They are not confidence intervals for future tasks. As an independent
-check, for $N$ tasks in distinct units (classes) of sizes $n_c$, the expected
-number of classes in a subsample is
-\begin{equation}
-E[D_k]=\textstyle\sum_c\bigl[1-\binom{N-n_c}{k}\big/\binom{N}{k}\bigr],
-\end{equation}
-which we evaluate in log space and validate by exhaustive enumeration on small
-populations; Heck et al.~\cite{heck1975} give its variance. The comparison is
-observational: the pools differ in generator, sources and selection. To hold
-sources fixed, we also restrict both pools to the notebooks they share.
-
-\textbf{Lexical similarity} is the Jaccard index of word 3-gram sets.
-
-\textbf{Same-pool filters (RQ2).} The tracked specifications of the 18 packs
-that contributed to the union hold {\nPackCandidates} candidates with recorded
-decisions. \emph{Exact deduplication} flags a candidate if its normalized
-question or method name already appeared in an earlier candidate (in-order
-variant) or in any other candidate (order-free variant). Lexical baselines take the maximum Jaccard similarity to earlier
-candidates, to all other candidates, or to union instructions of other methods
-(more information than the reviewer had). Candidate order is alphabetical by
-pack, not the unrecorded review order, so the order-free variants are the
-primary baselines. We summarize separation by the Mann--Whitney AUC with a
-2{,}000-replicate bootstrap interval. Including the two non-contributing
-packs ({\nAllPackCandidates} candidates) checks survivorship.
-
-\textbf{Sandbox audit (RQ3).} From all {\nAllTasks} ledger rows, sorted by ID,
-we drew 20 tasks per family with seed 20261216, without regard to outcomes.
-Each reference ran twice in a fresh container (no network, read-only root and
-inputs, unprivileged user, no capabilities, 1~CPU, 1~GiB, 128 processes; only
-\texttt{/tmp} and the task's own working directory are writable). Outputs were compared byte for byte with the
-stored reference output. This tests re-execution, not agreement with an
-independent result. The evaluator then judged twelve controls
-derived from the stored output (Table~\ref{tab:sandbox}). Relative perturbations use a
-value with $|v|\geq10^{-3}$, so that $10^{-5}|v|$ exceeds both tolerance terms;
-absolute offsets test values near zero. A control that does not apply (e.g.\ no
-float) is skipped and excluded from its denominator.
+\textbf{Generators and task factory.} Two generators instantiate fixed analyses
+over many inputs: one over NOAA reanalysis temperature and precipitation tiles
+(new analyses of published grids) and one over the cells of a battery-formation
+dataset (Zenodo record 8276087). The \emph{task factory} turns individual
+notebooks into tasks with a reviewed reference, a separate-agent oracle and a
+blinded solve before acceptance. After the supervisor's redundancy feedback we
+extended it with \emph{task packs}: one agent writes a named scientific method
+(an estimator, test or numerical scheme) grounded in a notebook, a second agent
+that sees only the instruction writes an oracle, and a reviewer agent rejects
+weakly grounded or duplicated methods. A cleaned \emph{group-by} generator (one
+statistic per group of a table) supplied template tasks. All union tasks share one reviewed evaluator (exact match for keys, strings and order; numbers within relative
+$10^{-8}$ and absolute $10^{-9}$). Caps limit tasks per notebook (10) and per
+Zenodo record (30).
 
 \section{Results}\label{sec:results}
 \begin{table}[t]
 \centering
-\caption{Distinct units per pool, recomputed from the union. NN: nearest
-neighbour within the pool.}
-\label{tab:units}
+\caption{What each stage produced. Counts are not additive: collections
+overlap and were measured at different stages. M: measured in this report;
+H: historical receipt in the repository; S: supervisor-reported.}
+\label{tab:stages}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrr@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.35cm}rc@{}}
 \toprule
-Unit & Group-by & Named & All \\
+Stage (denominator) & Count & Src \\
 \midrule
-Tasks ($=$ distinct instructions) & \nGbTasks & \nNmTasks & \nAllTasks \\
-Programs (bytes $=$ canonical AST) & \nGbProg & \nNmProg & \nAllProg \\
-Program skeletons & \nGbSkel & \nNmSkel & \nAllSkel \\
-Skeleton $\times$ operation & \nGbSkelMethod & \nNmSkelMethod & \nAllSkelMethod \\
-Declared operations & \nGbMeth & \nNmMeth & \nAllMeth \\
-Operation $+$ statistic set & \nGbMethFine & \nNmMethFine & \nAllMethFine \\
-Datasets / notebooks & \nGbData{} / \nGbNb & \nNmData{} / \nNmNb & \nAllData{} / \nAllNb \\
+\multicolumn{3}{@{}l}{\textit{Track B: notebooks}}\\
+Archived re-execution finished, no timeout (27{,}271) & 1{,}203 & H \\
+\quad and reproduced the original results (1{,}203) & 879 & H \\
+Python notebooks without archived run: all cells twice (603 tried of 4{,}524, incl.\ pilots) & 457 & H \\
+Failed notebooks, stratified sample: usable task (20 of 14{,}614) & 1 & H \\
 \midrule
-Skeleton Shannon eff.\ number & \nGbSkelShannon & \nNmSkelShannon & \nAllSkelShannon \\
-Largest skeleton share (\%) & \nGbSkelLargest & \nNmSkelLargest & \nAllSkelLargest \\
-Dataset Shannon eff.\ number & \nGbDataShannon & \nNmDataShannon & \nAllDataShannon \\
-Top-5 dataset share (\%) & \nGbDataTopFive & \nNmDataTopFive & \nAllDataTopFive \\
-Median NN instr.\ Jaccard & \nGbNNMedian & \nNmNNMedian & -- \\
+\multicolumn{3}{@{}l}{\textit{Track A and D3-Gym creation}}\\
+Creation pilot, all four stages passed (20) & 20 & H \\
+Creation runs, all four stages passed (2{,}001 attempted) & {\nCrAllTasks} & H \\
+\quad generated evaluator parses as Python ({\nCrAllTasks}) & {\the\numexpr1958-528\relax} & M \\
+\quad sample: evaluator behaves correctly on 4 controls ({\nCeSampled}) & {\nCeAllOk} & M \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Task factory and diversified collection}}\\
+Factory tasks accepted after blinded solve (121 IDs) & 114 & H \\
+Frozen union: tasks / reference programs & {\nAllTasks}\,/\,{\nAllProg} & M \\
+\quad with an oracle or earlier pipeline record & 397 & H \\
+\quad sandbox re-run identical to stored output ({\nSbSampled}) & {\nSbReexec} & M \\
+\midrule
+Collaborative scale-up on lab infrastructure & {\svTasks} & S \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/rarefaction.pdf}
-\caption{Equal-budget comparison. Lines: mean distinct units over 2{,}000
-subsamples of $k$ tasks; bands: 2.5--97.5\% subsample quantiles; dotted: the
-analytical expectation $E[D_k]$. At $k=400$ (400 of its 414 tasks), template
-expansion has all {\nGbSkel} of its skeletons and {\nGbNbAtFour} of its {\nGbNb}
-notebooks; the method route reaches {\nNmSkelAtFour} skeletons and {\nNmNbAtFour}
-notebooks. Template expansion covers datasets faster at small budgets
-({\nGbDataAtHundred} versus {\nNmDataAtHundred} at $k=100$); the curves meet at
-$k=400$ ({\nGbDataAtFour} versus {\nNmDataAtFour}), where the template pool
-nears its {\nGbData} datasets.}
-\label{fig:rarefaction}
-\end{figure*}
+\textbf{Notebooks and recovery.} Of the 27{,}271 notebooks, 879 (3.2\%) were
+reproduced by the archived re-execution (Table~\ref{tab:stages}). Our recovery
+campaign ran 457 notebooks completely, twice, that had no archived execution
+at all, and 45 more partially. A run that completes is not yet a task: for
+the failed notebooks, a stratified sample of 20 (four per failure category)
+reached baseline execution for nine (all stopped on a missing module), produced
+two validated numerical repairs and one task whose code and data rights we
+could verify. Missing dependencies and rights review, not compute, were the
+binding constraints.
 
-\textbf{RQ1: redundancy.} Exact instruction deduplication removes no task
-(Table~\ref{tab:units}), yet the {\nGbTasks} group-by tasks run only {\nGbProg}
-programs, and their instructions are near-copies (median NN Jaccard
-{\nGbNNMedian}; {\nGbNNHigh}\% have a neighbour at $\geq0.8$). Named-method tasks
-use {\nNmSkel} skeletons ({\nPtSkel} for the per-task methods, {\nDispSkel} for
-the dispatcher tasks). At $k=400$ (Fig.~\ref{fig:rarefaction}) the method route
-yields {\nNmSkelAtFour} skeletons (quantiles {\nNmSkelAtFourLo}--{\nNmSkelAtFourHi};
-analytical {\nNmSkelAtFourExp}, s.d.\ {\nNmSkelAtFourSd}) against
-{\nGbSkelAtFour}, a ratio of {\nSkelRatioAtFour}. Across all points, the Monte
-Carlo means differ from $E[D_k]$ by at most {\nRarMaxAbsDiff} units (at most
-{\nRarMaxZ} Monte Carlo standard errors). Notebook and
-dataset coverage behave differently (Fig.~\ref{fig:rarefaction}). The method route covers more
-notebooks but concentrates on a few small public datasets (e.g.\ iris, auto-mpg,
-Palmer penguins): its top five datasets supply {\nNmDataTopFive}\% of its tasks
-against {\nGbDataTopFive}\%, and its dataset Shannon effective number is
-{\nNmDataShannon} against {\nGbDataShannon}.
+\textbf{A real task with the authors' ground truth.} Notebook~4083 (MIT code,
+CC-BY-4.0 labels) evaluates a published model of diblock copolymer
+phases~\cite{aldeghi2022polymer}. Our task asks for the ten per-fold macro ROC AUC
+and average precision over five phases and their mean and standard error. The
+reference runs reproducibly, agrees with an exact rational oracle within
+$10^{-15}$, and rounds to the four values the notebook prints
+(ROC $0.79\pm0.00$, PRC $0.47\pm0.01$; ours $0.7920\pm0.0047$ and
+$0.4700\pm0.0070$). D3-Gym's Codex-generated evaluator for this task passed 7
+of 8 controls; it rejected a value within the
+declared tolerance. A curator-corrected version passed all 8, and the
+project's shared evaluator passes all 12 controls in our example. This task is the executable example in our
+repository (Appendix~\ref{sec:repro}).
 
-\textbf{Matched sources.} {\nMsNotebooks} notebooks feed both routes
-({\nMsGbTasks} group-by and {\nMsNmTasks} named-method tasks). At $k={\nMsK}$,
-which is the whole group-by subset, the method route yields {\nMsNmSkel} skeletons
-(analytical expectation) against {\nMsGbSkel} (ratio {\nMsSkelRatio}), but only
-{\nMsNmData} datasets against {\nMsGbData}. At the same budget the full pools give
-a ratio of {\nFullSkelRatioAtMs}. Part of the gap therefore reflects which sources
-each route drew on, and on these sources the method route
-covers far fewer datasets.
+\textbf{Track A baselines.} For Task~290 we held out each geographic quadrant
+in turn (493 stations, models fitted on the other three). Kriging reached an
+RMSE of 2.129 against 2.969 for a latitude-only linear regression and 3.324 for
+the training mean, although each baseline beat kriging in one quadrant. For Task~95,
+the native evaluator accepted 2 correct outputs and rejected 14 of 17 wrong
+ones; the other 3 violate the stated output format but were accepted, so a task's
+evaluator can be weaker than its instruction.
 
-\textbf{Proxy sensitivity.} The count depends on the unit
-(Table~\ref{tab:units}). Canonical ASTs equal byte hashes here, while removing
-literals collapses {\nAllProg} programs to {\nAllSkel} skeletons. Skeletons
-\emph{merge} different computations: one dispatcher skeleton serves
-{\nDispLargestOps} operations selected by \texttt{computation.json}, among them an Anderson--Darling test, Box's $M$ and
-Deming regression. The largest group-by program runs {\nGbBigProgTasks} tasks
-with {\nGbBigProgStatSets} different statistic sets, while the one group-by
-operator is spread over {\nGbOperatorSkeletons} skeletons. Skeletons also
-\emph{split} related methods: of the {\nFlagPairs} pairs that a model audit
-flagged as overlapping (e.g.\ Passing--Bablok and Theil--Sen slopes, both
-approximately medians of pairwise slopes), {\nFlagDiffSkel} lie in different skeletons, and
-their median instruction Jaccard is {\nFlagJacMed}. Counting skeleton $\times$
-operation gives {\nAllSkelMethod} units, and counting statistic sets gives
-{\nAllMethFine}. Neither is a semantic count.
+\textbf{D3-Gym creation at scale.}\label{sec:creation}
+The 20-task pilot passed all four stages with mean stage times of 51\,s
+(filter), 1.4\,s (reference), 6.6\,s (judge) and 60\,s (evaluator generation).
+Our teammate's two creation runs then attempted 2{,}001 tasks and {\nCrAllTasks}
+passed all four stages: {\nCrNoaaTasks} NOAA and {\nCrZenodoTasks} Zenodo tasks.
+Our supervisor reviewed every evaluator and found the collection highly redundant: 11
+NOAA analysis patterns, 371 tasks from one battery record with 7 analyses, about
+18 templates and about 100 one-off tasks. Our static audit of the export agrees
+(Table~\ref{tab:compare}). The {\nCrNoaaTasks} NOAA tasks run only {\nCrNoaaProg}
+reference programs (one per variable) with {\nCrNoaaAnalyses} declared analyses,
+and one program structure covers {\nCrSkelLargest}\% of all tasks. The stage
+receipts also overstated evaluator quality: {\nCrEvalNotPython} of the
+{\nCrAllTasks} evaluator files ({\nCrEvalNotPythonPct}\%) contain the model's
+prose or a tool call written as text instead of code, so Stage~4 had passed
+without checking that the evaluator runs. In a stratified sample of
+{\nCeSampled} tasks ({\nCePerGroup} per source, seed 20261216), each generated
+evaluator ran in a network-less sandbox on the correct output, a wrong value, a
+missing file and malformed JSON. {\nCeAllOk} gave the expected verdict on all
+four (Wilson 95\% {\nCeAllOkLo}--{\nCeAllOkHi}\%); all {\nCeNotPython} non-code
+files crashed, and of the {\nCePython} evaluators that parse, one rejected the correct
+output.
 
 \begin{table}[t]
 \centering
-\caption{Same-pool comparison on {\nPackCandidates} pack candidates. Decisions
-were made by a model reviewer and are not ground truth.}
-\label{tab:gate}
-\footnotesize
-\begin{tabular}{@{}lr@{}}
-\toprule
-Decision & Candidates \\
-\midrule
-Accepted into the union & \nPackAccepted \\
-Rejected: weak link to the cited source & \nPackRejLoose \\
-Rejected: duplicated method & \nPackRejDup \\
-Rejected: trivial / other & \nPackRejTrivial{} / \nPackRejOther \\
-Held by the overlap gate / failed validation & \nPackHeld{} / \nPackFailed \\
-\midrule
-Exact dedup.\ flags: in order / order-free & \nPackExactDups{} / \nPackExactAny \\
-\quad of which semantic duplicates & \nPackExactAmongSem{} of \nPackRejDup \\
-Median max.\ Jaccard, dup.\ / accepted: earlier & \nPackLexDup{} / \nPackLexAcc \\
-\quad any other candidate & \nPackLexAnyDup{} / \nPackLexAnyAcc \\
-\quad union, other methods & \nPackLexUnionDup{} / \nPackLexUnionAcc \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{RQ2: exact versus semantic filtering.} Exact deduplication flags
-{\nPackExactAmongSem} of the {\nPackRejDup} duplicated methods, a method reused
-under the same name on another dataset (Table~\ref{tab:gate}). The others are
-renamed or restated methods. Examples are the same Kozachenko--Leonenko entropy
-estimator on new data, Cliff's $\delta=2p-1$ restating a relative effect, and
-energy distance, which equals a maximum mean discrepancy with a distance
-kernel. Duplicates are \emph{less} lexically similar to other candidates than
-accepted ones under all three baselines (AUC {\nPackAucAny}, bootstrap 95\%
-{\nPackAucAnyLo}--{\nPackAucAnyHi}, for the order-free maximum; 0.5 means no
-separation), so no similarity threshold flags them first. With all 20 packs, {\nAllPackExactAmongSem} of {\nAllPackDup}
-duplicates is flagged. Our reading of the recorded reasons
-(Appendix~\ref{app:dups}) separates exact equivalences from special cases,
-monotone transforms and alternative algorithms for one objective. Human review
-is still needed: {\nPackDupLabel} duplicate labels are explicit, and we assigned
-the other {\nPackDupHeur} from free-text reviewer reasons (listed in a versioned
-mapping file). Most rejections ({\nPackRejLoose}) concern
-grounding, which no deduplication addresses.
-
-\begin{table}[t]
-\centering
-\caption{Sandbox audit of {\nSbSampled} sampled tasks ({\nSbPerFamily} per
-family): verdicts as expected over tasks where the control applies.}
-\label{tab:sandbox}
+\caption{Baseline (D3-Gym creation export) versus the diversified union,
+measured with the same functions. Skeleton: abstract syntax tree of the
+reference program with names and literals removed. $E[D_k]$: expected distinct
+skeletons among $k$ random tasks (exact rarefaction~\cite{hurlbert1971}).}
+\label{tab:compare}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcr@{}}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Check / control & Expected & As expected \\
+ & Creation export & Union \\
 \midrule
-Two runs identical, equal to stored output & -- & \nSbReexec/\nSbSampled \\
-Frozen reference output & accept & \nSbPositiveOk/\nSbPositiveApp \\
-Wrong value / missing file & reject & \nSbWrongValueOk/\nSbWrongValueApp{}, \nSbMissingOutputOk/\nSbMissingOutputApp \\
-Truncated JSON / NaN & reject & \nSbMalformedJsonOk/\nSbMalformedJsonApp{}, \nSbNonFiniteOk/\nSbNonFiniteApp \\
-Relative change $10^{-10}$ / $10^{-5}$ & acc./rej. & \nSbWithinToleranceOk/\nSbWithinToleranceApp{}, \nSbBeyondToleranceOk/\nSbBeyondToleranceApp \\
-Offset $5{\cdot}10^{-10}$ / $10^{-6}$ near 0 & acc./rej. & \nSbAbsoluteWithinOk/\nSbAbsoluteWithinApp{}, \nSbNearZeroBeyondOk/\nSbNearZeroBeyondApp \\
-Integer as float / key order & accept & \nSbIntAsFloatOk/\nSbIntAsFloatApp{}, \nSbReorderedKeysOk/\nSbReorderedKeysApp \\
-Reversed list & reject & \nSbReversedListOk/\nSbReversedListApp \\
+Tasks (all instructions distinct) & \nCrAllTasks & \nAllTasks \\
+Reference programs (byte-distinct) & \nCrAllProg & \nAllProg \\
+Program skeletons & \nCrAllSkel & \nAllSkel \\
+Largest skeleton share (\%) & \nCrSkelLargest & \nUnSkelLargest \\
+Skeleton Shannon effective number & \nCrSkelShannon & \nUnSkelShannon \\
+$E[D_k]$ at $k=100$ / $400$ / $1000$ & \nCrExpSkelHundred{} / \nCrExpSkelFour{} / \nCrExpSkelThousand & \nUnExpSkelHundred{} / \nUnExpSkelFour{} / \nUnExpSkelThousand \\
+Distinct evaluators / parse as Python & \nCrEvalDistinct{} / {\the\numexpr1958-528\relax} & 1 / 1 \\
+Evaluator correct on all controls & \nCeAllOk/\nCeSampled{} (sample) & \nSbSampled/\nSbSampled{} (1 eval.) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{RQ3: verification coverage.} The ledger records two identical
-re-executions and passing controls for all {\nAllTasks} tasks. For
-{\nArchMatch} tasks the output also matches a previously stored pipeline output
-({\nArchPackRef} pack validation references, {\nArchEarlier} earlier oracle or
-evaluation files); {\nArchNone} have none. Our audit reproduced the stored reference
-output in both runs for {\nSbReexec} of {\nSbSampled} tasks, and every control
-returned the expected verdict (Table~\ref{tab:sandbox}). The sample is not 60
-independent checks. The 20 group-by tasks use {\nSbGbPrograms} programs and the
-20 dispatcher tasks {\nSbDispPrograms}, and all tasks share one evaluator.
-If tasks were independent, 20/20 within a family would bound the family-wide
-reproduction rate above {\nSbFamilyLowerBound}\% (exact one-sided 95\%
-bound~\cite{clopper1934}, per family, not simultaneous). With programs as the
-unit, the group-by family offers only {\nSbGbPrograms} independent checks. Rejecting a reversed list is correct only when order
-matters: {\nSbOrderMentions} of {\nSbReversedListApp} instructions contain an
-order-related keyword. Correctness evidence is thinner. {\nEvSeparate}
-tasks have a separate-agent oracle receipt, {\nEvSame} a same-author oracle,
-{\nEvArchived} an archived receipt that was not re-verified, and {\nEvNone}
-none. This measures evidence coverage, not error prevalence. The
-{\nUnrecGbTasks} group-by tasks without a receipt run {\nUnrecGbPrograms}
-programs ({\nUnrecGbPaths} program--operation combinations), so one review per
-combination would cover their shared code, though not task-specific inputs, parameters or
-instruction wording.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/skeleton_budget.pdf}
+\caption{Expected distinct program skeletons when $k$ tasks are drawn at random
+from each collection. Dots mark the full collections. The creation
+export (grey) and the union's template group-by tasks (orange) saturate early;
+named-method tasks (blue) keep adding new program structures.}
+\label{fig:budget}
+\end{figure}
 
-\textbf{Solver evidence.} No solver was run on the union. In the earlier
-factory ledger (a separate collection of 122 rows from the team's earlier task
-factory), a blinded Codex CLI agent succeeded on all 116 recorded first attempts, and 6 rows were not run. Acceptance
-required a successful solve, and one failed solve was removed with its
-ambiguous task, so 116/116 is a selected result (116 of 117 known attempts). It
-shows that these tasks are solvable from solver inputs alone, not that they are
-hard. Notebook recovery cohorts are reported in
-Appendix~\ref{app:recovery}.
+\textbf{Diversified union.}\label{sec:factory}
+The factory accepted 114 tasks from 36 notebooks, each solved by a blinded
+agent before acceptance. The packs and a cleaned group-by generator then
+produced the frozen union of {\nAllTasks} tasks from {\nAllNb} notebooks
+(tasks: {\nLabReal} with real inputs, {\nLabSynthetic} with synthetic inputs designed
+for a method grounded in a notebook, {\nLabUnknown} unrecorded). It has
+{\nAllSkel} skeletons against {\nCrAllSkel} in the export, and at a budget of
+1{,}000 tasks the expected count is {\nUnExpSkelThousand} against
+{\nCrExpSkelThousand} (Fig.~\ref{fig:budget}). Inside the union, the same
+effect separates the two routes: at 400 tasks, template group-by tasks give
+{\nGbSkelAtFour} skeletons and named-method tasks {\nNmSkelAtFour}. On the
+{\nMsNotebooks} notebooks both routes share, the ratio falls to
+{\nMsSkelRatio}$\times$, and the method route uses {\nMsNmData} datasets
+against {\nMsGbData}, so part of the gain comes from source choice. Skeletons
+are structural proxies: one shared program that selects its method from a
+parameter file serves 24 methods, and related
+methods can have different skeletons (Appendix~\ref{app:diversity}). Exact
+deduplication flagged only {\nPackExactAmongSem} of the {\nPackRejDup}
+duplicated methods that the reviewer agent rejected. A sandboxed re-run of a
+stratified sample of {\nSbSampled} union tasks reproduced the stored output in
+both runs for all {\nSbReexec}, and the shared evaluator gave the expected
+verdict on all applicable controls. Correctness evidence is thinner:
+{\nEvSeparate} tasks have a separate-agent oracle, {\nEvSame} a same-author
+oracle, {\nEvArchived} only an output stored earlier by the pipeline (not the
+notebook's), and {\nEvNone} none.
 
-\section{Discussion and limitations}
-Our results support a simple practice: report task counts together with
-program, operation, dataset and source counts at matched budgets, and with the
-proxy used. Template expansion produced {\nGbTasks} tasks from five programs.
-Method-level generation gave more skeletons per budget, less so on shared
-notebooks, and relies on a few datasets. A balanced corpus needs both axes. Lexical and exact
-filters miss the duplicates that review found, but that review is itself
-model-based and partial: {\nFlagPairs} suspected overlaps remain and
-{\nPackHeld} candidates await a human decision.
+\textbf{Collaborative scale-up.} Antonio offered to run the team's task
+generation on lab infrastructure. He reported that running the team's
+pipelines there reached {\svTasks} tasks and that fine-tuning a model on them
+gave {\svTrainOutcome}. These are his preliminary results: the runs, the model
+and the scores are his, we did not reproduce them, and no training
+configuration, score or task manifest was communicated, so we report none.
 
-\textbf{Implications.} First, diversity claims for generated task corpora
-should report rarefaction curves for several units, the normalization used, and
-a comparison on shared sources. A single unit can be gamed by renaming
-variables (byte hashes) or hidden by configuration files (skeletons). Second,
-review effort should start from programs: {\nUnrecGbPrograms} group-by programs
-underlie {\nUnrecGbTasks} unreceipted tasks (task-specific inputs and wording still need checks), while
-each per-task method needs its own review. Third,
-training or evaluation subsets can be stratified by skeleton, dataset and
-notebook so that a few templates or datasets do not dominate. Fourth,
-reproducibility checks should be reported with their dependence structure (shared
-programs and evaluator) rather than as independent successes.
+\section{Model solving, lessons and limitations}\label{sec:discussion}
+\textbf{Solver evidence.} All recorded solver results come from proprietary
+agents. In the factory, a fresh Codex CLI session (\texttt{gpt-6.2-sol},
+medium reasoning) that saw only the instruction and data solved all 116
+recorded first attempts (114 accepted tasks and 2 later removed as
+duplicates; 6 not run). Acceptance required a solve, and the task of one
+earlier failed solve was invalidated as ambiguous, so this result shows
+solvability, not difficulty. Our teammate's
+archived Task~95 prediction matches our trusted reference output byte for
+byte, but its execution receipt was not kept. We did not complete an
+open-weight solver evaluation. The hosted Qwen used for creation was not run as
+a solver; quota limits (an HTTP 429 response, Codex usage limits) interrupted
+runs; we never obtained access to an Apertus endpoint; and our own
+sessions had seen the reference programs, so by our protocol they could not
+launch a blinded solver. A fair evaluation needs fixed models, budgets and
+tasks sampled per method and source, reported per family with intervals.
 
-\textbf{Threats to validity.} (1)~\emph{Proxies}: skeletons and operation
-labels merge and split real computations (Sec.~\ref{sec:results}).
-(2)~\emph{Selection}: the routes differ in sources, generators and review, and
-the matched comparison controls only for notebooks. (3)~\emph{Dependence}:
-tasks share programs and one evaluator, so sample counts overstate independent
-evidence. (4)~\emph{Labels}: duplicate decisions and oracles come from language
-models. (5)~\emph{Correctness}: {\nEvNone} tasks lack correctness receipts and
-no expert reviewed the packs. (6)~\emph{Rights}: {\nLicUnknown} tasks have an
-unknown dataset license, and only 45 tasks have a recorded Zenodo record, so
-the per-record cap is unverified for the rest. (7)~\emph{Transfer}: our
-supervisor reported a separate collection of about 12{,}000 tasks and proposed
-fine-tuning ablations evaluated on SciCode. Its composition, overlap with this
-union and results were not available to us, so transfer is untested.
+\textbf{Constraints that shaped our choices.} Model access decided much of the
+design. A ChatGPT usage limit stopped our first notebook creation run at the
+judge stage, the hosted Qwen account returned HTTP 429 quota errors, and the
+provider's low-cost plan excluded unattended batch scripts, so large runs needed
+pay-as-you-go keys and explicit budget ceilings in our runner. Each created task
+cost about two minutes of model time (filter and evaluator generation), which
+made a second judge or a blinded solve per task the expensive part. Open-weight
+models were limited by hardware: a 4-billion-parameter model on a laptop GPU
+(8\,GiB) and a 14-billion-parameter coder on the SCITAS cluster could draft
+tasks, but few drafts passed validation, and every cluster session started
+with an interactive login. Missing libraries were a constant
+cost: we extended our sandbox image twice, and recovered notebooks often
+needed data or dependencies we could not obtain. These limits explain our main
+turns: deterministic generators where models were costly, one reviewed
+evaluator instead of one generated per task, and a cheap static audit before
+any expensive validation.
 
-\section{Conclusion}
-A thousand generated scientific tasks are not a thousand scientific problems.
-In our union, {\nAllTasks} distinct instructions reduce to {\nAllSkel} program
-skeletons. Method-level generation yielded more distinct skeletons per budget
-than template expansion ({\nSkelRatioAtFour}$\times$ at 400 tasks,
-{\nMsSkelRatio}$\times$ on shared sources), but drew on fewer, more concentrated
-datasets. The exact and lexical
-baselines we tested did not reproduce the semantic review. In a stratified
-sample, references and the evaluator behaved reproducibly in an isolated
-sandbox. Scientific correctness and training value require expert review and
-controlled downstream experiments.
+\textbf{Trade-offs and lessons.} Template generation gave quantity and dataset
+coverage cheaply (the {\nGbTasks} group-by tasks use {\nGbData} datasets) but
+very few programs. Method-level generation gave many programs but relied on a
+few small public datasets, and each method needed its own review. Scientific
+correctness was the slowest axis to improve: reproducibility and controls are
+cheap, independent oracles are not. Counting programs, skeletons and analyses
+at an equal budget, and checking that every evaluator runs, exposed problems
+that task counts and stage receipts hid. Limitations: skeletons and analysis
+labels are proxies; reviewer, oracle and judge decisions come from language
+models, not experts; {\nEvNone} union tasks lack a correctness record; and
+{\nLicUnknown} have an unknown data license.
+
+\textbf{Conclusion.} We turned research notebooks into checkable tasks: a
+measured funnel and recovery campaign, a working D3-Gym creation adaptation, a
+factory with reviewed references and a single evaluator, and one task that
+reproduces the authors' published numbers. Our main lesson is that the number
+of tasks says little without the number of distinct programs and a check that
+every evaluator runs. Open-weight solving remains future work, and
+the supervisor's preliminary fine-tuning
+result is encouraging but not yet verified.
 
 \clearpage
 \section*{Ethical risks}
-The central risk is that automatically generated tasks propagate scientifically
-incorrect computations into the training data or benchmarks of scientific coding
-agents. The stakeholders are researchers who rely on such agents, the readers of
-their results, and the authors of the source notebooks and datasets, whose
-methods may be attributed incorrect computations. A plausible but wrong reference program teaches a model a
-wrong method and also rewards wrong solver answers during evaluation. The impact
-is moderate for a course benchmark but could be severe if trained agents inform
-consequential analyses. We have not measured how often references are wrong,
-but we judge the likelihood non-negligible: determinism is recorded for all
-tasks and reproduced on a 60-task sample, yet {\nEvNone} of {\nAllTasks} tasks
-have no recorded correctness check, the {\nEvSeparate} separate-agent oracles
-were written by language models that may share misconceptions (their agreement
-is informative but not conclusive), and one wrong group-by program would affect
-up to {\nAllSkelLargestTasks} tasks.
+The main risk is that automatically generated tasks carry scientifically wrong
+reference answers into the training data and benchmarks of scientific coding
+agents. Affected stakeholders are researchers who use such agents, readers of
+results produced with them, and the notebook authors, whose work may be
+associated with computations they never performed. A wrong reference teaches a
+model a wrong method and rewards wrong answers during evaluation. Severity is
+moderate for a course benchmark but could be high if trained agents inform
+real analyses. We judge the likelihood as real rather than hypothetical, based
+on our measurements: {\nEvNone} of the {\nAllTasks} union tasks have no
+correctness record; oracles and reviews come from language models that may
+share mistakes; one program structure covers {\nAllSkelLargest}\% of the union,
+so a single error would spread widely; and {\nCrEvalNotPythonPct}\% of the
+evaluators generated in the D3-Gym creation runs were not code even though
+every stage was marked as passed. Duplicated training data also increases
+memorization~\cite{lee2022dedup}, and weak tests accept incorrect
+code~\cite{liu2023evalplus}.
 
-We evaluated the risk with the measurements in this paper: evidence coverage
-per task, a fresh sandboxed re-execution with evaluator controls, and redundancy
-analyses that show how duplication multiplies the weight of any wrong program
-(one program serves {\nAllSkelLargest}\% of the union); duplicated training
-data also increases memorization~\cite{lee2022dedup}
-and that weak test suites accept incorrect code~\cite{liu2023evalplus}. As a
-result, we label each task's evidence level instead of a single ``validated''
-flag, separate solver inputs from references, document the corpus in a
-datasheet~\cite{gebru2021datasheets} with provenance, license notices and data
-origin (real, synthetic or unknown), exclude unvalidated packs from the union,
-and list suspected duplicates for author review. We did not obtain human expert review, and {\nLicUnknown} tasks have
-unresolved data terms. These are the main barriers. Before any training use or
-redistribution, the collection should be restricted to reviewed, rights-cleared
-tasks and evaluated on independent problems. Determinism and agreement between
-model agents are useful evidence, but they do not establish scientific
-validity.
+We took the risk into account in the design. Each task carries its evidence
+level instead of a single ``validated'' flag; references, oracles and
+evaluators never reach the solver; one reviewed evaluator replaces generated
+ones in the factory; every evaluator is checked against wrong-answer controls;
+code and data licenses are recorded separately; and the datasheet lists data
+origin (real, synthetic or unknown)~\cite{gebru2021datasheets}. We could not
+obtain expert review of the references, and {\nLicUnknown} tasks have
+unresolved data terms. These are the remaining barriers. Before training use
+or redistribution, the collection should be limited to reviewed,
+rights-cleared tasks, and gains should be measured on independent problems.
 
 \section*{Acknowledgements}
-We thank our supervisor Antonio Lopardo for the project and guidance, and our
+We thank Antonio Lopardo for proposing and supervising the project, reviewing
+our task collections and scaling the pipeline on lab infrastructure, and our
 course mentor Kaustubh Shripadraj Ponkshe for feedback on reproducibility and
 evaluation. Results attributed to the supervisor are reported as communicated,
-not reproduced.
+not reproduced by us.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

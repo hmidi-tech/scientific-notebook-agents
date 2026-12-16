@@ -6,50 +6,56 @@ Research software for EPFL CS-433 Machine Learning, ML4Science Project 2 (Fall 2
 **Supervisor:** Antonio Lopardo (University of Basel) ·
 **Course mentor:** Kaustubh Shripadraj Ponkshe
 
-**Report:** [`paper/main.pdf`](paper/main.pdf), *How Many Scientific Tasks Are in
-a Thousand? Redundancy and Verification Coverage in Notebook-Grounded Coding Tasks*.
+**Report:** [`paper/main.pdf`](paper/main.pdf), *Scientific Notebook Agents:
+Building Verifiable Tasks from Research Notebooks*.
 
 ## What this project does
 
-Scientific coding agents need many tasks with an executable reference and a
-reliable evaluator. We turn public research notebooks and the datasets they use
-into such tasks. Each task has an instruction, input files, a reference program,
-an evaluator and provenance. We then ask what a large generated corpus actually
-contains:
+Coding agents for science need tasks whose answers can be checked
+automatically. Our supervisor asked us to build such tasks from openly licensed,
+executed research notebooks, using the authors' stored outputs as ground truth
+where possible, with the open D3-Gym pipeline and open-weight models, and to
+measure how well models solve them. The project went through four steps:
 
-1. How redundant is it at the level of programs, operations, data and sources,
-   and how do template expansion and method-level generation compare at an
-   equal task budget?
-2. Can exact or lexical deduplication replace semantic review of generated
-   candidates?
-3. Which verification evidence covers the corpus, and does it reproduce in a
-   fresh, isolated sandbox?
+1. **Track A and Track B (November).** Solve and score existing D3-Gym tasks;
+   reproduce the notebook funnel of Samuel and Mietchen and recover failed
+   notebooks in pinned, offline containers.
+2. **D3-Gym creation (late November to early December).** Adapt the four-stage
+   creation workflow (filter, reference run, judge, evaluator generation) to
+   hosted models, then run it on a 2,025-task archive built from our generators.
+3. **Diversification (from 10 December).** Our supervisor found the 1,958
+   created tasks highly redundant. We answered with a task factory that uses
+   one reviewed evaluator and method-level generation, and froze a 1,064-task
+   collection.
+4. **Scale-up with our supervisor.** Antonio ran the team's pipelines on lab
+   infrastructure. He reported about 14,000 tasks and a small improvement after
+   fine-tuning a model on them (his preliminary result; not reproduced by us).
 
 ## Main results
 
 | Finding | Value | Status |
 |---|---|---|
-| Tasks in the audited union / distinct instructions | 1,064 / 1,064 | measured in this run |
-| Byte-distinct reference programs / program skeletons (AST without literals) | 425 / 89 | measured in this run |
-| Distinct skeletons at 400 tasks: template group-by vs named method | 5.0 vs 74.5 (2.5–97.5% subsample quantiles 70–79; analytical expectation 74.6) | measured in this run |
-| Same comparison on the 40 source notebooks both routes share (190 tasks) | 5.0 vs 29.9 skeletons (6.0×; full pools at 190 tasks: 12.7×), but 85 vs 18 datasets | measured in this run |
-| Skeletons merge different computations (one dispatcher skeleton, 24 methods) and split related ones (15 of 19 flagged overlaps) | proxy, not a semantic count | measured in this run |
-| Model-reviewed duplicates also caught by exact deduplication (same 426 candidates) | 1 of 29 (duplicates are lexically less similar than accepted candidates, AUC 0.33) | measured in this run |
-| Stratified sample (20 per family): two sandboxed runs equal the stored reference output | 60 / 60 | measured in this run |
-| Evaluator controls with the expected verdict (11 derived control types) | all applicable | measured in this run |
-| Tasks without a per-task correctness receipt | 667 / 1,064 | historical ledger |
-| Independent model solving of the union; D3-Gym upstream workflow | not run | — |
-| Downstream fine-tuning or transfer (for example on SciCode) | not run | — |
+| Notebooks whose archived re-execution reproduced the original results | 879 of 27,271 | historical receipt |
+| Python notebooks without an archived run that we ran completely, twice | 457 (603 tried of 4,524) | historical receipt |
+| Real task with the authors' ground truth (notebook 4083) | reference rounds to the notebook's printed ROC 0.79 ± 0.00 and PRC 0.47 ± 0.01 | re-run by `examples/real_task.sh` |
+| D3-Gym creation runs: tasks passing all four stages | 1,958 of 2,001 attempted | historical receipt |
+| … reference programs / program skeletons in those 1,958 tasks | 111 / 30 (1,481 NOAA tasks use 3 programs) | measured |
+| … generated evaluators that are not code (model prose or tool-call text) | 528 / 1,958 (27.0%) | measured |
+| … sampled generated evaluators correct on 4 controls (20 per source) | 66 / 100 (all 33 non-code files crash) | measured |
+| Frozen union: tasks / programs / skeletons | 1,064 / 425 / 89 | measured |
+| Expected distinct skeletons in 1,000 random tasks: creation export vs union | 20.0 vs 87.6 | measured |
+| Union sample re-run in a sandbox: identical to stored output; evaluator controls | 60 / 60; all as expected | measured |
+| Union tasks without a correctness record | 667 / 1,064 | historical ledger |
+| Factory tasks solved by a blinded proprietary agent (Codex CLI) | 116 / 116 recorded first attempts (selected: solving was an acceptance criterion) | historical receipt |
+| Collaborative scale-up; fine-tuning | about 14,000 tasks; small improvement | supervisor-reported |
+| Open-weight solver evaluation | not run | — |
 
-Reproducibility is not correctness: the sandbox audit shows that sampled
-references and the shared evaluator behave deterministically, not that the
-references are scientifically right. The comparison between routes is
-observational (different sources, generators and review), not an ablation.
-
-Numbers come from [`paper/data/`](paper/data/) and are regenerated by the
-scripts below. Read [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for
-what each status means and [`docs/DATASHEET.md`](docs/DATASHEET.md) for the
-corpus, its sources, rights and known limitations.
+Reproducibility is not correctness: re-runs and controls show that references
+and evaluators behave deterministically, not that the references are
+scientifically right. Collections overlap, so their sizes must not be added.
+Read [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for what each status
+means and [`docs/DATASHEET.md`](docs/DATASHEET.md) for sources, rights and
+limitations.
 
 ## Quickstart (5 minutes, offline, no private data)
 
@@ -61,72 +67,101 @@ cd scientific-notebook-agents
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -r requirements.txt && python -m pip install -e .
 
-bash examples/quickstart.sh          # end-to-end SYNTHETIC task demo
+bash examples/real_task.sh           # one REAL task, end to end (about 2 s)
+bash examples/quickstart.sh          # two SYNTHETIC tasks, end to end
 python -m pytest -q                  # offline test suite
-python scripts/paper_figures.py      # figure and numbers of the paper
+python scripts/paper_figures.py      # figures and numbers of the report
 cd paper && latexmk -pdf main.tex    # the report (needs a TeX distribution)
 ```
 
-`examples/quickstart.sh` builds two SYNTHETIC tasks, one per construction route
-(template group-by and named method). It then runs each reference twice,
-compares it with an independent exact-arithmetic oracle and runs the production
-evaluator on the reference output and the derived controls that apply (wrong
-value, missing file, malformed JSON, NaN, relative-tolerance boundary,
-absolute offsets near zero, integer as float, key order and reversed list). It ends with `QUICKSTART PASS` and writes a receipt
-under `.local/quickstart/`. If you pass `--docker-image <local image with
-Python 3>`, references run in the same network-less, read-only, unprivileged
-sandbox used in the paper. Without it, a `python -I` subprocess is used, which
-is not a security boundary. The demo calls no model and does not imitate a
-solver.
+### The real example: notebook 4083
+
+`examples/real_task.sh` uses one rights-reviewed task from
+[`experiments/zenodo_d3_batch/`](experiments/zenodo_d3_batch/). The source is
+the analysis notebook of `coleygroup/polymer-chemprop-data` (commit `2af92df9`,
+MIT code license; phase labels CC-BY-4.0; model scores reused with attribution;
+Aldeghi and Coley, Chem. Sci. 2022, DOI 10.1039/D2SC02839E). The task asks for
+the ten-fold macro ROC AUC and average precision of a published polymer-phase
+model, with their mean and standard error. The script:
+
+1. checks every task file against the SHA-256 in `candidates.json`;
+2. copies the **solver view** (instruction and dataset only) to `solver_view/`;
+3. runs the curator-side reference twice and checks that both outputs are
+   identical and equal to the hash recorded in the historical receipt;
+4. compares the result with an independent exact-arithmetic oracle;
+5. checks that it rounds to the values the authors' notebook prints
+   (`PRC = 0.47 +/- 0.01  ROC = 0.79 +/- 0.00`);
+6. runs the project's evaluator on the correct output and 11 derived wrong or
+   edge-case answers, plus a two-decimal answer that must be rejected.
+
+It prints `REAL TASK task_zenodo_4083 PASS` and writes a receipt under
+`.local/real_task/`. Options: `--docker-image sna-sci:v3` runs the reference in
+the network-less sandbox; `--prediction DIR` scores your own
+`pred_results/diblock_metrics.json`. The instruction is in
+`experiments/zenodo_d3_batch/matched_tasks/task_zenodo_4083/task_instruction.txt`.
+If you want to solve it yourself, read only the instruction and the dataset,
+not `gold_program.py`.
+
+`examples/quickstart.sh` does the same on two SYNTHETIC tasks (template
+group-by and named method). Without `--docker-image`, both examples use a
+`python -I` subprocess, which is not a security boundary; this is acceptable
+only because the references are reviewed project code. Untrusted code (model
+output, solver submissions) must run in the Docker sandbox.
 
 `bash scripts/reproduce_local.sh` runs preflight, tests, Ruff, the earlier
-SYNTHETIC demos and the quickstart, and stores receipts under
+SYNTHETIC demos and both examples, and stores receipts under
 `reports/local-runs/`.
 
-## Reproducing the paper
+## Reproducing the report
 
 | Step | Command | Needs |
 |---|---|---|
-| Figure 2, analytical rarefaction check and all number macros | `python scripts/paper_figures.py` | tracked `paper/data/` only |
+| Figures and all measured number macros | `python scripts/paper_figures.py` | tracked `paper/data/` only |
 | PDF | `cd paper && latexmk -pdf main.tex` | TeX Live |
-| Corpus statistics, proxy sensitivity, matched sources (Tables I–II, Fig. 2 data) | `python scripts/paper_union_audit.py --handoff <dir> --union <dir>` | private handoff |
-| Sandbox audit (Table III) | `python scripts/paper_sandbox_audit.py --handoff <dir> --curator <dir> --image sna-sci:v3 --per-family 20 --seed 20261216` | private handoff, Docker |
+| Real task (Sec. III) | `bash examples/real_task.sh` | tracked files only |
+| Creation-export audit (Table II, Fig. 2) | `python scripts/paper_creation_audit.py --creation-zip <zip> --handoff <dir> --union <dir>` | private archives |
+| Generated-evaluator sample | `python scripts/paper_creation_evaluators.py --creation-zip <zip> --image sna-sci:v3` | private archive, Docker |
+| Union statistics | `python scripts/paper_union_audit.py --handoff <dir> --union <dir>` | private handoff |
+| Union sandbox audit | `python scripts/paper_sandbox_audit.py --handoff <dir> --curator <dir> --image sna-sci:v3 --per-family 20 --seed 20261216` | private handoff, Docker |
 
-The 1,064-task union contains reference programs, gold outputs and evaluators.
-These must not reach a solver, so the union is not in Git. Authorized graders
-and mentors can obtain the handoff archive
+The archives contain reference programs, gold outputs and evaluators, so they
+are not in Git. Authorized graders and mentors can obtain them from the team:
 `SNA-handoff-1064-tasks-20261210.zip` (SHA-256
-`ae4a0de28cac8d278073b9acb91b02a6d666c3b8a3140db1288605d233b0eff3`) from the
-team on request. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md) for
-extraction, verification and the exact commands, seeds and environment.
+`ae4a0de28cac8d278073b9acb91b02a6d666c3b8a3140db1288605d233b0eff3`) and
+`d3_creation_1958_combined.zip` (SHA-256
+`2737967b4d244a24be82ab67114d9fdf7973fba416eb4c230f5ffa5b5e367dfb`). The
+about 14,000-task collection is held by our supervisor; we have no copy. See
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ## Collections (do not add their sizes)
 
-The team produced several overlapping collections at different validation
-stages: notebook-recovery cohorts, a 2,025-task curator archive, 1,958 D3-Gym
-creation outputs derived from it, a 114-task factory acceptance ledger, a
-157-task curated set, and the frozen 1,064-task union audited in the report. Our
-supervisor separately reported about 12,000 tasks, which are not ours and whose
-overlap with the union is unknown. See Appendix C of the report and
+Notebook-recovery cohorts; a 2,025-task curator archive; 1,958 D3-Gym creations
+derived from it; a 114-task factory ledger; Omar's 157-task curated set; the
+diversified collection reported at 500, 700 and finally the frozen 1,064-task
+union; and about 14,000 tasks from the scale-up our supervisor ran with the
+team's pipelines. See Appendix C of the report and
 [`docs/DATASHEET.md`](docs/DATASHEET.md).
 
 ## Known limitations
 
-- Structural units (program bytes, skeletons, operation labels) are proxies;
-  they neither prove nor exclude scientific equivalence.
-- Duplicate decisions and oracles were produced by language-model agents; no
-  domain expert reviewed the packs. [`docs/AUTHOR_REVIEW_SHEET.md`](docs/AUTHOR_REVIEW_SHEET.md)
-  lists the cases for author review.
-- 667 tasks have no per-task correctness receipt; 17 have an unknown dataset
-  license; only 45 tasks have a recorded Zenodo record.
-- No downstream training or transfer experiment was run.
+- No open-weight solver evaluation was completed; all recorded solver results
+  come from a proprietary agent (Codex CLI) on tasks where solving was an
+  acceptance criterion.
+- The 14,000-task collection and the fine-tuning result are supervisor-reported;
+  we did not reproduce them and no training configuration or score was shared.
+- Structural units (program bytes, skeletons, analysis labels) are proxies.
+- Duplicate decisions, oracles and judges come from language-model agents; no
+  domain expert reviewed the tasks
+  ([`docs/AUTHOR_REVIEW_SHEET.md`](docs/AUTHOR_REVIEW_SHEET.md)).
+- 667 union tasks have no per-task correctness record; 17 have an unknown
+  dataset license.
 
 ## Repository map
 
 | Location | Contents |
 |---|---|
 | [`paper/`](paper/) | Report source, bibliography, figures, aggregate data and generated macros |
-| [`examples/`](examples/) | End-to-end SYNTHETIC quickstart |
+| [`examples/`](examples/) | Real-task example (notebook 4083) and SYNTHETIC quickstart |
 | [`src/scientific_notebook_agents/`](src/scientific_notebook_agents/) | Package: diversity metrics, evaluators, notebook audit, D3 lifecycle, corpus tools |
 | [`scripts/`](scripts/) | Pipelines: task factory, generators, re-execution, overlap gate, handoff builders, paper analyses |
 | [`experiments/`](experiments/) | Task packs, recipes, recovery studies and archived pilot material |
@@ -178,9 +213,9 @@ add one, the default copyright of the authors applies.
 To cite the report:
 
 ```bibtex
-@techreport{hmidi2026thousand,
-  title  = {How Many Scientific Tasks Are in a Thousand? Redundancy and
-            Verification Coverage in Notebook-Grounded Coding Tasks},
+@techreport{hmidi2026notebookagents,
+  title  = {Scientific Notebook Agents: Building Verifiable Tasks from
+            Research Notebooks},
   author = {Hmidi, Mohamed Amine and Bensaid, Omar Marouane and Yebari, Mohamed},
   institution = {EPFL, CS-433 Machine Learning, Project 2},
   year   = {2026}

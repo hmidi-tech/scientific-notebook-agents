@@ -22,7 +22,7 @@ interpreter. Use the project environment's interpreter explicitly.
 |---|---|
 | `MEASURED_IN_THIS_RUN` | Recomputed on 16 December 2026 by a script in this repository; output in `paper/data/` |
 | `REPORTED_IN_HISTORICAL_LOG` | Read from an earlier receipt or report (for example the handoff `summary.json` or `reports/final-acceptance.json`); not re-run |
-| `SUPERVISOR_REPORTED` | Communicated by the supervisor; not available for audit |
+| `SUPERVISOR_REPORTED` | Communicated by the supervisor (for example about 14,000 tasks and a small fine-tuning gain); not available for audit |
 | `NOT_RUN` | No experiment was performed; never counted as a pass or a zero |
 
 ## Level 1: public reproduction (no private data)
@@ -32,13 +32,17 @@ python -m pip install -r requirements.txt && python -m pip install -e .
 python scripts/preflight.py
 python -m pytest -q
 ruff check src tests scripts examples experiments/synthetic_solution
+bash examples/real_task.sh                  # REAL task (notebook 4083); add --docker-image sna-sci:v3
 bash examples/quickstart.sh                 # add --docker-image <local image> for the sandbox
-python scripts/paper_figures.py             # paper/figures/rarefaction.pdf, paper/generated/numbers.tex
+python scripts/paper_figures.py             # paper/figures/*.pdf, paper/generated/numbers.tex
 (cd paper && latexmk -pdf -interaction=nonstopmode main.tex)
 ```
 
 Expected results on 16 December 2026: `pytest` reports 0 failures (see the test
-log below); the quickstart prints `QUICKSTART PASS` with every applicable control as
+log below); the real task prints `REAL TASK task_zenodo_4083 PASS` (inputs match
+the manifest, two identical runs equal to the recorded output hash `a0bee2f9...`,
+agreement with the exact oracle and with the notebook's printed
+`PRC = 0.47 +/- 0.01  ROC = 0.79 +/- 0.00`, 12/12 evaluator controls as expected); the quickstart prints `QUICKSTART PASS` with every applicable control as
 expected (10/10 and 11/11 for the two SYNTHETIC tasks); `paper_figures.py` regenerates `numbers.tex` byte for byte (CI checks this
 with `git diff --exit-code`).
 
@@ -100,6 +104,35 @@ Design choices and seeds:
   candidates, adding the 13 unvalidated `a01` candidates) is stored in
   `paper/data/robustness.json`.
 
+## Level 2b: the 1,958-task D3-Gym creation export
+
+The export of the team's two D3-Gym creation runs is private curator material
+(reference programs, gold outputs and generated evaluators). Graders can obtain
+`d3_creation_1958_combined.zip` (364,857,597 bytes, SHA-256
+`2737967b4d244a24be82ab67114d9fdf7973fba416eb4c230f5ffa5b5e367dfb`) from the
+team. Both scripts verify this hash before reading it.
+
+```bash
+python scripts/paper_creation_audit.py --creation-zip <zip> \
+    --handoff .local/handoff/SNA-handoff-1064 --union .local/handoff/SNA-handoff-1064/curator/union
+python scripts/paper_creation_evaluators.py --creation-zip <zip> --image sna-sci:v3
+```
+
+The audit (about 20 s) reads the archive with `zipfile` and parses programs
+with `ast`; it executes nothing and writes `paper/data/creation_audit.json`.
+The evaluator check (about 4 min) draws 20 tasks per source with seed 20261216
+and runs each generated evaluator, which is untrusted model-written code, only
+inside the Docker sandbox, on four controls (correct output, wrong value,
+missing file, malformed JSON). It writes `paper/data/creation_evaluators.json`
+(task IDs and verdicts only). Measured on 16 December 2026: 1,958 tasks, 111
+programs, 30 skeletons, 528 evaluator files that are not Python; 66 of the 100
+sampled evaluators were correct on all four controls, all 33 non-code files
+crashed and one executable evaluator rejected the correct output.
+
+The about 14,000-task collection produced by our supervisor on lab
+infrastructure is not available to the team; it cannot be reproduced from this
+repository.
+
 ## Level 3: rebuilding the corpus
 
 Rebuilding the union needs the private production kit, Docker and many hours. A
@@ -115,7 +148,7 @@ a clean clone.
 
 | Check | Baseline `9cf8880` | This version |
 |---|---|---|
-| `pytest -q` | 665 passed, 66 skipped, 3 failed | 695 passed, 66 skipped, 0 failed |
+| `pytest -q` | 665 passed, 66 skipped, 3 failed | 702 passed, 66 skipped, 0 failed |
 | Same with CI's dependency set (no pandas, openpyxl, requests) | 17 additional failures | 0 failed (dependencies added as the `science` extra) |
 | `ruff check` | 251 findings | 0 |
 | `ruff format --check` (CI paths) | 76 files | 0 (narrow, documented exclusions) |
