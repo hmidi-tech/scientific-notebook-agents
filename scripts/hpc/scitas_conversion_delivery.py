@@ -23,20 +23,32 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("delivery", type=Path)
-    parser.add_argument("--lane", nargs=2, action="append", type=Path, required=True,
-                        metavar=("OUT", "INBOX"), help="Jed validation output and its inbox")
+    parser.add_argument(
+        "--lane",
+        nargs=2,
+        action="append",
+        type=Path,
+        required=True,
+        metavar=("OUT", "INBOX"),
+        help="Jed validation output and its inbox",
+    )
     args = parser.parse_args()
     os.umask(0o077)
     tasks, seen = [], set()
     for out, inbox in args.lane:
         for report in sorted(out.glob("task_zenodo_*/result.json")):
             tid = report.parent.name
-            gold = next((inbox / tid).glob(
-                "curator/matched_tasks/*/benchmark/eval_programs/gold_results/*.json"))
+            gold = next(
+                (inbox / tid).glob(
+                    "curator/matched_tasks/*/benchmark/eval_programs/gold_results/*.json"
+                )
+            )
             rows = json.loads(gold.read_text())
-            digest = hashlib.sha256(json.dumps(
-                [[r["key"], [round(v, 6) for v in r["values"]]] for r in rows], sort_keys=True
-            ).encode()).hexdigest()
+            digest = hashlib.sha256(
+                json.dumps(
+                    [[r["key"], [round(v, 6) for v in r["values"]]] for r in rows], sort_keys=True
+                ).encode()
+            ).hexdigest()
             if digest in seen:
                 continue
             seen.add(digest)
@@ -51,20 +63,26 @@ def main():
                 tar.add(out / tid / sub / tid, arcname=f"matched_tasks/{tid}")
     with tarfile.open(args.delivery / "conversion-review.tar.gz", "w:gz") as tar:
         for tid, _, out, inbox in tasks:
-            for name in ("result.json", "controls/evaluator-controls.json",
-                         "dependence/reference/reference-receipt.json"):
+            for name in (
+                "result.json",
+                "controls/evaluator-controls.json",
+                "dependence/reference/reference-receipt.json",
+            ):
                 path = out / tid / name
                 if path.is_file():
                     tar.add(path, arcname=f"review/{tid}/{name}")
             tar.add(inbox / tid / "result.json", arcname=f"review/{tid}/local-result.json")
     manifest = {
-        "campaign": "llm-conversion-02", "tasks": len(tasks),
+        "campaign": "llm-conversion-02",
+        "tasks": len(tasks),
         "task_ids": [t for t, *_ in tasks],
-        "status": "JED_APPTAINER_VALIDATED", "final_accepted_new": 0,
-        "independent_solver": "NOT_RUN", "stage_h": "QUEUE_ONLY",
+        "status": "JED_APPTAINER_VALIDATED",
+        "final_accepted_new": 0,
+        "independent_solver": "NOT_RUN",
+        "stage_h": "QUEUE_ONLY",
         "slurm_jobs": sorted({r["slurm_job_id"] for _, r, *_ in tasks if r.get("slurm_job_id")}),
         "note": "Curator archive contains gold programs and evaluators; keep it out of solver "
-                "environments. Blinded archive contains instructions and datasets only.",
+        "environments. Blinded archive contains instructions and datasets only.",
     }
     (args.delivery / "manifest.json").write_text(json.dumps(manifest, indent=1))
     sums = [f"{sha(p)}  {p.name}" for p in sorted(args.delivery.iterdir()) if p.is_file()]

@@ -71,9 +71,7 @@ def _analysis():
         "headings": ["# Station temperatures"],
         "imports": ["pandas"],
         "data_paths": ["observations.csv"],
-        "relevant_cells": [
-            {"index": 2, "calls": ["read_csv"], "data_paths": ["observations.csv"]}
-        ],
+        "relevant_cells": [{"index": 2, "calls": ["read_csv"], "data_paths": ["observations.csv"]}],
         "subtasks": [{"cell": 4, "slice": [2, 4], "operations": ["groupby", "mean"]}],
         "automatic_proposals": [],
     }
@@ -150,9 +148,9 @@ def test_modelbackend_proposals_share_budget_cache_and_stageg_path(tmp_path, mon
     state = tmp_path / "state"
     (state / "inputs").mkdir(parents=True)
     (state / "inputs" / DATA_SHA).write_text("station,temperature\nA,1.0\n")
-    config = {"deployment": {"model_synthesis": scitas.approved_model_synthesis(
-        _policy(), _eligible()
-    )}}
+    config = {
+        "deployment": {"model_synthesis": scitas.approved_model_synthesis(_policy(), _eligible())}
+    }
     run = tmp_path / "campaign"
     scitas.initialize_model_synthesis(run, config)
     out = run / "workers" / "source-key" / "attempt-1"
@@ -300,9 +298,7 @@ def test_worker_runs_model_recipe_through_reference_and_stageg(tmp_path, monkeyp
     assert result["model_synthesis"]["status"] == "OK"
 
 
-def test_kuma_synthesis_requires_a_matching_context_and_spends_no_jed_calls(
-    tmp_path, monkeypatch
-):
+def test_kuma_synthesis_requires_a_matching_context_and_spends_no_jed_calls(tmp_path, monkeypatch):
     from scripts import zenodo_factory_analysis as analysis_module
 
     state = tmp_path / "state"
@@ -346,7 +342,11 @@ def test_kuma_synthesis_requires_a_matching_context_and_spends_no_jed_calls(
 
     with pytest.raises(ValueError, match="context"):
         scitas.kuma_synthesis_proposals(
-            state, _source(), _rights(), config, b"notebook",
+            state,
+            _source(),
+            _rights(),
+            config,
+            b"notebook",
             {**response, "context_sha256": "wrong"},
         )
 
@@ -367,7 +367,12 @@ def test_model_projection_keeps_reviewed_row_filter_before_selecting_output_colu
     assert recipes.apply_projection(payload, item["projection"]) == b"station,temperature\nA,2\n"
     assert item["projection"]["select"] == prior["select"]
     assert "result_columns" not in prior
-    assert factory.export_consistency({
-        "source": {"data": [item]},
-        "output_schema": {"key": ["station"], "values": ["mean"]},
-    }) is None
+    assert (
+        factory.export_consistency(
+            {
+                "source": {"data": [item]},
+                "output_schema": {"key": ["station"], "values": ["mean"]},
+            }
+        )
+        is None
+    )

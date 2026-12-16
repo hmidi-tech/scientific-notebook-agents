@@ -12,8 +12,15 @@ DATA = b"g,x\na,1\na,2\nb,3\nb,4\n"
 
 
 def _plan(metrics, filters=None, group=("g",)):
-    return {"title": "t", "objective": "o", "asset": "a", "cells": [1, 2],
-            "filters": filters or [], "group": list(group), "metrics": metrics}
+    return {
+        "title": "t",
+        "objective": "o",
+        "asset": "a",
+        "cells": [1, 2],
+        "filters": filters or [],
+        "group": list(group),
+        "metrics": metrics,
+    }
 
 
 def test_perturb_finds_numeric_column():
@@ -33,19 +40,36 @@ def test_perturb_skips_constant_metric():
 
 def test_verify_batch_handles_missing_plan(tmp_path):
     # A recipe with no artifacts/plan.json -> PENDING_REVIEW, never crashes.
-    recipe = {"id": 18913, "slug": "rich_missing", "template": "reviewed_program",
-              "output_schema": {"key": ["g"], "values": ["m"]},
-              "inputs": [{"filename": "f.csv", "sha256": "0" * 64, "bytes": 1,
-                          "url": "https://example/f.csv", "license": "MIT",
-                          "license_url": "https://example/L", "attribution": "x"}]}
+    recipe = {
+        "id": 18913,
+        "slug": "rich_missing",
+        "template": "reviewed_program",
+        "output_schema": {"key": ["g"], "values": ["m"]},
+        "inputs": [
+            {
+                "filename": "f.csv",
+                "sha256": "0" * 64,
+                "bytes": 1,
+                "url": "https://example/f.csv",
+                "license": "MIT",
+                "license_url": "https://example/L",
+                "attribution": "x",
+            }
+        ],
+    }
     report = av.verify_batch([recipe], tmp_path)
     assert report["pending_review"] == ["task_zenodo_18913_rich_missing"]
     assert report["auto_verified"] == []
 
 
 def test_schema_incomplete_is_pending(tmp_path):
-    recipe = {"id": 1, "slug": "rich_s", "template": "reviewed_program",
-              "output_schema": {"key": ["g"], "values": []}, "inputs": [{}]}
+    recipe = {
+        "id": 1,
+        "slug": "rich_s",
+        "template": "reviewed_program",
+        "output_schema": {"key": ["g"], "values": []},
+        "inputs": [{}],
+    }
     v = av.verify_candidate(recipe, tmp_path)
     assert v["verdict"] == "PENDING_REVIEW"
     assert v["checks"]["V1_SCHEMA_COMPLETE"] is False

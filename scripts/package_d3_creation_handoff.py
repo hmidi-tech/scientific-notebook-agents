@@ -45,8 +45,13 @@ def inventory(names):
         parts = PurePosixPath(name).parts
         if parts[:1] != ("matched_tasks",):
             continue
-        if (len(parts) < 3 or not re.fullmatch(r"task_[A-Za-z0-9_-]+", parts[1])
-                or str(PurePosixPath(name)) != name or ".." in parts or "\\" in name):
+        if (
+            len(parts) < 3
+            or not re.fullmatch(r"task_[A-Za-z0-9_-]+", parts[1])
+            or str(PurePosixPath(name)) != name
+            or ".." in parts
+            or "\\" in name
+        ):
             raise ValueError(f"Invalid task path: {name}")
         tasks[parts[1]].add("/".join(parts[2:]))
     return tasks
@@ -58,7 +63,11 @@ def dataset_file(name):
 
 def local_batches(curator):
     paths = sorted(
-        (name for name in curator.namelist() if re.fullmatch(r"local-batch-\d+/curator-tasks.zip", name)),
+        (
+            name
+            for name in curator.namelist()
+            if re.fullmatch(r"local-batch-\d+/curator-tasks.zip", name)
+        ),
         key=lambda name: int(name.split("/", 1)[0].split("-")[-1]),
     )
     for path in paths:
@@ -70,8 +79,9 @@ def local_batches(curator):
 
 
 def team_batch(curator, expected):
-    with tarfile.open(fileobj=io.BytesIO(curator.read("original-team-package.tar.gz")),
-                      mode="r:gz") as archive:
+    with tarfile.open(
+        fileobj=io.BytesIO(curator.read("original-team-package.tar.gz")), mode="r:gz"
+    ) as archive:
         member = archive.getmember(TEAM_CURATOR)
         if not member.isfile():
             raise ValueError("Missing original team curator archive")
@@ -80,9 +90,12 @@ def team_batch(curator, expected):
     ledger = records["acceptance-ledger.json"]
     if checksum(ledger) != LEDGER_SHA256:
         raise ValueError("Original acceptance ledger has changed")
-    selected = {row["task_id"] for row in json.loads(ledger)["tasks"]
-                if row["status"] == "FINAL_ACCEPTED"
-                and row["training_permission_status"] == "ELIGIBLE_PENDING_REVIEW"}
+    selected = {
+        row["task_id"]
+        for row in json.loads(ledger)["tasks"]
+        if row["status"] == "FINAL_ACCEPTED"
+        and row["training_permission_status"] == "ELIGIBLE_PENDING_REVIEW"
+    }
     if not selected <= expected.keys():
         raise ValueError("An eligible team task is missing from the solver archive")
     grouped = inventory(records)
@@ -122,8 +135,12 @@ def write_task(output, solver, task_id, public, private, read_private):
     output.writestr(prefix + "gold_program.py", reference)
     if config is not None:
         output.writestr(prefix + "computation.json", config)
-    extras = {name for name in private if name == "provenance.json" or
-              ("/" not in name and name.upper().startswith(("LICENSE", "COPYING", "NOTICE")))}
+    extras = {
+        name
+        for name in private
+        if name == "provenance.json"
+        or ("/" not in name and name.upper().startswith(("LICENSE", "COPYING", "NOTICE")))
+    }
     for name in sorted(extras):
         output.writestr(prefix + name, read_private(prefix + name))
 
@@ -166,7 +183,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     total, team = package(args.solver_zip, args.curator_zip, args.output.resolve())
-    print(f"{total} complete creation tasks; {team} team references; {total - team} local references.")
+    print(
+        f"{total} complete creation tasks; {team} team references; {total - team} local references."
+    )
 
 
 if __name__ == "__main__":

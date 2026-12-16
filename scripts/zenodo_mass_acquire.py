@@ -62,9 +62,7 @@ def acquire(candidates_path: Path, state_root: Path, total_cap: int) -> dict:
         digest = sha256(data)
         (inputs_dir / digest).write_bytes(data)
         downloaded += len(data)
-        results.append(
-            {"url": url, "state": "DOWNLOADED", "sha256": digest, "bytes": len(data)}
-        )
+        results.append({"url": url, "state": "DOWNLOADED", "sha256": digest, "bytes": len(data)})
 
     summary = {
         "state_root": str(state_root),

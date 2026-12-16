@@ -74,11 +74,7 @@ def _load_plan_and_data(run_dir: Path, recipe: dict):
         raw = richv2.cached_bytes(state, item)
     except Exception:
         return None, None
-    data = (
-        recipes_mod.apply_projection(raw, item["projection"])
-        if "projection" in item
-        else raw
-    )
+    data = recipes_mod.apply_projection(raw, item["projection"]) if "projection" in item else raw
     return plan, data
 
 
@@ -89,6 +85,7 @@ def _perturb_value_column(data: bytes, plan: dict):
     by 2 for every row. Returns (perturbed_bytes, column) or (None, None) if no
     perturbable numeric column exists.
     """
+
     def expr_columns(e):
         if "column" in e:
             return {e["column"]}
@@ -163,24 +160,36 @@ def verify_candidate(recipe: dict, run_dir: Path) -> dict:
     )
     checks["V1_SCHEMA_COMPLETE"] = bool(schema_ok)
     if not schema_ok:
-        return {"task_id": task_id, "verdict": "PENDING_REVIEW", "checks": checks,
-                "reason": "output schema incomplete or metric-count mismatch",
-                "protocol": PROTOCOL_VERSION}
+        return {
+            "task_id": task_id,
+            "verdict": "PENDING_REVIEW",
+            "checks": checks,
+            "reason": "output schema incomplete or metric-count mismatch",
+            "protocol": PROTOCOL_VERSION,
+        }
 
     if plan is None or data is None:
         checks["V_RECOMPUTE"] = False
-        return {"task_id": task_id, "verdict": "PENDING_REVIEW", "checks": checks,
-                "reason": "could not reload compiled plan or pinned projected data",
-                "protocol": PROTOCOL_VERSION}
+        return {
+            "task_id": task_id,
+            "verdict": "PENDING_REVIEW",
+            "checks": checks,
+            "reason": "could not reload compiled plan or pinned projected data",
+            "protocol": PROTOCOL_VERSION,
+        }
 
     # Baseline oracle (independent Decimal recomputation).
     try:
         baseline = richv2.oracle(data, plan)
     except Exception as exc:
         checks["V_RECOMPUTE"] = f"ERROR: {type(exc).__name__}"
-        return {"task_id": task_id, "verdict": "PENDING_REVIEW", "checks": checks,
-                "reason": f"oracle recomputation failed: {exc}",
-                "protocol": PROTOCOL_VERSION}
+        return {
+            "task_id": task_id,
+            "verdict": "PENDING_REVIEW",
+            "checks": checks,
+            "reason": f"oracle recomputation failed: {exc}",
+            "protocol": PROTOCOL_VERSION,
+        }
     checks["V_RECOMPUTE"] = True
 
     # V2 DATA_DEPENDENCE (metamorphic): perturbing a value column must change
@@ -206,8 +215,8 @@ def verify_candidate(recipe: dict, run_dir: Path) -> dict:
     if has_filter:
         try:
             unfiltered = richv2.oracle(data, _drop_filters(plan))
-            filter_changes = (
-                json.dumps(unfiltered, sort_keys=True) != json.dumps(baseline, sort_keys=True)
+            filter_changes = json.dumps(unfiltered, sort_keys=True) != json.dumps(
+                baseline, sort_keys=True
             )
             checks["V3_FILTER_EFFECT"] = bool(filter_changes)
         except Exception as exc:
@@ -226,17 +235,20 @@ def verify_candidate(recipe: dict, run_dir: Path) -> dict:
     # (filter effect, derived metric, grouping) so the task is a real scientific
     # computation rather than a trivial whole-column restatement.
     data_dependence_ok = checks.get("V2_DATA_DEPENDENCE") is True
-    scientific_substance = (
-        checks.get("V3_FILTER_EFFECT") is True or has_derived or has_group
-    )
+    scientific_substance = checks.get("V3_FILTER_EFFECT") is True or has_derived or has_group
     if data_dependence_ok and scientific_substance:
         verdict = "AUTO_VERIFIED"
         reason = "data-dependent, discriminating scientific computation"
     else:
         verdict = "PENDING_REVIEW"
         reason = "data dependence or scientific substance not automatically demonstrated"
-    return {"task_id": task_id, "verdict": verdict, "checks": checks,
-            "reason": reason, "protocol": PROTOCOL_VERSION}
+    return {
+        "task_id": task_id,
+        "verdict": verdict,
+        "checks": checks,
+        "reason": reason,
+        "protocol": PROTOCOL_VERSION,
+    }
 
 
 def verify_batch(recipes, run_dir: Path) -> dict:

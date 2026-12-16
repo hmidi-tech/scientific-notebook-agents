@@ -1,0 +1,643 @@
+{
+  "status": "MEASURED_IN_THIS_RUN",
+  "proxy_sensitivity": {
+    "ALL": {
+      "tasks": 1064,
+      "richness": {
+        "program_bytes": 425,
+        "program_ast": 425,
+        "program_skeleton": 89,
+        "skeleton_method": 663,
+        "method": 656,
+        "method_fine": 943
+      },
+      "unlabelled_tasks": 2,
+      "skeletons_with_several_operations": 64,
+      "max_operations_per_skeleton": 25,
+      "operations_with_several_skeletons": 4
+    },
+    "template_groupby": {
+      "tasks": 414,
+      "richness": {
+        "program_bytes": 5,
+        "program_ast": 5,
+        "program_skeleton": 5,
+        "skeleton_method": 13,
+        "method": 6,
+        "method_fine": 293
+      },
+      "unlabelled_tasks": 0,
+      "skeletons_with_several_operations": 3,
+      "max_operations_per_skeleton": 5,
+      "operations_with_several_skeletons": 4
+    },
+    "named_method": {
+      "tasks": 650,
+      "richness": {
+        "program_bytes": 420,
+        "program_ast": 420,
+        "program_skeleton": 84,
+        "skeleton_method": 650,
+        "method": 650,
+        "method_fine": 650
+      },
+      "unlabelled_tasks": 2,
+      "skeletons_with_several_operations": 61,
+      "max_operations_per_skeleton": 25,
+      "operations_with_several_skeletons": 0
+    }
+  },
+  "merge_examples": {
+    "dispatcher_largest_skeleton": {
+      "tasks": 24,
+      "distinct_operations": 24,
+      "examples": [
+        "anderson_darling_fitted_normal",
+        "continuous_hinge_with_covariate",
+        "covariance_homogeneity_box_m",
+        "deming_equal_error_calibration",
+        "double_centered_distance_dependence",
+        "full_covariance_quadratic_discriminant"
+      ]
+    },
+    "groupby_largest_program": {
+      "tasks": 371,
+      "distinct_statistic_sets": 285,
+      "distinct_operators": 5
+    },
+    "groupby_operator_split": {
+      "operator": "groupby",
+      "skeletons": 5
+    }
+  },
+  "unreceipted_groupby": {
+    "tasks": 409,
+    "programs": 4,
+    "program_operation_paths": 11
+  },
+  "top_named_method_datasets": [
+    {
+      "files": [
+        "penguins.csv"
+      ],
+      "tasks": 81
+    },
+    {
+      "files": [
+        "multivariate.csv"
+      ],
+      "tasks": 74
+    },
+    {
+      "files": [
+        "observations.csv"
+      ],
+      "tasks": 69
+    },
+    {
+      "files": [
+        "geographic.csv"
+      ],
+      "tasks": 26
+    },
+    {
+      "files": [
+        "series.csv"
+      ],
+      "tasks": 24
+    }
+  ],
+  "flagged_overlaps": {
+    "source": "DUPLICATE_FLAGS.md (model audit, not ground truth)",
+    "pairs": 19,
+    "resolved": 19,
+    "same_skeleton": 4,
+    "same_program": 0,
+    "same_dataset": 7,
+    "instruction_jaccard_median": 0.053,
+    "instruction_jaccard_max": 0.379,
+    "detail": [
+      {
+        "task": "task_zenodo_20430_logistic_superstable_newton_feigenbaum",
+        "other": "task_zenodo_20430_mandelbrot_component_nucleus_newton",
+        "confidence": "HIGH",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.092
+      },
+      {
+        "task": "task_zenodo_980_smith_ft_niche_breadth",
+        "other": "task_zenodo_986_seasonal_histogram_hellinger_distance",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.034
+      },
+      {
+        "task": "task_zenodo_3445_chakraborty_majumder_sex_overlap",
+        "other": "task_zenodo_3415_schoener_d_kernel_overlap",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": true,
+        "same_dataset": true,
+        "instruction_jaccard": 0.148
+      },
+      {
+        "task": "task_zenodo_20478_spatial_depth_deepest_flower",
+        "other": "task_zenodo_20491_weiszfeld_spatial_median",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": true,
+        "same_dataset": true,
+        "instruction_jaccard": 0.176
+      },
+      {
+        "task": "task_zenodo_20491_relative_neighborhood_graph",
+        "other": "task_zenodo_20478_gabriel_proximity_graph",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": true,
+        "same_dataset": true,
+        "instruction_jaccard": 0.379
+      },
+      {
+        "task": "task_zenodo_20511_iq_quadrature_fm_discriminator",
+        "other": "task_zenodo_20511_hilbert_analytic_instantaneous_frequency",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": true,
+        "same_dataset": true,
+        "instruction_jaccard": 0.13
+      },
+      {
+        "task": "task_zenodo_956_centered_kernel_target_alignment",
+        "other": "task_zenodo_3432_escoufier_rv_modularity",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.078
+      },
+      {
+        "task": "task_zenodo_957_wilks_scatter_ratio_outlier",
+        "other": "task_zenodo_3373_exact_minimum_covariance_determinant_subset",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.035
+      },
+      {
+        "task": "task_zenodo_4867_alexandersson_standard_normal_homogeneity",
+        "other": "task_zenodo_4866_fixed_segmentation",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.036
+      },
+      {
+        "task": "task_zenodo_4867_sliding_window_discrepancy_peaks",
+        "other": "task_zenodo_4866_fixed_segmentation",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.031
+      },
+      {
+        "task": "task_zenodo_20499_jaeckel_wilcoxon_rank_regression",
+        "other": "task_zenodo_3447_theil_sen_line",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.042
+      },
+      {
+        "task": "task_zenodo_20472_passing_bablok_method_comparison",
+        "other": "task_zenodo_3447_theil_sen_line",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.039
+      },
+      {
+        "task": "task_zenodo_20467_levina_bickel_intrinsic_dimension",
+        "other": "task_zenodo_3431_two_nearest_neighbor_intrinsic_dimension",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": true,
+        "instruction_jaccard": 0.061
+      },
+      {
+        "task": "task_zenodo_20491_least_squares_support_vector_machine",
+        "other": "task_zenodo_938_ridge_fuel_economy_calibration",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.045
+      },
+      {
+        "task": "task_zenodo_20472_limited_information_maximum_likelihood",
+        "other": "task_zenodo_20445_overidentified_two_stage_least_squares",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": true,
+        "instruction_jaccard": 0.071
+      },
+      {
+        "task": "task_zenodo_20485_inverse_gaussian_log_link_glm",
+        "other": "task_zenodo_938_gamma_log_link_mean_regression",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": true,
+        "instruction_jaccard": 0.053
+      },
+      {
+        "task": "task_zenodo_22860_gamma_response_recharge_convolution",
+        "other": "task_zenodo_22860_exponential_response_variable_projection_fit",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.076
+      },
+      {
+        "task": "task_zenodo_20434_lorenz_taylor_series_integrator",
+        "other": "task_zenodo_4417_lorenz_rk4_trajectory",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.01
+      },
+      {
+        "task": "task_zenodo_20434_dormand_prince_adaptive_step_control",
+        "other": "task_zenodo_4417_lorenz_rk4_trajectory",
+        "confidence": "MEDIUM",
+        "resolved": true,
+        "same_program": false,
+        "same_skeleton": false,
+        "same_dataset": false,
+        "instruction_jaccard": 0.034
+      }
+    ]
+  },
+  "matched_source": {
+    "shared_notebooks": 40,
+    "tasks": {
+      "template_groupby": 190,
+      "named_method": 196
+    },
+    "units": {
+      "template_groupby": {
+        "tasks": 190,
+        "instruction_hash": 190,
+        "program_bytes": 5,
+        "program_ast": 5,
+        "program_skeleton": 5,
+        "method": 6,
+        "method_fine": 145,
+        "dataset": 85,
+        "notebook": 40
+      },
+      "named_method": {
+        "tasks": 196,
+        "instruction_hash": 196,
+        "program_bytes": 118,
+        "program_ast": 118,
+        "program_skeleton": 30,
+        "method": 196,
+        "method_fine": 196,
+        "dataset": 18,
+        "notebook": 40
+      }
+    },
+    "rarefaction": {
+      "template_groupby": {
+        "program_skeleton": [
+          {
+            "k": 25,
+            "mean": 3.038,
+            "lo": 1,
+            "hi": 5,
+            "expected": 3.0528246451441623
+          },
+          {
+            "k": 50,
+            "mean": 3.917,
+            "lo": 3,
+            "hi": 5,
+            "expected": 3.9080813477732765
+          },
+          {
+            "k": 100,
+            "mean": 4.5255,
+            "lo": 4,
+            "hi": 5,
+            "expected": 4.500756661698239
+          },
+          {
+            "k": 150,
+            "mean": 4.777,
+            "lo": 4,
+            "hi": 5,
+            "expected": 4.789134924358288
+          },
+          {
+            "k": 190,
+            "mean": 5.0,
+            "lo": 5,
+            "hi": 5,
+            "expected": 5.0
+          }
+        ],
+        "method": [
+          {
+            "k": 25,
+            "mean": 1.8685,
+            "lo": 1,
+            "hi": 4,
+            "expected": 1.8876357560576145
+          },
+          {
+            "k": 50,
+            "mean": 2.6895,
+            "lo": 1,
+            "hi": 5,
+            "expected": 2.7056530214433514
+          },
+          {
+            "k": 100,
+            "mean": 4.124,
+            "lo": 2,
+            "hi": 6,
+            "expected": 4.132832080200665
+          },
+          {
+            "k": 150,
+            "mean": 5.263,
+            "lo": 4,
+            "hi": 6,
+            "expected": 5.281537176274107
+          },
+          {
+            "k": 190,
+            "mean": 6.0,
+            "lo": 6,
+            "hi": 6,
+            "expected": 6.0
+          }
+        ],
+        "dataset": [
+          {
+            "k": 25,
+            "mean": 21.0735,
+            "lo": 18,
+            "hi": 24,
+            "expected": 21.07015780319967
+          },
+          {
+            "k": 50,
+            "mean": 36.595,
+            "lo": 32,
+            "hi": 41,
+            "expected": 36.570008277155715
+          },
+          {
+            "k": 100,
+            "mean": 58.9355,
+            "lo": 53,
+            "hi": 65,
+            "expected": 58.990902048789735
+          },
+          {
+            "k": 150,
+            "mean": 75.0345,
+            "lo": 70,
+            "hi": 79,
+            "expected": 75.01773241293239
+          },
+          {
+            "k": 190,
+            "mean": 85.0,
+            "lo": 85,
+            "hi": 85,
+            "expected": 85.0
+          }
+        ]
+      },
+      "named_method": {
+        "program_skeleton": [
+          {
+            "k": 25,
+            "mean": 15.8725,
+            "lo": 13,
+            "hi": 19,
+            "expected": 15.876134814262343
+          },
+          {
+            "k": 50,
+            "mean": 22.3085,
+            "lo": 19,
+            "hi": 26,
+            "expected": 22.281918132883707
+          },
+          {
+            "k": 100,
+            "mean": 27.131,
+            "lo": 25,
+            "hi": 30,
+            "expected": 27.110221145866422
+          },
+          {
+            "k": 150,
+            "mean": 28.965,
+            "lo": 27,
+            "hi": 30,
+            "expected": 28.957242050985297
+          },
+          {
+            "k": 190,
+            "mean": 29.867,
+            "lo": 29,
+            "hi": 30,
+            "expected": 29.87671652457936
+          }
+        ],
+        "method": [
+          {
+            "k": 25,
+            "mean": 25.0,
+            "lo": 25,
+            "hi": 25,
+            "expected": 24.999999999978815
+          },
+          {
+            "k": 50,
+            "mean": 50.0,
+            "lo": 50,
+            "hi": 50,
+            "expected": 49.999999999966356
+          },
+          {
+            "k": 100,
+            "mean": 100.0,
+            "lo": 100,
+            "hi": 100,
+            "expected": 99.99999999997986
+          },
+          {
+            "k": 150,
+            "mean": 150.0,
+            "lo": 150,
+            "hi": 150,
+            "expected": 149.99999999999326
+          },
+          {
+            "k": 190,
+            "mean": 190.0,
+            "lo": 190,
+            "hi": 190,
+            "expected": 189.99999999999957
+          }
+        ],
+        "dataset": [
+          {
+            "k": 25,
+            "mean": 10.888,
+            "lo": 8,
+            "hi": 14,
+            "expected": 10.923646380828323
+          },
+          {
+            "k": 50,
+            "mean": 14.488,
+            "lo": 12,
+            "hi": 17,
+            "expected": 14.458310629040582
+          },
+          {
+            "k": 100,
+            "mean": 17.1815,
+            "lo": 15,
+            "hi": 18,
+            "expected": 17.17770944340449
+          },
+          {
+            "k": 150,
+            "mean": 17.9025,
+            "lo": 17,
+            "hi": 18,
+            "expected": 17.899449898855142
+          },
+          {
+            "k": 190,
+            "mean": 17.9995,
+            "lo": 18,
+            "hi": 18,
+            "expected": 17.99916575835818
+          }
+        ]
+      }
+    }
+  },
+  "pack_gate_all_packs": {
+    "pool": "all tracked task packs (survivorship check)",
+    "excluded_packs": [],
+    "candidates": 469,
+    "decisions": {
+      "ACCEPTED": 281,
+      "FAILED_VALIDATION": 12,
+      "HELD_BY_OVERLAP_GATE": 14,
+      "REJECTED_DUPLICATE": 32,
+      "REJECTED_LOOSE": 14,
+      "REJECTED_LOOSE_SOURCE": 100,
+      "REJECTED_MEANINGLESS": 3,
+      "REJECTED_TRIVIAL": 13
+    },
+    "exact_duplicates_flagged": 1,
+    "exact_flagged_among_semantic_duplicates": 1,
+    "semantic_duplicates": 32,
+    "lexical_max_prior_jaccard_median": {
+      "semantic_duplicates": 0.06111111111111111,
+      "accepted": 0.11659192825112108
+    },
+    "lexical_max_union_jaccard_median": {
+      "semantic_duplicates": 0.05462280204197391,
+      "accepted": 0.12345679012345678
+    },
+    "exact_any_order_among_semantic_duplicates": 1,
+    "exact_any_order_flagged": 2,
+    "lexical_max_any_jaccard_median": {
+      "semantic_duplicates": 0.07768085426379906,
+      "accepted": 0.14136125654450263
+    },
+    "duplicate_reason_source": {
+      "EXPLICIT_LABEL": 23,
+      "ADJUDICATED_FREE_TEXT": 9
+    },
+    "pack_order": "alphabetical by pack directory name; not the review order",
+    "lexical_auc_duplicates_vs_accepted": {
+      "max_prior_jaccard": {
+        "auc": 0.41242215302491103,
+        "bootstrap_95": [
+          0.312221975088968,
+          0.5160142348754448
+        ],
+        "n_duplicates": 32,
+        "n_accepted": 281
+      },
+      "max_any_jaccard": {
+        "auc": 0.37266459074733094,
+        "bootstrap_95": [
+          0.27391014234875444,
+          0.47208629893238435
+        ],
+        "n_duplicates": 32,
+        "n_accepted": 281
+      },
+      "max_union_jaccard": {
+        "auc": 0.31717081850533807,
+        "bootstrap_95": [
+          0.22953736654804271,
+          0.41058718861209964
+        ],
+        "n_duplicates": 32,
+        "n_accepted": 281
+      }
+    },
+    "lexical_share_ge_0.5": {
+      "semantic_duplicates": 0.03125,
+      "accepted": 0.0
+    },
+    "note": "Reviewer decisions were made by model agents and are not ground truth; agreement with a lexical baseline is reported, not accuracy."
+  },
+  "note": "Structural proxies neither prove nor exclude scientific equivalence; overlap flags and pack decisions are model judgements."
+}

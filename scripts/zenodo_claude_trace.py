@@ -29,13 +29,21 @@ def main():
     if Path(real_cli).resolve() == Path(sys.argv[0]).resolve():
         raise ValueError("Claude trace shim cannot call itself")
     result = subprocess.run(
-        [real_cli, *sys.argv[1:]], input=sys.stdin.buffer.read(),
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False,
+        [real_cli, *sys.argv[1:]],
+        input=sys.stdin.buffer.read(),
+        capture_output=True,
+        check=False,
     )
     prefix.with_suffix(".stdout").write_bytes(result.stdout)
     prefix.with_suffix(".json").write_text(
-        json.dumps({"exit_code": result.returncode,
-                    "stdout_bytes": len(result.stdout), "stderr_bytes": len(result.stderr)}) + "\n",
+        json.dumps(
+            {
+                "exit_code": result.returncode,
+                "stdout_bytes": len(result.stdout),
+                "stderr_bytes": len(result.stderr),
+            }
+        )
+        + "\n",
         encoding="utf-8",
     )
     sys.stdout.buffer.write(result.stdout)

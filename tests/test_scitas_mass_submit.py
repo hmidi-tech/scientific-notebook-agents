@@ -70,12 +70,9 @@ def test_wrapper_command_imports_package_in_empty_environment(tmp_path, monkeypa
     _, _, wrap = _capture_submission(tmp_path, monkeypatch, EXTENSION)
     real_root = Path(mass.__file__).resolve().parents[2]
     settings = _environment(wrap)
-    settings["PYTHONPATH"] = settings["PYTHONPATH"].replace(
-        str(mass.c.ROOT), str(real_root)
-    )
+    settings["PYTHONPATH"] = settings["PYTHONPATH"].replace(str(mass.c.ROOT), str(real_root))
     probe = (
-        "import scientific_notebook_agents, scripts.hpc.executor, "
-        "scripts.hpc.scitas_mass_extension"
+        "import scientific_notebook_agents, scripts.hpc.executor, scripts.hpc.scitas_mass_extension"
     )
     bare = subprocess.run(
         [sys.executable, "-S", "-c", probe],

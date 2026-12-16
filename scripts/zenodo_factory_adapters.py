@@ -405,9 +405,7 @@ def adapt_to_csv(raw: bytes, projection: dict) -> bytes:
     """
     fmt = (projection or {}).get("format", "csv")
     if fmt not in _ADAPTERS:
-        raise ValueError(
-            f"Unsupported input format {fmt!r}; supported: {supported_formats()}"
-        )
+        raise ValueError(f"Unsupported input format {fmt!r}; supported: {supported_formats()}")
     if fmt == "csv":
         return project_csv(raw, projection)
     return _ADAPTERS[fmt](raw, projection)

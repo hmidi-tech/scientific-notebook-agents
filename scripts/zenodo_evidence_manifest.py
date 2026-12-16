@@ -70,9 +70,7 @@ def build() -> dict:
                 task["gates"].get("evaluator", {}).get("receipt"),
                 task["gates"].get("solver", {}).get("receipt"),
             )
-            if rel
-            and rel.startswith("experiments/runs/")
-            and len(rel.split("/")) > 2
+            if rel and rel.startswith("experiments/runs/") and len(rel.split("/")) > 2
         }
     )
 

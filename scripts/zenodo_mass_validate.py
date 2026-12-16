@@ -147,9 +147,9 @@ def validate(run_dir: Path, state_root: Path) -> dict:
     results_path = run_dir / "validation-results.jsonl"
     status_counts: dict[str, int] = {}
     flag_counts: dict[str, int] = {}
-    ready_now = []       # supported, data on disk, rights-cleared, not a duplicate
-    needs_data = []      # supported, has inputs, rights plausible, data not downloaded
-    needs_program = []   # computation outside the deterministic templates
+    ready_now = []  # supported, data on disk, rights-cleared, not a duplicate
+    needs_data = []  # supported, has inputs, rights plausible, data not downloaded
+    needs_program = []  # computation outside the deterministic templates
     reconciled_all = []
     with results_path.open("w") as stream:
         for candidate in candidates:
@@ -159,12 +159,8 @@ def validate(run_dir: Path, state_root: Path) -> dict:
             # Persist the reconciled record back into the candidate directory.
             task_dir = run_dir / "tasks" / reconciled["candidate_id"]
             if task_dir.exists():
-                (task_dir / "candidate.json").write_text(
-                    json.dumps(reconciled, indent=2) + "\n"
-                )
-            status_counts[reconciled["status"]] = (
-                status_counts.get(reconciled["status"], 0) + 1
-            )
+                (task_dir / "candidate.json").write_text(json.dumps(reconciled, indent=2) + "\n")
+            status_counts[reconciled["status"]] = status_counts.get(reconciled["status"], 0) + 1
             for flag in reconciled["flags"]:
                 flag_counts[flag] = flag_counts.get(flag, 0) + 1
 
@@ -225,9 +221,7 @@ def validate(run_dir: Path, state_root: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
-    parser.add_argument(
-        "--run", type=Path, default=ROOT / "experiments/runs/mass_production_01"
-    )
+    parser.add_argument("--run", type=Path, default=ROOT / "experiments/runs/mass_production_01")
     args = parser.parse_args()
     summary = validate(args.run, args.state)
     print(json.dumps(summary, indent=2))

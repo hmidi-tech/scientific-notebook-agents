@@ -52,9 +52,16 @@ def main():
     tokenizer.padding_side = "left"
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    stats = {"job_id": os.environ.get("SLURM_JOB_ID"), "model_revision": MODEL.name,
-             "model_load_seconds": round(time.monotonic() - started, 1), "batches": 0,
-             "replies": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
+    stats = {
+        "job_id": os.environ.get("SLURM_JOB_ID"),
+        "model_revision": MODEL.name,
+        "model_load_seconds": round(time.monotonic() - started, 1),
+        "batches": 0,
+        "replies": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "errors": 0,
+    }
     idle_since = time.monotonic()
     while time.monotonic() < deadline - 120:
         queue = pending(args.run)
@@ -66,16 +73,20 @@ def main():
         idle_since = time.monotonic()
         chunk = queue[: args.batch]
         requests = [json.loads(p.read_text(encoding="utf-8")) for p in chunk]
-        prompts = [tokenizer.apply_chat_template(r["messages"], tokenize=False,
-                                                 add_generation_prompt=True) for r in requests]
+        prompts = [
+            tokenizer.apply_chat_template(r["messages"], tokenize=False, add_generation_prompt=True)
+            for r in requests
+        ]
         inputs = tokenizer(prompts, return_tensors="pt", padding=True).to("cuda")
         if inputs["input_ids"].shape[1] > 6000:
             # Serve the longest request alone (or reject only it) instead of failing the batch.
             lengths = [len(tokenizer(p)["input_ids"]) for p in prompts]
             longest = max(range(len(chunk)), key=lengths.__getitem__)
             if lengths[longest] > 7000:
-                atomic(args.run / "replies" / chunk[longest].name,
-                       {"request": requests[longest], "text": "", "error": "CONTEXT_TOO_LONG"})
+                atomic(
+                    args.run / "replies" / chunk[longest].name,
+                    {"request": requests[longest], "text": "", "error": "CONTEXT_TOO_LONG"},
+                )
                 continue
             chunk, requests, prompts = [chunk[longest]], [requests[longest]], [prompts[longest]]
             inputs = tokenizer(prompts, return_tensors="pt", padding=True).to("cuda")
@@ -83,8 +94,12 @@ def main():
         t0 = time.monotonic()
         try:
             with torch.no_grad():
-                out = weights.generate(**inputs, max_new_tokens=budget, do_sample=False,
-                                       pad_token_id=tokenizer.pad_token_id)
+                out = weights.generate(
+                    **inputs,
+                    max_new_tokens=budget,
+                    do_sample=False,
+                    pad_token_id=tokenizer.pad_token_id,
+                )
         except torch.cuda.OutOfMemoryError:
             torch.cuda.empty_cache()
             args.batch = max(1, args.batch // 2)
@@ -95,10 +110,17 @@ def main():
             ids = out[i][width:]
             text = tokenizer.decode(ids, skip_special_tokens=True)
             produced = int((ids != tokenizer.pad_token_id).sum())
-            atomic(args.run / "replies" / path.name, {
-                "request": request, "text": text, "job_id": stats["job_id"],
-                "model_revision": MODEL.name, "completion_tokens": produced,
-                "batch_seconds": round(time.monotonic() - t0, 2)})
+            atomic(
+                args.run / "replies" / path.name,
+                {
+                    "request": request,
+                    "text": text,
+                    "job_id": stats["job_id"],
+                    "model_revision": MODEL.name,
+                    "completion_tokens": produced,
+                    "batch_seconds": round(time.monotonic() - t0, 2),
+                },
+            )
             stats["completion_tokens"] += produced
         stats["prompt_tokens"] += int(inputs["attention_mask"].sum())
         stats["batches"] += 1

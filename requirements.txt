@@ -1,0 +1,26 @@
+# Direct dependencies with the versions tested on 2026-12-16
+# (Linux/WSL2, Python 3.12.14, conda environment "ml26").
+# These pin direct dependencies only; transitive versions are not locked.
+# Equivalent editable install: python -m pip install -e ".[dev,figures,notebooks,science]"
+
+# Core package (pyproject: dependencies)
+numpy==2.5.3
+scipy==1.18.1
+
+# Task-factory scripts and offline tests (pyproject: science extra)
+pandas==3.0.5
+openpyxl==3.1.5
+requests==2.34.2
+
+# Paper figures (pyproject: figures extra)
+matplotlib==3.11.1
+
+# Notebook tooling (pyproject: notebooks extra)
+nbformat==5.11.1
+
+# Development (pyproject: dev extra)
+pytest==9.1.1
+ruff==0.16.7
+
+# Optional and not needed for tests, demo or paper: torch/transformers are used
+# only by scripts/local_llm_worker.py and HPC workers for local model inference.

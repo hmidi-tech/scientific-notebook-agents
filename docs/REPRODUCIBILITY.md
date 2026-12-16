@@ -1,0 +1,165 @@
+# Reproducibility guide
+
+This guide lists what can be reproduced, with which inputs and commands, and
+what remains unverified. Commands are run from the repository root.
+
+## Environment used for the reported results
+
+| Item | Value |
+|---|---|
+| OS | Linux (WSL2, kernel 6.18), x86-64 |
+| Python | 3.12.14 (conda environment `ml26`); package versions in `requirements.txt` |
+| Docker | 29.9.3, seccomp default profile |
+| Sandbox image | `sna-sci:v3`, ID `sha256:60b4f5f9c6775654cf80585c199b7efbbf9d43020742e3c279d3bde85265bd51` (local build: Python 3.12 with NumPy, SciPy, pandas, scikit-learn, Matplotlib and others). Not published. |
+| TeX | TeX Live with `latexmk`, `pdflatex`, BibTeX; template class `paper/IEEEtran.cls` from the official course example |
+
+On the development machine, a bare `python` resolves to a different base
+interpreter. Use the project environment's interpreter explicitly.
+
+## Evidence statuses
+
+| Status | Meaning |
+|---|---|
+| `MEASURED_IN_THIS_RUN` | Recomputed on 16 December 2026 by a script in this repository; output in `paper/data/` |
+| `REPORTED_IN_HISTORICAL_LOG` | Read from an earlier receipt or report (for example the handoff `summary.json` or `reports/final-acceptance.json`); not re-run |
+| `SUPERVISOR_REPORTED` | Communicated by the supervisor; not available for audit |
+| `NOT_RUN` | No experiment was performed; never counted as a pass or a zero |
+
+## Level 1: public reproduction (no private data)
+
+```bash
+python -m pip install -r requirements.txt && python -m pip install -e .
+python scripts/preflight.py
+python -m pytest -q
+ruff check src tests scripts examples experiments/synthetic_solution
+bash examples/quickstart.sh                 # add --docker-image <local image> for the sandbox
+python scripts/paper_figures.py             # paper/figures/rarefaction.pdf, paper/generated/numbers.tex
+(cd paper && latexmk -pdf -interaction=nonstopmode main.tex)
+```
+
+Expected results on 16 December 2026: `pytest` reports 0 failures (see the test
+log below); the quickstart prints `QUICKSTART PASS` with every applicable control as
+expected (10/10 and 11/11 for the two SYNTHETIC tasks); `paper_figures.py` regenerates `numbers.tex` byte for byte (CI checks this
+with `git diff --exit-code`).
+
+## Level 2: corpus statistics from the private handoff
+
+The handoff archive is given to authorized graders and mentors by the team on
+request. It is not in Git, because it contains reference programs and gold
+outputs.
+
+```bash
+mkdir -p .local/handoff && cd .local/handoff
+sha256sum SNA-handoff-1064-tasks-20261210.zip
+# ae4a0de28cac8d278073b9acb91b02a6d666c3b8a3140db1288605d233b0eff3
+unzip -q SNA-handoff-1064-tasks-20261210.zip && cd SNA-handoff-1064
+sha256sum -c SHA256SUMS                         # 46 entries
+mkdir curator && cd curator && unzip -q ../curator-PRIVATE.zip
+sha256sum 1064-task-diversified-union.zip
+# b9e3a284ecff43e29d855b69fc1577550316460b9685a53d23f49462072e0cf6
+mkdir union && unzip -q 1064-task-diversified-union.zip -d union
+cd ../../../..
+H=.local/handoff/SNA-handoff-1064
+python scripts/paper_union_audit.py --handoff $H --union $H/curator/union \
+    --union-zip $H/curator/1064-task-diversified-union.zip
+python scripts/paper_sandbox_audit.py --handoff $H --curator $H/curator \
+    --image <local image with Python 3> --per-family 20 --seed 20261216
+python scripts/paper_figures.py
+```
+
+`.local/` is ignored by Git. Before extracting, check that no member is absolute,
+contains `..` or is a symbolic link. This was checked for the outer archive and
+all three inner archives on 16 December. The audit reads only the ledger, the
+task directories and the tracked pack specifications. It writes aggregates only.
+The sandbox audit executes the team's reference programs and the frozen
+evaluators in containers with `--network none --read-only --user 65534:65534
+--cap-drop ALL --security-opt no-new-privileges --cpus 1 --memory 1g
+--pids-limit 128 --tmpfs /tmp`. It stores task IDs and verdicts only, no gold values or output hashes.
+
+Design choices and seeds:
+
+- Rarefaction: 2,000 subsamples per budget, seed 42, budgets 25 to 400. Bands
+  are subsampling quantiles, not population confidence intervals. The analytical
+  expectation (Hurlbert 1971) and variance (Heck et al. 1975) are recomputed by
+  `scripts/paper_figures.py` from `paper/data/abundances.json` into
+  `paper/generated/rarefaction_check.csv`; the largest gap to the Monte Carlo
+  mean is 0.25 distinct units.
+- Matched-source comparison: both pools restricted to the 40 source notebooks
+  they share (190 and 196 tasks), budgets up to 190, same seed.
+- Sandbox sample: 20 tasks per diversity family (3 families), seed 20261216,
+  drawn from all 1,064 ledger rows sorted by task ID, without regard to
+  outcomes. Tasks share reference programs (3 distinct in the group-by sample,
+  9 in the dispatcher sample) and one evaluator, so the Wilson interval and the
+  exact per-family bound assume an independence that does not hold; they are
+  descriptive only. Relative-tolerance controls use a value with |v| >= 1e-3;
+  absolute offsets test values near zero.
+- Same-pool filter comparison: the 18 task packs that entered the union. Pack
+  `a01_acquired` is `NOT_VALIDATED` and `s05_algorithms` was not integrated.
+  Together with the 30 `s05` candidates, the 426 candidates match the
+  historical count of 456. A survivorship check over all 20 packs (469
+  candidates, adding the 13 unvalidated `a01` candidates) is stored in
+  `paper/data/robustness.json`.
+
+## Level 3: rebuilding the corpus
+
+Rebuilding the union needs the private production kit, Docker and many hours. A
+replay on the producing machine reached 1,039 of 1,043 tasks. Two tasks were
+imported from another checkout, and two others predate the overlap gate and are
+now held by it. A replay of the later waves, or on another machine, is
+`NOT_RUN`. See [`handoff/REPRODUCE.md`](handoff/REPRODUCE.md) and
+[`SCIENTIFIC_TASK_FACTORY.md`](SCIENTIFIC_TASK_FACTORY.md). Several historical
+generators need archives that were not recovered and are not reproducible from
+a clean clone.
+
+## Test and lint record (16 December 2026, `ml26`, Python 3.12.14)
+
+| Check | Baseline `9cf8880` | This version |
+|---|---|---|
+| `pytest -q` | 665 passed, 66 skipped, 3 failed | 695 passed, 66 skipped, 0 failed |
+| Same with CI's dependency set (no pandas, openpyxl, requests) | 17 additional failures | 0 failed (dependencies added as the `science` extra) |
+| `ruff check` | 251 findings | 0 |
+| `ruff format --check` (CI paths) | 76 files | 0 (narrow, documented exclusions) |
+
+The three baseline failures were caused by two ledger entries in
+`batch-sourcepilot01`, whose package directory is excluded from Git by
+`.gitignore`. The inventory builder now reports such tasks under
+`packages_not_in_checkout` (reason `PACKAGE_NOT_IN_CHECKOUT`, or
+`TASK_NOT_IN_PACKAGE` when a package lacks the task) instead of raising
+`KeyError`, and then also emits `ledger_accepted_count`, so accepted status
+(114 in the ledger) is never confused with artifact availability (112 tasks
+reconstructable in this checkout). A test pins `batch-sourcepilot01` as the
+only allowed gap. The ledger and the committed inventory were not edited.
+
+Formatting was resolved by classifying the 49 modules that remained
+unformatted. (A) Nine SCITAS campaign modules are hashed into
+`zenodo_scitas.code_signature()` (`PIPELINE_FILES`), which binds a campaign to
+its code and is checked on resume; two of them are also pinned by hash in
+`docs/SCITAS_INTAKE04_MANIFEST.json`. They are excluded from formatting in
+`pyproject.toml` with that reason. (B) The other 40 were formatted; their ASTs
+are identical before and after (checked with `ast.dump`), and seven long shell
+strings were split by implicit concatenation, which also leaves the AST
+unchanged. (C) New and modified code is formatted and linted normally. Files
+formatted earlier in this finalization also received ruff autofixes (import
+sorting I001, `datetime.UTC` UP017, `capture_output` UP022, and one unused
+import removed in a test); these are behaviour-equivalent but not
+AST-identical. Generators whose source is embedded into task programs
+(`scripts/zenodo_static_subflows.py` through `inspect.getsource`, and the
+historical task builders) keep their earlier exclusions.
+
+Two campaign modules that had been formatted earlier in this finalization
+(`scripts/zenodo_task_factory.py`, `scripts/zenodo_factory_creation.py`) were
+restored to their exact bytes on `main` and added to the exclusions, because
+they are also in `PIPELINE_FILES`. No `PIPELINE_FILES` module differs from
+`main`, so `code_signature()` is unchanged (`5f7c1a07...`), and the two modules
+pinned in `docs/SCITAS_INTAKE04_MANIFEST.json` still match their recorded
+hashes.
+
+Environment note: the shared `ml26` environment may also have an editable
+install of `scientific_notebook_agents` from another checkout. The paper scripts
+and `pytest` (`pythonpath = ["src", "."]`) put this checkout's `src` first; in a
+fresh environment, run `pip install -e .` from this checkout.
+
+The 66 skipped tests need resources that are absent from a clean clone: a
+pinned D3-Gym checkout or its Git objects (27), private Stage 1/2 archives and
+reviewed pilot material (31), cached pinned datasets (4), two private reference
+templates (2), and two opt-in checks (real `db.sqlite`, Docker).

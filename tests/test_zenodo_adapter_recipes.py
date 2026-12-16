@@ -51,14 +51,11 @@ def _recipe(projection, template="describe", columns=("v",), metric="describe"):
 
 def test_transpose_recipe_synthesizes_canonical_gold_and_oracle():
     recipe = _recipe(
-        {"format": "transpose", "label_column": 0,
-         "rows": [{"label": "R1", "name": "v"}]},
+        {"format": "transpose", "label_column": 0, "rows": [{"label": "R1", "name": "v"}]},
         columns=("v",),
     )
     data = b"Tool,A,B,C\nR1,10,20,30\nn,1,2,3\n"
-    instruction, reference, oracle, datasets = recipes.synthesize(
-        ROOT, recipe, {"unit.csv": data}
-    )
+    instruction, reference, oracle, datasets = recipes.synthesize(ROOT, recipe, {"unit.csv": data})
     assert oracle and oracle[0]["values"][0] == 3  # count of the three columns
     # The packaged dataset is the canonical projected CSV the gold program reads.
     assert datasets["unit.csv"].splitlines()[0] == b"v"
@@ -67,8 +64,7 @@ def test_transpose_recipe_synthesizes_canonical_gold_and_oracle():
 
 def test_positional_recipe_handles_numeric_index_column():
     recipe = _recipe(
-        {"format": "positional", "header_rows": 1,
-         "columns": [{"index": 1, "name": "v"}]},
+        {"format": "positional", "header_rows": 1, "columns": [{"index": 1, "name": "v"}]},
         columns=("v",),
     )
     data = b",v,other\n0,1.0,x\n1,2.0,y\n2,3.0,z\n"

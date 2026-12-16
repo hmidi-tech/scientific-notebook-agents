@@ -26,10 +26,22 @@ HOME = Path.home()
 RELEASE = "/home/hmidi/scientific-factory/releases/intake-15-catalog"
 KUMA_RUN = f"{RELEASE}/experiments/runs/scitas-production/llm-conversion-01-kuma"
 JED_RUN = f"{RELEASE}/experiments/runs/scitas-production/llm-conversion-01-jed"
-KUMA = ["ssh", "-o", "BatchMode=yes", "-S", f"{HOME}/.ssh/scitas-kuma-recovery",
-        "hmidi@kuma.hpc.epfl.ch"]
-JED = ["ssh", "-o", "BatchMode=yes", "-o", f"ControlPath={HOME}/.ssh/scitas-%r@%h-%p",
-       "hmidi@jed.hpc.epfl.ch"]
+KUMA = [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-S",
+    f"{HOME}/.ssh/scitas-kuma-recovery",
+    "hmidi@kuma.hpc.epfl.ch",
+]
+JED = [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    f"ControlPath={HOME}/.ssh/scitas-%r@%h-%p",
+    "hmidi@jed.hpc.epfl.ch",
+]
 JED_PY = "/home/hmidi/scientific-factory/.runtime/jed/bin/python"
 
 
@@ -48,13 +60,22 @@ def jobs(transport, name):
 
 
 def submit_jed(log):
-    code, out, err = sh([*JED, (
-        f"umask 077; mkdir -p {JED_RUN}/out; cd {RELEASE} && sbatch --parsable --export=NIL "
-        "--account=cs-433 --qos=academic --partition=academic --cpus-per-task=8 --mem=16G "
-        f"--time=30 --job-name=sna-conv01-validate --chdir={RELEASE} "
-        f"--output={JED_RUN}/validate-%j.log --wrap='env PYTHONPATH={RELEASE}:{RELEASE}/src "
-        f"OMP_NUM_THREADS=1 {JED_PY} {JED_RUN}/scitas_conversion_validate.py "
-        f"{JED_RUN}/inbox {JED_RUN}/out --workers 8'")], 120)
+    code, out, err = sh(
+        [
+            *JED,
+            (
+                f"umask 077; mkdir -p {JED_RUN}/out; cd {RELEASE} && "
+                "sbatch --parsable --export=NIL "
+                "--account=cs-433 --qos=academic --partition=academic --cpus-per-task=8 --mem=16G "
+                f"--time=30 --job-name=sna-conv01-validate --chdir={RELEASE} "
+                f"--output={JED_RUN}/validate-%j.log "
+                f"--wrap='env PYTHONPATH={RELEASE}:{RELEASE}/src "
+                f"OMP_NUM_THREADS=1 {JED_PY} {JED_RUN}/scitas_conversion_validate.py "
+                f"{JED_RUN}/inbox {JED_RUN}/out --workers 8'"
+            ),
+        ],
+        120,
+    )
     log.append({"jed_submit": out or err, "code": code})
     return out if code == 0 else None
 
@@ -120,8 +141,15 @@ def main():
             if job:
                 state["jobs"]["jed"].append(job)
                 last_jed = time.monotonic()
-        rsync(JED, f"{JED[-1]}:{JED_RUN}/out/", f"{conv.RUN / 'jed-out'}/",
-              "--include=*/", "--include=result.json", "--include=failure.json", "--exclude=*")
+        rsync(
+            JED,
+            f"{JED[-1]}:{JED_RUN}/out/",
+            f"{conv.RUN / 'jed-out'}/",
+            "--include=*/",
+            "--include=result.json",
+            "--include=failure.json",
+            "--exclude=*",
+        )
         state["jobs"]["kuma_queue"] = jobs(KUMA, "sna-conv01-kuma")
         state["jobs"]["jed_queue"] = running
         board = dashboard(state)

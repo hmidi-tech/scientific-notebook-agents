@@ -69,11 +69,17 @@ def test_accepted_total_reads_summary(tmp_path):
 
 def test_accepted_total_counts_tasks_when_summary_missing(tmp_path):
     p = tmp_path / "ledger.json"
-    p.write_text(json.dumps({"tasks": [
-        {"acceptance_status": "FINAL_ACCEPTED"},
-        {"acceptance_status": "FINAL_ACCEPTED"},
-        {"acceptance_status": "EVALUATOR_VALIDATED"},
-    ]}))
+    p.write_text(
+        json.dumps(
+            {
+                "tasks": [
+                    {"acceptance_status": "FINAL_ACCEPTED"},
+                    {"acceptance_status": "FINAL_ACCEPTED"},
+                    {"acceptance_status": "EVALUATOR_VALIDATED"},
+                ]
+            }
+        )
+    )
     assert auto.accepted_total(p) == 2
 
 
@@ -111,10 +117,12 @@ def test_atomic_write_and_reload(tmp_path):
 
 
 def test_completed_batches_skip_on_resume(tmp_path):
-    state = {"waves": [
-        {"batch": "campaign-wave-001", "completed": True},
-        {"batch": "campaign-wave-002", "completed": False},
-    ]}
+    state = {
+        "waves": [
+            {"batch": "campaign-wave-001", "completed": True},
+            {"batch": "campaign-wave-002", "completed": False},
+        ]
+    }
     assert auto._completed_batches(state) == {"campaign-wave-001"}
 
 
@@ -163,10 +171,14 @@ def test_offline_fallback_emits_blocked_queue(tmp_path, monkeypatch):
         captured["execute"] = produce_args.execute
         run_dir = Path(produce_args.output)
         run_dir.mkdir(parents=True, exist_ok=True)
-        (run_dir / "inventory.json").write_text(json.dumps({
-            "queues": {"counts": {"rights_cleared_for_synthesis": 35}},
-            "pilot_pool": {"candidate_pool_for_new_work": [1, 2, 3]},
-        }))
+        (run_dir / "inventory.json").write_text(
+            json.dumps(
+                {
+                    "queues": {"counts": {"rights_cleared_for_synthesis": 35}},
+                    "pilot_pool": {"candidate_pool_for_new_work": [1, 2, 3]},
+                }
+            )
+        )
         (run_dir / "gate.json").write_text(json.dumps({"selected_notebooks": [1, 2, 3]}))
         return 0
 
@@ -186,8 +198,7 @@ def test_offline_fallback_emits_blocked_queue(tmp_path, monkeypatch):
 # --------------------------------------------------------------------------- #
 # Simulated productive campaign: ceiling clamp, accounting, resume, stop rules
 # --------------------------------------------------------------------------- #
-def _productive_env(tmp_path, monkeypatch, *, gain_per_wave, start=112,
-                    solver_attempts_per_wave=3):
+def _productive_env(tmp_path, monkeypatch, *, gain_per_wave, start=112, solver_attempts_per_wave=3):
     """Wire a fake produce() that faithfully simulates the real factory's
     reservation-ledger + solver-receipt behaviour.
 
@@ -205,9 +216,11 @@ def _productive_env(tmp_path, monkeypatch, *, gain_per_wave, start=112,
 
     # Report both synthesis and solver capability so waves exercise Stage H.
     def fake_probe(*a, **k):
-        cap = auto.Capabilities(docker=True, swissai_key=True,
-                                swissai_base_url=True, codex_login=True)
+        cap = auto.Capabilities(
+            docker=True, swissai_key=True, swissai_base_url=True, codex_login=True
+        )
         return cap
+
     monkeypatch.setattr(auto, "probe_capabilities", fake_probe)
 
     # Reservation ledger lives under the (private) state root.
@@ -235,13 +248,18 @@ def _productive_env(tmp_path, monkeypatch, *, gain_per_wave, start=112,
         gain = gain_per_wave(counter["waves"]) if callable(gain_per_wave) else gain_per_wave
         counter["accepted"] += gain
         counter["waves"] += 1
-        led.write_text(json.dumps(
-            {"summary": {"final_accepted": counter["accepted"]}, "tasks": []}))
-        (run_dir / "production-report.json").write_text(json.dumps({
-            "status": "COMPLETE",
-            "phases": {},
-            "solver": {"rejection_categories": {}, "tokens_used": 0},
-        }))
+        led.write_text(
+            json.dumps({"summary": {"final_accepted": counter["accepted"]}, "tasks": []})
+        )
+        (run_dir / "production-report.json").write_text(
+            json.dumps(
+                {
+                    "status": "COMPLETE",
+                    "phases": {},
+                    "solver": {"rejection_categories": {}, "tokens_used": 0},
+                }
+            )
+        )
         (run_dir / "production-state.json").write_text(json.dumps({"phases": {}}))
 
         # Write solver-state receipts so solver accounting reads real attempts.
@@ -253,9 +271,13 @@ def _productive_env(tmp_path, monkeypatch, *, gain_per_wave, start=112,
                 root = solver_dir
             task_dir = root / f"task_{counter['waves']}"
             task_dir.mkdir(parents=True, exist_ok=True)
-            attempts = [{"category": "SOLVED" if i == 0 else "WRONG_ANSWER",
-                         "solve_call": {"tokens_used": 50, "elapsed_seconds": 1.0}}
-                        for i in range(solver_attempts_per_wave)]
+            attempts = [
+                {
+                    "category": "SOLVED" if i == 0 else "WRONG_ANSWER",
+                    "solve_call": {"tokens_used": 50, "elapsed_seconds": 1.0},
+                }
+                for i in range(solver_attempts_per_wave)
+            ]
             (task_dir / "solver-state.json").write_text(json.dumps({"attempts": attempts}))
         return 0
 
@@ -279,8 +301,9 @@ def test_cumulative_ceiling_translation(tmp_path, monkeypatch):
     counter = _productive_env(tmp_path, monkeypatch, gain_per_wave=5)
     cache = tmp_path / "state" / "model-synthesis-cache"
     cache.mkdir(parents=True, exist_ok=True)
-    (cache / "model-budget.json").write_text(json.dumps(
-        {"reserved": 23, "calls": [{"notebook": i, "model": "hist"} for i in range(23)]}))
+    (cache / "model-budget.json").write_text(
+        json.dumps({"reserved": 23, "calls": [{"notebook": i, "model": "hist"} for i in range(23)]})
+    )
     counter["reserved"] = 23
     args = _args(tmp_path, target=312, max_synthesis_requests=400)
     auto.run_campaign(args)
@@ -331,8 +354,7 @@ def test_resume_skips_completed_waves(tmp_path, monkeypatch):
 
 
 def test_resource_accounting_sums_across_waves(tmp_path, monkeypatch):
-    _productive_env(tmp_path, monkeypatch, gain_per_wave=50,
-                    solver_attempts_per_wave=3)
+    _productive_env(tmp_path, monkeypatch, gain_per_wave=50, solver_attempts_per_wave=3)
     args = _args(tmp_path, target=312)
     auto.run_campaign(args)
     state = json.loads((args.campaign_dir / "campaign-state.json").read_text())
@@ -375,13 +397,20 @@ def test_stale_blocker_cleared_on_productive_resume(tmp_path, monkeypatch):
     args = _args(tmp_path, target=212)
     cdir = args.campaign_dir
     cdir.mkdir(parents=True, exist_ok=True)
-    auto._atomic_write_json(cdir / "campaign-state.json", {
-        "campaign_id": cdir.name, "target": 212, "started_at": "x",
-        "ceilings": {}, "accepted_at_start": 112,
-        "spent": {"synthesis_requests": 0, "solver_attempts": 0,
-                  "wall_clock_seconds": 0.0},
-        "waves": [], "status": "BLOCKED", "blocked": "INFERENCE_UNAVAILABLE",
-    })
+    auto._atomic_write_json(
+        cdir / "campaign-state.json",
+        {
+            "campaign_id": cdir.name,
+            "target": 212,
+            "started_at": "x",
+            "ceilings": {},
+            "accepted_at_start": 112,
+            "spent": {"synthesis_requests": 0, "solver_attempts": 0, "wall_clock_seconds": 0.0},
+            "waves": [],
+            "status": "BLOCKED",
+            "blocked": "INFERENCE_UNAVAILABLE",
+        },
+    )
     assert counter  # env wired
     auto.run_campaign(args)
     state = json.loads((cdir / "campaign-state.json").read_text())
@@ -405,8 +434,9 @@ def test_external_inference_requires_confirmation(tmp_path, monkeypatch):
 def test_rich_v2_requires_confirmation(tmp_path, monkeypatch):
     _productive_env(tmp_path, monkeypatch, gain_per_wave=50)
     # Provider cli avoids the swissai gate; rich-v2 still needs confirmation.
-    args = _args(tmp_path, target=312, provider="cli",
-                 synthesis_route="rich-v2", confirm_external=False)
+    args = _args(
+        tmp_path, target=312, provider="cli", synthesis_route="rich-v2", confirm_external=False
+    )
     auto.run_campaign(args)
     state = json.loads((args.campaign_dir / "campaign-state.json").read_text())
     assert state["status"] == "BLOCKED"
@@ -417,26 +447,38 @@ def test_rich_v2_requires_confirmation(tmp_path, monkeypatch):
 # Fix #8 — wave outcome classification (not a bare COMPLETE)
 # --------------------------------------------------------------------------- #
 def test_classify_all_reference_blocked():
-    report = {"status": "COMPLETE", "phases": {
-        "3_reference": {"task_states": {"BLOCKED": 38}},
-        "5_5_dedup": {"candidates": 0, "unique_to_solve": 0},
-    }}
-    assert auto._classify_wave(report, gained=0, wave_synthesis=2,
-                               solver_attempts=0) == "ALL_CANDIDATES_REFERENCE_BLOCKED"
+    report = {
+        "status": "COMPLETE",
+        "phases": {
+            "3_reference": {"task_states": {"BLOCKED": 38}},
+            "5_5_dedup": {"candidates": 0, "unique_to_solve": 0},
+        },
+    }
+    assert (
+        auto._classify_wave(report, gained=0, wave_synthesis=2, solver_attempts=0)
+        == "ALL_CANDIDATES_REFERENCE_BLOCKED"
+    )
 
 
 def test_classify_all_duplicate():
-    report = {"status": "COMPLETE", "phases": {
-        "3_reference": {"task_states": {}},
-        "5_5_dedup": {"candidates": 6, "unique_to_solve": 0},
-    }}
-    assert auto._classify_wave(report, gained=0, wave_synthesis=0,
-                               solver_attempts=0) == "ALL_CANDIDATES_DUPLICATE"
+    report = {
+        "status": "COMPLETE",
+        "phases": {
+            "3_reference": {"task_states": {}},
+            "5_5_dedup": {"candidates": 6, "unique_to_solve": 0},
+        },
+    }
+    assert (
+        auto._classify_wave(report, gained=0, wave_synthesis=0, solver_attempts=0)
+        == "ALL_CANDIDATES_DUPLICATE"
+    )
 
 
 def test_classify_produced():
-    assert auto._classify_wave({"phases": {}}, gained=3, wave_synthesis=3,
-                               solver_attempts=3) == "PRODUCED_NEW_TASKS"
+    assert (
+        auto._classify_wave({"phases": {}}, gained=3, wave_synthesis=3, solver_attempts=3)
+        == "PRODUCED_NEW_TASKS"
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -444,6 +486,7 @@ def test_classify_produced():
 # --------------------------------------------------------------------------- #
 def test_discover_packages_includes_campaign_waves(tmp_path, monkeypatch):
     from scripts import zenodo_factory_final as final
+
     factory_dir = tmp_path / "factory"
     factory_dir.mkdir()
     for name in ("batch-01", "campaign-run1-wave-001"):
@@ -475,11 +518,13 @@ def test_produce_prebuilt_mode_skips_synthesis(tmp_path, monkeypatch):
     (state / "tasks").mkdir()
     (state / "model-synthesis-cache").mkdir()
     (state / "model-synthesis-cache" / "model-budget.json").write_text(
-        json.dumps({"reserved": 0, "calls": []}))
+        json.dumps({"reserved": 0, "calls": []})
+    )
     monkeypatch.setattr(prod, "ROOT", tmp_path)
     (tmp_path / "reports").mkdir()
     (tmp_path / "reports" / "final-acceptance.json").write_text(
-        json.dumps({"summary": {"final_accepted": 112}, "tasks": []}))
+        json.dumps({"summary": {"final_accepted": 112}, "tasks": []})
+    )
 
     calls = []
 
@@ -488,23 +533,45 @@ def test_produce_prebuilt_mode_skips_synthesis(tmp_path, monkeypatch):
         return 0, "{}", ""
 
     monkeypatch.setattr(prod, "_python", fake_python)
-    monkeypatch.setattr(prod, "inventory", lambda *a, **k: {
-        "acquired_unique_sources": 0,
-        "pilot_pool": {"candidate_pool_for_new_work": []},
-        "queues": {"counts": {}},
-    })
-    monkeypatch.setattr(prod, "gate", lambda *a, **k: {
-        "selected_count": 0, "shortage": 0, "selected_notebooks": [],
-        "synthesis_rights_path": str(tmp_path / "r.json"),
-    })
+    monkeypatch.setattr(
+        prod,
+        "inventory",
+        lambda *a, **k: {
+            "acquired_unique_sources": 0,
+            "pilot_pool": {"candidate_pool_for_new_work": []},
+            "queues": {"counts": {}},
+        },
+    )
+    monkeypatch.setattr(
+        prod,
+        "gate",
+        lambda *a, **k: {
+            "selected_count": 0,
+            "shortage": 0,
+            "selected_notebooks": [],
+            "synthesis_rights_path": str(tmp_path / "r.json"),
+        },
+    )
     monkeypatch.setattr(prod.factory, "private_root", lambda v: Path(v).resolve())
 
     out = tmp_path / "experiments" / "runs" / "w"
     args = SimpleNamespace(
-        state=state, output=str(out), batch="campaign-x-wave-001", target=1000,
-        acquire=0, execute=True, repair=False, provider="swissai", model=None,
-        synthesis_budget=1, solve_budget=0, attempts=2, max_attempts=2,
-        workers=2, execution_seconds=40, reasoning="medium",
+        state=state,
+        output=str(out),
+        batch="campaign-x-wave-001",
+        target=1000,
+        acquire=0,
+        execute=True,
+        repair=False,
+        provider="swissai",
+        model=None,
+        synthesis_budget=1,
+        solve_budget=0,
+        attempts=2,
+        max_attempts=2,
+        workers=2,
+        execution_seconds=40,
+        reasoning="medium",
     )
     recipe = {"id": 18913, "slug": "rich_demo", "template": "reviewed_program"}
     # The orchestrator requires the run dir be inside ROOT; it is (tmp_path).
@@ -520,6 +587,7 @@ def test_produce_prebuilt_mode_skips_synthesis(tmp_path, monkeypatch):
 
 def test_scientific_review_gate_releases_only_reviewed(tmp_path):
     from scripts import zenodo_factory_recipes as rmod
+
     recipes = [
         {"id": 18913, "slug": "rich_a", "template": "reviewed_program"},
         {"id": 18913, "slug": "rich_b", "template": "reviewed_program"},
@@ -535,8 +603,14 @@ def test_rich_route_blocks_without_authorized_ids(tmp_path, monkeypatch):
     args = _args(tmp_path, synthesis_route="rich-v2", rich_rights=[tmp_path / "r.json"])
     cap = auto.Capabilities(docker=True)
     try:
-        auto.run_rich_v2_route(args, wave_dir=tmp_path / "w", authorized_ids=[],
-                               new_calls=0, cap=cap, log_path=tmp_path / "l.jsonl")
+        auto.run_rich_v2_route(
+            args,
+            wave_dir=tmp_path / "w",
+            authorized_ids=[],
+            new_calls=0,
+            cap=cap,
+            log_path=tmp_path / "l.jsonl",
+        )
         raise AssertionError("expected RichV2Blocked")
     except auto.RichV2Blocked as exc:
         assert exc.reason == "NO_AUTHORIZED_RICH_SOURCES"
@@ -553,17 +627,26 @@ def test_rich_pending_review_is_non_blocking(tmp_path, monkeypatch):
 
     def fake_route(args, *, wave_dir, authorized_ids, new_calls, cap, log_path):
         (Path(wave_dir) / "rich-v2").mkdir(parents=True, exist_ok=True)
-        return ([{"id": 18913, "slug": "rich_x", "template": "reviewed_program"}],
-                {"compiled": 1, "rejected": []})
+        return (
+            [{"id": 18913, "slug": "rich_x", "template": "reviewed_program"}],
+            {"compiled": 1, "rejected": []},
+        )
 
     # No plan.json -> auto-verify returns PENDING_REVIEW; --auto-verify off.
     monkeypatch.setattr(auto, "run_rich_v2_route", fake_route)
-    args = _args(tmp_path, target=312, synthesis_route="rich-v2",
-                 rich_authorized_id=[18913], rich_rights=[tmp_path / "r.json"],
-                 rich_reviewed_id=[], confirm_external=True, zero_progress_limit=1)
+    args = _args(
+        tmp_path,
+        target=312,
+        synthesis_route="rich-v2",
+        rich_authorized_id=[18913],
+        rich_rights=[tmp_path / "r.json"],
+        rich_reviewed_id=[],
+        confirm_external=True,
+        zero_progress_limit=1,
+    )
     auto.run_campaign(args)
     state = json.loads((args.campaign_dir / "campaign-state.json").read_text())
-    assert state["status"] == "NO_PROGRESS"            # not a hard REVIEW stop
+    assert state["status"] == "NO_PROGRESS"  # not a hard REVIEW stop
     assert state["spent"]["solver_attempts"] == 0
     # The candidate is queued for review, not lost.
     queue = json.loads((args.campaign_dir / "review-queue-latest.json").read_text())
@@ -583,11 +666,16 @@ def test_auto_verify_advances_without_human_flag(tmp_path, monkeypatch):
 
     def fake_verify_batch(recipes, run_dir):
         from scripts import zenodo_factory_recipes as rmod
-        return {"protocol": "auto-verify-v1",
-                "auto_verified": [rmod.task_identity(recipe)],
-                "pending_review": [], "rejected": [],
-                "verdicts": [{"task_id": rmod.task_identity(recipe),
-                              "verdict": "AUTO_VERIFIED", "checks": {}}]}
+
+        return {
+            "protocol": "auto-verify-v1",
+            "auto_verified": [rmod.task_identity(recipe)],
+            "pending_review": [],
+            "rejected": [],
+            "verdicts": [
+                {"task_id": rmod.task_identity(recipe), "verdict": "AUTO_VERIFIED", "checks": {}}
+            ],
+        }
 
     orig_produce = auto.prod.produce
 
@@ -598,11 +686,16 @@ def test_auto_verify_advances_without_human_flag(tmp_path, monkeypatch):
     monkeypatch.setattr(auto, "run_rich_v2_route", fake_route)
     monkeypatch.setattr(auto.auto_verify, "verify_batch", fake_verify_batch)
     monkeypatch.setattr(auto.prod, "produce", spy_produce)
-    monkeypatch.setattr(auto, "build_wave_state_mirror",
-                        lambda state, wave: Path(wave) / "state")
-    args = _args(tmp_path, target=113, synthesis_route="rich-v2",
-                 rich_authorized_id=[18913], rich_rights=[tmp_path / "r.json"],
-                 auto_verify=True, confirm_external=True)
+    monkeypatch.setattr(auto, "build_wave_state_mirror", lambda state, wave: Path(wave) / "state")
+    args = _args(
+        tmp_path,
+        target=113,
+        synthesis_route="rich-v2",
+        rich_authorized_id=[18913],
+        rich_rights=[tmp_path / "r.json"],
+        auto_verify=True,
+        confirm_external=True,
+    )
     auto.run_campaign(args)
     assert captured["prebuilt"] == [recipe]
 
@@ -611,6 +704,7 @@ def test_rich_campaign_feeds_reviewed_recipe(tmp_path, monkeypatch):
     """A human-reviewed rich recipe is released and fed to produce as prebuilt."""
     _productive_env(tmp_path, monkeypatch, gain_per_wave=1)
     from scripts import zenodo_factory_recipes as rmod
+
     recipe = {"id": 18913, "slug": "rich_y", "template": "reviewed_program"}
     tid = rmod.task_identity(recipe)
     captured = {}
@@ -627,10 +721,15 @@ def test_rich_campaign_feeds_reviewed_recipe(tmp_path, monkeypatch):
 
     monkeypatch.setattr(auto, "run_rich_v2_route", fake_route)
     monkeypatch.setattr(auto.prod, "produce", spy_produce)
-    monkeypatch.setattr(auto, "build_wave_state_mirror",
-                        lambda state, wave: Path(wave) / "state")
-    args = _args(tmp_path, target=113, synthesis_route="rich-v2",
-                 rich_authorized_id=[18913], rich_rights=[tmp_path / "r.json"],
-                 rich_reviewed_id=[tid], confirm_external=True)
+    monkeypatch.setattr(auto, "build_wave_state_mirror", lambda state, wave: Path(wave) / "state")
+    args = _args(
+        tmp_path,
+        target=113,
+        synthesis_route="rich-v2",
+        rich_authorized_id=[18913],
+        rich_rights=[tmp_path / "r.json"],
+        rich_reviewed_id=[tid],
+        confirm_external=True,
+    )
     auto.run_campaign(args)
     assert captured["prebuilt"] == [recipe]

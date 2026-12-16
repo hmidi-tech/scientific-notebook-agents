@@ -149,9 +149,7 @@ def main() -> int:
     state, source = build_demo_state(run_dir)
 
     # 1. Generate the recipe automatically from the driver notebook's AST.
-    gen_summary = generator.generate(
-        state, run_dir / "generation", skip_reviewed=False
-    )
+    gen_summary = generator.generate(state, run_dir / "generation", skip_reviewed=False)
     recipes_out = json.loads((run_dir / "generation" / "recipes.json").read_text())
     if not recipes_out:
         raise SystemExit(
@@ -187,16 +185,18 @@ def main() -> int:
         "task_id": receipt.get("task_id"),
     }
     (run_dir / "demonstration.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(
-        {
-            "generated_recipe_slug": recipe["slug"],
-            "reference_state": receipt.get("state"),
-            "reference_reason": receipt.get("reason"),
-            "task_id": receipt.get("task_id"),
-            "demonstration_record": str(run_dir / "demonstration.json"),
-        },
-        indent=2,
-    ))
+    print(
+        json.dumps(
+            {
+                "generated_recipe_slug": recipe["slug"],
+                "reference_state": receipt.get("state"),
+                "reference_reason": receipt.get("reason"),
+                "task_id": receipt.get("task_id"),
+                "demonstration_record": str(run_dir / "demonstration.json"),
+            },
+            indent=2,
+        )
+    )
     return 0 if receipt.get("state") == "REFERENCE_VALIDATED" else 1
 
 

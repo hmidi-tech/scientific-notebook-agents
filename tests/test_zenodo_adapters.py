@@ -165,9 +165,7 @@ def test_jsonl_records():
 
 def test_lines_gene_list_with_header_token():
     data = b"parent\nYBL085W\nYBR112C\n\nYBR114W\n"
-    out = adapters.adapt_to_csv(
-        data, {"format": "lines", "name": "gene", "header_rows": 1}
-    )
+    out = adapters.adapt_to_csv(data, {"format": "lines", "name": "gene", "header_rows": 1})
     assert out == b"gene\nYBL085W\nYBR112C\nYBR114W\n"
 
 

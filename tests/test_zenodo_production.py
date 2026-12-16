@@ -532,9 +532,7 @@ def test_solve_budget_zero_runs_synthesis_but_skips_stage_h(tmp_path, monkeypatc
         if module.endswith("zenodo_task_factory.py") and "synthesize" in argv:
             output = extra[extra.index("--output") + 1]
             Path(output).write_text(
-                json.dumps(
-                    [{"id": 900, "slug": "gdd_describe", "template": "describe"}]
-                )
+                json.dumps([{"id": 900, "slug": "gdd_describe", "template": "describe"}])
             )
             return 0, json.dumps({"proposals": 1, "sources_examined": 1}), ""
         if module.endswith("zenodo_task_factory.py") and "batch" in argv:
