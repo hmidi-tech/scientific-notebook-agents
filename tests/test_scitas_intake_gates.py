@@ -22,9 +22,10 @@ def test_file_spdx_declaration_must_name_one_license_and_holder():
 
 
 def test_kuma_synthesis_reply_accepts_json_fences_and_enforces_candidate_limit():
-    assert scitas_advisory_queue.synthesis_reply(
-        "```json\n{\"recipes\": []}\n```", "synthetic"
-    ) == {"context_sha256": "synthetic", "recipes": []}
+    assert scitas_advisory_queue.synthesis_reply('```json\n{"recipes": []}\n```', "synthetic") == {
+        "context_sha256": "synthetic",
+        "recipes": [],
+    }
     with pytest.raises(ValueError, match="recipe bound"):
         scitas_advisory_queue.synthesis_reply('{"recipes": [{}, {}, {}, {}]}', "synthetic")
 

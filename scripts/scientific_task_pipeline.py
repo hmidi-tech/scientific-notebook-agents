@@ -112,15 +112,32 @@ def main():
         extra += ["--max-attempts", str(args.max_attempts), "--reasoning", args.reasoning]
         return _run("zenodo_factory_solver.py", extra)
     if args.action == "produce":
-        extra = ["--output", args.output, "--batch", args.batch,
-                 "--target", str(args.target), "--acquire", str(args.acquire),
-                 "--provider", args.provider,
-                 "--synthesis-budget", str(args.synthesis_budget),
-                 "--solve-budget", str(args.solve_budget),
-                 "--attempts", str(args.attempts), "--max-attempts", str(args.max_attempts),
-                 "--workers", str(args.workers),
-                 "--execution-seconds", str(args.execution_seconds),
-                 "--reasoning", args.reasoning]
+        extra = [
+            "--output",
+            args.output,
+            "--batch",
+            args.batch,
+            "--target",
+            str(args.target),
+            "--acquire",
+            str(args.acquire),
+            "--provider",
+            args.provider,
+            "--synthesis-budget",
+            str(args.synthesis_budget),
+            "--solve-budget",
+            str(args.solve_budget),
+            "--attempts",
+            str(args.attempts),
+            "--max-attempts",
+            str(args.max_attempts),
+            "--workers",
+            str(args.workers),
+            "--execution-seconds",
+            str(args.execution_seconds),
+            "--reasoning",
+            args.reasoning,
+        ]
         if args.state:
             extra += ["--state", args.state]
         if args.model:

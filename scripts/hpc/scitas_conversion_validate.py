@@ -26,12 +26,19 @@ def main():
         raise ValueError("Validation requires a Jed allocation")
     os.umask(0o077)
     args.output.mkdir(parents=True, exist_ok=True)
-    policy = (c.read(args.policy) if args.policy
-              else c.read(c.RUNS / "deployment-scitas.json")["apptainer"])
+    policy = (
+        c.read(args.policy)
+        if args.policy
+        else c.read(c.RUNS / "deployment-scitas.json")["apptainer"]
+    )
     runtime = executor.assessed_apptainer(args.output, policy)
-    tasks = sorted(p for p in args.inbox.glob("task_zenodo_*") if p.is_dir()
-                   and not (args.output / p.name / "result.json").is_file()
-                   and not (args.output / p.name / "failure.json").is_file())
+    tasks = sorted(
+        p
+        for p in args.inbox.glob("task_zenodo_*")
+        if p.is_dir()
+        and not (args.output / p.name / "result.json").is_file()
+        and not (args.output / p.name / "failure.json").is_file()
+    )
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         jobs = {pool.submit(validate, t, args.output / t.name, runtime): t for t in tasks}
         for item in as_completed(jobs):
@@ -39,8 +46,11 @@ def main():
             try:
                 print(item.result(), flush=True)
             except Exception as error:  # noqa: BLE001 - retained for repair
-                failure = {"task_id": task.name, "status": "NEEDS_REPAIR",
-                           "reason": f"{type(error).__name__}: {str(error)[:240]}"}
+                failure = {
+                    "task_id": task.name,
+                    "status": "NEEDS_REPAIR",
+                    "reason": f"{type(error).__name__}: {str(error)[:240]}",
+                }
                 f.atomic_json(args.output / task.name / "failure.json", failure)
                 print(failure, flush=True)
 

@@ -31,8 +31,13 @@ def test_static_shard_partition_is_disjoint():
 def test_jed_worker_refuses_external_credentials(monkeypatch, tmp_path):
     monkeypatch.setenv("SWISSAI_RESEARCH_API_KEY", "should-not-be-used")
     args = SimpleNamespace(
-        run=tmp_path / "run", ids=[11264], shard_index=0, shard_count=1,
-        rights=[], execution_workers=1, execution_seconds=5,
+        run=tmp_path / "run",
+        ids=[11264],
+        shard_index=0,
+        shard_count=1,
+        rights=[],
+        execution_workers=1,
+        execution_seconds=5,
     )
     with pytest.raises(SystemExit, match="external-inference credentials"):
         jed_extraction_worker.run_worker(args)
@@ -41,23 +46,43 @@ def test_jed_worker_refuses_external_credentials(monkeypatch, tmp_path):
 def test_kuma_worker_refuses_external_credentials(monkeypatch, tmp_path):
     monkeypatch.setenv("OPENAI_API_KEY", "should-not-be-used")
     args = SimpleNamespace(
-        run=tmp_path / "run", provider="local_transformers", model="x/y",
-        prompts=None, shard_index=0, dtype="bfloat16", max_new_tokens=16,
-        max_requests=1, request_timeout=5.0, save_completions=False, dry_run=True,
+        run=tmp_path / "run",
+        provider="local_transformers",
+        model="x/y",
+        prompts=None,
+        shard_index=0,
+        dtype="bfloat16",
+        max_new_tokens=16,
+        max_requests=1,
+        request_timeout=5.0,
+        save_completions=False,
+        dry_run=True,
     )
     with pytest.raises(SystemExit, match="external-inference credentials"):
         kuma_inference_worker.run_worker(args)
 
 
 def test_kuma_dry_run_loads_no_model(monkeypatch, tmp_path):
-    for name in ("SWISSAI_RESEARCH_API_KEY", "SWISSAI_BASE_URL", "OPENAI_API_KEY",
-                 "ANTHROPIC_API_KEY"):
+    for name in (
+        "SWISSAI_RESEARCH_API_KEY",
+        "SWISSAI_BASE_URL",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+    ):
         monkeypatch.delenv(name, raising=False)
     run = tmp_path / "run"
     args = SimpleNamespace(
-        run=run, provider="local_transformers", model="open-weight/example",
-        prompts=None, shard_index=0, dtype="bfloat16", max_new_tokens=16,
-        max_requests=1, request_timeout=5.0, save_completions=False, dry_run=True,
+        run=run,
+        provider="local_transformers",
+        model="open-weight/example",
+        prompts=None,
+        shard_index=0,
+        dtype="bfloat16",
+        max_new_tokens=16,
+        max_requests=1,
+        request_timeout=5.0,
+        save_completions=False,
+        dry_run=True,
     )
     manifest = kuma_inference_worker.run_worker(args)
     assert manifest["status"] == "DRY_RUN_NO_MODEL_LOADED"
@@ -69,22 +94,34 @@ def test_kuma_dry_run_loads_no_model(monkeypatch, tmp_path):
 def test_aggregator_is_read_only_and_flags_overlaps(tmp_path):
     run = tmp_path / "run"
     (run / "manifests").mkdir(parents=True)
-    (run / "manifests" / "shard_0_of_2.json").write_text(json.dumps({
-        "schema": "jed-extraction-manifest-v1", "ids": [11264],
-        "reference_validated": ["task_zenodo_11264_v2_source_throughput_fold"],
-        "reference_states": {"task_zenodo_11264_v2_source_throughput_fold": "REFERENCE_VALIDATED"},
-        "errors": [],
-    }))
+    (run / "manifests" / "shard_0_of_2.json").write_text(
+        json.dumps(
+            {
+                "schema": "jed-extraction-manifest-v1",
+                "ids": [11264],
+                "reference_validated": ["task_zenodo_11264_v2_source_throughput_fold"],
+                "reference_states": {
+                    "task_zenodo_11264_v2_source_throughput_fold": "REFERENCE_VALIDATED"
+                },
+                "errors": [],
+            }
+        )
+    )
     # A deliberate overlap on id 11264 (should be flagged, not merged).
-    (run / "manifests" / "shard_1_of_2.json").write_text(json.dumps({
-        "schema": "jed-extraction-manifest-v1", "ids": [11264, 18923],
-        "reference_validated": ["task_zenodo_18923_v2_source_colony_gmean"],
-        "reference_states": {
-            "task_zenodo_18923_v2_source_colony_gmean": "REFERENCE_VALIDATED",
-            "task_zenodo_11264_bad": "FAILED",
-        },
-        "errors": [["11264", "duplicate"]],
-    }))
+    (run / "manifests" / "shard_1_of_2.json").write_text(
+        json.dumps(
+            {
+                "schema": "jed-extraction-manifest-v1",
+                "ids": [11264, 18923],
+                "reference_validated": ["task_zenodo_18923_v2_source_colony_gmean"],
+                "reference_states": {
+                    "task_zenodo_18923_v2_source_colony_gmean": "REFERENCE_VALIDATED",
+                    "task_zenodo_11264_bad": "FAILED",
+                },
+                "errors": [["11264", "duplicate"]],
+            }
+        )
+    )
     summary = aggregate_manifests.aggregate(run)
     assert summary["committed_ledger_modified"] is False
     assert summary["shard_id_overlaps"] == [11264]
@@ -97,8 +134,12 @@ def test_paired_full_scope_spans_every_eligible_source(tmp_path, monkeypatch):
     the four pilot IDs; the pilot scope stays the pilot subset."""
     from scripts.hpc import scitas_pair
 
-    scope = {"sources": [{"notebook_id": nid, "notebook_sha256": f"{nid:064x}"}
-                         for nid in (21, 4256, 19519, 20784, 22642, 5859)]}
+    scope = {
+        "sources": [
+            {"notebook_id": nid, "notebook_sha256": f"{nid:064x}"}
+            for nid in (21, 4256, 19519, 20784, 22642, 5859)
+        ]
+    }
     scope_path = tmp_path / "source-scope.json"
     scope_path.write_text(json.dumps(scope))
     monkeypatch.setattr(scitas_pair.c, "ROOT", tmp_path)
@@ -135,13 +176,7 @@ def test_paired_production_scope_enforces_72_hour_and_eight_cpu_limits(
         )
     )
     (root / "source-scope.json").write_text(
-        json.dumps(
-            {
-                "sources": [
-                    {"notebook_id": 21, "notebook_sha256": "a" * 64}
-                ]
-            }
-        )
+        json.dumps({"sources": [{"notebook_id": 21, "notebook_sha256": "a" * 64}]})
     )
     scope_sha = sha((root / "source-scope.json").read_bytes())
     deploy = {
@@ -169,20 +204,22 @@ def test_paired_production_scope_enforces_72_hour_and_eight_cpu_limits(
         (origin / "source-scope.json").write_bytes((root / "source-scope.json").read_bytes())
         for checkout in (origin, root):
             (checkout / "reference.py").write_text("# SYNTHETIC pinned reference\n")
-        (pilot.parent / "config.json").write_text(json.dumps({
-            "profile": "scitas",
-            "environment": {"oracle": deploy["runtime"]},
-            "deployment": {"apptainer": deploy["apptainer"]},
-        }))
+        (pilot.parent / "config.json").write_text(
+            json.dumps(
+                {
+                    "profile": "scitas",
+                    "environment": {"oracle": deploy["runtime"]},
+                    "deployment": {"apptainer": deploy["apptainer"]},
+                }
+            )
+        )
     policy_path.write_text(json.dumps(policy))
     monkeypatch.setattr(scitas_pair, "BASE", base)
     monkeypatch.setattr(scitas_pair.c, "ROOT", root)
     monkeypatch.setattr(scitas_pair.c, "RUNS", runs)
     monkeypatch.setattr(scitas_pair.c, "PIPELINE_FILES", ("reference.py",))
 
-    config, accepted = scitas_pair.production_scope(
-        deploy, sha(policy_path.read_bytes())
-    )
+    config, accepted = scitas_pair.production_scope(deploy, sha(policy_path.read_bytes()))
     assert config["max_minutes"] == 4320
     assert config["gpu_minutes"] == 4320
     assert config["jed_cpus"] == 8

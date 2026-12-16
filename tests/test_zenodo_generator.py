@@ -21,11 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 CSV = b"site,height\nA,10\nA,12\nB,7\nB,9\nB,11\n"
 CSV_SHA = hashlib.sha256(CSV).hexdigest()
-PINNED_URL = (
-    "https://raw.githubusercontent.com/demo/repo/"
-    + "a" * 40
-    + "/data/plants.csv"
-)
+PINNED_URL = "https://raw.githubusercontent.com/demo/repo/" + "a" * 40 + "/data/plants.csv"
 
 
 def _driver(cells):
@@ -119,9 +115,7 @@ def test_generated_recipe_synthesizes_and_matches_oracle(tmp_path):
     generator.generate(state, tmp_path / "out", skip_reviewed=False)
     recipe = json.loads((tmp_path / "out" / "recipes.json").read_text())[0]
 
-    instruction, reference, oracle, datasets = recipes.synthesize(
-        ROOT, recipe, {"plants.csv": CSV}
-    )
+    instruction, reference, oracle, datasets = recipes.synthesize(ROOT, recipe, {"plants.csv": CSV})
     compile(reference, "gold_program.py", "exec")
     # Exact rational describe per group.
     keyed = {tuple(row["key"]): row["values"] for row in oracle}
@@ -195,10 +189,7 @@ def test_duplicate_slug_emitted_once(tmp_path):
         ],
     )
     generator.generate(state, tmp_path / "out", skip_reviewed=False)
-    slugs = [
-        r["slug"]
-        for r in json.loads((tmp_path / "out" / "recipes.json").read_text())
-    ]
+    slugs = [r["slug"] for r in json.loads((tmp_path / "out" / "recipes.json").read_text())]
     assert len(slugs) == len(set(slugs))
 
 

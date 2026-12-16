@@ -41,10 +41,14 @@ def _package_rel(path: Path) -> str:
     return path.relative_to(ROOT).as_posix()
 
 
-def _candidate_provenance(batch_name: str, task_id: str) -> dict:
+def _candidate_provenance(
+    batch_name: str, task_id: str, packages: dict | None = None
+) -> tuple[dict, Path]:
     """Return the committable provenance record for a task from its package."""
-    package = PACKAGES[batch_name]
+    package = (PACKAGES if packages is None else packages)[batch_name]
     candidates = json.loads((package / "candidates.json").read_text())
+    if task_id not in candidates:
+        raise LookupError(f"{task_id} is not listed in {batch_name}/candidates.json")
     return candidates[task_id], package
 
 
@@ -89,12 +93,9 @@ def _dataset_summary(prov: dict, source: dict) -> list[dict]:
                     "sha256": item.get("sha256"),
                     "bytes": item.get("bytes"),
                     "source_path": None,
-                    "data_license": source.get("data_license")
-                    or source.get("license_spdx"),
-                    "license_url": source.get("data_license_url")
-                    or source.get("code_license_url"),
-                    "attribution": source.get("data_attribution")
-                    or source.get("repository"),
+                    "data_license": source.get("data_license") or source.get("license_spdx"),
+                    "license_url": source.get("data_license_url") or source.get("code_license_url"),
+                    "attribution": source.get("data_attribution") or source.get("repository"),
                     "pinned_url": None,
                 }
             )
@@ -126,15 +127,45 @@ def _normalize_source(source: dict, notebook_sha256: str) -> dict:
     }
 
 
-def build_inventory() -> dict:
+def build_inventory(packages: dict | None = None) -> dict:
+    """Join ledger ``FINAL_ACCEPTED`` tasks with their committed packages.
+
+    A ledger task whose delivery package is absent from this checkout is not
+    silently dropped and does not raise: it is listed under
+    ``packages_not_in_checkout`` with its batch and the reason. Its provenance
+    cannot be reconstructed from Git, so it is not counted in
+    ``accepted_task_count``, which therefore counts *available* accepted
+    tasks. A package that exists but does not list the task is reported with
+    reason ``TASK_NOT_IN_PACKAGE``. When anything is missing, the ledger's own
+    accepted count is emitted as ``ledger_accepted_count`` so that accepted
+    status and artifact availability are never conflated. ``packages``
+    overrides the discovered packages (used by tests).
+    """
+    packages = PACKAGES if packages is None else packages
     ledger = json.loads(LEDGER.read_text())
     accepted = [t for t in ledger["tasks"] if t["status"] == "FINAL_ACCEPTED"]
 
     records = []
+    not_in_checkout = []
     for task in accepted:
         task_id = task["task_id"]
         batch_name = task["batch"]
-        prov, package = _candidate_provenance(batch_name, task_id)
+        if batch_name not in packages:
+            not_in_checkout.append(
+                {
+                    "task_id": task_id,
+                    "batch": batch_name,
+                    "reason": "PACKAGE_NOT_IN_CHECKOUT",
+                }
+            )
+            continue
+        try:
+            prov, package = _candidate_provenance(batch_name, task_id, packages)
+        except LookupError:
+            not_in_checkout.append(
+                {"task_id": task_id, "batch": batch_name, "reason": "TASK_NOT_IN_PACKAGE"}
+            )
+            continue
         source = prov.get("source", {})
         gates = task.get("gates", {})
         evaluator = gates.get("evaluator", {})
@@ -163,9 +194,7 @@ def build_inventory() -> dict:
                     "task_instruction": _package_rel(task_dir / "task_instruction.txt"),
                     "datasets_dir": _package_rel(task_dir / "benchmark" / "datasets"),
                     "gold_program": _package_rel(task_dir / "gold_program.py"),
-                    "verification": _package_rel(
-                        package / "verification" / f"{task_id}.json"
-                    ),
+                    "verification": _package_rel(package / "verification" / f"{task_id}.json"),
                     "evidence": _package_rel(package / "evidence" / f"{task_id}.json"),
                 },
                 "validation": {
@@ -189,7 +218,8 @@ def build_inventory() -> dict:
         )
 
     records.sort(key=lambda r: (r["batch"], r["task_id"]))
-    return {
+    not_in_checkout.sort(key=lambda r: (r["batch"], r["task_id"]))
+    inventory = {
         "generated_from": "reports/final-acceptance.json",
         "source_of_truth": "scripts/zenodo_factory_final.py",
         "accepted_task_count": len(records),
@@ -202,6 +232,12 @@ def build_inventory() -> dict:
         "summary": json.loads(LEDGER.read_text())["summary"],
         "tasks": records,
     }
+    # Only emitted when non-empty, so a complete checkout reproduces the
+    # committed inventory byte for byte.
+    if not_in_checkout:
+        inventory["ledger_accepted_count"] = len(accepted)
+        inventory["packages_not_in_checkout"] = not_in_checkout
+    return inventory
 
 
 def _source_notebook_path(source: dict) -> str | None:
@@ -270,15 +306,29 @@ def main() -> None:
         action="store_true",
         help="Build and validate in memory; write nothing.",
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Fail if any ledger-accepted task has no package in this checkout.",
+    )
     args = parser.parse_args()
 
     inventory = build_inventory()
+    missing = inventory.get("packages_not_in_checkout", [])
+    if missing:
+        print(
+            f"WARNING: {len(missing)} ledger FINAL_ACCEPTED task(s) have no package "
+            "in this checkout: " + ", ".join(f"{m['batch']}/{m['task_id']}" for m in missing)
+        )
+        if args.strict:
+            raise SystemExit(1)
 
     ids = [r["task_id"] for r in inventory["tasks"]]
     assert len(ids) == len(set(ids)), "Duplicate accepted task id in inventory"
     expected = json.loads(LEDGER.read_text())["summary"]["final_accepted"]
-    assert len(ids) == expected, (
-        f"Inventory has {len(ids)} tasks but ledger reports {expected} accepted"
+    assert len(ids) + len(missing) == expected, (
+        f"Inventory has {len(ids)} tasks plus {len(missing)} without a package, "
+        f"but ledger reports {expected} accepted"
     )
 
     if args.check:

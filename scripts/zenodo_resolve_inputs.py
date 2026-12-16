@@ -99,10 +99,7 @@ def github_contents_lookup(repo: str, commit: str, repo_rel: str) -> str | None:
     """
     directory = posixpath.dirname(repo_rel)
     target = posixpath.basename(repo_rel).lower()
-    api = (
-        f"https://api.github.com/repos/{repo}/contents/"
-        f"{encode_path(directory)}?ref={commit}"
-    )
+    api = f"https://api.github.com/repos/{repo}/contents/{encode_path(directory)}?ref={commit}"
     req = urllib.request.Request(api, headers={**UA, "Accept": "application/vnd.github+json"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
@@ -147,7 +144,8 @@ def run(candidates_path: Path, state_root: Path, total_cap: int, do_download: bo
                     "commit": commit,
                     "repo_rel": info["repo_rel"],
                     "original_data_path": dp,
-                    "original_pinned_url": item.get("sha256") and item.get("pinned_url")
+                    "original_pinned_url": item.get("sha256")
+                    and item.get("pinned_url")
                     or item.get("pinned_url"),
                 }
             per_repo[repo].add(url)
@@ -157,8 +155,7 @@ def run(candidates_path: Path, state_root: Path, total_cap: int, do_download: bo
     cache_index: dict[str, str] = {}  # url -> sha256
     for url in sorted(resolved):
         meta = resolved[url]
-        rec = {"url": url, "repo": meta["repo"], "repo_rel": meta["repo_rel"],
-               "kind": meta["kind"]}
+        rec = {"url": url, "repo": meta["repo"], "repo_rel": meta["repo_rel"], "kind": meta["kind"]}
         status, size = head(url)
         rec["head_status"] = status
         rec["content_length"] = size
@@ -231,8 +228,11 @@ def main() -> int:
     parser.add_argument("--candidates", type=Path, required=True)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--total-cap", type=int, default=DEFAULT_TOTAL_CAP)
-    parser.add_argument("--download", action="store_true",
-                        help="Actually download resolved inputs (else resolve-only).")
+    parser.add_argument(
+        "--download",
+        action="store_true",
+        help="Actually download resolved inputs (else resolve-only).",
+    )
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
     summary = run(args.candidates, args.state.resolve(), args.total_cap, args.download)
@@ -240,9 +240,15 @@ def main() -> int:
     if args.out:
         args.out.write_text(text)
     # Compact console summary.
-    print(json.dumps({k: summary[k] for k in
-                      ("candidates", "distinct_inputs", "repos",
-                       "downloaded_bytes", "counts")}, indent=2))
+    print(
+        json.dumps(
+            {
+                k: summary[k]
+                for k in ("candidates", "distinct_inputs", "repos", "downloaded_bytes", "counts")
+            },
+            indent=2,
+        )
+    )
     return 0
 
 

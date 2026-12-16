@@ -142,24 +142,45 @@ def run_worker(args) -> dict:
     tmp = out.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, out)
-    print(json.dumps({"manifest": out.relative_to(ROOT).as_posix(), **manifest["worker"],
-                      "reference_validated": len(manifest["reference_validated"])}))
+    print(
+        json.dumps(
+            {
+                "manifest": out.relative_to(ROOT).as_posix(),
+                **manifest["worker"],
+                "reference_validated": len(manifest["reference_validated"]),
+            }
+        )
+    )
     return manifest
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--run", type=Path, required=True,
-                   help="Shared campaign run directory (manifests collect here)")
-    p.add_argument("--ids", type=int, nargs="+", required=True,
-                   help="Full authorized id list (the worker takes its static shard)")
+    p.add_argument(
+        "--run",
+        type=Path,
+        required=True,
+        help="Shared campaign run directory (manifests collect here)",
+    )
+    p.add_argument(
+        "--ids",
+        type=int,
+        nargs="+",
+        required=True,
+        help="Full authorized id list (the worker takes its static shard)",
+    )
     p.add_argument("--shard-index", type=int, required=True)
     p.add_argument("--shard-count", type=int, required=True)
-    p.add_argument("--rights", type=Path, nargs="+",
-                   default=[ROOT / "experiments/runs/automated_mass_production_v2/rights_v2.json"])
+    p.add_argument(
+        "--rights",
+        type=Path,
+        nargs="+",
+        default=[ROOT / "experiments/runs/automated_mass_production_v2/rights_v2.json"],
+    )
     p.add_argument("--execution-workers", type=int, default=1, choices=range(1, 5), metavar="1-4")
-    p.add_argument("--execution-seconds", type=int, default=30, choices=range(1, 61),
-                   metavar="1-60")
+    p.add_argument(
+        "--execution-seconds", type=int, default=30, choices=range(1, 61), metavar="1-60"
+    )
     args = p.parse_args(argv)
     args.run = args.run.resolve()
     runs = (ROOT / "experiments/runs").resolve()

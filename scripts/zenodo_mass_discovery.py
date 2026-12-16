@@ -49,10 +49,28 @@ TASK_TYPES = [
 # end to end. Anything outside this set is retained but flagged
 # UNSUPPORTED_COMPUTATION until a reviewed program is written.
 SUPPORTED_OPS = {
-    "mean", "sum", "count", "std", "var", "median", "describe",
-    "quantile", "percentile", "groupby", "corr", "correlation",
-    "linregress", "r2_score", "mean_squared_error", "integrate",
-    "trapz", "trapezoid", "accuracy_score", "value_counts", "aggregate", "agg",
+    "mean",
+    "sum",
+    "count",
+    "std",
+    "var",
+    "median",
+    "describe",
+    "quantile",
+    "percentile",
+    "groupby",
+    "corr",
+    "correlation",
+    "linregress",
+    "r2_score",
+    "mean_squared_error",
+    "integrate",
+    "trapz",
+    "trapezoid",
+    "accuracy_score",
+    "value_counts",
+    "aggregate",
+    "agg",
 }
 
 RAW = "https://raw.githubusercontent.com"
@@ -156,18 +174,15 @@ def resolve_inputs(source: dict, state_root: Path, assets: dict) -> list[dict]:
     repo = source["repo"]
     commit = source["commit"]
     nid = source["id"]
-    rights = {
-        rec.get("source_path"): rec
-        for rec in (source.get("_rights") or [])
-    }
+    rights = {rec.get("source_path"): rec for rec in (source.get("_rights") or [])}
     inputs = []
     for path in source.get("analysis", {}).get("data_paths", []):
         rec = rights.get(path)
         asset = (rec or {}).get("asset") or {}
         cached_asset = assets.get((nid, path))
         sha = asset.get("sha256") or (cached_asset or {}).get("sha256")
-        url = asset.get("url") or (cached_asset or {}).get("url") or (
-            f"{RAW}/{repo}/{commit}/{path}"
+        url = (
+            asset.get("url") or (cached_asset or {}).get("url") or (f"{RAW}/{repo}/{commit}/{path}")
         )
         size = asset.get("bytes") or (cached_asset or {}).get("bytes")
         cached = bool(sha and (state_root / "inputs" / sha).exists())
@@ -232,9 +247,7 @@ def expected_output(task_type: str) -> dict:
         "regression": {"values": ["ols_slope", "ols_intercept", "r_squared"]},
         "correlation": {"values": ["pearson_r"]},
         "numerical_integration": {"values": ["trapezoidal_integral"]},
-        "distribution_summary": {
-            "values": ["count", "mean", "sample_std", "minimum", "maximum"]
-        },
+        "distribution_summary": {"values": ["count", "mean", "sample_std", "minimum", "maximum"]},
         "descriptive_statistic": {"values": ["the requested scalar statistic"]},
         "grouped_aggregation": {"values": ["per-group scalar statistics"]},
         "time_series_resampling": {"values": ["resampled aggregate series"]},
@@ -343,8 +356,7 @@ def generate(state_root: Path, run_dir: Path, limit: int | None) -> dict:
 
     sources = load_sources(state_root)
     acquired = [
-        s for s in sources
-        if s["state"] == "SOURCE_ACQUIRED" and "duplicate_content_of" not in s
+        s for s in sources if s["state"] == "SOURCE_ACQUIRED" and "duplicate_content_of" not in s
     ]
     # Deduplicate by notebook content so identical notebooks are inspected once.
     seen_content: set[str] = set()
@@ -383,17 +395,11 @@ def generate(state_root: Path, run_dir: Path, limit: int | None) -> dict:
                 stream.write(json.dumps(candidate) + "\n")
                 task_dir = tasks_dir / cid
                 task_dir.mkdir(exist_ok=True)
-                (task_dir / "candidate.json").write_text(
-                    json.dumps(candidate, indent=2) + "\n"
-                )
-                (task_dir / "task_instruction.txt").write_text(
-                    candidate["task_instruction"] + "\n"
-                )
+                (task_dir / "candidate.json").write_text(json.dumps(candidate, indent=2) + "\n")
+                (task_dir / "task_instruction.txt").write_text(candidate["task_instruction"] + "\n")
                 generated += 1
                 counts[candidate["status"]] = counts.get(candidate["status"], 0) + 1
-                type_counts[candidate["task_type"]] = (
-                    type_counts.get(candidate["task_type"], 0) + 1
-                )
+                type_counts[candidate["task_type"]] = type_counts.get(candidate["task_type"], 0) + 1
                 for flag in candidate["flags"]:
                     flag_counts[flag] = flag_counts.get(flag, 0) + 1
                 if limit and generated >= limit:
@@ -420,9 +426,7 @@ def generate(state_root: Path, run_dir: Path, limit: int | None) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state", type=Path, default=DEFAULT_STATE)
-    parser.add_argument(
-        "--output", type=Path, default=ROOT / "experiments/runs/mass_production_01"
-    )
+    parser.add_argument("--output", type=Path, default=ROOT / "experiments/runs/mass_production_01")
     parser.add_argument("--limit", type=int, default=None)
     args = parser.parse_args()
     output = args.output.resolve()

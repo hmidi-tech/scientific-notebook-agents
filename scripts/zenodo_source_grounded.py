@@ -158,8 +158,8 @@ SEEDS: dict[int, Seed] = {
             "fourth tool row (the native mlst baseline), dividing each throughput by that "
             "baseline. Do not impute or drop values.\n\n"
             "Write pred_results/source_11264_throughput_fold.json as a JSON array with one "
-            "object per melted record in the original order. Each object has \"key\" "
-            "([CPU, Tool, Specie, replicate]) and \"values\" ([genomes_per_minute, "
+            'object per melted record in the original order. Each object has "key" '
+            '([CPU, Tool, Specie, replicate]) and "values" ([genomes_per_minute, '
             "fold_change]). Preserve precision.\n"
         ),
         oracle_method=(
@@ -194,8 +194,8 @@ SEEDS: dict[int, Seed] = {
             "to NaN only for display; report 0.0). Exclude rows with a blank cond, short_name "
             "or CFU_od_ml; do not impute missing values.\n\n"
             "Write pred_results/source_18923_colony_gmean.json as a JSON array sorted "
-            "lexicographically by [cond, short_name]. Each object has \"key\" "
-            "([cond, short_name]) and \"values\" ([geometric_mean_cfu_od_ml]). Preserve "
+            'lexicographically by [cond, short_name]. Each object has "key" '
+            '([cond, short_name]) and "values" ([geometric_mean_cfu_od_ml]). Preserve '
             "precision.\n"
         ),
         oracle_method=(

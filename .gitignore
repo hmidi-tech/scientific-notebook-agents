@@ -38,6 +38,13 @@ htmlcov/
 *.fdb_latexmk
 *.out
 *.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.run.xml
+*.bcf
 # Restricted/large artifacts and unreviewed model logs
 data/raw/**
 data/processed/**

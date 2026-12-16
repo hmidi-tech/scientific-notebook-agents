@@ -31,11 +31,25 @@ def download(record):
     try:
         result = subprocess.run(
             [
-                "curl", "-fsSL", "--connect-timeout", "8", "--max-time", "130",
-                "--retry", "1", "--retry-max-time", "20", "--max-filesize",
-                str(record["size"]), "-o", str(temporary), url,
+                "curl",
+                "-fsSL",
+                "--connect-timeout",
+                "8",
+                "--max-time",
+                "130",
+                "--retry",
+                "1",
+                "--retry-max-time",
+                "20",
+                "--max-filesize",
+                str(record["size"]),
+                "-o",
+                str(temporary),
+                url,
             ],
-            capture_output=True, timeout=145, check=False,
+            capture_output=True,
+            timeout=145,
+            check=False,
         )
         if result.returncode:
             raise OSError(f"download error {result.returncode}")
@@ -69,7 +83,7 @@ def acquire(index, requested, records, byte_budget, *, jobs, began):
         for start in range(0, len(wave), jobs):
             if time.monotonic() - began > 440:
                 break
-            batch = [pool.submit(download, entry) for entry in wave[start:start + jobs]]
+            batch = [pool.submit(download, entry) for entry in wave[start : start + jobs]]
             for future in as_completed(batch):
                 name, info, failure = future.result()
                 if info is not None:
@@ -90,7 +104,8 @@ def main():
     if metadata["id"] != 8276087 or metadata["metadata"]["license"]["id"] != "cc-by-4.0":
         raise ValueError("Unexpected record identity or license")
     records = {
-        row["key"].casefold(): row for row in metadata["files"]
+        row["key"].casefold(): row
+        for row in metadata["files"]
         if re.fullmatch(r"[A-Za-z0-9_.-]+", row["key"])
     }
     with tarfile.open(args.team, "r:gz") as archive:
@@ -99,7 +114,8 @@ def main():
             raise ValueError("Unexpected candidate specifications")
         candidates = json.load(archive.extractfile(member))
     names = {
-        Path(row["source_path"]).name.casefold() for row in candidates
+        Path(row["source_path"]).name.casefold()
+        for row in candidates
         if row["repository"] == "zenodo/8276087"
     }
     index = json.loads(INDEX.read_text()) if INDEX.exists() else {}
@@ -115,9 +131,14 @@ def main():
         for cell in notebook["cells"]:
             if cell["cell_type"] == "code":
                 code = "".join(cell["source"])
-                inputs.update(path.casefold() for path in re.findall(
-                    r"read_csv\(['\"]([A-Za-z0-9_.-]+\.csv)['\"]", code, flags=re.I,
-                ))
+                inputs.update(
+                    path.casefold()
+                    for path in re.findall(
+                        r"read_csv\(['\"]([A-Za-z0-9_.-]+\.csv)['\"]",
+                        code,
+                        flags=re.I,
+                    )
+                )
     predicted = sum(records[name]["size"] for name in inputs if name in records)
     print(f"{len(inputs)} source-named CSVs, published bytes {predicted}", flush=True)
     acquire(index, inputs, records, allowed, jobs=args.jobs, began=began)

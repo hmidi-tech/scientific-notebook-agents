@@ -27,20 +27,30 @@ def atomic(path, value):
 
 
 def complete(endpoint, request, timeout):
-    body = json.dumps({
-        "model": endpoint["model"], "messages": request["messages"], "temperature": 0,
-        "max_tokens": request.get("max_new_tokens", 1600), "stream": False,
-    }).encode()
-    http = urllib.request.Request(endpoint["base_url"].rstrip("/") + "/chat/completions",
-                                  data=body, headers={"Content-Type": "application/json"})
+    body = json.dumps(
+        {
+            "model": endpoint["model"],
+            "messages": request["messages"],
+            "temperature": 0,
+            "max_tokens": request.get("max_new_tokens", 1600),
+            "stream": False,
+        }
+    ).encode()
+    http = urllib.request.Request(
+        endpoint["base_url"].rstrip("/") + "/chat/completions",
+        data=body,
+        headers={"Content-Type": "application/json"},
+    )
     started = time.monotonic()
     with urllib.request.urlopen(http, timeout=timeout) as response:  # noqa: S310 - loopback only
         payload = json.loads(response.read())
     usage = payload.get("usage") or {}
-    return {"text": payload["choices"][0]["message"]["content"],
-            "prompt_tokens": usage.get("prompt_tokens"),
-            "completion_tokens": usage.get("completion_tokens"),
-            "seconds": round(time.monotonic() - started, 2)}
+    return {
+        "text": payload["choices"][0]["message"]["content"],
+        "prompt_tokens": usage.get("prompt_tokens"),
+        "completion_tokens": usage.get("completion_tokens"),
+        "seconds": round(time.monotonic() - started, 2),
+    }
 
 
 def main():
@@ -58,16 +68,23 @@ def main():
     deadline = datetime.fromisoformat(args.deadline).timestamp()
     parallel = max(1, int(endpoint.get("num_parallel", 2)))
     status_path = args.dispatch.parent / "local-worker-status.json"
-    stats = {"model": endpoint["model"], "replies": 0, "errors": 0, "completion_tokens": 0,
-             "started": time.time()}
+    stats = {
+        "model": endpoint["model"],
+        "replies": 0,
+        "errors": 0,
+        "completion_tokens": 0,
+        "started": time.time(),
+    }
     inflight = set()
 
     def serve(path):
         try:
             request = json.loads(path.read_text())
             result = complete(endpoint, request, args.timeout)
-            atomic(args.replies / path.name, {"request": request, "backend": "local-gpu",
-                                              "model": endpoint["model"], **result})
+            atomic(
+                args.replies / path.name,
+                {"request": request, "backend": "local-gpu", "model": endpoint["model"], **result},
+            )
             stats["replies"] += 1
             stats["completion_tokens"] += result["completion_tokens"] or 0
             path.unlink(missing_ok=True)
@@ -80,8 +97,11 @@ def main():
 
     with ThreadPoolExecutor(max_workers=parallel) as pool:
         while time.time() < deadline and not args.stop_file.exists():
-            queue = [p for p in sorted(args.dispatch.glob("*.json"))
-                     if p.name not in inflight and not (args.replies / p.name).exists()]
+            queue = [
+                p
+                for p in sorted(args.dispatch.glob("*.json"))
+                if p.name not in inflight and not (args.replies / p.name).exists()
+            ]
             for p in sorted(args.dispatch.glob("*.json")):
                 if (args.replies / p.name).exists():
                     p.unlink(missing_ok=True)

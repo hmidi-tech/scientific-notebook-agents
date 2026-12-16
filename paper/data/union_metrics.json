@@ -1,0 +1,389 @@
+{
+  "status": "MEASURED_IN_THIS_RUN",
+  "source": {
+    "union_sha256": "b9e3a284ecff43e29d855b69fc1577550316460b9685a53d23f49462072e0cf6",
+    "union_sha256_verified": true,
+    "ledger": "evidence-ledger.PRIVATE.csv (handoff of 2026-12-10)",
+    "script": "scripts/paper_union_audit.py",
+    "seed": 42,
+    "replicates": 2000
+  },
+  "units": {
+    "ALL": {
+      "tasks": 1064,
+      "instruction_hash": 1064,
+      "program_bytes": 425,
+      "program_ast": 425,
+      "program_skeleton": 89,
+      "method": 656,
+      "method_fine": 943,
+      "dataset": 353,
+      "notebook": 208
+    },
+    "template_groupby": {
+      "tasks": 414,
+      "instruction_hash": 414,
+      "program_bytes": 5,
+      "program_ast": 5,
+      "program_skeleton": 5,
+      "method": 6,
+      "method_fine": 293,
+      "dataset": 142,
+      "notebook": 70
+    },
+    "named_method": {
+      "tasks": 650,
+      "instruction_hash": 650,
+      "program_bytes": 420,
+      "program_ast": 420,
+      "program_skeleton": 84,
+      "method": 650,
+      "method_fine": 650,
+      "dataset": 211,
+      "notebook": 178
+    },
+    "GROUPBY_AGGREGATION": {
+      "tasks": 414,
+      "instruction_hash": 414,
+      "program_bytes": 5,
+      "program_ast": 5,
+      "program_skeleton": 5,
+      "method": 6,
+      "method_fine": 293,
+      "dataset": 142,
+      "notebook": 70
+    },
+    "NAMED_METHOD": {
+      "tasks": 472,
+      "instruction_hash": 472,
+      "program_bytes": 408,
+      "program_ast": 408,
+      "program_skeleton": 72,
+      "method": 472,
+      "method_fine": 472,
+      "dataset": 148,
+      "notebook": 130
+    },
+    "NAMED_METHOD_SHARED_DISPATCHER": {
+      "tasks": 178,
+      "instruction_hash": 178,
+      "program_bytes": 12,
+      "program_ast": 12,
+      "program_skeleton": 12,
+      "method": 178,
+      "method_fine": 178,
+      "dataset": 74,
+      "notebook": 86
+    }
+  },
+  "concentration": {
+    "ALL": {
+      "method": {
+        "n": 1064,
+        "richness": 656,
+        "shannon_effective": 108.67309995250281,
+        "simpson_effective": 6.941626606494653,
+        "hhi": 0.14405845440669343,
+        "top5_share": 0.38815789473684215,
+        "largest_share": 0.37875939849624063
+      },
+      "program_skeleton": {
+        "n": 1064,
+        "richness": 89,
+        "shannon_effective": 27.521362062974926,
+        "simpson_effective": 7.678767160453634,
+        "hhi": 0.13022923850980833,
+        "top5_share": 0.4389097744360902,
+        "largest_share": 0.34868421052631576
+      },
+      "dataset": {
+        "n": 1064,
+        "richness": 353,
+        "shannon_effective": 137.20606673442586,
+        "simpson_effective": 48.97456307319605,
+        "hhi": 0.020418763073096275,
+        "top5_share": 0.2575187969924812,
+        "largest_share": 0.07612781954887218
+      },
+      "notebook": {
+        "n": 1064,
+        "richness": 208,
+        "shannon_effective": 149.6163438007133,
+        "simpson_effective": 129.82752293577983,
+        "hhi": 0.0077025269941771715,
+        "top5_share": 0.046992481203007516,
+        "largest_share": 0.009398496240601503
+      }
+    },
+    "template_groupby": {
+      "method": {
+        "n": 414,
+        "richness": 6,
+        "shannon_effective": 1.1763760517924493,
+        "simpson_effective": 1.055147194621948,
+        "hhi": 0.9477350696632361,
+        "top5_share": 0.9975845410628019,
+        "largest_share": 0.9734299516908212
+      },
+      "program_skeleton": {
+        "n": 414,
+        "richness": 5,
+        "shannon_effective": 1.577953841315089,
+        "simpson_effective": 1.2393237790857425,
+        "hhi": 0.8068916427454549,
+        "top5_share": 1.0,
+        "largest_share": 0.8961352657004831
+      },
+      "dataset": {
+        "n": 414,
+        "richness": 142,
+        "shannon_effective": 91.33482828129237,
+        "simpson_effective": 61.60891445003594,
+        "hhi": 0.016231417302620833,
+        "top5_share": 0.17391304347826086,
+        "largest_share": 0.057971014492753624
+      },
+      "notebook": {
+        "n": 414,
+        "richness": 70,
+        "shannon_effective": 60.85152598551401,
+        "simpson_effective": 55.46796116504854,
+        "hhi": 0.018028425400826158,
+        "top5_share": 0.12077294685990338,
+        "largest_share": 0.024154589371980676
+      }
+    },
+    "named_method": {
+      "method": {
+        "n": 650,
+        "richness": 650,
+        "shannon_effective": 649.9999999999999,
+        "simpson_effective": 650.0000000000001,
+        "hhi": 0.0015384615384615382,
+        "top5_share": 0.007692307692307693,
+        "largest_share": 0.0015384615384615385
+      },
+      "program_skeleton": {
+        "n": 650,
+        "richness": 84,
+        "shannon_effective": 56.92837097236997,
+        "simpson_effective": 46.25574775563827,
+        "hhi": 0.021618934911242605,
+        "top5_share": 0.18153846153846154,
+        "largest_share": 0.038461538461538464
+      },
+      "dataset": {
+        "n": 650,
+        "richness": 211,
+        "shannon_effective": 59.5404052818234,
+        "simpson_effective": 20.778007278449888,
+        "hhi": 0.04812781065088757,
+        "top5_share": 0.42153846153846153,
+        "largest_share": 0.12461538461538461
+      },
+      "notebook": {
+        "n": 650,
+        "richness": 178,
+        "shannon_effective": 124.06322969424303,
+        "simpson_effective": 100.64316341114815,
+        "hhi": 0.009936094674556214,
+        "top5_share": 0.07692307692307693,
+        "largest_share": 0.015384615384615385
+      }
+    }
+  },
+  "instruction_nearest_neighbor": {
+    "template_groupby": {
+      "median": 0.7346990819449167,
+      "share_ge_0.8": 0.2463768115942029,
+      "share_ge_0.5": 0.9927536231884058
+    },
+    "named_method": {
+      "median": 0.25,
+      "share_ge_0.8": 0.003076923076923077,
+      "share_ge_0.5": 0.021538461538461538
+    }
+  },
+  "evidence": {
+    "historical_correctness_evidence": {
+      "ALL": {
+        "ARCHIVED_RECEIPT_NOT_REVERIFIED": 26,
+        "SAME_AUTHOR_ORACLE_RECORDED": 90,
+        "SEPARATE_AGENT_ORACLE_RECORDED": 281,
+        "UNVERIFIED": 667
+      },
+      "GROUPBY_AGGREGATION": {
+        "ARCHIVED_RECEIPT_NOT_REVERIFIED": 5,
+        "UNVERIFIED": 409
+      },
+      "NAMED_METHOD": {
+        "ARCHIVED_RECEIPT_NOT_REVERIFIED": 21,
+        "SAME_AUTHOR_ORACLE_RECORDED": 90,
+        "SEPARATE_AGENT_ORACLE_RECORDED": 281,
+        "UNVERIFIED": 80
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "UNVERIFIED": 178
+      }
+    },
+    "evidence_label": {
+      "ALL": {
+        "REAL": 822,
+        "SYNTHETIC": 162,
+        "UNKNOWN": 80
+      },
+      "GROUPBY_AGGREGATION": {
+        "REAL": 383,
+        "UNKNOWN": 31
+      },
+      "NAMED_METHOD": {
+        "REAL": 330,
+        "SYNTHETIC": 103,
+        "UNKNOWN": 39
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "REAL": 109,
+        "SYNTHETIC": 59,
+        "UNKNOWN": 10
+      }
+    },
+    "reexecution": {
+      "ALL": {
+        "REEXECUTED_TWICE_IDENTICAL": 1064
+      },
+      "GROUPBY_AGGREGATION": {
+        "REEXECUTED_TWICE_IDENTICAL": 414
+      },
+      "NAMED_METHOD": {
+        "REEXECUTED_TWICE_IDENTICAL": 472
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "REEXECUTED_TWICE_IDENTICAL": 178
+      }
+    },
+    "evaluator_controls": {
+      "ALL": {
+        "PASS": 1064
+      },
+      "GROUPBY_AGGREGATION": {
+        "PASS": 414
+      },
+      "NAMED_METHOD": {
+        "PASS": 472
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "PASS": 178
+      }
+    },
+    "archived_output_match": {
+      "ALL": {
+        "MATCH": 388,
+        "NO_ARCHIVE": 676
+      },
+      "GROUPBY_AGGREGATION": {
+        "NO_ARCHIVE": 414
+      },
+      "NAMED_METHOD": {
+        "MATCH": 388,
+        "NO_ARCHIVE": 84
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "NO_ARCHIVE": 178
+      }
+    },
+    "dataset_license": {
+      "ALL": {
+        "CC-BY-2.0": 10,
+        "CC-BY-4.0": 177,
+        "CC0-1.0": 478,
+        "LicenseRef-NERACOOS": 10,
+        "LicenseRef-Stanford-GraphBase AND BSD-3-Clause": 30,
+        "MIT": 5,
+        "PUBLIC_DOMAIN": 144,
+        "SYNTHETIC": 158,
+        "UNKNOWN": 17,
+        "US_GOVERNMENT_PUBLIC_DOMAIN": 35
+      },
+      "GROUPBY_AGGREGATION": {
+        "CC-BY-2.0": 3,
+        "CC-BY-4.0": 141,
+        "CC0-1.0": 222,
+        "PUBLIC_DOMAIN": 37,
+        "US_GOVERNMENT_PUBLIC_DOMAIN": 11
+      },
+      "NAMED_METHOD": {
+        "CC-BY-4.0": 36,
+        "CC0-1.0": 214,
+        "LicenseRef-NERACOOS": 5,
+        "LicenseRef-Stanford-GraphBase AND BSD-3-Clause": 23,
+        "MIT": 5,
+        "PUBLIC_DOMAIN": 58,
+        "SYNTHETIC": 99,
+        "UNKNOWN": 17,
+        "US_GOVERNMENT_PUBLIC_DOMAIN": 15
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "CC-BY-2.0": 7,
+        "CC0-1.0": 42,
+        "LicenseRef-NERACOOS": 5,
+        "LicenseRef-Stanford-GraphBase AND BSD-3-Clause": 7,
+        "PUBLIC_DOMAIN": 49,
+        "SYNTHETIC": 59,
+        "US_GOVERNMENT_PUBLIC_DOMAIN": 9
+      }
+    },
+    "origin": {
+      "ALL": {
+        "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY": 10,
+        "DERIVED_SUBTASK": 1,
+        "NEW_ANALYSIS_OF_PUBLISHED_DATA": 398,
+        "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS": 10,
+        "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA": 28,
+        "NEW_ANALYSIS_OF_PUBLISHED_TEMPERATURE_GRIDS": 4,
+        "NEW_SYNTHETIC_ANALYSIS_OF_NOTEBOOK_TOPIC": 81,
+        "NOT_RECORDED": 516,
+        "OBSERVED_SUBFLOW": 7,
+        "SOURCE_GROUNDED_EXTENSION": 9
+      },
+      "GROUPBY_AGGREGATION": {
+        "NOT_RECORDED": 414
+      },
+      "NAMED_METHOD": {
+        "DERIVED_SUBTASK": 1,
+        "NEW_ANALYSIS_OF_PUBLISHED_DATA": 317,
+        "NEW_ANALYSIS_OF_PUBLISHED_MEASUREMENTS": 10,
+        "NEW_ANALYSIS_OF_PUBLISHED_TEMPERATURE_GRIDS": 4,
+        "NEW_SYNTHETIC_ANALYSIS_OF_NOTEBOOK_TOPIC": 81,
+        "NOT_RECORDED": 43,
+        "OBSERVED_SUBFLOW": 7,
+        "SOURCE_GROUNDED_EXTENSION": 9
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "ANALYTICAL_EXAMPLE_FROM_ARCHIVED_CIRCUIT_TOPOLOGY": 10,
+        "NEW_ANALYSIS_OF_PUBLISHED_DATA": 81,
+        "NEW_ANALYSIS_OF_PUBLISHED_NETWORK_DATA": 28,
+        "NOT_RECORDED": 59
+      }
+    },
+    "archive_kind": {
+      "ALL": {
+        "EARLIER_EVALUATION_FILES": 5,
+        "EARLIER_ORACLE_RESULT": 12,
+        "NONE_STORED": 676,
+        "PACK_VALIDATION_REFERENCE": 371
+      },
+      "GROUPBY_AGGREGATION": {
+        "NONE_STORED": 414
+      },
+      "NAMED_METHOD": {
+        "EARLIER_EVALUATION_FILES": 5,
+        "EARLIER_ORACLE_RESULT": 12,
+        "NONE_STORED": 84,
+        "PACK_VALIDATION_REFERENCE": 371
+      },
+      "NAMED_METHOD_SHARED_DISPATCHER": {
+        "NONE_STORED": 178
+      }
+    }
+  }
+}

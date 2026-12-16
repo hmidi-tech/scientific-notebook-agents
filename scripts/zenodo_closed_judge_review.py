@@ -3,7 +3,7 @@
 import argparse
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from scripts import zenodo106_creation as handoff
@@ -57,15 +57,20 @@ def comparison(original_root, closed_root, task_ids):
             raise ValueError(f"Reference fingerprints differ: {task_id}")
         open_decision, open_receipt_sha = _original_decision(original, task_id)
         stage = closed.get("judge", {})
-        provenance_file = (Path(stage["directory"]) / "step3_validated" /
-                           "validation-provenance.json") if stage.get("directory") else None
+        provenance_file = (
+            (Path(stage["directory"]) / "step3_validated" / "validation-provenance.json")
+            if stage.get("directory")
+            else None
+        )
         if provenance_file is None or not provenance_file.is_file():
             continue
         provenance = factory.read(provenance_file)
-        if (provenance.get("version") != "closed-validation-v1" or
-                provenance.get("task_id") != task_id or
-                provenance.get("reference_sha256") != closed_sha or
-                provenance.get("judge_model") != closed["judge_condition"]["model"]):
+        if (
+            provenance.get("version") != "closed-validation-v1"
+            or provenance.get("task_id") != task_id
+            or provenance.get("reference_sha256") != closed_sha
+            or provenance.get("judge_model") != closed["judge_condition"]["model"]
+        ):
             raise ValueError(f"Closed validation provenance differs: {task_id}")
         closed_decision = provenance["verdict"]
         if closed_decision not in ("PASS", "REJECT", "INVALID_RESPONSE", "PROVIDER_FAILURE"):
@@ -76,11 +81,17 @@ def comparison(original_root, closed_root, task_ids):
             review_type = "QWEN_INVALID_RESPONSE"
         else:
             review_type = "INCOMPLETE"
-        rows.append({"task_id": task_id, "qwen_verdict": open_decision,
-                     "closed_verdict": closed_decision, "review_type": review_type,
-                     "reference_sha256": closed_sha,
-                     "qwen_receipt_sha256": open_receipt_sha,
-                     "closed_provenance_sha256": factory.batch.sha(provenance_file.read_bytes())})
+        rows.append(
+            {
+                "task_id": task_id,
+                "qwen_verdict": open_decision,
+                "closed_verdict": closed_decision,
+                "review_type": review_type,
+                "reference_sha256": closed_sha,
+                "qwen_receipt_sha256": open_receipt_sha,
+                "closed_provenance_sha256": factory.batch.sha(provenance_file.read_bytes()),
+            }
+        )
     return rows
 
 
@@ -91,18 +102,23 @@ def review_report(original_root, closed_root, task_ids):
     for row in rows:
         history = decisions.get(row["task_id"], [])
         saved = history[-1] if history else None
-        identity = {key: row[key] for key in ("reference_sha256", "qwen_receipt_sha256",
-                                              "closed_provenance_sha256")}
+        identity = {
+            key: row[key]
+            for key in ("reference_sha256", "qwen_receipt_sha256", "closed_provenance_sha256")
+        }
         if saved and all(saved.get(key) == value for key, value in identity.items()):
             row["manual_review_status"] = saved["status"]
             row["reviewer"] = saved["reviewer"]
             row["review_timestamp"] = saved["timestamp"]
         else:
             row["manual_review_status"] = "NOT_REVIEWED" if not saved else "STALE_REVIEW"
-    return {"scope": "Judge validation comparison; no evaluator correctness claim",
-            "eligible_total": len(task_ids), "compared": len(rows),
-            "disagreements": sum(row["review_type"] == "DISAGREEMENT" for row in rows),
-            "rows": rows}
+    return {
+        "scope": "Judge validation comparison; no evaluator correctness claim",
+        "eligible_total": len(task_ids),
+        "compared": len(rows),
+        "disagreements": sum(row["review_type"] == "DISAGREEMENT" for row in rows),
+        "rows": rows,
+    }
 
 
 def record_review(closed_root, row, reviewer, status):
@@ -113,16 +129,22 @@ def record_review(closed_root, row, reviewer, status):
     file = closed_root / "manual-review.json"
     ledger = factory.read(file) if file.is_file() else {"reviews": {}}
     history = ledger["reviews"].setdefault(row["task_id"], [])
-    identity = {key: row[key] for key in ("reference_sha256", "qwen_receipt_sha256",
-                                           "closed_provenance_sha256")}
+    identity = {
+        key: row[key]
+        for key in ("reference_sha256", "qwen_receipt_sha256", "closed_provenance_sha256")
+    }
     if history and any(history[-1].get(key) != value for key, value in identity.items()):
         raise ValueError("Review evidence changed; preserve the existing decision")
     if history and history[-1]["status"] == status:
         raise ValueError("Manual review status is already recorded")
-    history.append({
-        "status": status, "reviewer": reviewer,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        **identity})
+    history.append(
+        {
+            "status": status,
+            "reviewer": reviewer,
+            "timestamp": datetime.now(UTC).isoformat(),
+            **identity,
+        }
+    )
     factory.atomic_json(file, ledger)
 
 
@@ -141,8 +163,9 @@ def main():
     report = review_report(original, closed, task_ids)
     if args.action == "report":
         factory.atomic_json(closed / "judge-disagreements.json", report)
-        print(json.dumps({"compared": report["compared"],
-                          "disagreements": report["disagreements"]}))
+        print(
+            json.dumps({"compared": report["compared"], "disagreements": report["disagreements"]})
+        )
         return
     if not args.task or not args.reviewer or not args.status:
         parser.error("Recording a review needs task, reviewer and status")

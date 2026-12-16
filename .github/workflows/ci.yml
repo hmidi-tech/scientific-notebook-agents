@@ -17,12 +17,26 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Install package
-        run: python -m pip install -e ".[dev,figures,notebooks]"
+        run: python -m pip install -e ".[dev,figures,notebooks,science]"
       - name: Preflight
         run: python scripts/preflight.py
       - name: Tests
         run: python -m pytest -q
       - name: Ruff lint
-        run: ruff check src tests scripts experiments/synthetic_solution
-      - name: Ruff format
-        run: ruff format --check src tests scripts experiments/synthetic_solution
+        run: ruff check src tests scripts examples experiments/synthetic_solution
+      - name: Ruff format (pinned campaign modules excluded in pyproject.toml)
+        run: ruff format --check src tests scripts examples experiments/synthetic_solution
+      - name: SYNTHETIC end-to-end quickstart
+        run: python examples/quickstart.py --output .local/quickstart
+      - name: Paper inputs are tracked
+        run: >-
+          git ls-files --error-unmatch
+          paper/data/union_metrics.json paper/data/rarefaction.csv
+          paper/data/pack_gate.json paper/data/sandbox_audit.json
+          paper/data/robustness.json paper/data/abundances.json
+          paper/config/free_text_reasons.json
+          paper/generated/numbers.tex paper/generated/rarefaction_check.csv
+      - name: Rebuild paper figures and number macros from tracked data
+        run: >-
+          python scripts/paper_figures.py &&
+          git diff --exit-code paper/generated/numbers.tex paper/generated/rarefaction_check.csv

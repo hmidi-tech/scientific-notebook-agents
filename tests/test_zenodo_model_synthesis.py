@@ -205,9 +205,7 @@ def test_tab_delimited_asset_gets_projection_on_model_columns(tmp_path):
             ]
         },
     )
-    backend = synthesis.ModelBackend(
-        cache, command=command, budget_dir=cache, model="demo-model"
-    )
+    backend = synthesis.ModelBackend(cache, command=command, budget_dir=cache, model="demo-model")
     produced = list(backend.proposals(_notebook_source(), _analysis(), assets))
     assert len(produced) == 1
     projection = produced[0]["inputs"][0].get("projection")
@@ -306,9 +304,7 @@ def test_model_record_synonyms_are_accepted(tmp_path):
     cache = tmp_path / "cache"
     cache.mkdir(parents=True, exist_ok=True)
     (cache / "model-budget-ceiling").write_text("4")
-    backend = synthesis.ModelBackend(
-        cache, command=command, budget_dir=cache, model="demo-model"
-    )
+    backend = synthesis.ModelBackend(cache, command=command, budget_dir=cache, model="demo-model")
     produced = list(backend.proposals(_notebook_source(), _analysis(), _assets()))
     assert backend.stats["rejected"] == 0
     assert len(produced) == 1
@@ -331,9 +327,7 @@ def test_normalize_model_record_coerces_scalar_group():
 
 
 def test_normalize_model_record_prefers_canonical_over_alias():
-    record = synthesis._normalize_model_record(
-        {"filename": "canon.csv", "dataset": "alias.csv"}
-    )
+    record = synthesis._normalize_model_record({"filename": "canon.csv", "dataset": "alias.csv"})
     assert record["filename"] == "canon.csv"
 
 

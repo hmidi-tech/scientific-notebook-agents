@@ -1,0 +1,2054 @@
+{
+  "status": "MEASURED_IN_THIS_RUN",
+  "date_utc": "2026-12-16T12:30:16Z",
+  "population": 1064,
+  "design": "stratified by diversity_family, 20 per family, seed 20261216",
+  "image": {
+    "tag": "sna-sci:v3",
+    "id": "sha256:60b4f5f9c6775654cf80585c199b7efbbf9d43020742e3c279d3bde85265bd51"
+  },
+  "docker_server_version": "29.9.3",
+  "sandbox_flags": [
+    "--rm",
+    "--network",
+    "none",
+    "--read-only",
+    "--user",
+    "65534:65534",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--cpus",
+    "1",
+    "--memory",
+    "1g",
+    "--pids-limit",
+    "128",
+    "--tmpfs",
+    "/tmp:rw,size=64m",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "MPLBACKEND=Agg"
+  ],
+  "sampled": 60,
+  "strata": {
+    "GROUPBY_AGGREGATION": 20,
+    "NAMED_METHOD": 20,
+    "NAMED_METHOD_SHARED_DISPATCHER": 20
+  },
+  "reexecuted_twice_identical_and_matching_archive": 60,
+  "wilson95_unweighted": [
+    0.9398281469657729,
+    1.0
+  ],
+  "per_family": {
+    "GROUPBY_AGGREGATION": {
+      "population": 414,
+      "sampled": 20,
+      "reproduced": 20,
+      "distinct_reference_programs_in_sample": 3,
+      "exact_one_sided_95_lower_bound": 0.8608916593317348
+    },
+    "NAMED_METHOD": {
+      "population": 472,
+      "sampled": 20,
+      "reproduced": 20,
+      "distinct_reference_programs_in_sample": 20,
+      "exact_one_sided_95_lower_bound": 0.8608916593317348
+    },
+    "NAMED_METHOD_SHARED_DISPATCHER": {
+      "population": 178,
+      "sampled": 20,
+      "reproduced": 20,
+      "distinct_reference_programs_in_sample": 9,
+      "exact_one_sided_95_lower_bound": 0.8608916593317348
+    }
+  },
+  "stratified_point_estimate": 1.0,
+  "evaluator_contract": {
+    "rel_tol": 1e-08,
+    "abs_tol": 1e-09
+  },
+  "reversed_list_instruction_mentions_order": {
+    "applicable": 47,
+    "mentions_order": 46,
+    "method": "keyword heuristic on the instruction text"
+  },
+  "controls": {
+    "positive": {
+      "expected_verdict": true,
+      "applicable": 60,
+      "as_expected": 60,
+      "unexpected_task_ids": []
+    },
+    "wrong_value": {
+      "expected_verdict": false,
+      "applicable": 60,
+      "as_expected": 60,
+      "unexpected_task_ids": []
+    },
+    "missing_output": {
+      "expected_verdict": false,
+      "applicable": 60,
+      "as_expected": 60,
+      "unexpected_task_ids": []
+    },
+    "malformed_json": {
+      "expected_verdict": false,
+      "applicable": 60,
+      "as_expected": 60,
+      "unexpected_task_ids": []
+    },
+    "non_finite": {
+      "expected_verdict": false,
+      "applicable": 55,
+      "as_expected": 55,
+      "unexpected_task_ids": []
+    },
+    "within_tolerance": {
+      "expected_verdict": true,
+      "applicable": 54,
+      "as_expected": 54,
+      "unexpected_task_ids": []
+    },
+    "beyond_tolerance": {
+      "expected_verdict": false,
+      "applicable": 54,
+      "as_expected": 54,
+      "unexpected_task_ids": []
+    },
+    "int_as_float": {
+      "expected_verdict": true,
+      "applicable": 37,
+      "as_expected": 37,
+      "unexpected_task_ids": []
+    },
+    "reordered_keys": {
+      "expected_verdict": true,
+      "applicable": 59,
+      "as_expected": 59,
+      "unexpected_task_ids": []
+    },
+    "reversed_list": {
+      "expected_verdict": false,
+      "applicable": 47,
+      "as_expected": 47,
+      "unexpected_task_ids": []
+    },
+    "absolute_within": {
+      "expected_verdict": true,
+      "applicable": 17,
+      "as_expected": 17,
+      "unexpected_task_ids": []
+    },
+    "near_zero_beyond": {
+      "expected_verdict": false,
+      "applicable": 15,
+      "as_expected": 15,
+      "unexpected_task_ids": []
+    }
+  },
+  "note": "Re-execution and evaluator controls test determinism and evaluator behaviour, not the scientific correctness of the reference. Interval and bounds assume independent draws; tasks share reference programs (see per_family), so they are descriptive only. All tasks use one byte-identical evaluator.",
+  "tasks": [
+    {
+      "task_id": "task_zenodo_20448_regional_longevity_observation_coverage",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.772,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.744,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3413_wave16_3413_090_mean_sum",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.584,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.609,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_3372_wave18_3372_02_minimum-sum-missing_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.576,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.586,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_7912_wave17_7912_02_sample_stdev-minimum-sum-nonzero_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.601,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.577,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3438_wave16_3438_036_missing_count_sample_stdev",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.636,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.614,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3429_wave18_3429_01_sample_stdev-minimum-sum",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.619,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.578,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3751_wave17_3751_02_sample_stdev-minimum-range-sum",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.708,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.659,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_988_wave16_988_003_mean_minimum",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.638,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.609,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_7903_dataverse_environment_success",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "ARCHIVED_RECEIPT_NOT_REVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.646,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.572,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3421_wave18_3421_02_sample_stdev-range-iqr-sum",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.587,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.564,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_3419_wave17_3419_04_median-minimum-nonzero_count-missing_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.56,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.521,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3365_diamond_carat_tail_by_cut",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.832,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.786,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3733_wave18_3733_03_median-maximum-range-missing_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.598,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.702,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3378_wave17_3378_04_minimum-sum-nonzero_count-missing_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.556,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.555,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_20445_cylinder_fuel_ecdf",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.565,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.587,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3733_wave16_3733_102_median_range_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.673,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.615,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3769_wave18_3769_03_median-minimum-maximum-missing_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.681,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.715,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20441_wave16_20441_176_mean_range_sample_stdev_count",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.605,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.521,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3419_wave16_3419_030_range_sample_stdev",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.607,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.539,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3424_wave16_3424_094_mean_mean_minimum",
+      "diversity_family": "GROUPBY_AGGREGATION",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.553,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.577,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_980_fastica_tanh_component",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.604,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.552,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_20478_correlation_based_feature_subset_merit",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.693,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.54,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_824_yin_cumulative_mean_pitch_period",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.635,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.569,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3384_histogram_based_outlier_score",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.623,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.621,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20499_proportional_odds_ordinal_logit",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.619,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.538,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_4867_donoho_johnstone_visushrink_haar",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.545,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.57,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_999_corwin_schultz_high_low_spread",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SAME_AUTHOR_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.631,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.653,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20478_logitboost_regression_stumps",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.57,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.58,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_17525_emg_fatigue_amplitude_bins_trial9",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "ARCHIVED_RECEIPT_NOT_REVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 2.544,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 2.585,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3431_local_outlier_factor_density_ratio",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SAME_AUTHOR_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.666,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.555,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3432_haberman_adjusted_residuals_island_year",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.688,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.605,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_938_yatchew_differencing_specification_test",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.576,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.539,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_20503_passive_aggressive_one_online",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.705,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.598,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_3384_jolicoeur_multivariate_allometry",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.562,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.586,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20503_tukey_halfspace_depth_median",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": false,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 1.429,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 1.292,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_20434_dormand_prince_adaptive_step_control",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.584,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.555,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_956_gaussian_kernel_principal_variances",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SAME_AUTHOR_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.719,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.736,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3389_principal_axis_one_factor_communalities",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.678,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.586,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20485_siegel_repeated_median_line",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.652,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.587,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20434_adams_bashforth_moulton_predictor_corrector",
+      "diversity_family": "NAMED_METHOD",
+      "historical_correctness_evidence": "SEPARATE_AGENT_ORACLE_RECORDED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.621,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.6,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20446_weekly_ohlcv",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.624,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.594,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_22628_euler_global_error_scaling",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": false,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.571,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.51,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3447_theil_sen_line",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.56,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.586,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20452_species_silhouette",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.679,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.616,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_7910_failure_transition",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.564,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.536,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_999_parkinson_range_variance",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.736,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.596,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_7912_annual_matched_gain",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.638,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.59,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_21937_d_optimal_information_determinant",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.616,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.574,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_1711_fresnel_normal_power_balance",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": false,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.608,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.583,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_20436_median_centered_kernel_skewness",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.662,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.581,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20436_anderson_darling_fitted_normal",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.617,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.581,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_3413_petal_principal_variances",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.602,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.536,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "absolute_within": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_20465_character_bridge_edges",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.579,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.505,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_8043_precharged_capacitor_energy",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.538,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.628,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_20461_penalized_logistic_likelihood",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.608,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.533,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_5064_tanh_directional_linearization",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.548,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.521,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true,
+        "near_zero_beyond": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_21928_beta_moments",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.631,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.543,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false,
+        "absolute_within": true
+      }
+    },
+    {
+      "task_id": "task_zenodo_21919_lasso_coordinate_descent_sweep",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.604,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.548,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_1622_mutual_reachability_spanning_tree",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": true,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.613,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.532,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "int_as_float": true,
+        "reordered_keys": true,
+        "reversed_list": false
+      }
+    },
+    {
+      "task_id": "task_zenodo_1623_partition_adjusted_rand",
+      "diversity_family": "NAMED_METHOD_SHARED_DISPATCHER",
+      "historical_correctness_evidence": "UNVERIFIED",
+      "instruction_mentions_order": false,
+      "runs": [
+        {
+          "status": "OK",
+          "seconds": 0.548,
+          "matches_archived_gold": true
+        },
+        {
+          "status": "OK",
+          "seconds": 0.579,
+          "matches_archived_gold": true
+        }
+      ],
+      "repeatable": true,
+      "matches_archived_gold": true,
+      "controls": {
+        "positive": true,
+        "wrong_value": false,
+        "missing_output": false,
+        "malformed_json": false,
+        "non_finite": false,
+        "within_tolerance": true,
+        "beyond_tolerance": false
+      }
+    }
+  ]
+}

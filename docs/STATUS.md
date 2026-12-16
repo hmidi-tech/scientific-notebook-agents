@@ -1,5 +1,8 @@
 # Project status — 3 December 2026
 
+> Latest entry: [Final report and audit (16 December 2026)](#final-report-and-audit-16-december-2026).
+> Sections below are kept as historical records.
+
 The team has a D3-Gym task-creation pilot, two archived solver submissions,
 independent evaluator and geostatistical results, a measured notebook corpus
 funnel, and a contributor-recorded notebook recovery case. Benchmark-solving
@@ -755,3 +758,41 @@ A 1,064-task union was validated locally (reference re-execution and evaluator
 controls). 414 tasks belong to one group-by family and 667 lack per-task
 correctness evidence. D3-Gym creation and independent solving are `NOT_RUN`.
 See [the task factory note](SCIENTIFIC_TASK_FACTORY.md).
+
+## Final report and audit (16 December 2026)
+
+- **Report:** `paper/main.pdf` (source `paper/main.tex`). Every number measured
+  in this run is a macro generated from `paper/data/` by
+  `scripts/paper_figures.py`.
+- **Corpus audit (measured):** 1,064 distinct instructions, 425 reference
+  programs and 89 program skeletons. At a 400-task budget, template group-by
+  tasks give 5.0 distinct skeletons and named-method tasks 74.5 (Hurlbert
+  expectation 74.6). On the 40 source notebooks both routes share, the ratio is
+  29.9 to 5.0 at a 190-task budget (12.7 for the full pools at that budget),
+  with 18 versus 85 datasets. Skeletons merge different methods
+  (one dispatcher skeleton serves 24) and split related ones (15 of 19 flagged
+  overlaps).
+- **Same-pool filters (measured):** on the 426 pack candidates of the 18
+  contributing packs, exact deduplication flags 1 of the 29 duplicates found by
+  model reviewers (20 explicit labels, 9 free-text reasons mapped in
+  `paper/config/free_text_reasons.json`); duplicates are lexically less similar
+  to other candidates than accepted ones (AUC 0.33). All 20 packs: 1 of 32. Relationship classes are provisional (`docs/AUTHOR_REVIEW_SHEET.md`).
+- **Sandbox audit (measured):** 60 tasks (20 per family, seed 20261216) ran
+  twice in a network-less, read-only, unprivileged Docker sandbox. All 60
+  reproduced the stored reference output, and all 11 derived control types
+  gave the expected verdict. The group-by sample covers 3 programs and all tasks share
+  one evaluator, so this is not 60 independent checks.
+- **Terminology fix:** the historical "archived output" matches (388) compare
+  with outputs previously stored by the pipeline (371 pack validation
+  references, 17 earlier oracle or evaluation files), never with outputs of
+  the original notebooks.
+- **Engineering:** the `batch-sourcepilot01` `KeyError` is fixed (accepted tasks
+  whose package is not in Git are reported as unavailable). CI installs the
+  `science` extra. `ruff check` and `ruff format --check` are clean; the eleven
+  SCITAS campaign modules hashed into the campaign code signature keep their
+  exact bytes on `main` (excluded from formatting with a documented reason), so
+  `zenodo_scitas.code_signature()` is unchanged.
+- **Still `NOT_RUN`:** an independent solver on the union, the upstream D3-Gym
+  workflow on the union, and any fine-tuning or downstream evaluation. The
+  supervisor's reported collection of about 12,000 tasks was not available for
+  audit.

@@ -9,10 +9,11 @@ report_dir="reports/local-runs/$run_stamp"
 python scripts/preflight.py --output "$report_dir/preflight.local.json"
 python -m pytest -q
 if command -v ruff >/dev/null 2>&1; then
-    ruff check src tests scripts experiments/synthetic_solution
-    ruff format --check src tests scripts experiments/synthetic_solution
+    ruff check src tests scripts examples experiments/synthetic_solution
+    ruff format --check src tests scripts examples experiments/synthetic_solution
 fi
 python scripts/offline_demo.py --output "$report_dir/synthetic_demo.json"
 python scripts/d3_lifecycle_demo.py --output "$report_dir/d3_lifecycle.synthetic.json"
 python scripts/snapshot_evidence.py --output "$report_dir/reproducibility.json"
+python examples/quickstart.py --output "$report_dir/quickstart"
 python -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["evidence_type"] == "SYNTHETIC" and d["smoke_passed"]; print("SYNTHETIC offline smoke: PASS; external model calls:", d["external_model_calls"])' "$report_dir/synthetic_demo.json"

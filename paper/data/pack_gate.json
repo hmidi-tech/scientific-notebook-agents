@@ -1,0 +1,337 @@
+{
+  "pool": "validated task packs integrated in the union (a01, s05 excluded)",
+  "excluded_packs": [
+    "a01_acquired",
+    "s05_algorithms"
+  ],
+  "candidates": 426,
+  "decisions": {
+    "ACCEPTED": 281,
+    "FAILED_VALIDATION": 3,
+    "HELD_BY_OVERLAP_GATE": 14,
+    "REJECTED_DUPLICATE": 29,
+    "REJECTED_LOOSE": 12,
+    "REJECTED_LOOSE_SOURCE": 71,
+    "REJECTED_MEANINGLESS": 3,
+    "REJECTED_TRIVIAL": 13
+  },
+  "exact_duplicates_flagged": 1,
+  "exact_flagged_among_semantic_duplicates": 1,
+  "semantic_duplicates": 29,
+  "lexical_max_prior_jaccard_median": {
+    "semantic_duplicates": 0.043478260869565216,
+    "accepted": 0.11659192825112108
+  },
+  "lexical_max_union_jaccard_median": {
+    "semantic_duplicates": 0.061224489795918366,
+    "accepted": 0.12345679012345678
+  },
+  "exact_any_order_among_semantic_duplicates": 1,
+  "exact_any_order_flagged": 2,
+  "lexical_max_any_jaccard_median": {
+    "semantic_duplicates": 0.06818181818181818,
+    "accepted": 0.14136125654450263
+  },
+  "duplicate_reason_source": {
+    "EXPLICIT_LABEL": 20,
+    "ADJUDICATED_FREE_TEXT": 9
+  },
+  "pack_order": "alphabetical by pack directory name; not the review order",
+  "lexical_auc_duplicates_vs_accepted": {
+    "max_prior_jaccard": {
+      "auc": 0.3722542643269113,
+      "bootstrap_95": [
+        0.27727328506565224,
+        0.47153024911032027
+      ],
+      "n_duplicates": 29,
+      "n_accepted": 281
+    },
+    "max_any_jaccard": {
+      "auc": 0.3302245674315867,
+      "bootstrap_95": [
+        0.23806602037059763,
+        0.4297459811019757
+      ],
+      "n_duplicates": 29,
+      "n_accepted": 281
+    },
+    "max_union_jaccard": {
+      "auc": 0.3464228739722665,
+      "bootstrap_95": [
+        0.25248496748067245,
+        0.44729414652104554
+      ],
+      "n_duplicates": 29,
+      "n_accepted": 281
+    }
+  },
+  "semantic_duplicate_detail": [
+    {
+      "pack": "g03_grounded",
+      "method": "lorenz_benettin_largest_exponent",
+      "reason": "DUPLICATE: single-vector special case of lorenz_kaplan_yorke_qr_spectrum.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.043,
+      "max_any_jaccard": 0.089
+    },
+    {
+      "pack": "g03_grounded",
+      "method": "teager_kaiser_desa2_demodulation",
+      "reason": "DUPLICATE: same DESA-2 algorithm as g01 teager_kaiser_desa2_fm_demodulation.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.099,
+      "max_any_jaccard": 0.099
+    },
+    {
+      "pack": "g04_grounded",
+      "method": "repair_grammar_compression",
+      "reason": "DUPLICATE: alternative dictionary/grammar compression of the same bit string as lempel_ziv_1976_exhaustive_complexity.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.099,
+      "max_any_jaccard": 0.099
+    },
+    {
+      "pack": "g04_grounded",
+      "method": "percolation_cluster_labeling_mean_size",
+      "reason": "DUPLICATE: connected-component labeling as in alaska_components, on grid data with size summaries.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.025,
+      "max_any_jaccard": 0.104
+    },
+    {
+      "pack": "g04_grounded",
+      "method": "matteson_james_e_divisive_energy",
+      "reason": "DUPLICATE: alternative algorithm for multiple change-point segmentation of a piecewise-constant signal (fixed_segmentation).",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.011,
+      "max_any_jaccard": 0.022
+    },
+    {
+      "pack": "g04_grounded",
+      "method": "levinson_durbin_linear_prediction",
+      "reason": "DUPLICATE: alternative solver for the Yule-Walker equations of ar2_yule_walker_system at a higher order.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.016,
+      "max_any_jaccard": 0.016
+    },
+    {
+      "pack": "g04_grounded",
+      "method": "ima_adpcm_waveform_coding",
+      "reason": "DUPLICATE: adaptive-step differential waveform coding, alternative algorithm to adaptive_delta_modulation_jayant.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.005,
+      "max_any_jaccard": 0.009
+    },
+    {
+      "pack": "p04_testing",
+      "method": "cliff_delta_asymmetric_interval",
+      "reason": "Cliff delta equals 2*relative_effect-1, the estimand of the earlier brunner_munzel_relative_effect (same variable, effect-size restatement with an interval).",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.121,
+      "max_any_jaccard": 0.124
+    },
+    {
+      "pack": "p05_morphometry",
+      "method": "mao_tau_sample_rarefaction",
+      "reason": "Mathematically the same hypergeometric rarefaction formula as the earlier hurlbert_rarefaction_flipper_morphotypes.",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.067,
+      "max_any_jaccard": 0.067
+    },
+    {
+      "pack": "p06_unsupervised",
+      "method": "stahel_donoho_outlyingness",
+      "reason": "Same projection outlyingness as the earlier stahel_donoho_projection_outlyingness (p02), with different data and direction grid.",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.264,
+      "max_any_jaccard": 0.264
+    },
+    {
+      "pack": "p06_unsupervised",
+      "method": "kozachenko_leonenko_entropy",
+      "reason": "Same estimator as the earlier kozachenko_leonenko_differential_entropy (p02), with different data, k and scaling.",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.368,
+      "max_any_jaccard": 0.368
+    },
+    {
+      "pack": "p07_categorical",
+      "method": "theil_uncertainty_coefficient",
+      "reason": "Normalized plug-in mutual information; symmetric U is the symmetrical uncertainty of the earlier correlation_based_feature_subset_merit, and mutual information repeats mrmr_mutual_information_selection and chow_liu_dependence_tree.",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.056,
+      "max_any_jaccard": 0.056
+    },
+    {
+      "pack": "p07_categorical",
+      "method": "one_way_intraclass_correlation_bill_depth",
+      "reason": "Monotone re-expression (F-1)/(F+n0-1) of the one-way ANOVA F in the existing classical_anova.",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.033,
+      "max_any_jaccard": 0.068
+    },
+    {
+      "pack": "p07_categorical",
+      "method": "normal_inverse_gamma_conjugate_update",
+      "reason": "Intercept-only special case of the earlier normal_inverse_gamma_bayesian_regression (p03).",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.029,
+      "max_any_jaccard": 0.03
+    },
+    {
+      "pack": "p07_categorical",
+      "method": "schwarz_bic_model_weights_adelie_flipper",
+      "reason": "Same Gaussian least-squares information-criterion model comparison as the existing gaussian_model_small_sample_aicc with a different penalty.",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.022,
+      "max_any_jaccard": 0.04
+    },
+    {
+      "pack": "p07_categorical",
+      "method": "response_propensity_cell_weighting",
+      "reason": "Same Hajek inverse-propensity weighted mean as the earlier hajek_inverse_probability_weighting (p03).",
+      "reason_source": "ADJUDICATED_FREE_TEXT",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.033,
+      "max_any_jaccard": 0.044
+    },
+    {
+      "pack": "p08_penguins2",
+      "method": "laney_p_prime_overdispersion_chart",
+      "reason": "DUPLICATE: overdispersion-rescaled binomial z-score limits, equivalent in purpose and form to p09 spiegelhalter_funnel_overdispersion_limits.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.012,
+      "max_any_jaccard": 0.013
+    },
+    {
+      "pack": "p08_penguins2",
+      "method": "genest_remillard_independence_cvm",
+      "reason": "DUPLICATE: Cramer-von Mises functional of the empirical independence process, essentially p09 hoeffding_d_independence with a different integrating measure.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.186,
+      "max_any_jaccard": 0.186
+    },
+    {
+      "pack": "p08_penguins2",
+      "method": "rao_canonical_discriminant_roots",
+      "reason": "DUPLICATE: same W^-1 B eigenproblem as existing multivariate_pillai_trace (Pillai trace is the sum of squared canonical correlations).",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.166,
+      "max_any_jaccard": 0.167
+    },
+    {
+      "pack": "p09_mixed",
+      "method": "szekely_rizzo_energy_distance",
+      "reason": "DUPLICATE: energy distance is mathematically MMD with the distance-induced kernel (existing gaussian_kernel_two_sample_mmd).",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.153,
+      "max_any_jaccard": 0.164
+    },
+    {
+      "pack": "p09_mixed",
+      "method": "kaiser_meyer_olkin_adequacy",
+      "reason": "DUPLICATE: same method as p08 kaiser_meyer_olkin_adequacy, only the dataset differs.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": true,
+      "max_prior_jaccard": 0.153,
+      "max_any_jaccard": 0.161
+    },
+    {
+      "pack": "p09_mixed",
+      "method": "van_der_waerden_normal_scores_location",
+      "reason": "DUPLICATE: Kruskal-Wallis linear rank statistic (existing kruskal_tie_corrected) with only the score function changed to normal scores.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.082,
+      "max_any_jaccard": 0.082
+    },
+    {
+      "pack": "p09_mixed",
+      "method": "fisher_jenks_optimal_breaks",
+      "reason": "DUPLICATE: exact within-segment sum-of-squares dynamic programming on a sorted sequence, equivalent to existing fixed_segmentation.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.019,
+      "max_any_jaccard": 0.019
+    },
+    {
+      "pack": "p10_final",
+      "method": "mood_median_test_body_mass",
+      "reason": "DUPLICATE: uncorrected Pearson chi-square on a derived 2 x 3 table, a data variation of pearson_contingency_independence after a median split.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.03,
+      "max_any_jaccard": 0.03
+    },
+    {
+      "pack": "p10_final",
+      "method": "epps_pulley_characteristic_normality",
+      "reason": "DUPLICATE: the univariate BHEP statistic that henze_zirkler_multivariate_normality generalizes; only the dimension and smoothing parameter differ.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.035,
+      "max_any_jaccard": 0.035
+    },
+    {
+      "pack": "p10_final",
+      "method": "kuiper_two_sample_circular_statistic",
+      "reason": "DUPLICATE: on these data D_plus is 0, so V equals the two-sample KS distance of class_pair_ks (lambda is a monotone transform); flipper length is also not circular.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.031,
+      "max_any_jaccard": 0.031
+    },
+    {
+      "pack": "p10_final",
+      "method": "kitagawa_rate_difference_decomposition",
+      "reason": "DUPLICATE: symmetric_life_expectancy_decomposition already applies the symmetric Kitagawa decomposition; this is a data variation.",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.016,
+      "max_any_jaccard": 0.016
+    },
+    {
+      "pack": "s03_signals",
+      "method": "keys_cubic_convolution_resampling",
+      "reason": "DUPLICATE: same Keys a=-0.5 cubic convolution as s02 keys_cubic_convolution_interpolation (source also loose)",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.073,
+      "max_any_jaccard": 0.073
+    },
+    {
+      "pack": "s04_lifesciences",
+      "method": "theis_pumping_rate_superposition",
+      "reason": "DUPLICATE: same Theis variable-rate superposition as s01 theis_variable_rate_superposition",
+      "reason_source": "EXPLICIT_LABEL",
+      "exact_duplicate": false,
+      "max_prior_jaccard": 0.146,
+      "max_any_jaccard": 0.146
+    }
+  ],
+  "lexical_share_ge_0.5": {
+    "semantic_duplicates": 0.0,
+    "accepted": 0.0
+  },
+  "note": "Reviewer decisions were made by model agents and are not ground truth; agreement with a lexical baseline is reported, not accuracy."
+}

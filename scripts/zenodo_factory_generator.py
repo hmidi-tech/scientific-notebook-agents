@@ -139,9 +139,7 @@ def rights_index(state_root: Path) -> dict[tuple[int, str], dict]:
 
 
 def load_sources(state_root: Path) -> list[dict]:
-    sources = [
-        _read(p) for p in sorted((state_root / "sources").glob("*.json"))
-    ]
+    sources = [_read(p) for p in sorted((state_root / "sources").glob("*.json"))]
     return sorted(
         (s for s in sources if s.get("state") == "SOURCE_ACQUIRED"),
         key=lambda s: s["id"],
@@ -183,9 +181,7 @@ def _author_text(proposal: dict, canonical: list[str], group_canonical: list[str
         col0=canonical[0] if canonical else "the first column",
         col1=canonical[1] if len(canonical) > 1 else "the second column",
     )
-    group_text = (
-        f" grouped by {', '.join(group_canonical)}" if group_canonical else ""
-    )
+    group_text = f" grouped by {', '.join(group_canonical)}" if group_canonical else ""
     title = f"Reproduce {filled}{group_text}"
     # Keep the title bounded; the factory stores it in the manifest.
     title = title[0].upper() + title[1:]
@@ -333,14 +329,10 @@ def generate(
         seen_content.add(source["sha256"])
         if skip_reviewed and source["id"] in reviewed_ids:
             # A hand-reviewed recipe already covers this notebook; do not shadow it.
-            audit.append(
-                {"notebook_id": source["id"], "outcome": "SKIPPED_REVIEWED"}
-            )
-            reason_counts["SKIPPED_REVIEWED"] = (
-                reason_counts.get("SKIPPED_REVIEWED", 0) + 1
-            )
+            audit.append({"notebook_id": source["id"], "outcome": "SKIPPED_REVIEWED"})
+            reason_counts["SKIPPED_REVIEWED"] = reason_counts.get("SKIPPED_REVIEWED", 0) + 1
             continue
-        notebook = (state_root / "notebooks" / f"{source['sha256']}.ipynb")
+        notebook = state_root / "notebooks" / f"{source['sha256']}.ipynb"
         if not notebook.exists():
             continue
         try:
@@ -366,14 +358,10 @@ def generate(
                 # but using them would require inventing a license. Retain the
                 # proposal as a flagged candidate; never guess rights.
                 record["outcome"] = (
-                    "FLAGGED_RIGHTS_PENDING"
-                    if asset is not None
-                    else "FLAGGED_DATA_NOT_CACHED"
+                    "FLAGGED_RIGHTS_PENDING" if asset is not None else "FLAGGED_DATA_NOT_CACHED"
                 )
                 audit.append(record)
-                reason_counts[record["outcome"]] = (
-                    reason_counts.get(record["outcome"], 0) + 1
-                )
+                reason_counts[record["outcome"]] = reason_counts.get(record["outcome"], 0) + 1
                 continue
             recipe = build_recipe(source, proposal, rights_rec)
             try:
@@ -398,12 +386,8 @@ def generate(
             record["outcome"] = "RECIPE_GENERATED"
             record["task_id"] = recipes.task_identity(recipe)
             audit.append(record)
-            reason_counts["RECIPE_GENERATED"] = (
-                reason_counts.get("RECIPE_GENERATED", 0) + 1
-            )
-            template_counts[recipe["template"]] = (
-                template_counts.get(recipe["template"], 0) + 1
-            )
+            reason_counts["RECIPE_GENERATED"] = reason_counts.get("RECIPE_GENERATED", 0) + 1
+            template_counts[recipe["template"]] = template_counts.get(recipe["template"], 0) + 1
             if limit and len(emitted) >= limit:
                 break
         if limit and len(emitted) >= limit:
@@ -426,9 +410,7 @@ def generate(
         "recipes_path": str(recipes_path),
         "audit_path": str(audit_path),
     }
-    (run_dir / "generation-summary.json").write_text(
-        json.dumps(summary, indent=2) + "\n"
-    )
+    (run_dir / "generation-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary
 
 

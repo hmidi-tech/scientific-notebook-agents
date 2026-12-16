@@ -15,13 +15,21 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
-    "ruff>=0.6",
+    # Pinned: `ruff format --check` output is version-sensitive and gates CI.
+    "ruff==0.16.7",
 ]
 figures = [
     "matplotlib>=3.8",
 ]
 notebooks = [
     "nbformat>=5.10",
+]
+# Libraries imported by task-factory scripts and exercised by the offline tests
+# (tabular adapters, XLSX inputs, and the mocked Swiss AI HTTP transport).
+science = [
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    "requests>=2.31",
 ]
 
 [project.scripts]
@@ -31,7 +39,7 @@ sna = "scientific_notebook_agents.cli:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
 addopts = "--basetemp=.local/pytest"
 markers = ["integration: opt-in tests requiring external resources"]
@@ -60,7 +68,7 @@ select = ["E", "F", "I", "B", "UP"]
 "scripts/audit_diverse_handoff_sources.py" = ["E501"]
 "scripts/build_acquired_mechanics_tasks.py" = ["E501", "I001"]
 "scripts/build_battery_formation_methods_tasks.py" = ["E501", "I001"]
-"scripts/build_battery_log_handoff.py" = ["E501"]
+"scripts/build_battery_log_handoff.py" = ["E501", "I001"]
 "scripts/build_calibration_tasks.py" = ["E501", "I001"]
 "scripts/build_circuit_diagnostics_tasks.py" = ["I001"]
 "scripts/build_circuit_tasks.py" = ["E501", "I001"]
@@ -87,12 +95,28 @@ select = ["E", "F", "I", "B", "UP"]
 "scripts/build_signal_diagnostics_tasks.py" = ["E501", "I001"]
 "scripts/build_stochastic_methods_tasks.py" = ["E501", "I001"]
 "scripts/build_temporal_models_tasks.py" = ["E501", "I001"]
-"scripts/build_zenodo_task_handoff.py" = ["E501"]
+"scripts/build_zenodo_task_handoff.py" = ["E501", "I001"]
 "scripts/extend_diversified_union.py" = ["B007", "E501"]
 "scripts/extend_handoff.py" = ["E501"]
 "scripts/network_task_oracles.py" = ["E501"]
 "scripts/package_notebook_additions.py" = ["E501"]
 "scripts/prepare_sampledata_task_inputs.py" = ["E501"]
+# NOAA and battery handoff generators imported in e6a497a. Same policy as the
+# generators above: instruction strings feed task fingerprints, so the files are
+# not rewrapped. Reviewed 2026-12-16: only E501 and I001 are reported.
+"scripts/build_battery_task_handoff.py" = ["E501"]
+"scripts/build_noaa_handoff.py" = ["E501", "I001"]
+"scripts/extend_simo_handoff.py" = ["E501"]
+"scripts/extract_noaa_handoff_inputs.py" = ["E501"]
+"scripts/noaa_precipitation_oracle.py" = ["E501", "I001"]
+# eval_ir() and reference_rows() are copied into generated gold programs with
+# inspect.getsource(), so reformatting this file would change the bytes of every
+# regenerated reference program. Style rules only; B/F/UP stay enforced.
+"scripts/zenodo_static_subflows.py" = ["E501", "E701", "E702", "I001"]
+# SCITAS campaign code hashed into zenodo_scitas.code_signature(): kept byte
+# identical to main so the campaign signature is unchanged (see [tool.ruff.format]).
+"scripts/zenodo_factory_creation.py" = ["E501", "I001"]
+"scripts/zenodo_task_factory.py" = ["E501"]
 
 [tool.ruff.format]
 # Imported task generators kept byte-identical (see the lint exceptions above).
@@ -131,4 +155,28 @@ exclude = [
     "scripts/network_task_oracles.py",
     "scripts/package_notebook_additions.py",
     "scripts/prepare_sampledata_task_inputs.py",
+    "scripts/build_battery_log_handoff.py",
+    "scripts/build_battery_task_handoff.py",
+    "scripts/build_noaa_handoff.py",
+    "scripts/build_zenodo_task_handoff.py",
+    "scripts/extend_simo_handoff.py",
+    "scripts/extract_noaa_handoff_inputs.py",
+    "scripts/noaa_precipitation_oracle.py",
+    "scripts/zenodo_static_subflows.py",
+    # SCITAS campaign code: these files are hashed into
+    # zenodo_scitas.code_signature() (PIPELINE_FILES), which binds a campaign
+    # to its code and is checked on resume; the d3 batch pair is also pinned by
+    # hash in docs/SCITAS_INTAKE04_MANIFEST.json. Reformat only together with a
+    # new campaign identity.
+    "scripts/hpc/scitas_discovery.py",
+    "scripts/hpc/scitas_pair.py",
+    "scripts/hpc/scitas_stage_h.py",
+    "scripts/validate_zenodo_d3_batch_evaluator.py",
+    "scripts/zenodo_d3_batch.py",
+    "scripts/zenodo_factory_compute.py",
+    "scripts/zenodo_factory_creation.py",
+    "scripts/zenodo_factory_recipes.py",
+    "scripts/zenodo_factory_synthesis.py",
+    "scripts/zenodo_scitas.py",
+    "scripts/zenodo_task_factory.py",
 ]

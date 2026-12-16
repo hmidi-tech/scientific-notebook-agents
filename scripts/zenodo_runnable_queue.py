@@ -122,15 +122,9 @@ def build() -> dict:
 
     # Permission split within the runnable-from-git set: which are cleared for
     # team + model execution now, and which stay permission-pending.
-    cleared = [
-        a
-        for a in runnable
-        if a["training_permission_status"] == "ELIGIBLE_PENDING_REVIEW"
-    ]
+    cleared = [a for a in runnable if a["training_permission_status"] == "ELIGIBLE_PENDING_REVIEW"]
     permission_pending = [
-        a
-        for a in runnable
-        if a["training_permission_status"] != "ELIGIBLE_PENDING_REVIEW"
+        a for a in runnable if a["training_permission_status"] != "ELIGIBLE_PENDING_REVIEW"
     ]
 
     return {
@@ -154,9 +148,7 @@ def build() -> dict:
                 a["task_id"] for a in permission_pending
             ),
         },
-        "runnable_tasks": sorted(
-            (a for a in runnable), key=lambda a: (a["batch"], a["task_id"])
-        ),
+        "runnable_tasks": sorted((a for a in runnable), key=lambda a: (a["batch"], a["task_id"])),
         "portability_blocked_tasks": sorted(
             (a for a in blocked), key=lambda a: (a["batch"], a["task_id"])
         ),

@@ -42,3 +42,34 @@ prediction grids and figures. The independent spatial code measures training-onl
 fits and held-out error. Both implementations are preserved so their behavior can
 be compared. The archived Task 290 attempts preserve the progression from CSV
 with coordinates and a header, to headerless rows, to matrix outputs.
+
+## Task factory and the 1,064-task union
+
+The union was produced by a queue-driven factory (see
+[SCIENTIFIC_TASK_FACTORY.md](SCIENTIFIC_TASK_FACTORY.md)):
+
+| Stage | Entry point | Notes |
+|---|---|---|
+| Generate | `scripts/build_*_tasks.py`, `experiments/zenodo_task_handoff/continuation_*.py`, `scripts/task_packs.py` | Template group-by generators and named-method packs (instruction and reference by one agent, oracle by another) |
+| Gate | `scripts/method_overlap.py`, `scripts/verify_union_caps.py` | Rule-based family overlap gate with recorded relation reviews; 10-per-notebook and 30-per-record caps |
+| Validate | `scripts/reexecute_references.py`, `scripts/tolerant_evaluator.py` | Two network-less reference executions; evaluator template (relative tolerance 1e-8, absolute 1e-9, order-sensitive lists) |
+| Produce | `scripts/run_diversified_production.py` | Resumable waves, checkpoint verification, atomic state |
+| Package | `scripts/build_antonio_handoff.py`, `scripts/checkpoint_handoff.sh` | Separate solver and curator archives, ledger, manifest and pattern scans |
+
+Historical generators are kept byte-identical because their strings feed task
+fingerprints. Their lint exceptions are listed in `pyproject.toml`.
+
+## Final-report analysis layer (16 December 2026)
+
+| Location | Responsibility |
+|---|---|
+| `src/scientific_notebook_agents/corpus_diversity.py` | Pure-stdlib metrics: normalized instruction hash, canonical AST and skeleton hashes, operation labels, Hill numbers, Monte Carlo rarefaction, Hurlbert expectation and Heck variance, shingle Jaccard |
+| `scripts/paper_union_audit.py` | Reads the private union and ledger; writes aggregate `paper/data/union_metrics.json`, `rarefaction.csv`, `pack_gate.json`, `robustness.json` (proxy sensitivity, merges/splits, matched sources, survivorship) and `abundances.json` (family sizes only) |
+| `scripts/paper_sandbox_audit.py` | Stratified random re-execution in a Docker sandbox and eleven derived evaluator controls with eligibility rules; writes `paper/data/sandbox_audit.json` |
+| `scripts/paper_figures.py` | Builds `paper/figures/rarefaction.pdf`, `paper/generated/numbers.tex` and the analytical check `paper/generated/rarefaction_check.csv` from tracked aggregates only |
+| `examples/quickstart.py` | SYNTHETIC end-to-end demonstration reusing the evaluator template and control generator |
+| `tests/test_paper_analysis.py` | Offline tests for all of the above |
+
+The paper's numbers are macros generated from data files, so a new result
+changes the data file and regenerates the report. Numbers are never edited in
+the LaTeX source.

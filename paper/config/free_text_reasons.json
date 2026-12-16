@@ -1,0 +1,19 @@
+{
+  "note": "Category for every reviewer rejection written as free text (no upper-case label) in experiments/zenodo_task_handoff/packs/*/rejected.json. Adjudicated by Claude Code from the reason text on 16 December 2026 and pending author confirmation (docs/AUTHOR_REVIEW_SHEET.md). Replaces an earlier keyword rule that misfiled two duplicate relations.",
+  "categories": {
+    "cliff_delta_asymmetric_interval": "DUPLICATE",
+    "lovich_gibbons_dimorphism_index": "TRIVIAL",
+    "mosimann_log_shape_ratios": "TRIVIAL",
+    "foote_partial_disparity": "TRIVIAL",
+    "mao_tau_sample_rarefaction": "DUPLICATE",
+    "kozachenko_leonenko_entropy": "DUPLICATE",
+    "stahel_donoho_outlyingness": "DUPLICATE",
+    "theil_uncertainty_coefficient": "DUPLICATE",
+    "one_way_intraclass_correlation_bill_depth": "DUPLICATE",
+    "normal_inverse_gamma_conjugate_update": "DUPLICATE",
+    "schwarz_bic_model_weights_adelie_flipper": "DUPLICATE",
+    "response_propensity_cell_weighting": "DUPLICATE",
+    "manski_worst_case_bounds_male_share": "TRIVIAL",
+    "delta_adjusted_tipping_point_male_share": "TRIVIAL"
+  }
+}

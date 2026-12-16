@@ -756,9 +756,7 @@ def prededup(package, run_dir):
         tid = sig["task_id"]
         if "error" in sig:
             # Cannot fingerprint; leave it out of the solve set and record why.
-            duplicates.append(
-                {"task_id": tid, "kind": "UNFINGERPRINTABLE", "detail": sig["error"]}
-            )
+            duplicates.append({"task_id": tid, "kind": "UNFINGERPRINTABLE", "detail": sig["error"]})
             continue
         key = exact_key(sig)
         # (a) exact duplicate of an existing delivered candidate
@@ -920,10 +918,9 @@ def produce(args, prebuilt_recipes=None):
                 "prebuilt_recipes": len(prebuilt_recipes),
                 "notebooks": selected_ids,
                 "note": "Compiled rich-plan recipes supplied by the controller; "
-                        "template synthesis skipped.",
+                "template synthesis skipped.",
             },
         )
-
 
     if not selected_ids:
         checkpoint(

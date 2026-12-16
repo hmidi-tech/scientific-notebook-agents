@@ -396,7 +396,8 @@ def grounded_drafts(raw, digest):
                 grouping = f" Group by {groups!r}, excluding missing group keys." if groups else ""
                 keys = "the group keys as strings" if groups else "an empty array"
                 instruction = (
-                    f"Read benchmark/datasets/{inputs[plan['path']]['filename']} as CSV. {transforms} "
+                    f"Read benchmark/datasets/{inputs[plan['path']]['filename']} as CSV. "
+                    f"{transforms} "
                     f"Calculate {metric} of {column!r}.{grouping} Use pandas default CSV missing "
                     "tokens and sample standard deviation (ddof=1) if the statistic is std. "
                     f"Write pred_results/{output} as a JSON array sorted by key. Each row contains "

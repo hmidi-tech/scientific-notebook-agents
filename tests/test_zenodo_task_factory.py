@@ -122,9 +122,7 @@ def test_model_inference_invocations_reads_ledger(tmp_path):
 def _manifest(output_values, mappings, key=None):
     return {
         "output_schema": {"key": key or [], "values": output_values},
-        "source": {
-            "data": [{"projection": {"mapping": mapping}} for mapping in mappings]
-        },
+        "source": {"data": [{"projection": {"mapping": mapping}} for mapping in mappings]},
     }
 
 
@@ -239,8 +237,14 @@ def test_supported_recipe_accepts_and_rejects_structural_shapes():
     # bad summary metric and a recipe with no inputs are each rejected.
     with pytest.raises(ValueError, match="exactly 1 column"):
         recipes.supported_recipe(
-            {"id": 1, "template": "summary", "metric": "mean",
-             "group": [], "columns": ["a", "b"], "inputs": [{}]}
+            {
+                "id": 1,
+                "template": "summary",
+                "metric": "mean",
+                "group": [],
+                "columns": ["a", "b"],
+                "inputs": [{}],
+            }
         )
     with pytest.raises(ValueError, match="Unsupported template"):
         recipes.supported_recipe(
@@ -248,8 +252,14 @@ def test_supported_recipe_accepts_and_rejects_structural_shapes():
         )
     with pytest.raises(ValueError, match="Unsupported summary metric"):
         recipes.supported_recipe(
-            {"id": 1, "template": "summary", "metric": "variance",
-             "group": [], "columns": ["x"], "inputs": [{}]}
+            {
+                "id": 1,
+                "template": "summary",
+                "metric": "variance",
+                "group": [],
+                "columns": ["x"],
+                "inputs": [{}],
+            }
         )
     with pytest.raises(ValueError, match="no inputs"):
         recipes.supported_recipe(
@@ -279,8 +289,15 @@ def test_process_batch_rejects_bad_recipes_per_item_without_aborting(tmp_path, c
     selected = [
         {"id": 90001, "slug": "dup", "template": "describe", **base},
         {"id": 90001, "slug": "dup", "template": "summary", "metric": "mean", **base},
-        {"id": 90002, "slug": "wide", "template": "summary", "metric": "mean",
-         "group": [], "columns": ["a", "b", "c"], "inputs": [{"sha256": "0" * 64, "bytes": 1}]},
+        {
+            "id": 90002,
+            "slug": "wide",
+            "template": "summary",
+            "metric": "mean",
+            "group": [],
+            "columns": ["a", "b", "c"],
+            "inputs": [{"sha256": "0" * 64, "bytes": 1}],
+        },
         {"id": 90003, "slug": "ok", "template": "describe", **base},
     ]
     recipes_path = tmp_path / "recipes.json"
@@ -297,4 +314,3 @@ def test_process_batch_rejects_bad_recipes_per_item_without_aborting(tmp_path, c
     # it is silently skipped — the batch did not crash on the first bad recipe.
     assert all(line["state"] == "BLOCKED" for line in lines)
     assert len(lines) == 2
-

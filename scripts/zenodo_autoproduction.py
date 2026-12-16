@@ -117,6 +117,7 @@ class _CampaignLock:
 
     def __enter__(self):
         import fcntl
+
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._fh = self.path.open("a+")
         try:
@@ -136,6 +137,7 @@ class _CampaignLock:
     def __exit__(self, *exc):
         if self._fh is not None:
             import fcntl
+
             fcntl.flock(self._fh, fcntl.LOCK_UN)
             self._fh.close()
             self._fh = None
@@ -161,9 +163,7 @@ def accepted_total(ledger_path: Path | None = None) -> int:
     # Fall back to counting FINAL_ACCEPTED tasks if the summary is missing.
     tasks = ledger.get("tasks", [])
     return sum(
-        1
-        for t in tasks
-        if isinstance(t, dict) and t.get("acceptance_status") == "FINAL_ACCEPTED"
+        1 for t in tasks if isinstance(t, dict) and t.get("acceptance_status") == "FINAL_ACCEPTED"
     )
 
 
@@ -270,9 +270,17 @@ def _wave_batch_name(campaign_id: str, index: int) -> str:
     return f"campaign-{safe}-wave-{index:03d}"
 
 
-def _build_produce_args(args, *, batch: str, output: Path, target: int,
-                         synthesis_budget: int, solve_budget: int,
-                         execute: bool, acquire: int = 0) -> SimpleNamespace:
+def _build_produce_args(
+    args,
+    *,
+    batch: str,
+    output: Path,
+    target: int,
+    synthesis_budget: int,
+    solve_budget: int,
+    execute: bool,
+    acquire: int = 0,
+) -> SimpleNamespace:
     """Construct the exact argument object ``zenodo_production.produce`` expects."""
     return SimpleNamespace(
         state=args.state,
@@ -306,8 +314,13 @@ def write_blocked_queue(args, cap: Capabilities, wave_dir: Path) -> dict:
     campaign cannot proceed to synthesis in this environment.
     """
     produce_args = _build_produce_args(
-        args, batch="offline-inventory-probe", output=wave_dir,
-        target=args.target, synthesis_budget=0, solve_budget=0, execute=False,
+        args,
+        batch="offline-inventory-probe",
+        output=wave_dir,
+        target=args.target,
+        synthesis_budget=0,
+        solve_budget=0,
+        execute=False,
     )
     prod.produce(produce_args)
     inv = _load_json(wave_dir / "inventory.json") or {}
@@ -324,9 +337,7 @@ def write_blocked_queue(args, cap: Capabilities, wave_dir: Path) -> dict:
         "target": args.target,
         "shortage": max(0, args.target - accepted_total()),
         "queue_counts": (inv.get("queues") or {}).get("counts"),
-        "candidate_pool_for_new_work": inv.get("pilot_pool", {}).get(
-            "candidate_pool_for_new_work"
-        ),
+        "candidate_pool_for_new_work": inv.get("pilot_pool", {}).get("candidate_pool_for_new_work"),
         "selected_rights_cleared": gate.get("selected_notebooks"),
         "next_action": (
             "Export SWISSAI_RESEARCH_API_KEY (operator terminal) to unblock "
@@ -363,8 +374,9 @@ def _rich_v2_args(args, *, run_dir: Path, ids, confirm_external, ceiling):
     )
 
 
-def run_rich_v2_route(args, *, wave_dir: Path, authorized_ids, new_calls: int,
-                      cap: Capabilities, log_path: Path):
+def run_rich_v2_route(
+    args, *, wave_dir: Path, authorized_ids, new_calls: int, cap: Capabilities, log_path: Path
+):
     """Drive prepare -> propose -> compile and return compiled recipes.
 
     Per-source authorization (fix #3): only notebook ids in ``authorized_ids``
@@ -383,15 +395,21 @@ def run_rich_v2_route(args, *, wave_dir: Path, authorized_ids, new_calls: int,
     run_dir.mkdir(parents=True, exist_ok=True)
 
     if not authorized_ids:
-        raise RichV2Blocked("NO_AUTHORIZED_RICH_SOURCES", {
-            "note": "The rich-v2 route needs explicit per-source authorization "
-                    "(--rich-authorized-id). A global flag does not authorize "
-                    "unlisted or pending sources.",
-        })
+        raise RichV2Blocked(
+            "NO_AUTHORIZED_RICH_SOURCES",
+            {
+                "note": "The rich-v2 route needs explicit per-source authorization "
+                "(--rich-authorized-id). A global flag does not authorize "
+                "unlisted or pending sources.",
+            },
+        )
     if not args.rich_rights:
-        raise RichV2Blocked("NO_RICH_RIGHTS_FILES", {
-            "note": "Provide reviewed rights files via --rich-rights.",
-        })
+        raise RichV2Blocked(
+            "NO_RICH_RIGHTS_FILES",
+            {
+                "note": "Provide reviewed rights files via --rich-rights.",
+            },
+        )
 
     # Stage 1: prepare (local, zero external calls). Builds bounded payloads and
     # applies the per-record RIGHTS gate. If a recorded context+response set is
@@ -406,22 +424,35 @@ def run_rich_v2_route(args, *, wave_dir: Path, authorized_ids, new_calls: int,
         prep = _load_json(run_dir / "prepare-report.json") or {}
         contexts = _load_json(run_dir / "contexts.json") or []
         prepared_ids = {c["payload"]["notebook_id"] for c in contexts}
-        _append_jsonl(log_path, {"event": "rich_prepare_reused",
-                                 "ids": sorted(prepared_ids), "ts": time.time()})
+        _append_jsonl(
+            log_path,
+            {"event": "rich_prepare_reused", "ids": sorted(prepared_ids), "ts": time.time()},
+        )
     else:
-        prep_args = _rich_v2_args(args, run_dir=run_dir, ids=authorized_ids,
-                                  confirm_external=False, ceiling=0)
+        prep_args = _rich_v2_args(
+            args, run_dir=run_dir, ids=authorized_ids, confirm_external=False, ceiling=0
+        )
         richv2.prepare(prep_args)
         prep = _load_json(run_dir / "prepare-report.json") or {}
         prepared_ids = set(prep.get("ids", []))
-        _append_jsonl(log_path, {"event": "rich_prepare", "ids": sorted(prepared_ids),
-                                 "excluded": prep.get("excluded", [])[:10], "ts": time.time()})
+        _append_jsonl(
+            log_path,
+            {
+                "event": "rich_prepare",
+                "ids": sorted(prepared_ids),
+                "excluded": prep.get("excluded", [])[:10],
+                "ts": time.time(),
+            },
+        )
     if not prepared_ids:
-        raise RichV2Blocked("RICH_PREPARE_EMPTY", {
-            "note": "No authorized source produced a bounded, rights-cleared "
-                    "payload (see prepare-report excluded reasons).",
-            "excluded": prep.get("excluded", []),
-        })
+        raise RichV2Blocked(
+            "RICH_PREPARE_EMPTY",
+            {
+                "note": "No authorized source produced a bounded, rights-cleared "
+                "payload (see prepare-report excluded reasons).",
+                "excluded": prep.get("excluded", []),
+            },
+        )
 
     # Stage 2: propose (external). Only when a key is present and the campaign
     # is explicitly authorized for external inference; otherwise reuse any
@@ -430,30 +461,51 @@ def run_rich_v2_route(args, *, wave_dir: Path, authorized_ids, new_calls: int,
     if cap.can_synthesize_swissai and args.confirm_external and new_calls > 0:
         reserved_before = reserved_synthesis_calls(args.state)
         ceiling = reserved_before + min(new_calls, 24)  # V2 enforces +24 window
-        prop_args = _rich_v2_args(args, run_dir=run_dir,
-                                  ids=sorted(prepared_ids & set(authorized_ids)),
-                                  confirm_external=True, ceiling=ceiling)
-        _append_jsonl(log_path, {"event": "rich_propose", "ceiling": ceiling,
-                                 "reserved_before": reserved_before, "ts": time.time()})
+        prop_args = _rich_v2_args(
+            args,
+            run_dir=run_dir,
+            ids=sorted(prepared_ids & set(authorized_ids)),
+            confirm_external=True,
+            ceiling=ceiling,
+        )
+        _append_jsonl(
+            log_path,
+            {
+                "event": "rich_propose",
+                "ceiling": ceiling,
+                "reserved_before": reserved_before,
+                "ts": time.time(),
+            },
+        )
         richv2.propose(prop_args)
     elif not have_responses:
-        raise RichV2Blocked("RICH_PROPOSE_NOT_AUTHORIZED_OR_NO_KEY", {
-            "note": "propose requires a Swiss AI key AND --confirm-external AND "
-                    "a positive new-call budget. No recorded responses to reuse.",
-            "prepared_ids": sorted(prepared_ids),
-        })
+        raise RichV2Blocked(
+            "RICH_PROPOSE_NOT_AUTHORIZED_OR_NO_KEY",
+            {
+                "note": "propose requires a Swiss AI key AND --confirm-external AND "
+                "a positive new-call budget. No recorded responses to reuse.",
+                "prepared_ids": sorted(prepared_ids),
+            },
+        )
 
     # Stage 3: compile (local, zero external calls). Validates plans against the
     # prepared context and emits reviewed_program recipes, SCIENTIFIC_REVIEW_PENDING.
-    comp_args = _rich_v2_args(args, run_dir=run_dir, ids=sorted(prepared_ids),
-                              confirm_external=False, ceiling=0)
+    comp_args = _rich_v2_args(
+        args, run_dir=run_dir, ids=sorted(prepared_ids), confirm_external=False, ceiling=0
+    )
     richv2.compile_candidates(comp_args)
     report = _load_json(run_dir / "compile-report.json") or {}
     recipes = _load_json(run_dir / "recipes-pending-review.json") or []
-    _append_jsonl(log_path, {"event": "rich_compile",
-                             "compiled": report.get("compiled"),
-                             "rejected": len(report.get("rejected", [])),
-                             "task_ids": report.get("task_ids", []), "ts": time.time()})
+    _append_jsonl(
+        log_path,
+        {
+            "event": "rich_compile",
+            "compiled": report.get("compiled"),
+            "rejected": len(report.get("rejected", [])),
+            "task_ids": report.get("task_ids", []),
+            "ts": time.time(),
+        },
+    )
     return recipes, report
 
 
@@ -487,13 +539,16 @@ def run_source_grounded_route(args, *, wave_dir: Path, authorized_ids, log_path:
     registered = set(seeded.SEEDS)
     selected = sorted(set(authorized_ids) & registered) if authorized_ids else sorted(registered)
     if not selected:
-        raise SourceGroundedBlocked("NO_REGISTERED_SOURCE_SEEDS", {
-            "note": "No requested notebook id has a registered source-grounded "
-                    "seed. Register a reviewed seed in "
-                    "src/scientific_notebook_agents/source_grounded/ first.",
-            "registered": sorted(registered),
-            "requested": sorted(authorized_ids),
-        })
+        raise SourceGroundedBlocked(
+            "NO_REGISTERED_SOURCE_SEEDS",
+            {
+                "note": "No requested notebook id has a registered source-grounded "
+                "seed. Register a reviewed seed in "
+                "src/scientific_notebook_agents/source_grounded/ first.",
+                "registered": sorted(registered),
+                "requested": sorted(authorized_ids),
+            },
+        )
     rights = [Path(p).resolve() for p in (args.rich_rights or [])]
     if not rights:
         # Fall back to the reviewed phase-2 rights ledger used by prior batches.
@@ -503,16 +558,25 @@ def run_source_grounded_route(args, *, wave_dir: Path, authorized_ids, log_path:
     seeded.generate(gen_args)
     report = _load_json(run_dir / "generate-report.json") or {}
     recipes = _load_json(run_dir / "recipes.json") or []
-    _append_jsonl(log_path, {"event": "source_grounded_generate",
-                             "seeds": report.get("seeds", []),
-                             "cross_checked": report.get("cross_checked", []),
-                             "errors": report.get("errors", []), "ts": time.time()})
-    if not recipes:
-        raise SourceGroundedBlocked("SOURCE_GROUNDED_EMPTY", {
-            "note": "No source-grounded recipe was produced; see generate-report "
-                    "errors (missing cached original dataset, rights, or source).",
+    _append_jsonl(
+        log_path,
+        {
+            "event": "source_grounded_generate",
+            "seeds": report.get("seeds", []),
+            "cross_checked": report.get("cross_checked", []),
             "errors": report.get("errors", []),
-        })
+            "ts": time.time(),
+        },
+    )
+    if not recipes:
+        raise SourceGroundedBlocked(
+            "SOURCE_GROUNDED_EMPTY",
+            {
+                "note": "No source-grounded recipe was produced; see generate-report "
+                "errors (missing cached original dataset, rights, or source).",
+                "errors": report.get("errors", []),
+            },
+        )
     return recipes, report
 
 
@@ -563,12 +627,17 @@ def _non_blocking_review(recipes, run_dir: Path, args, log_path: Path):
     report["released"] = sorted(released_ids)
     report["auto_advanced"] = sorted(auto_ids & released_ids)
     report["auto_verify_enabled"] = bool(args.auto_verify)
-    _append_jsonl(log_path, {"event": "non_blocking_review",
-                             "released": report["released"],
-                             "auto_verified": report["auto_verified"],
-                             "pending_review": report["pending_review"],
-                             "auto_verify_enabled": bool(args.auto_verify),
-                             "ts": time.time()})
+    _append_jsonl(
+        log_path,
+        {
+            "event": "non_blocking_review",
+            "released": report["released"],
+            "auto_verified": report["auto_verified"],
+            "pending_review": report["pending_review"],
+            "auto_verify_enabled": bool(args.auto_verify),
+            "ts": time.time(),
+        },
+    )
     return released, report
 
 
@@ -583,13 +652,16 @@ def _record_review_queue(campaign_dir: Path, report: dict):
     for v in report.get("verdicts", []):
         _append_jsonl(queue_path, {"ts": time.time(), **v})
     # Also keep a current snapshot for quick inspection.
-    _atomic_write_json(campaign_dir / "review-queue-latest.json", {
-        "protocol": report.get("protocol"),
-        "auto_verified": report.get("auto_verified"),
-        "pending_review": report.get("pending_review"),
-        "rejected": report.get("rejected"),
-        "released": report.get("released"),
-    })
+    _atomic_write_json(
+        campaign_dir / "review-queue-latest.json",
+        {
+            "protocol": report.get("protocol"),
+            "auto_verified": report.get("auto_verified"),
+            "pending_review": report.get("pending_review"),
+            "rejected": report.get("rejected"),
+            "released": report.get("released"),
+        },
+    )
 
 
 # Read-only cache subdirectories a wave shares with the committed state. The
@@ -597,11 +669,17 @@ def _record_review_queue(campaign_dir: Path, report: dict):
 # with a stale manifest from a prior run (the factory's own "Select a fresh
 # state directory" guidance). This resolves the 18913 replay export failure.
 _SHARED_CACHE_DIRS = (
-    "inputs", "notebooks", "sources", "licenses", "license-receipts",
+    "inputs",
+    "notebooks",
+    "sources",
+    "licenses",
+    "license-receipts",
     "model-synthesis-cache",
 )
 _SHARED_CACHE_FILES = (
-    "production-rights.json", "phase2-assets.json", "blocked-proposals.json",
+    "production-rights.json",
+    "phase2-assets.json",
+    "blocked-proposals.json",
     "phase2-assets.backup-20261206-071928.json",
 )
 
@@ -652,10 +730,19 @@ def _run_campaign_locked(args) -> int:
     prior_wall = state["spent"].get("wall_clock_seconds", 0.0)
 
     cap = probe_capabilities(probe_codex=not args.no_codex_probe)
-    _append_jsonl(log_path, {"event": "preflight", "capabilities": {
-        "docker": cap.docker, "swissai": cap.can_synthesize_swissai,
-        "codex": cap.can_solve_codex, "notes": cap.notes,
-        "ts": time.time()}})
+    _append_jsonl(
+        log_path,
+        {
+            "event": "preflight",
+            "capabilities": {
+                "docker": cap.docker,
+                "swissai": cap.can_synthesize_swissai,
+                "codex": cap.can_solve_codex,
+                "notes": cap.notes,
+                "ts": time.time(),
+            },
+        },
+    )
 
     def checkpoint(status: str | None = None, blocked=None):
         state["spent"]["wall_clock_seconds"] = round(prior_wall + time.monotonic() - started, 1)
@@ -698,8 +785,15 @@ def _run_campaign_locked(args) -> int:
         # stages and produce a precise blocked queue rather than fake production.
         wave_dir = args.campaign_dir / "offline-inventory"
         queue = write_blocked_queue(args, cap, wave_dir)
-        _append_jsonl(log_path, {"event": "blocked", "reason": queue["reason"],
-                                 "shortage": queue["shortage"], "ts": time.time()})
+        _append_jsonl(
+            log_path,
+            {
+                "event": "blocked",
+                "reason": queue["reason"],
+                "shortage": queue["shortage"],
+                "ts": time.time(),
+            },
+        )
         checkpoint(status="BLOCKED", blocked=queue["reason"])
         _print_summary(state, cap, resume_cmd, blocked=queue)
         return 0
@@ -712,8 +806,12 @@ def _run_campaign_locked(args) -> int:
     # data; we stop with a precise reason. The rich-v2 route applies its own
     # per-source authorization at propose time (below), so it is exempt here.
     external_provider = args.provider == "swissai"
-    if external_provider and not offline_route and cap.can_synthesize_swissai \
-            and not args.confirm_external:
+    if (
+        external_provider
+        and not offline_route
+        and cap.can_synthesize_swissai
+        and not args.confirm_external
+    ):
         reason = "EXTERNAL_INFERENCE_NOT_AUTHORIZED"
         detail = {
             "reason": reason,
@@ -745,10 +843,12 @@ def _run_campaign_locked(args) -> int:
         reason = "RICH_V2_NOT_AUTHORIZED"
         detail = {
             "reason": reason,
-            "note": ("A Swiss AI key is present, so the rich-v2 propose stage "
-                     "would transmit approved source cells externally. This "
-                     "requires --confirm-external AND explicit "
-                     "--rich-authorized-id selection."),
+            "note": (
+                "A Swiss AI key is present, so the rich-v2 propose stage "
+                "would transmit approved source cells externally. This "
+                "requires --confirm-external AND explicit "
+                "--rich-authorized-id selection."
+            ),
             "next_action": "Re-run with --confirm-external and --rich-authorized-id.",
         }
         _atomic_write_json(args.campaign_dir / "authorization-required.json", detail)
@@ -760,8 +860,9 @@ def _run_campaign_locked(args) -> int:
     # Entering productive mode: clear any stale BLOCKED marker from a prior
     # offline session so a resumed, now-authorized campaign is not mislabelled.
     if state.get("blocked"):
-        _append_jsonl(log_path, {"event": "clear_stale_blocker",
-                                 "was": state["blocked"], "ts": time.time()})
+        _append_jsonl(
+            log_path, {"event": "clear_stale_blocker", "was": state["blocked"], "ts": time.time()}
+        )
         state["blocked"] = None
     state["status"] = "RUNNING"
     checkpoint()
@@ -788,9 +889,15 @@ def _run_campaign_locked(args) -> int:
         if batch in completed:
             # Defensive: a duplicate record should not exist, but if it does,
             # advance past it rather than loop.
-            state["waves"].append({"wave": wave_index, "batch": batch,
-                                   "status": "ALREADY_COMPLETED", "completed": True,
-                                   "gained": 0})
+            state["waves"].append(
+                {
+                    "wave": wave_index,
+                    "batch": batch,
+                    "status": "ALREADY_COMPLETED",
+                    "completed": True,
+                    "gained": 0,
+                }
+            )
             continue
         size = _next_wave_size(state, args.wave_sizes)
 
@@ -815,11 +922,19 @@ def _run_campaign_locked(args) -> int:
         # fully offline). Only the template route treats a zero new-call budget
         # as a hard stop.
         if new_calls < 1 and args.synthesis_route not in ("rich-v2", "source-grounded"):
-            cause = ("SYNTHESIS_BUDGET_REACHED" if remaining_campaign < 1
-                     else "FACTORY_CALL_CAP_REACHED")
+            cause = (
+                "SYNTHESIS_BUDGET_REACHED" if remaining_campaign < 1 else "FACTORY_CALL_CAP_REACHED"
+            )
             checkpoint(status=cause)
-            _append_jsonl(log_path, {"event": "stop", "cause": cause,
-                                     "reserved_before": reserved_before, "ts": time.time()})
+            _append_jsonl(
+                log_path,
+                {
+                    "event": "stop",
+                    "cause": cause,
+                    "reserved_before": reserved_before,
+                    "ts": time.time(),
+                },
+            )
             break
         cumulative_ceiling = reserved_before + new_calls
 
@@ -837,14 +952,21 @@ def _run_campaign_locked(args) -> int:
         acquire_n = 0
         if args.acquire_per_wave > 0 and zero_progress_streak >= 1:
             acquire_n = min(args.acquire_per_wave, 40)
-            _append_jsonl(log_path, {"event": "acquire", "wave": wave_index,
-                                     "count": acquire_n, "ts": time.time()})
+            _append_jsonl(
+                log_path,
+                {"event": "acquire", "wave": wave_index, "count": acquire_n, "ts": time.time()},
+            )
 
         wave_dir = args.campaign_dir / batch
         produce_args = _build_produce_args(
-            args, batch=batch, output=wave_dir, target=args.target,
-            synthesis_budget=cumulative_ceiling, solve_budget=solve_budget,
-            execute=True, acquire=acquire_n,
+            args,
+            batch=batch,
+            output=wave_dir,
+            target=args.target,
+            synthesis_budget=cumulative_ceiling,
+            solve_budget=solve_budget,
+            execute=True,
+            acquire=acquire_n,
         )
         before = current
 
@@ -858,64 +980,95 @@ def _run_campaign_locked(args) -> int:
         if args.synthesis_route == "source-grounded":
             try:
                 recipes, sg_report = run_source_grounded_route(
-                    args, wave_dir=wave_dir,
+                    args,
+                    wave_dir=wave_dir,
                     authorized_ids=args.source_grounded_id or args.rich_authorized_id,
-                    log_path=log_path)
+                    log_path=log_path,
+                )
             except SourceGroundedBlocked as exc:
-                _atomic_write_json(args.campaign_dir / "source-grounded-blocked.json",
-                                   {"reason": exc.reason, **exc.detail})
+                _atomic_write_json(
+                    args.campaign_dir / "source-grounded-blocked.json",
+                    {"reason": exc.reason, **exc.detail},
+                )
                 checkpoint(status="BLOCKED", blocked=exc.reason)
-                _append_jsonl(log_path, {"event": "source_grounded_blocked",
-                                         "reason": exc.reason, "ts": time.time()})
-                _print_summary(state, cap, resume_cmd,
-                               blocked={"reason": exc.reason, **exc.detail})
+                _append_jsonl(
+                    log_path,
+                    {"event": "source_grounded_blocked", "reason": exc.reason, "ts": time.time()},
+                )
+                _print_summary(state, cap, resume_cmd, blocked={"reason": exc.reason, **exc.detail})
                 return 0
             released, verify_report = _non_blocking_review(
-                recipes, wave_dir / "source-grounded", args, log_path)
+                recipes, wave_dir / "source-grounded", args, log_path
+            )
             _record_review_queue(args.campaign_dir, verify_report)
             prebuilt = released
             if not released:
-                _append_jsonl(log_path, {"event": "source_grounded_wave_no_release",
-                                         "auto_verified": verify_report["auto_verified"],
-                                         "pending_review": verify_report["pending_review"],
-                                         "ts": time.time()})
-                state["waves"].append({
-                    "wave": wave_index, "batch": batch, "size": size,
-                    "produce_status": "SKIPPED_NO_RELEASE",
-                    "outcome": "SOURCE_GROUNDED_PENDING_REVIEW", "exit": 0,
-                    "accepted_before": current, "accepted_after": current,
-                    "gained": 0, "new_synthesis_calls": 0, "solver_attempts": 0,
-                    "pending_review": verify_report["pending_review"],
-                    "completed": True,
-                })
+                _append_jsonl(
+                    log_path,
+                    {
+                        "event": "source_grounded_wave_no_release",
+                        "auto_verified": verify_report["auto_verified"],
+                        "pending_review": verify_report["pending_review"],
+                        "ts": time.time(),
+                    },
+                )
+                state["waves"].append(
+                    {
+                        "wave": wave_index,
+                        "batch": batch,
+                        "size": size,
+                        "produce_status": "SKIPPED_NO_RELEASE",
+                        "outcome": "SOURCE_GROUNDED_PENDING_REVIEW",
+                        "exit": 0,
+                        "accepted_before": current,
+                        "accepted_after": current,
+                        "gained": 0,
+                        "new_synthesis_calls": 0,
+                        "solver_attempts": 0,
+                        "pending_review": verify_report["pending_review"],
+                        "completed": True,
+                    }
+                )
                 checkpoint()
                 zero_progress_streak += 1
                 if zero_progress_streak >= args.zero_progress_limit:
                     checkpoint(status="NO_PROGRESS")
-                    _append_jsonl(log_path, {"event": "stop_no_progress",
-                                             "streak": zero_progress_streak,
-                                             "last_outcome": "SOURCE_GROUNDED_PENDING_REVIEW",
-                                             "ts": time.time()})
+                    _append_jsonl(
+                        log_path,
+                        {
+                            "event": "stop_no_progress",
+                            "streak": zero_progress_streak,
+                            "last_outcome": "SOURCE_GROUNDED_PENDING_REVIEW",
+                            "ts": time.time(),
+                        },
+                    )
                     break
                 continue
         elif args.synthesis_route == "rich-v2":
             try:
                 recipes, rich_report = run_rich_v2_route(
-                    args, wave_dir=wave_dir, authorized_ids=args.rich_authorized_id,
-                    new_calls=new_calls, cap=cap, log_path=log_path)
+                    args,
+                    wave_dir=wave_dir,
+                    authorized_ids=args.rich_authorized_id,
+                    new_calls=new_calls,
+                    cap=cap,
+                    log_path=log_path,
+                )
             except RichV2Blocked as exc:
                 # A route-level blocker (no authorized sources, no rights files,
                 # prepare empty, propose unauthorized) is a genuine stop.
-                _atomic_write_json(args.campaign_dir / "rich-v2-blocked.json",
-                                   {"reason": exc.reason, **exc.detail})
+                _atomic_write_json(
+                    args.campaign_dir / "rich-v2-blocked.json", {"reason": exc.reason, **exc.detail}
+                )
                 checkpoint(status="BLOCKED", blocked=exc.reason)
-                _append_jsonl(log_path, {"event": "rich_blocked", "reason": exc.reason,
-                                         "ts": time.time()})
-                _print_summary(state, cap, resume_cmd,
-                               blocked={"reason": exc.reason, **exc.detail})
+                _append_jsonl(
+                    log_path, {"event": "rich_blocked", "reason": exc.reason, "ts": time.time()}
+                )
+                _print_summary(state, cap, resume_cmd, blocked={"reason": exc.reason, **exc.detail})
                 return 0
             released, verify_report = _non_blocking_review(
-                recipes, wave_dir / "rich-v2", args, log_path)
+                recipes, wave_dir / "rich-v2", args, log_path
+            )
             # Persist the review queue (append-only) so pending candidates are
             # never lost and can be released later by human sign-off.
             _record_review_queue(args.campaign_dir, verify_report)
@@ -924,38 +1077,64 @@ def _run_campaign_locked(args) -> int:
                 # No candidate released THIS wave: queue the pending ones and
                 # record a zero-progress wave WITHOUT calling produce (no
                 # template synthesis, no solver spend). The campaign continues.
-                _append_jsonl(log_path, {"event": "rich_wave_no_release",
-                                         "auto_verified": verify_report["auto_verified"],
-                                         "pending_review": verify_report["pending_review"],
-                                         "ts": time.time()})
-                state["waves"].append({
-                    "wave": wave_index, "batch": batch, "size": size,
-                    "produce_status": "SKIPPED_NO_RELEASE",
-                    "outcome": "RICH_PENDING_REVIEW", "exit": 0,
-                    "accepted_before": current, "accepted_after": current,
-                    "gained": 0, "new_synthesis_calls": 0, "solver_attempts": 0,
-                    "pending_review": verify_report["pending_review"],
-                    "completed": True,
-                })
+                _append_jsonl(
+                    log_path,
+                    {
+                        "event": "rich_wave_no_release",
+                        "auto_verified": verify_report["auto_verified"],
+                        "pending_review": verify_report["pending_review"],
+                        "ts": time.time(),
+                    },
+                )
+                state["waves"].append(
+                    {
+                        "wave": wave_index,
+                        "batch": batch,
+                        "size": size,
+                        "produce_status": "SKIPPED_NO_RELEASE",
+                        "outcome": "RICH_PENDING_REVIEW",
+                        "exit": 0,
+                        "accepted_before": current,
+                        "accepted_after": current,
+                        "gained": 0,
+                        "new_synthesis_calls": 0,
+                        "solver_attempts": 0,
+                        "pending_review": verify_report["pending_review"],
+                        "completed": True,
+                    }
+                )
                 checkpoint()
                 zero_progress_streak += 1
                 if zero_progress_streak >= args.zero_progress_limit:
                     checkpoint(status="NO_PROGRESS")
-                    _append_jsonl(log_path, {"event": "stop_no_progress",
-                                             "streak": zero_progress_streak,
-                                             "last_outcome": "RICH_PENDING_REVIEW",
-                                             "ts": time.time()})
+                    _append_jsonl(
+                        log_path,
+                        {
+                            "event": "stop_no_progress",
+                            "streak": zero_progress_streak,
+                            "last_outcome": "RICH_PENDING_REVIEW",
+                            "ts": time.time(),
+                        },
+                    )
                     break
                 continue
 
-        _append_jsonl(log_path, {"event": "wave_start", "wave": wave_index,
-                                 "batch": batch, "size": size,
-                                 "route": args.synthesis_route,
-                                 "reserved_before": reserved_before,
-                                 "new_synthesis_calls": new_calls,
-                                 "cumulative_ceiling": cumulative_ceiling,
-                                 "prebuilt_recipes": len(prebuilt) if prebuilt else 0,
-                                 "solve_budget": solve_budget, "ts": time.time()})
+        _append_jsonl(
+            log_path,
+            {
+                "event": "wave_start",
+                "wave": wave_index,
+                "batch": batch,
+                "size": size,
+                "route": args.synthesis_route,
+                "reserved_before": reserved_before,
+                "new_synthesis_calls": new_calls,
+                "cumulative_ceiling": cumulative_ceiling,
+                "prebuilt_recipes": len(prebuilt) if prebuilt else 0,
+                "solve_budget": solve_budget,
+                "ts": time.time(),
+            },
+        )
         # Fix (objective 6): released rich recipes run in a per-wave state mirror
         # with a fresh tasks/ so a recompiled recipe never collides with a stale
         # manifest. The shared caches are symlinked (no data copied).
@@ -978,22 +1157,40 @@ def _run_campaign_locked(args) -> int:
         state["spent"]["solver_attempts"] += attempts
 
         # Fix #8 — classify the real wave outcome rather than echoing COMPLETE.
-        outcome = _classify_wave(report, gained=gained, wave_synthesis=wave_syn,
-                                 solver_attempts=attempts)
-        state["waves"].append({
-            "wave": wave_index, "batch": batch, "size": size,
-            "produce_status": report.get("status"), "outcome": outcome,
-            "exit": rc, "accepted_before": before, "accepted_after": after,
-            "gained": gained, "new_synthesis_calls": wave_syn,
-            "solver_attempts": attempts, "solver_tokens": tokens,
-            "completed": True,
-        })
-        _append_jsonl(log_path, {"event": "wave_done", "wave": wave_index,
-                                 "produce_status": report.get("status"),
-                                 "outcome": outcome, "gained": gained,
-                                 "new_synthesis_calls": wave_syn,
-                                 "solver_attempts": attempts,
-                                 "accepted_after": after, "ts": time.time()})
+        outcome = _classify_wave(
+            report, gained=gained, wave_synthesis=wave_syn, solver_attempts=attempts
+        )
+        state["waves"].append(
+            {
+                "wave": wave_index,
+                "batch": batch,
+                "size": size,
+                "produce_status": report.get("status"),
+                "outcome": outcome,
+                "exit": rc,
+                "accepted_before": before,
+                "accepted_after": after,
+                "gained": gained,
+                "new_synthesis_calls": wave_syn,
+                "solver_attempts": attempts,
+                "solver_tokens": tokens,
+                "completed": True,
+            }
+        )
+        _append_jsonl(
+            log_path,
+            {
+                "event": "wave_done",
+                "wave": wave_index,
+                "produce_status": report.get("status"),
+                "outcome": outcome,
+                "gained": gained,
+                "new_synthesis_calls": wave_syn,
+                "solver_attempts": attempts,
+                "accepted_after": after,
+                "ts": time.time(),
+            },
+        )
         checkpoint()
 
         if gained <= 0:
@@ -1002,9 +1199,15 @@ def _run_campaign_locked(args) -> int:
             zero_progress_streak = 0
         if zero_progress_streak >= args.zero_progress_limit:
             checkpoint(status="NO_PROGRESS")
-            _append_jsonl(log_path, {"event": "stop_no_progress",
-                                     "streak": zero_progress_streak,
-                                     "last_outcome": outcome, "ts": time.time()})
+            _append_jsonl(
+                log_path,
+                {
+                    "event": "stop_no_progress",
+                    "streak": zero_progress_streak,
+                    "last_outcome": outcome,
+                    "ts": time.time(),
+                },
+            )
             break
 
     _print_summary(state, cap, resume_cmd)
@@ -1021,8 +1224,7 @@ def _solver_dir_for(batch: str) -> Path:
     return ROOT / "experiments/runs" / f"solver_stageH_{batch.replace('-', '')}"
 
 
-def _classify_wave(report: dict, *, gained: int, wave_synthesis: int,
-                   solver_attempts: int) -> str:
+def _classify_wave(report: dict, *, gained: int, wave_synthesis: int, solver_attempts: int) -> str:
     """Name the actual reason a wave produced (or did not produce) new tasks.
 
     ``produce`` reports COMPLETE whenever the pipeline ran end to end, even when
@@ -1039,8 +1241,10 @@ def _classify_wave(report: dict, *, gained: int, wave_synthesis: int,
     if wave_synthesis == 0 and report.get("status") != "NO_PROPOSALS":
         # Still could have exported cached candidates; check downstream causes.
         pass
-    if isinstance(ref, dict) and ref.get("task_states", {}).get("BLOCKED") and not (
-        isinstance(dedup, dict) and dedup.get("unique_to_solve")
+    if (
+        isinstance(ref, dict)
+        and ref.get("task_states", {}).get("BLOCKED")
+        and not (isinstance(dedup, dict) and dedup.get("unique_to_solve"))
     ):
         # Everything that reached reference was rejected (bad schema / fidelity).
         return "ALL_CANDIDATES_REFERENCE_BLOCKED"
@@ -1067,9 +1271,7 @@ def reserved_synthesis_calls(state_root: Path) -> int:
     count is read, never reset.
     """
     try:
-        return prod.factory.model_inference_invocations(
-            prod.factory.private_root(state_root)
-        )
+        return prod.factory.model_inference_invocations(prod.factory.private_root(state_root))
     except Exception:  # pragma: no cover - defensive; never crash accounting
         ledger = _load_json(_reservation_ledger_path(state_root)) or {}
         calls = ledger.get("calls")
@@ -1187,10 +1389,15 @@ def _print_summary(state, cap, resume_cmd, *, plan=None, blocked=None):
 # CLI
 # --------------------------------------------------------------------------- #
 def _add_common(p):
-    p.add_argument("--campaign-dir", type=Path, required=True,
-                   help="Persistent campaign directory (checkpoint + logs + waves)")
-    p.add_argument("--state", type=Path, default=prod.factory.DEFAULT,
-                   help="Phase-2 factory state root")
+    p.add_argument(
+        "--campaign-dir",
+        type=Path,
+        required=True,
+        help="Persistent campaign directory (checkpoint + logs + waves)",
+    )
+    p.add_argument(
+        "--state", type=Path, default=prod.factory.DEFAULT, help="Phase-2 factory state root"
+    )
     p.add_argument("--target", type=int, default=DEFAULTS["target"])
 
 
@@ -1202,70 +1409,118 @@ def build_parser() -> argparse.ArgumentParser:
 
     run = sub.add_parser("run", help="Run (or resume) the campaign to target")
     _add_common(run)
-    run.add_argument("--wall-clock-seconds", type=int,
-                     default=DEFAULTS["wall_clock_seconds"])
-    run.add_argument("--max-synthesis-requests", type=int,
-                     default=DEFAULTS["max_synthesis_requests"])
-    run.add_argument("--max-solver-attempts", type=int,
-                     default=DEFAULTS["max_solver_attempts"])
+    run.add_argument("--wall-clock-seconds", type=int, default=DEFAULTS["wall_clock_seconds"])
+    run.add_argument(
+        "--max-synthesis-requests", type=int, default=DEFAULTS["max_synthesis_requests"]
+    )
+    run.add_argument("--max-solver-attempts", type=int, default=DEFAULTS["max_solver_attempts"])
     run.add_argument("--repair", action="store_true")
-    run.add_argument("--repair-attempts-per-candidate", type=int,
-                     default=DEFAULTS["repair_attempts_per_candidate"],
-                     choices=range(1, 4), metavar="1-3")
+    run.add_argument(
+        "--repair-attempts-per-candidate",
+        type=int,
+        default=DEFAULTS["repair_attempts_per_candidate"],
+        choices=range(1, 4),
+        metavar="1-3",
+    )
     run.add_argument("--provider", choices=("cli", "swissai"), default="swissai")
     run.add_argument("--model", default=None)
-    run.add_argument("--workers", type=int, default=DEFAULTS["workers"],
-                     choices=range(1, 5), metavar="1-4")
-    run.add_argument("--execution-seconds", type=int, default=40,
-                     choices=range(1, 61), metavar="1-60")
-    run.add_argument("--reasoning", default="medium",
-                     choices=("minimal", "low", "medium", "high"))
-    run.add_argument("--zero-progress-limit", type=int, default=2,
-                     help="Stop after this many consecutive waves with 0 new tasks")
-    run.add_argument("--dry-run", action="store_true",
-                     help="Plan waves and spend nothing")
-    run.add_argument("--offline-ok", action="store_true",
-                     help="Proceed with offline stages even if inference is unavailable")
-    run.add_argument("--no-codex-probe", action="store_true",
-                     help="Skip the Codex login probe (useful in tests/CI)")
-    run.add_argument("--acquire-per-wave", type=int, default=0,
-                     choices=range(0, 41), metavar="0-40",
-                     help="When the rights-cleared pool is exhausted, acquire up "
-                          "to N more eligible sources (downloads; off by default)")
-    run.add_argument("--synthesis-route",
-                     choices=("template", "rich-v2", "source-grounded"),
-                     default="template",
-                     help="template = statistical ModelBackend (default); "
-                          "rich-v2 = execution-grounded zenodo_rich_plans_v2 "
-                          "(requires --confirm-external authorization); "
-                          "source-grounded = POSEIDON-inspired offline extraction "
-                          "of source-derived reference programs (no external "
-                          "calls, no remote submission)")
-    run.add_argument("--confirm-external", action="store_true",
-                     help="Explicitly authorize sending approved source material "
-                          "to the external model for the rich-v2 route")
-    run.add_argument("--rich-rights", type=Path, nargs="+", default=[],
-                     help="Reviewed rights files for the rich-v2 prepare stage")
-    run.add_argument("--rich-authorized-id", type=int, nargs="+", default=[],
-                     help="Per-source external-processing authorization: only "
-                          "these notebook ids are prepared/proposed by rich-v2")
-    run.add_argument("--source-grounded-id", type=int, nargs="+", default=[],
-                     help="Notebook ids to build with the source-grounded route "
-                          "(must have a registered reviewed seed); defaults to "
-                          "--rich-authorized-id, then to all registered seeds")
-    run.add_argument("--rich-reviewed-id", default=[], action="append",
-                     help="Task ids with explicit human scientific sign-off, "
-                          "released from SCIENTIFIC_REVIEW_PENDING into the "
-                          "reference/solver/acceptance stages (repeatable)")
-    run.add_argument("--auto-verify", action="store_true",
-                     help="Enable the documented non-blocking automated "
-                          "verification protocol (zenodo_auto_verify): advance "
-                          "AUTO_VERIFIED candidates without per-candidate human "
-                          "flags; ambiguous ones stay queued, campaign continues")
-    run.add_argument("--factory-call-cap", type=int,
-                     default=prod_factory_ceiling_cap(),
-                     help="Configurable cumulative live-call ceiling (fix #4); "
-                          "preserves all historical reservations, never resets")
+    run.add_argument(
+        "--workers", type=int, default=DEFAULTS["workers"], choices=range(1, 5), metavar="1-4"
+    )
+    run.add_argument(
+        "--execution-seconds", type=int, default=40, choices=range(1, 61), metavar="1-60"
+    )
+    run.add_argument("--reasoning", default="medium", choices=("minimal", "low", "medium", "high"))
+    run.add_argument(
+        "--zero-progress-limit",
+        type=int,
+        default=2,
+        help="Stop after this many consecutive waves with 0 new tasks",
+    )
+    run.add_argument("--dry-run", action="store_true", help="Plan waves and spend nothing")
+    run.add_argument(
+        "--offline-ok",
+        action="store_true",
+        help="Proceed with offline stages even if inference is unavailable",
+    )
+    run.add_argument(
+        "--no-codex-probe",
+        action="store_true",
+        help="Skip the Codex login probe (useful in tests/CI)",
+    )
+    run.add_argument(
+        "--acquire-per-wave",
+        type=int,
+        default=0,
+        choices=range(0, 41),
+        metavar="0-40",
+        help="When the rights-cleared pool is exhausted, acquire up "
+        "to N more eligible sources (downloads; off by default)",
+    )
+    run.add_argument(
+        "--synthesis-route",
+        choices=("template", "rich-v2", "source-grounded"),
+        default="template",
+        help="template = statistical ModelBackend (default); "
+        "rich-v2 = execution-grounded zenodo_rich_plans_v2 "
+        "(requires --confirm-external authorization); "
+        "source-grounded = POSEIDON-inspired offline extraction "
+        "of source-derived reference programs (no external "
+        "calls, no remote submission)",
+    )
+    run.add_argument(
+        "--confirm-external",
+        action="store_true",
+        help="Explicitly authorize sending approved source material "
+        "to the external model for the rich-v2 route",
+    )
+    run.add_argument(
+        "--rich-rights",
+        type=Path,
+        nargs="+",
+        default=[],
+        help="Reviewed rights files for the rich-v2 prepare stage",
+    )
+    run.add_argument(
+        "--rich-authorized-id",
+        type=int,
+        nargs="+",
+        default=[],
+        help="Per-source external-processing authorization: only "
+        "these notebook ids are prepared/proposed by rich-v2",
+    )
+    run.add_argument(
+        "--source-grounded-id",
+        type=int,
+        nargs="+",
+        default=[],
+        help="Notebook ids to build with the source-grounded route "
+        "(must have a registered reviewed seed); defaults to "
+        "--rich-authorized-id, then to all registered seeds",
+    )
+    run.add_argument(
+        "--rich-reviewed-id",
+        default=[],
+        action="append",
+        help="Task ids with explicit human scientific sign-off, "
+        "released from SCIENTIFIC_REVIEW_PENDING into the "
+        "reference/solver/acceptance stages (repeatable)",
+    )
+    run.add_argument(
+        "--auto-verify",
+        action="store_true",
+        help="Enable the documented non-blocking automated "
+        "verification protocol (zenodo_auto_verify): advance "
+        "AUTO_VERIFIED candidates without per-candidate human "
+        "flags; ambiguous ones stay queued, campaign continues",
+    )
+    run.add_argument(
+        "--factory-call-cap",
+        type=int,
+        default=prod_factory_ceiling_cap(),
+        help="Configurable cumulative live-call ceiling (fix #4); "
+        "preserves all historical reservations, never resets",
+    )
     run.set_defaults(
         wave_sizes=DEFAULTS["wave_sizes"],
         max_waves=200,
