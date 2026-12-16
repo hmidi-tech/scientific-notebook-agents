@@ -108,3 +108,58 @@ def test_real_task_rejects_a_wrong_prediction(tmp_path):
     assert real_task.main(["--output", str(tmp_path / "out"), "--prediction", str(pred)]) == 0
     receipt = json.loads(next((tmp_path / "out").glob("*/receipt.json")).read_text())
     assert receipt["prediction_verdict"] is False
+
+
+def _state(task_id: str, categories: list[str], tokens: int = 1000) -> dict:
+    return {
+        "task_id": task_id,
+        "status": "SOLVED"
+        if categories and categories[-1] == "SOLVED"
+        else ("SOLVE_FAILED" if categories else "PREPARED"),
+        "attempts": [
+            {
+                "category": c,
+                "solve_call": {
+                    "model": None,
+                    "reasoning": "medium",
+                    "exit_code": 0,
+                    "tokens_used": tokens,
+                    "elapsed_seconds": 10.0,
+                },
+                "verification": {"oracle_check": {"reason": "" if c == "SOLVED" else "wrong"}},
+            }
+            for c in categories
+        ],
+        "isolation_probe": {"isolation_verified": True},
+    }
+
+
+def test_solver_summary_counts_synthetic_records(tmp_path):
+    import paper_solver_summary as solver
+
+    records = {
+        "solver_stageH_b1/task_zenodo_1_a": _state("task_zenodo_1_a", ["SOLVED"]),
+        "solver_stageH_b1/task_zenodo_1_b": _state("task_zenodo_1_b", ["WRONG_ANSWER", "SOLVED"]),
+        "solver_stageH_b1/task_zenodo_2_a": _state(
+            "task_zenodo_2_a", ["WRONG_ANSWER", "WRONG_ANSWER"]
+        ),
+        # duplicate PREPARED record of an attempted task: ignored
+        "solver_stageH_b0/task_zenodo_1_a": _state("task_zenodo_1_a", []),
+        # never attempted: NOT_RUN
+        "solver_stageH_b2/task_zenodo_3_a": _state("task_zenodo_3_a", []),
+        # pytest fixture (50 tokens): dropped
+        "solver_stageH_b3/task_zenodo_9_a": _state("task_zenodo_9_a", ["SOLVED"], tokens=50),
+    }
+    for rel, state in records.items():
+        (tmp_path / rel).mkdir(parents=True)
+        (tmp_path / rel / "solver-state.json").write_text(json.dumps(state))
+    states, dropped = solver.load_states(tmp_path)
+    assert dropped == {"fixture_records": 1, "prepared_duplicates_ignored": 1}
+    summary = solver.summarize(states, {"task_zenodo_1_a": "FINAL_ACCEPTED"})
+    assert summary["attempted_tasks"] == 3
+    assert summary["not_run_tasks"] == 1
+    assert summary["solved_first_attempt"] == 1
+    assert summary["solved_any_attempt"] == 2
+    assert summary["notebooks"] == 2
+    assert summary["macro_rate"] == 0.25  # notebook 1: 1/2, notebook 2: 0/1
+    assert [f["task_id"] for f in summary["failures"]] == ["task_zenodo_2_a"]

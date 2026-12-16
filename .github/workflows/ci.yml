@@ -37,6 +37,7 @@ jobs:
           paper/data/pack_gate.json paper/data/sandbox_audit.json
           paper/data/robustness.json paper/data/abundances.json
           paper/data/creation_audit.json paper/data/creation_evaluators.json
+          paper/data/solver_summary.json
           paper/config/free_text_reasons.json
           paper/generated/numbers.tex paper/generated/rarefaction_check.csv
       - name: Rebuild paper figures and number macros from tracked data

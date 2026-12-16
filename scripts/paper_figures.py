@@ -250,7 +250,50 @@ def creation_macros() -> dict[str, object]:
             macros[f"Ce{tag}App"] = summary["ALL"][name]["applicable"]
         lo, hi = summary["ALL"]["positive"]["wilson95"]
         macros["CeAllOkLo"], macros["CeAllOkHi"] = 100 * lo, 100 * hi
+        audit_path = DATA / "creation_audit.json"
+        if audit_path.exists():
+            sizes = json.loads(audit_path.read_text())["creation"]
+            est, half = stratified_estimate(
+                {g: sizes[g]["tasks"] for g in EVAL_GROUPS},
+                {g: summary[g]["all_controls_as_expected"] for g in EVAL_GROUPS},
+                {g: summary[g]["tasks"] for g in EVAL_GROUPS},
+            )
+            macros["CeWeighted"] = 100 * est
+            macros["CeWeightedLo"], macros["CeWeightedHi"] = 100 * (est - half), 100 * (est + half)
+    path = DATA / "solver_summary.json"
+    if path.exists():
+        sv = json.loads(path.read_text())
+        macros["SvAttempted"] = sv["attempted_tasks"]
+        macros["SvSolved"] = sv["solved_first_attempt"]
+        macros["SvNotebooks"] = sv["notebooks"]
+        macros["SvNotRun"] = sum(sv["ledger_tasks_not_attempted"].values())
+        macros["SvWilsonLo"] = 100 * sv["micro_wilson95"][0]
+        macros["SvMacro"] = 100 * sv["macro_rate"]
+        macros["SvBootLo"] = 100 * sv["grouped_bootstrap"]["micro95"][0]
+        macros["SvTokens"] = round(sv["tokens_per_attempt"]["median"])
+        macros["SvSeconds"] = round(sv["seconds_per_attempt"]["median"])
     return macros
+
+
+EVAL_GROUPS = ("noaa_air", "noaa_ocean", "noaa_precipitation", "zenodo_8276087", "zenodo_other")
+
+
+def stratified_estimate(
+    sizes: dict[str, int], hits: dict[str, int], n: dict[str, int], z: float = 1.959964
+) -> tuple[float, float]:
+    """Population-weighted share from a stratified sample, normal 95% half-width.
+
+    Each group is weighted by its population size; the variance uses the
+    finite-population correction. Tasks are treated as independent within a
+    group.
+    """
+    total = sum(sizes.values())
+    est = sum(sizes[g] * hits[g] / n[g] for g in sizes) / total
+    var = 0.0
+    for g in sizes:
+        p = hits[g] / n[g]
+        var += (sizes[g] / total) ** 2 * p * (1 - p) / (n[g] - 1) * (1 - n[g] / sizes[g])
+    return est, z * var**0.5
 
 
 def numbers(curves: dict, check: list[dict] | None = None) -> str:

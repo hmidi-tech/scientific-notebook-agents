@@ -825,3 +825,12 @@ See [the task factory note](SCIENTIFIC_TASK_FACTORY.md).
   provisional classes are now A 11, B 9, C 7, D 2.
 - **Still `NOT_RUN`:** an open-weight solver evaluation (project rule: these
   sessions have seen references and may not launch a blinded solver).
+- **Submission readiness (later the same evening):** solver results recomputed
+  from the curator's Stage H run records by `scripts/paper_solver_summary.py`
+  (`paper/data/solver_summary.json`): 117 tasks attempted from 36 notebooks,
+  116 solved at the first attempt, one wrong twice and invalidated, 5 validated
+  ledger tasks never attempted (the report's earlier "6 not run" counted one
+  ledger ID twice). The evaluator sample now also reports a source-weighted
+  estimate (69.4%, 95% CI 59.9-78.9%). Seeded random union samples are
+  documented (`paper_sandbox_audit.py --seed S --output`); the sandbox image
+  recipe is `docker/sna-sci.Dockerfile` (rebuild `NOT_RUN`).

@@ -14,7 +14,7 @@ candidates came from \texttt{Qwen3.8-27B} on the Swiss AI research platform.
 Open-weight drafting runs used Qwen2.5-Coder-14B-Instruct on the SCITAS
 cluster and a 4-billion-parameter Qwen model locally (Ollama).
 \item \textbf{Solving.} Blinded factory solves used a fresh Codex CLI session
-(\texttt{gpt-6.2-sol}, medium reasoning) that saw only the instruction and data.
+(account default model, recorded as \texttt{gpt-6.2-sol}; medium reasoning) that saw only the instruction and data.
 No open-weight model was evaluated as a solver.
 \item \textbf{Engineering and writing.} Codex and Claude Code assisted with
 code, tests, documentation and debugging throughout. For the final version,
@@ -49,7 +49,10 @@ measured number from \texttt{paper/data/}; \texttt{latexmk -pdf main.tex} in
 \texttt{scripts/paper\_creation\_evaluators.py -{}-image sna-sci:v3} (about
 4\,min, seed 20261216) recompute the creation-export results;
 \texttt{scripts/paper\_union\_audit.py} and
-\texttt{scripts/paper\_sandbox\_audit.py} recompute the union results.
+\texttt{scripts/paper\_sandbox\_audit.py} recompute the union results; the
+latter re-checks any seeded random sample; \texttt{scripts/paper\_solver\_summary.py}
+recomputes the solver statistics from the curator's run records. Image recipe:
+\texttt{docker/sna-sci.Dockerfile}.
 \end{enumerate}
 All sandbox runs use \texttt{-{}-network none -{}-read-only -{}-user
 65534:65534 -{}-cap-drop ALL -{}-security-opt no-new-privileges -{}-cpus 1
@@ -185,7 +188,7 @@ Task 4083, evaluators 7/8 vs 8/8 & \path{experiments/zenodo_d3_batch/}, \path{ex
 Creation pilot, 2{,}001 attempted & \path{docs/D3_ARCHIVE_2025_INTAKE.md} & Historical \\
 Export audit, evaluator sample & \path{paper/data/creation_*.json} & Measured here \\
 Union units, rarefaction, filters, sandbox & \path{paper/data/} & Measured \\
-116/116 factory solves & \path{reports/final-acceptance.json} & Historical \\
+116/117 factory solves & \path{paper/data/solver_summary.json} & Measured \\
 Redundancy review; 14{,}000; training gain & supervisor e-mails & Supervisor-reported \\
 Open-weight solving & -- & Not run \\
 \bottomrule

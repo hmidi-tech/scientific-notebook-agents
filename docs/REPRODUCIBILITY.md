@@ -10,7 +10,7 @@ what remains unverified. Commands are run from the repository root.
 | OS | Linux (WSL2, kernel 6.18), x86-64 |
 | Python | 3.12.14 (conda environment `ml26`); package versions in `requirements.txt` |
 | Docker | 29.9.3, seccomp default profile |
-| Sandbox image | `sna-sci:v3`, ID `sha256:60b4f5f9c6775654cf80585c199b7efbbf9d43020742e3c279d3bde85265bd51` (local build: Python 3.12 with NumPy, SciPy, pandas, scikit-learn, Matplotlib and others). Not published. |
+| Sandbox image | `sna-sci:v3`, ID `sha256:60b4f5f9c6775654cf80585c199b7efbbf9d43020742e3c279d3bde85265bd51` (local build: Python 3.12.14 with NumPy, SciPy, pandas, scikit-learn, Matplotlib and others). Not published; recipe in `docker/sna-sci.Dockerfile` (a rebuild gets another ID and was not run here). The two examples need only Python: they pass with the stock `python:3.12` image pinned in `scripts/zenodo_d3_batch.py`. |
 | TeX | TeX Live with `latexmk`, `pdflatex`, BibTeX; template class `paper/IEEEtran.cls` from the official course example |
 
 On the development machine, a bare `python` resolves to a different base
@@ -33,7 +33,7 @@ python scripts/preflight.py
 python -m pytest -q
 ruff check src tests scripts examples experiments/synthetic_solution
 bash examples/real_task.sh                  # REAL task (notebook 4083); add --docker-image sna-sci:v3
-bash examples/quickstart.sh                 # add --docker-image <local image> for the sandbox
+bash examples/quickstart.sh                 # add --docker-image <image> for the sandbox (python:3.12-slim suffices)
 python scripts/paper_figures.py             # paper/figures/*.pdf, paper/generated/numbers.tex
 (cd paper && latexmk -pdf -interaction=nonstopmode main.tex)
 ```
@@ -127,11 +127,48 @@ missing file, malformed JSON). It writes `paper/data/creation_evaluators.json`
 (task IDs and verdicts only). Measured on 16 December 2026: 1,958 tasks, 111
 programs, 30 skeletons, 528 evaluator files that are not Python; 66 of the 100
 sampled evaluators were correct on all four controls, all 33 non-code files
-crashed and one executable evaluator rejected the correct output.
+crashed and one executable evaluator rejected the correct output. The sample
+has 20 tasks per source while the sources hold 306, 684, 491, 371 and 106
+tasks, so the unweighted 66% (Wilson 56.3-74.5%) describes the sample. Weighting
+each source by its size gives 69.4% (95% CI 59.9-78.9%, finite-population
+correction), computed in `scripts/paper_figures.py`. The NOAA tasks of one
+variable share a reference program, but each evaluator was generated separately
+(1,953 distinct files), so treating evaluators as independent is closer to the
+truth here than in the union sandbox sample.
 
 The about 14,000-task collection produced by our supervisor on lab
 infrastructure is not available to the team; it cannot be reproduced from this
 repository.
+
+## Seeded random task sample (any seed)
+
+With the handoff extracted as above, any reproducible random sample of the
+union can be re-checked in the sandbox:
+
+```bash
+python scripts/paper_sandbox_audit.py --handoff $H --curator $H/curator \
+    --image sna-sci:v3 --per-family 2 --seed 7 --output /tmp/sample.json
+```
+
+Always pass `--output`; the default overwrites the tracked
+`paper/data/sandbox_audit.json`. On 16 December 2026 this command (6 tasks,
+about 9 s) reproduced all 6 archived outputs in two runs, and every applicable
+evaluator control gave the expected verdict.
+
+## Solver results (curator run records)
+
+`scripts/paper_solver_summary.py --runs <curator>/experiments/runs [--output F]` reads the
+Stage H `solver-state.json` files written by `scripts/zenodo_factory_solver.py`
+and writes aggregates to `paper/data/solver_summary.json`. The run records stay
+in curator storage because their workspaces contain task data. Result on
+16 December 2026 (`MEASURED_FROM_RECORDS`): 117 tasks attempted from 36
+notebooks (8 duplicate `PREPARED` records ignored, 5 fixture records dropped),
+116 solved at the first attempt, one task wrong twice (later invalidated);
+Wilson 95% 95.3-99.8%, bootstrap over notebooks 97.3-100% (10,000 draws, seed
+42); median 16,238 tokens and 27 s per attempt; Codex CLI with the account
+default model and medium reasoning. Five validated ledger tasks were never
+attempted. Acceptance required a solve, so these rates are not a benchmark. No
+open-weight model was evaluated as a solver (`NOT_RUN`).
 
 ## Level 3: rebuilding the corpus
 
@@ -148,7 +185,7 @@ a clean clone.
 
 | Check | Baseline `9cf8880` | This version |
 |---|---|---|
-| `pytest -q` | 665 passed, 66 skipped, 3 failed | 702 passed, 66 skipped, 0 failed |
+| `pytest -q` | 665 passed, 66 skipped, 3 failed | 703 passed, 66 skipped, 0 failed (702 at commit `44ccb48`, from a clean `git clone` and fresh venv) |
 | Same with CI's dependency set (no pandas, openpyxl, requests) | 17 additional failures | 0 failed (dependencies added as the `science` extra) |
 | `ruff check` | 251 findings | 0 |
 | `ruff format --check` (CI paths) | 76 files | 0 (narrow, documented exclusions) |

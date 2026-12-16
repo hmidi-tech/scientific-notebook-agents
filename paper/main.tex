@@ -236,7 +236,10 @@ without checking that the evaluator runs. In a stratified sample of
 {\nCeSampled} tasks ({\nCePerGroup} per source, seed 20261216), each generated
 evaluator ran in a network-less sandbox on the correct output, a wrong value, a
 missing file and malformed JSON. {\nCeAllOk} gave the expected verdict on all
-four (Wilson 95\% {\nCeAllOkLo}--{\nCeAllOkHi}\%); all {\nCeNotPython} non-code
+four (Wilson 95\% {\nCeAllOkLo}--{\nCeAllOkHi}\%, treating sampled tasks as
+independent). The sample has equal group sizes but the sources do not;
+weighting each group by its size gives {\nCeWeighted}\% (95\% CI
+{\nCeWeightedLo}--{\nCeWeightedHi}\%). All {\nCeNotPython} non-code
 files crashed, and of the {\nCePython} evaluators that parse, one rejected the correct
 output.
 
@@ -288,15 +291,15 @@ effect separates the two routes: at 400 tasks, template group-by tasks give
 {\nGbSkelAtFour} skeletons and named-method tasks {\nNmSkelAtFour}. On the
 {\nMsNotebooks} notebooks both routes share, the ratio falls to
 {\nMsSkelRatio}$\times$, and the method route uses {\nMsNmData} datasets
-against {\nMsGbData}, so part of the gain comes from source choice. Skeletons
-are structural proxies: one shared program that selects its method from a
+against {\nMsGbData}, so part of the gain comes from source choice. Skeletons are structural proxies, not counts of scientific methods or of distinct behaviour: one shared program that selects its method from a
 parameter file serves 24 methods, and related
 methods can have different skeletons (Appendix~\ref{app:diversity}). Exact
 deduplication flagged only {\nPackExactAmongSem} of the {\nPackRejDup}
 duplicated methods that the reviewer agent rejected. A sandboxed re-run of a
 stratified sample of {\nSbSampled} union tasks reproduced the stored output in
 both runs for all {\nSbReexec}, and the shared evaluator gave the expected
-verdict on all applicable controls. Correctness evidence is thinner:
+verdict on all applicable controls; tasks in a family share programs and
+all share one evaluator, so these are not independent checks. Correctness evidence is thinner:
 {\nEvSeparate} tasks have a separate-agent oracle, {\nEvSame} a same-author
 oracle, {\nEvArchived} only an output stored earlier by the pipeline (not the
 notebook's), and {\nEvNone} none.
@@ -310,12 +313,17 @@ configuration, score or task manifest was communicated, so we report none.
 
 \section{Model solving, lessons and limitations}\label{sec:discussion}
 \textbf{Solver evidence.} All recorded solver results come from proprietary
-agents. In the factory, a fresh Codex CLI session (\texttt{gpt-6.2-sol},
-medium reasoning) that saw only the instruction and data solved all 116
-recorded first attempts (114 accepted tasks and 2 later removed as
-duplicates; 6 not run). Acceptance required a solve, and the task of one
-earlier failed solve was invalidated as ambiguous, so this result shows
-solvability, not difficulty. Our teammate's
+agents. In the factory, a fresh Codex CLI session (account default model, recorded as
+\texttt{gpt-6.2-sol}; medium reasoning) that saw only the instruction and data was run on
+{\nSvAttempted} tasks from {\nSvNotebooks} notebooks; {\nSvNotRun} validated
+tasks were never attempted. It solved {\nSvSolved} of the {\nSvAttempted} at the first attempt (95\% lower bound
+{\nSvWilsonLo}\% by Wilson, {\nSvBootLo}\% by a bootstrap over notebooks;
+mean over notebooks {\nSvMacro}\%) with a median of {\nSvTokens} tokens and {\nSvSeconds}\,s per
+attempt. The one failure gave a wrong output twice and its task was invalidated
+as ambiguous. Tasks reached this stage only after reference and oracle checks,
+and acceptance required a solve, so these rates show solvability of a selected
+set, well above the 5--95\% range our mentor suggested as a sign that tasks separate models; they do not
+measure difficulty. Our teammate's
 archived Task~95 prediction matches our trusted reference output byte for
 byte, but its execution receipt was not kept. We did not complete an
 open-weight solver evaluation. The hosted Qwen used for creation was not run as

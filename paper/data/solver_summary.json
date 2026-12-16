@@ -1,0 +1,227 @@
+{
+  "attempt_categories": {
+    "SOLVED": 116,
+    "WRONG_ANSWER": 2
+  },
+  "attempted_tasks": 117,
+  "attempts_total": 118,
+  "dropped_records": {
+    "fixture_records": 5,
+    "prepared_duplicates_ignored": 8
+  },
+  "failures": [
+    {
+      "attempt_categories": [
+        "WRONG_ANSWER",
+        "WRONG_ANSWER"
+      ],
+      "ledger_status": "NOT_IN_LEDGER",
+      "oracle_reasons": [
+        "Wrong row key or value count"
+      ],
+      "task_id": "task_zenodo_22604_model_53ec7a5710"
+    }
+  ],
+  "grouped_bootstrap": {
+    "draws": 10000,
+    "macro95": [
+      0.988095238095238,
+      1.0
+    ],
+    "micro95": [
+      0.9732142857142857,
+      1.0
+    ],
+    "seed": 42
+  },
+  "isolation_verified": 117,
+  "ledger_status_of_attempted": {
+    "DEDUPLICATED_DUPLICATE": 2,
+    "FINAL_ACCEPTED": 114,
+    "NOT_IN_LEDGER": 1
+  },
+  "ledger_tasks_not_attempted": {
+    "EVALUATOR_VALIDATED": 5
+  },
+  "macro_rate": 0.9960317460317459,
+  "micro_rate": 0.9914529914529915,
+  "micro_wilson95": [
+    0.9531704962318658,
+    0.9984896464428917
+  ],
+  "not_run_tasks": 0,
+  "notebooks": 36,
+  "per_notebook": {
+    "11264": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "18879": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "18910": {
+      "solved_first": 9,
+      "tasks": 9
+    },
+    "18912": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "18913": {
+      "solved_first": 4,
+      "tasks": 4
+    },
+    "18914": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "18923": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "19515": {
+      "solved_first": 6,
+      "tasks": 6
+    },
+    "19516": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "19518": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "19519": {
+      "solved_first": 11,
+      "tasks": 11
+    },
+    "19661": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "19673": {
+      "solved_first": 8,
+      "tasks": 8
+    },
+    "19676": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "20779": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "20784": {
+      "solved_first": 4,
+      "tasks": 4
+    },
+    "21": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "22604": {
+      "solved_first": 6,
+      "tasks": 7
+    },
+    "22606": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "22642": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "22662": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "22663": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "2826": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "2827": {
+      "solved_first": 5,
+      "tasks": 5
+    },
+    "4083": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "4253": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "4256": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "4678": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "5859": {
+      "solved_first": 3,
+      "tasks": 3
+    },
+    "5861": {
+      "solved_first": 5,
+      "tasks": 5
+    },
+    "5862": {
+      "solved_first": 8,
+      "tasks": 8
+    },
+    "6270": {
+      "solved_first": 2,
+      "tasks": 2
+    },
+    "6277": {
+      "solved_first": 4,
+      "tasks": 4
+    },
+    "6281": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "6990": {
+      "solved_first": 1,
+      "tasks": 1
+    },
+    "74": {
+      "solved_first": 1,
+      "tasks": 1
+    }
+  },
+  "seconds_per_attempt": {
+    "max": 247.982,
+    "median": 26.948
+  },
+  "solved_any_attempt": 116,
+  "solved_first_attempt": 116,
+  "solver": {
+    "agent": "Codex CLI, fresh session per task",
+    "inputs": "instruction and permitted data only; oracle check in a separate process",
+    "model_field": [
+      "None"
+    ],
+    "model_note": "null means the account default model at run time",
+    "reasoning": [
+      "medium"
+    ]
+  },
+  "solver_exit_codes": {
+    "0": 118
+  },
+  "status": "MEASURED_FROM_RECORDS",
+  "tasks_with_records": 117,
+  "tokens_per_attempt": {
+    "max": 34600,
+    "median": 16238,
+    "min": 8084
+  }
+}
