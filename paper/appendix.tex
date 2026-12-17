@@ -23,7 +23,10 @@ evaluator check, the real-task example, the solver summary and the
 random-task check, corrected one duplicate classification, drafted this report
 from the repository's receipts for the authors to edit, and ran separate
 reviewer agents (statistics, reproducibility, writing) whose findings we
-checked before applying. The authors report using ChatGPT to plan work and review
+checked before applying. In the final revision, Claude Code restructured the
+report following our supervisor's editorial feedback, integrated the lab-scale
+results from the public dataset card, checked the Apertus citation and updated
+the documentation; the authors reviewed every change. The authors report using ChatGPT to plan work and review
 drafts, and a Gemini transcription for internal notes of a mentor meeting.
 \end{itemize}
 Model agents are not independent experts; agreement between them is evidence,
@@ -63,6 +66,125 @@ All sandbox runs use \texttt{-{}-network none -{}-read-only -{}-user
 and \texttt{docs/DATASHEET.md}.
 \par}
 
+\section{Lab-scale release and training}\label{app:labscale}
+This section summarizes, without independent verification, what our supervisor
+reports on the Coding4Science RLVR dataset card~\cite{lopardo2026c4s}
+(developed at the University of Basel, Rhine AI Lab, alongside this project).
+The pipeline and experiments were run by him; the student team did not
+implement or execute these mechanisms.
+
+\textbf{Data.} {\svTasks} validated tasks from {\svRepos} permissively
+licensed GitHub repositories; a full training split of 13{,}890 tasks from
+5{,}905 repositories; a balanced training split of {\svTrainTasks} tasks
+(2{,}500 easy, 7{,}444 medium, 686 hard); and a validation split of 250 tasks
+(100/125/25) from 250 unseen repositories, with no repository or task overlap
+between training and validation. Inputs are 10{,}165 content-addressed files
+(about 7.36\,GB).
+
+\textbf{Validation pipeline.} An SPDX license allowlist, toy-data filtering,
+removal of notebook metadata before blind verification, verbatim cell-pin
+grounding checks and rejection of all-zero outputs; cross-family blind
+verification, in which a curator model (glm-5.3) writes the task and a blind
+implementer (deepseek-v4-pro-0813) sees only the instruction and data, with
+outputs matched in an offline Python 3.12 sandbox (Decimal comparison,
+$\mathrm{rtol}=10^{-6}$, $\mathrm{atol}=10^{-9}$, unlike our union evaluator's
+$\mathrm{rtol}=10^{-8}$); an anti-shortcut check that perturbs input bytes and
+requires both programs' outputs to change while still agreeing; a fixed
+deterministic evaluator per output format with four wrong-answer controls per
+task and binary reward; a quality judge (glm-5.2, temperature 0) that reads the
+notebook, instruction and gold program, rejects fabricated, trivial or
+ungrounded tasks and assigns difficulty; deduplication by task ID, output hash
+and normalized AST fingerprint; caps of 4 tasks per notebook and 20 per
+repository; and 13-gram and canary decontamination against benchmarks. The
+environment mounts the data files and provides a stateful, audit-hooked
+\texttt{execute\_python} tool with NeMo-Gym and verl integration.
+
+\textbf{Training.} Qwen3-8B, multi-turn Dr.GRPO in verl on the balanced split:
+40 steps (160 policy updates), 512 rollouts per step, learning rate
+$1.5\times10^{-6}$, KL coefficient 0.005, up to 10 tool turns.
+
+\begin{table}[H]
+\centering\small
+\caption{Supervisor-reported results (dataset card), not reproduced by us.}
+\label{tab:labscale}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Base & Dr.GRPO step 40 \\
+\midrule
+SciCode Sub@1 & 21.53\% (188/873) & 25.77\% (225/873) \\
+SciCode Main@1 & 2.56\% & 4.10\% \\
+SciCode Sub@3 & 28.52\% & 32.65\% \\
+Held-out validation (250) & 62.8\% (157/250) & 60.8\% (152/250) \\
+\bottomrule
+\end{tabular}
+\end{table}
+SciCode was run with \texttt{inspect\_evals/scicode}: 65 test problems with 291
+subproblems, scientific background provided, 3 epochs, 32k context, single
+turn without a tool. The 873 trials are repeated attempts on 291 subproblems
+of 65 problems, not independent problems; the card reports $p=0.0004$ for the
+Sub@1 gain from a bootstrap clustered by problem, a procedure we have not
+inspected. No uncertainty is reported for the held-out decrease of two
+percentage points, which is within what 250 tasks can resolve. A further run
+with learning rate $3\times10^{-6}$ and KL coefficient 0.002 reached 64.8\%
+in-domain and 23.83\% on SciCode at its 20th step, before longer training
+reduced tool use. At submission, the card, environment code (Apache-2.0),
+sandbox and NeMo-Gym/verl integration were public, while the task registry,
+training files and data shards were still being uploaded; tasks remain subject
+to their upstream licenses.
+
+\section{Funnel and creation details}\label{app:creation}
+\begin{table}[H]
+\centering
+\caption{What each stage produced. Counts are not additive: collections
+overlap and were measured at different stages. M: measured in this report;
+H: historical receipt in the repository; S: supervisor-reported.}
+\label{tab:stages}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.35cm}rc@{}}
+\toprule
+Stage (denominator) & Count & Src \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Track B: notebooks}}\\
+Archived re-execution finished, no timeout (27{,}271) & 1{,}203 & H \\
+\quad and reproduced the original results (1{,}203) & 879 & H \\
+Python notebooks without archived run: all cells twice (603 tried of 4{,}524, incl.\ pilots) & 457 & H \\
+Failed notebooks, stratified sample: usable task (20 of 14{,}614) & 1 & H \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Track A and D3-Gym creation}}\\
+Creation pilot, all four stages passed (20) & 20 & H \\
+Creation runs, all four stages passed (2{,}001 attempted) & {\nCrAllTasks} & H \\
+\quad generated evaluator parses as Python ({\nCrAllTasks}) & \nCrEvalPython{} & M \\
+\quad sample: evaluator behaves correctly on 4 controls ({\nCeSampled}) & {\nCeAllOk} & M \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Task factory and diversified collection}}\\
+Factory tasks accepted after blinded solve (121 IDs) & 114 & H \\
+Frozen union: tasks / reference programs & {\nAllTasks}\,/\,{\nAllProg} & M \\
+\quad with an oracle or earlier pipeline record & 397 & H \\
+\quad sandbox re-run identical to stored output ({\nSbSampled}) & {\nSbReexec} & M \\
+\midrule
+Lab-scale release (not additive) & {\svTasks} & S \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the stratified sample of {\nCeSampled} generated D3-Gym evaluators
+({\nCePerGroup} per source, seed 20261216), each was run in a network-less
+sandbox on the correct output, a wrong value, a missing file and malformed
+JSON. {\nCeAllOk} gave the expected verdict on all four. Weighting each source
+by its size gives {\nCeWeighted}\% (95\% CI {\nCeWeightedLo}--{\nCeWeightedHi}\%,
+stratified normal approximation with finite-population correction). All
+{\nCeNotPython} non-code files crashed, and of the {\nCePython} that parse, one
+rejected the correct output. The creation pilot of 20 tasks had mean stage
+times of 51\,s, 1.4\,s, 6.6\,s and 60\,s. For Task~95 the native evaluator
+accepted 3 outputs that violate the stated format; for Task~290 kriging beat a
+latitude-only regression in held-out quadrants (RMSE 2.13 vs 2.97). The factory
+solver (a Codex CLI session; our notes give \texttt{gpt-6.2-sol}) solved
+{\nSvSolved}/{\nSvAttempted} tasks from {\nSvNotebooks} notebooks with a median
+of {\nSvTokens} tokens and {\nSvSeconds}\,s; {\nSvNotRun} validated tasks were
+not attempted. We do not report a binomial interval for it because tasks are
+clustered by notebook and selected for solvability.
+
 \section{Collections and how they relate}\label{app:collections}
 Sizes must not be added; they overlap and were measured at different stages.
 \begin{itemize}
@@ -71,15 +193,16 @@ generator tasks (Omar), 24 recovered-notebook tasks and 108 factory ledger
 tasks; 1{,}917 locally re-validated references and evaluators.
 \item \textbf{1{,}958 D3-Gym creations} (Yebari): 106 accepted factory tasks
 plus 1{,}895 eligible archive tasks attempted, {\nCrAllTasks} passed all four
-stages. Antonio reviewed every evaluator and reported the redundancy.
+stages. Their redundancy became clear from our inspection and audit and from
+discussions with our supervisor, who also reviewed the evaluators.
 \item \textbf{Factory ledger}: 122 rows, 121 IDs, 114 accepted from 36 notebooks.
 \item \textbf{Responses to feedback}: Omar's curated 157 tasks from 91
 notebooks (normalized methods, caps); our diversified collection reported at
-500, 700 and finally the frozen {\nAllTasks}-task union handed to Antonio on
-10 December (milestones of one growing collection).
-\item \textbf{About 14{,}000 tasks}: reported by Antonio after running the
-team's pipelines on lab infrastructure; composition and overlap not available
-to us.
+500, 700 and finally the frozen {\nAllTasks}-task union (milestones of one
+growing collection).
+\item \textbf{Coding4Science RLVR, {\svTasks} tasks}: lab-scale release by
+our supervisor (Appendix~\ref{app:labscale}); its overlap with the collections
+above has not been established, so the counts must not be added.
 \end{itemize}
 The export and the union share {\nCrOverlapInstr} instructions and
 {\nCrOverlapProg} programs.
@@ -101,7 +224,7 @@ Notebook 22652 & 1 & 15 values checked in two runs \\
 \end{tabular}
 \end{table}
 
-\section{Creation export by source}
+\subsection*{Creation export by source}
 \begin{table}[H]
 \centering\small
 \caption{The {\nCrAllTasks}-task creation export by source (measured).}
@@ -191,7 +314,8 @@ Creation pilot, 2{,}001 attempted & \path{docs/D3_ARCHIVE_2025_INTAKE.md} & Hist
 Export audit, evaluator sample & \path{paper/data/creation_*.json} & Measured here \\
 Union units, rarefaction, filters, sandbox & \path{paper/data/} & Measured \\
 116/117 factory solves & \path{paper/data/solver_summary.json} & Measured \\
-Redundancy review; 14{,}000; training gain & supervisor e-mails & Supervisor-reported \\
+Evaluator review of the export & supervisor e-mails & Supervisor-reported \\
+Lab-scale counts, pipeline, Qwen3-8B Dr.GRPO results & Hugging Face dataset card~\cite{lopardo2026c4s} & Supervisor-reported \\
 Open-weight solving & -- & Not run \\
 \bottomrule
 \end{tabular}
@@ -205,6 +329,7 @@ Bensaid led notebook discovery and recovery (including notebook 22652), wrote
 the NOAA, battery and diversified generators and curated the 157-task set.
 Mohamed Yebari worked on D3-Gym solving (Tasks 95 and 290), wrote the Codex and
 Qwen adaptations of the D3-Gym creation workflow, created Task~389, and ran the
-creation runs that produced the 1{,}958 tasks. Antonio Lopardo supervised,
-reviewed every generated evaluator, and scaled the team's pipelines to about
-14{,}000 tasks and a first training run.
+creation runs that produced the 1{,}958 tasks. All three authors inspected
+task collections, discussed the diversity findings and reviewed this report.
+Antonio Lopardo supervised the project and ran the lab-scale pipeline and the
+training experiments of Appendix~\ref{app:labscale}.

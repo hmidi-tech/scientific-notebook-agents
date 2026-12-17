@@ -79,10 +79,14 @@ The union overlaps with other team collections at different validation stages:
 the 2,025-task curator archive; the 1,958 D3-Gym creations derived from it
 (1,481 NOAA and 477 Zenodo tasks; they share 10 instructions and 5 reference
 programs with the union); the 114-task factory ledger; and Omar's 157-task
-curated set. Our supervisor ran the team's pipelines on lab infrastructure and
-reported about 14,000 tasks and a small improvement after fine-tuning a model
-on them (supervisor-reported; composition, overlap and scores not shared with
-us). Never add these sizes.
+curated set. Our supervisor ran a lab-scale pipeline on University of Basel
+infrastructure and released it as Coding4Science RLVR
+(<https://huggingface.co/datasets/AntonioLopardo/coding4science-rl>): 14,140
+validated tasks from 6,155 permissively licensed repositories. Its card reports
+that multi-turn Dr.GRPO training of Qwen3-8B improved SciCode Sub@1 from 21.53%
+to 25.77% (supervisor-reported; overlap with the union not established). As of
+17 December 2026 the task registry and data shards were still being uploaded;
+the code is Apache-2.0 and tasks keep their upstream licenses. Never add these sizes.
 
 The 1,958 creations are a cautionary baseline: they contain 111 reference
 programs and 30 program skeletons, and 528 of their generated evaluator files

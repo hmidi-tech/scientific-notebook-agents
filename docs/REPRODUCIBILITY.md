@@ -22,7 +22,7 @@ interpreter. Use the project environment's interpreter explicitly.
 |---|---|
 | `MEASURED_IN_THIS_RUN` | Recomputed on 16 December 2026 by a script in this repository; output in `paper/data/` |
 | `REPORTED_IN_HISTORICAL_LOG` | Read from an earlier receipt or report (for example the handoff `summary.json` or `reports/final-acceptance.json`); not re-run |
-| `SUPERVISOR_REPORTED` | Communicated by the supervisor (for example about 14,000 tasks and a small fine-tuning gain); not available for audit |
+| `SUPERVISOR_REPORTED` | Communicated by the supervisor (for example the Coding4Science RLVR dataset card: 14,140 tasks and the Qwen3-8B Dr.GRPO results); not audited by us |
 | `NOT_RUN` | No experiment was performed; never counted as a pass or a zero |
 
 ## Level 1: public reproduction (no private data)
@@ -136,9 +136,10 @@ variable share a reference program, but each evaluator was generated separately
 (1,953 distinct files), so treating evaluators as independent is closer to the
 truth here than in the union sandbox sample.
 
-The about 14,000-task collection produced by our supervisor on lab
-infrastructure is not available to the team; it cannot be reproduced from this
-repository.
+The 14,140-task lab-scale release by our supervisor is public at
+<https://huggingface.co/datasets/AntonioLopardo/coding4science-rl>; on 17
+December 2026 its data files were still being uploaded. Its training results
+cannot be reproduced from this repository.
 
 ## Seeded random task sample (any seed)
 

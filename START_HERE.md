@@ -24,7 +24,7 @@ Git repository. Current measurements and blockers are in docs/STATUS.md.
    All repository artifacts use English; conversation with the project owner may
    remain French. The CODEX_MASTER_PROMPT.md brief records initial requirements;
    its initial-state statements must not override the current repository state.
-3. For a later coding session, read CODEX_CONTINUATION_PROMPT.md, AGENTS.md,
+3. For a later coding session, read AGENTS.md,
    docs/STATUS.md and the actual working tree before changing anything. Preserve
    teammate work and keep synthetic and real evidence separate.
 4. Before any first commit or sharing, review docs/INITIAL_COMMIT_FILES.txt and

@@ -142,25 +142,41 @@ Four provenance tests read Git metadata and fail in a ZIP download without
 
 ## What this project does
 
-Coding agents for science need tasks whose answers can be checked
-automatically. Our supervisor asked us to build such tasks from openly licensed,
-executed research notebooks, using the authors' stored outputs as ground truth
-where possible, with the open D3-Gym pipeline and open-weight models, and to
-measure how well models solve them. The project went through four steps:
+Scientific coding agents and open scientific language models such as
+[Apertus](https://arxiv.org/abs/2509.14233) need training and evaluation tasks
+whose rewards are transparent, reproducible and checkable. Expert-written
+benchmarks contain only dozens of problems. We investigated how executed
+research notebooks, which store the outputs their authors obtained, can be
+turned into verifiable scientific tasks, and what besides quantity makes such
+tasks useful: reproducibility, evaluator validity, correctness evidence,
+licensing and methodological diversity.
 
-1. **Track A and Track B (November).** Solve and score existing D3-Gym tasks;
-   reproduce the notebook funnel of Samuel and Mietchen and recover failed
-   notebooks in pinned, offline containers.
-2. **D3-Gym creation (late November to early December).** Adapt the four-stage
-   creation workflow (filter, reference run, judge, evaluator generation) to
-   hosted models, then run it on a 2,025-task archive built from our generators.
-3. **Diversification (from 10 December).** Our supervisor found the 1,958
-   created tasks highly redundant. We answered with a task factory that uses
-   one reviewed evaluator and method-level generation, and froze a 1,064-task
-   collection.
-4. **Scale-up with our supervisor.** Antonio ran the team's pipelines on lab
-   infrastructure. He reported about 14,000 tasks and a small improvement after
-   fine-tuning a model on them (his preliminary result; not reproduced by us).
+Our contributions:
+
+1. **Notebook investigation and recovery.** We recomputed the Samuel and
+   Mietchen notebook funnel with explicit definitions and recovered further
+   notebooks in pinned, network-less containers.
+2. **D3-Gym extension.** We turned the D3-Gym creation workflow into a batch
+   pipeline with hosted models, license screening and budget control, and
+   audited what it produced. Inspecting the 1,958 created tasks showed that
+   they reused a handful of programs and that many generated evaluators were
+   not code.
+3. **Task factory and method-level generation.** One reviewed shared
+   evaluator, separate-agent oracles, per-task evidence levels and source caps
+   produced a frozen 1,064-task collection with about four times as many
+   program structures at an equal budget.
+4. **Open, reproducible infrastructure.** A one-command real task, audit
+   scripts and a curator/solver separation that keeps references away from
+   solving agents.
+
+**Collaborative scale-up.** Building on these ideas, our supervisor ran a
+lab-scale pipeline at the University of Basel and released it as
+[Coding4Science RLVR](https://huggingface.co/datasets/AntonioLopardo/coding4science-rl)
+(14,140 validated tasks from 6,155 permissively licensed repositories). In his
+experiments, multi-turn Dr.GRPO training of Qwen3-8B on 10,630 balanced tasks
+improved SciCode Sub@1 from 21.53% to 25.77%, while held-out in-domain accuracy
+decreased slightly. These results are supervisor-reported and were not
+reproduced by us; Apertus was not trained or evaluated in this project.
 
 ## Main results
 
@@ -177,8 +193,8 @@ measure how well models solve them. The project went through four steps:
 | Expected distinct skeletons in 1,000 random tasks: creation export vs union | 20.0 vs 87.6 | measured |
 | Union sample re-run in a sandbox: identical to stored output; evaluator controls | 60 / 60; all as expected | measured |
 | Union tasks without a correctness record | 667 / 1,064 | historical ledger |
-| Factory tasks solved by a blinded proprietary agent (Codex CLI) | 116 / 117 attempted at the first attempt, 36 notebooks (Wilson 95% lower bound 95.3%; selected: solving was an acceptance criterion) | measured from run records |
-| Collaborative scale-up; fine-tuning | about 14,000 tasks; small improvement | supervisor-reported |
+| Factory tasks solved by a blinded proprietary agent (Codex CLI) | 116 / 117 attempted at the first attempt, 36 notebooks (selected: solving was an acceptance criterion; tasks clustered by notebook) | measured from run records |
+| Lab-scale release; Qwen3-8B Dr.GRPO on SciCode Sub@1 | 14,140 tasks; 21.53% → 25.77% (held-out 62.8% → 60.8%) | supervisor-reported (dataset card) |
 | Open-weight solver evaluation | not run | — |
 
 Reproducibility is not correctness: re-runs and controls show that references
@@ -218,8 +234,12 @@ are not in Git. Authorized graders and mentors can obtain them from the team:
 `SNA-handoff-1064-tasks-20261210.zip` (SHA-256
 `ae4a0de28cac8d278073b9acb91b02a6d666c3b8a3140db1288605d233b0eff3`) and
 `d3_creation_1958_combined.zip` (SHA-256
-`2737967b4d244a24be82ab67114d9fdf7973fba416eb4c230f5ffa5b5e367dfb`). The
-about 14,000-task collection is held by our supervisor; we have no copy. See
+`2737967b4d244a24be82ab67114d9fdf7973fba416eb4c230f5ffa5b5e367dfb`). The lab-scale release is public at
+<https://huggingface.co/datasets/AntonioLopardo/coding4science-rl>: as of 17
+December 2026 its dataset card, environment code (Apache-2.0), sandbox and
+NeMo-Gym/verl integration are online, while the task registry, training files
+and dataset shards are still being uploaded. It does not replace the two
+archives above for reproducing our own analyses. See
 [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ## Collections (do not add their sizes)
@@ -227,8 +247,8 @@ about 14,000-task collection is held by our supervisor; we have no copy. See
 Notebook-recovery cohorts; a 2,025-task curator archive; 1,958 D3-Gym creations
 derived from it; a 114-task factory ledger; Omar's 157-task curated set; the
 diversified collection reported at 500, 700 and finally the frozen 1,064-task
-union; and about 14,000 tasks from the scale-up our supervisor ran with the
-team's pipelines. See Appendix C of the report and
+union; and the 14,140-task lab-scale release (overlap with our collections not
+established). See the report appendix and
 [`docs/DATASHEET.md`](docs/DATASHEET.md).
 
 ## Known limitations
@@ -236,8 +256,8 @@ team's pipelines. See Appendix C of the report and
 - No open-weight solver evaluation was completed; all recorded solver results
   come from a proprietary agent (Codex CLI) on tasks where solving was an
   acceptance criterion.
-- The 14,000-task collection and the fine-tuning result are supervisor-reported;
-  we did not reproduce them and no training configuration or score was shared.
+- The lab-scale release and the Qwen3-8B Dr.GRPO results are supervisor-reported
+  on the dataset card; we did not reproduce them.
 - Structural units (program bytes, skeletons, analysis labels) are proxies.
 - Duplicate decisions, oracles and judges come from language-model agents; no
   domain expert reviewed the tasks
