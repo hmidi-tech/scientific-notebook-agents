@@ -419,8 +419,8 @@ Primary commands and immutable receipts:
 | reproduce_local.sh; pytest with Docker/database opt-ins | [final engineering validation](../reports/task95-20261118/final-validation-v1.json) |
 
 [Measured results](TASK95_REAL_RESULTS.md), [limitations](BLOCKERS.md),
-[report draft](../reports/scientific_report.md), [slides](../slides/update.md) and
-[reproduction/handoff](SESSION_HANDOFF_20261118.md) now describe these observations.
+report draft, slides and
+reproduction/handoff now describe these observations.
 No commit, staging, push, publication or supervisor message was made. LaTeX
 compilation and page-count verification remain NOT_RUN: no compiler is installed.
 
@@ -562,7 +562,7 @@ two mock generation completions for the accepted case. Rejection, invalid
 verdict types, duplicate keys and nonfinite confidence prevented generation.
 The mock evaluator fixture passed the static interface check. Live Stages
 1, 3 and 4, generated evaluator execution and end-to-end creation remain
-`NOT_RUN`. See the [objective 3 meeting update](OBJECTIVE_3_20261127.md) and
+`NOT_RUN`. See the objective 3 meeting update and
 [provider and handoff runbook](NOTEBOOK_PROTOCOL.md#objective-3--one-shot-https-and-verified-reference-handoff).
 
 Validation in `ml26` with Python 3.12.14 reached 34 focused tests and

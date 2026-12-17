@@ -9,6 +9,54 @@ Research software for EPFL CS-433 Machine Learning, ML4Science Project 2 (Fall 2
 **Report:** [`paper/main.pdf`](paper/main.pdf), *Scientific Notebook Agents:
 Building Verifiable Tasks from Research Notebooks*.
 
+## Summary
+
+Scientific coding agents and open scientific language models such as
+[Apertus](https://arxiv.org/abs/2509.14233) need training and evaluation tasks
+whose rewards are transparent, reproducible and checkable. Expert-written
+benchmarks contain only dozens of problems. We investigated how executed
+research notebooks, which store the outputs their authors obtained, can be
+turned into verifiable scientific tasks, and what besides quantity makes such
+tasks useful: reproducibility, evaluator validity, correctness evidence,
+licensing and methodological diversity.
+
+Our contributions:
+
+1. **Notebook investigation and recovery.** We recomputed the Samuel and
+   Mietchen notebook funnel with explicit definitions and recovered further
+   notebooks in pinned, network-less containers.
+2. **D3-Gym extension.** We turned the D3-Gym creation workflow into a batch
+   pipeline with hosted models, license screening and budget control, and
+   audited what it produced. Inspecting the 1,958 created tasks showed that
+   they reused a handful of programs and that many generated evaluators were
+   not code.
+3. **Task factory and method-level generation.** One reviewed shared
+   evaluator, separate-agent oracles, per-task evidence levels and source caps
+   produced a frozen 1,064-task collection with about four times as many
+   program structures at an equal budget.
+4. **Open, reproducible infrastructure.** A one-command real task, audit
+   scripts and a curator/solver separation that keeps references away from
+   solving agents.
+
+**Collaborative outcome: [Coding4Science RLVR](https://huggingface.co/datasets/AntonioLopardo/coding4science-rl).**
+Building on these methods and lessons, our supervisor ran a lab-scale pipeline
+at the University of Basel and released 14,140 validated scientific RL tasks
+from 6,155 permissively licensed repositories, verified by open-weight blind
+reimplementation and scored by deterministic evaluators. In his experiments,
+multi-turn Dr.GRPO training of Qwen3-8B on these environments improved SciCode
+Sub@1 from 21.53% to 25.77% (held-out in-domain accuracy decreased slightly).
+A matched baseline trained on the jupyter-agent dataset was still running at
+submission, so the advantage over an alternative training corpus is not yet
+established. These results are supervisor-reported and not reproduced by us.
+This repository contains the student code and cannot reproduce that training.
+
+**Why it matters for open science.** Every task carries its data, a reference
+that reruns offline and a deterministic reward, so anyone can inspect what a
+model was rewarded for. Such environments suit fully open models such as
+Apertus, which could learn scientific reasoning and coding through
+reinforcement learning with verifiable rewards; Apertus itself was not trained
+or evaluated in this project.
+
 ## For graders: three demonstrations
 
 **Setup (once, about 1 minute with network access; the environment takes about
@@ -131,7 +179,7 @@ solver would receive only `solver-inputs.zip` from the archive.
 ### Full checks
 
 ```bash
-python -m pytest -q                  # about 20 s: 711 passed, 66 skipped (skips need private data or the pinned D3-Gym checkout)
+python -m pytest -q                  # about 20 s: 714 passed, 66 skipped (skips need private data or the pinned D3-Gym checkout)
 bash scripts/reproduce_local.sh      # preflight, tests, Ruff and the demos, with receipts
 python scripts/paper_figures.py      # figures and every number of the report
 cd paper && latexmk -pdf main.tex    # the report (needs a TeX distribution)
@@ -140,62 +188,22 @@ cd paper && latexmk -pdf main.tex    # the report (needs a TeX distribution)
 Four provenance tests read Git metadata and fail in a ZIP download without
 `.git`; the demonstrations work from a ZIP.
 
-## What this project does
-
-Scientific coding agents and open scientific language models such as
-[Apertus](https://arxiv.org/abs/2509.14233) need training and evaluation tasks
-whose rewards are transparent, reproducible and checkable. Expert-written
-benchmarks contain only dozens of problems. We investigated how executed
-research notebooks, which store the outputs their authors obtained, can be
-turned into verifiable scientific tasks, and what besides quantity makes such
-tasks useful: reproducibility, evaluator validity, correctness evidence,
-licensing and methodological diversity.
-
-Our contributions:
-
-1. **Notebook investigation and recovery.** We recomputed the Samuel and
-   Mietchen notebook funnel with explicit definitions and recovered further
-   notebooks in pinned, network-less containers.
-2. **D3-Gym extension.** We turned the D3-Gym creation workflow into a batch
-   pipeline with hosted models, license screening and budget control, and
-   audited what it produced. Inspecting the 1,958 created tasks showed that
-   they reused a handful of programs and that many generated evaluators were
-   not code.
-3. **Task factory and method-level generation.** One reviewed shared
-   evaluator, separate-agent oracles, per-task evidence levels and source caps
-   produced a frozen 1,064-task collection with about four times as many
-   program structures at an equal budget.
-4. **Open, reproducible infrastructure.** A one-command real task, audit
-   scripts and a curator/solver separation that keeps references away from
-   solving agents.
-
-**Collaborative scale-up.** Building on these ideas, our supervisor ran a
-lab-scale pipeline at the University of Basel and released it as
-[Coding4Science RLVR](https://huggingface.co/datasets/AntonioLopardo/coding4science-rl)
-(14,140 validated tasks from 6,155 permissively licensed repositories). In his
-experiments, multi-turn Dr.GRPO training of Qwen3-8B on 10,630 balanced tasks
-improved SciCode Sub@1 from 21.53% to 25.77%, while held-out in-domain accuracy
-decreased slightly. These results are supervisor-reported and were not
-reproduced by us; Apertus was not trained or evaluated in this project.
-
 ## Main results
 
 | Finding | Value | Status |
 |---|---|---|
 | Notebooks whose archived re-execution reproduced the original results | 879 of 27,271 | historical receipt |
-| Python notebooks without an archived run that we ran completely, twice | 457 (603 tried of 4,524) | historical receipt |
 | Real task with the authors' ground truth (notebook 4083) | reference rounds to the notebook's printed ROC 0.79 ± 0.00 and PRC 0.47 ± 0.01 | re-run by `examples/real_task.sh` |
 | D3-Gym creation runs: tasks passing all four stages | 1,958 of 2,001 attempted | historical receipt |
-| … reference programs / program skeletons in those 1,958 tasks | 111 / 30 (1,481 NOAA tasks use 3 programs) | measured |
 | … generated evaluators that are not code (model prose or tool-call text) | 528 / 1,958 (27.0%) | measured |
 | … sampled generated evaluators correct on 4 controls (20 per source) | 66 / 100 (all 33 non-code files crash); 69.4% when weighted by source size | measured |
 | Frozen union: tasks / programs / skeletons | 1,064 / 425 / 89 | measured |
 | Expected distinct skeletons in 1,000 random tasks: creation export vs union | 20.0 vs 87.6 | measured |
-| Union sample re-run in a sandbox: identical to stored output; evaluator controls | 60 / 60; all as expected | measured |
 | Union tasks without a correctness record | 667 / 1,064 | historical ledger |
 | Factory tasks solved by a blinded proprietary agent (Codex CLI) | 116 / 117 attempted at the first attempt, 36 notebooks (selected: solving was an acceptance criterion; tasks clustered by notebook) | measured from run records |
 | Lab-scale release; Qwen3-8B Dr.GRPO on SciCode Sub@1 | 14,140 tasks; 21.53% → 25.77% (held-out 62.8% → 60.8%) | supervisor-reported (dataset card) |
-| Open-weight solver evaluation | not run | — |
+| Jupyter-agent matched baseline (Qwen3-8B Dr.GRPO) | training in progress; no benchmark scores | supervisor-reported, pending |
+| Open-weight solver evaluation on our cohort | not run | — |
 
 Reproducibility is not correctness: re-runs and controls show that references
 and evaluators behave deterministically, not that the references are
@@ -258,6 +266,8 @@ established). See the report appendix and
   acceptance criterion.
 - The lab-scale release and the Qwen3-8B Dr.GRPO results are supervisor-reported
   on the dataset card; we did not reproduce them.
+- The matched jupyter-agent training baseline had not finished at submission,
+  so a dataset-specific advantage of Coding4Science RLVR is not established.
 - Structural units (program bytes, skeletons, analysis labels) are proxies.
 - Duplicate decisions, oracles and judges come from language-model agents; no
   domain expert reviewed the tasks

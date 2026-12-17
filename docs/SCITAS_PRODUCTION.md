@@ -1,6 +1,6 @@
 # SCITAS production and local evidence
 
-See the [8 December intake-12 handoff](SCITAS_INTAKE12_HANDOFF.md) for the
+See the 8 December intake-12 handoff for the
 consolidated team artifacts, reconciled Stage G queue and Stage H probe.
 
 ## Autonomous intake and validation on SCITAS
@@ -381,7 +381,7 @@ contract separately. The historical catalog and teammate recovery example
 are available locally. No live teammate feed or unrestricted download has
 been enabled.
 [Recovery importer](../scripts/zenodo_import_recovered.py)
-[Teammate recovery example](../experiments/track_b_recovery_estimate/README.md)
+Teammate recovery example
 
 For explicitly approved notebook hashes, a SCITAS policy can contain an
 `advice` object with `approval_reference`, `notebook_sha256` and a private

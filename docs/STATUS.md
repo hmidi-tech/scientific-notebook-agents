@@ -17,10 +17,10 @@ trials under the project's blinded protocol remain `NOT_RUN`.
 | Amine's Tasks 88 and 290 work | STATIC_SOURCE_INSPECTION; Task 290 TESTED_REAL cross-validation | Stopped images inspected and real inputs hashed. Task 290 pooled kriging RMSE was 2.129 versus 2.969 for latitude OLS across 493 held-out station predictions. Image runtime, gold agreement and plot semantics remain unverified. Task 88 native controls remain `NOT_RUN`. [Input and cross-validation evidence](ADDITIONAL_TASKS_INSPECTION.md) |
 | Gold-free release and agent benchmark | BLOCKED / NOT_RUN | Export and freeze guards are tested offline. A rights-cleared input package, a separate solver read boundary, and model transport are pending. No benchmark performance rate is available. [Isolation protocol](ISOLATION_PROTOCOL.md) |
 | Zenodo corpus | REAL_METADATA_ANALYSIS | Verified database and schema; historical flags give 27,271 → 1,203 → 879. Exploratory counts 1,287/947 include 84/68 timeout records, respectively. The six-license selection of 426 is exploratory. [Definitions and SQL](FUNNEL_ANALYSIS.md) |
-| Notebook recovery | CONTRIBUTOR_REPORTED for 22652; STATIC_SOURCE_INSPECTION for the three metadata candidates | The tracked 22652 receipt reports 15 numerical checks per run over two runs, a rejected SYNTHETIC wrong value and repaired frame-bound checks for two animations. Fresh replay, representative sampling and Zenodo-to-D3-Gym creation are `NOT_RUN`. [Recovery pilot](../experiments/track_b_notebook_22652/README.md) · [Source audit](../reports/zenodo-20261118/notebook-source-audit-v2.json) |
+| Notebook recovery | CONTRIBUTOR_REPORTED for 22652; STATIC_SOURCE_INSPECTION for the three metadata candidates | The tracked 22652 receipt reports 15 numerical checks per run over two runs, a rejected SYNTHETIC wrong value and repaired frame-bound checks for two animations. Fresh replay, representative sampling and Zenodo-to-D3-Gym creation are `NOT_RUN`. Recovery pilot · [Source audit](../reports/zenodo-20261118/notebook-source-audit-v2.json) |
 | Zenodo 22652 standalone Stage 2 reference | TESTED_REAL / PASS | One isolated Docker run exited 0 and verified 15/15 values against each reference with maximum absolute error 0.0. Runtime was 0.527474 s and cleanup was confirmed. Full notebook replay and D3-Gym creation remain `NOT_RUN`. [Experiment log](EXPERIMENT_LOG.md#2026-11-24--zenodo-22652-standalone-stage-2-reference-rehearsal) |
 | Zenodo 22652 direct Stage 1 API | TESTED_SYNTHETIC / REAL NOT_RUN | The pinned filter consumed four loopback mock verdicts on the exact candidate. One accepted copy preserved all five hashes and three invalid cases copied nothing. The proposed hosted `qwen3-32b` was retired. A replacement model and single-call authorization are pending. [Runbook](NOTEBOOK_PROTOCOL.md#model-studio-provider-check-and-conditional-authorization) |
-| Zenodo 22652 objective 3 follow-up, 27 November | Stage 1 TESTED_REAL (prior Codex CLI); Stage 2 REUSED_VERIFIED_REFERENCE; `creation_01` & `creation_02` Stage 3 FAILED; Stages 4 & evaluator execution NOT_RUN | Verified prior Stage 1 (`107e5052...`) and Stage 2 (`d025f0f9...` / `e2c8f62f...`). `creation_01` failed at Stage 3 host init (`FileNotFoundError` on `calls/judge` before launching `codex exec`, 0 tokens) and is preserved. After fixing `scripts/zenodo_22652_codex_transport.py` and verifying Docker (`29.9.3`, `/usr/bin/docker`, `seccomp`, pinned `python@sha256:1aaa65...`), authorized `creation_02` (`preflight.json` `f67b4404...`) launched 1 real `codex exec` Stage 3 Judge call (`3.07` s), which failed (`NONZERO_EXIT` rc 1) on ChatGPT usage limit (`try again at 8:37 AM`); `usage: null`, Stage 4 and 12 Docker controls remain `NOT_RUN`. Both `creation_01` and `creation_02` are preserved as audit records; next attempt requires quota reset and fresh `creation_03` preparation/authorization. [Meeting update and demo](OBJECTIVE_3_20261127.md) · [Runbook](NOTEBOOK_PROTOCOL.md#objective-3--one-shot-https-and-verified-reference-handoff) |
+| Zenodo 22652 objective 3 follow-up, 27 November | Stage 1 TESTED_REAL (prior Codex CLI); Stage 2 REUSED_VERIFIED_REFERENCE; `creation_01` & `creation_02` Stage 3 FAILED; Stages 4 & evaluator execution NOT_RUN | Verified prior Stage 1 (`107e5052...`) and Stage 2 (`d025f0f9...` / `e2c8f62f...`). `creation_01` failed at Stage 3 host init (`FileNotFoundError` on `calls/judge` before launching `codex exec`, 0 tokens) and is preserved. After fixing `scripts/zenodo_22652_codex_transport.py` and verifying Docker (`29.9.3`, `/usr/bin/docker`, `seccomp`, pinned `python@sha256:1aaa65...`), authorized `creation_02` (`preflight.json` `f67b4404...`) launched 1 real `codex exec` Stage 3 Judge call (`3.07` s), which failed (`NONZERO_EXIT` rc 1) on ChatGPT usage limit (`try again at 8:37 AM`); `usage: null`, Stage 4 and 12 Docker controls remain `NOT_RUN`. Both `creation_01` and `creation_02` are preserved as audit records; next attempt requires quota reset and fresh `creation_03` preparation/authorization. Meeting update and demo · [Runbook](NOTEBOOK_PROTOCOL.md#objective-3--one-shot-https-and-verified-reference-handoff) |
 | Codex creation transport | STATIC_SOURCE_INSPECTION / TESTED_SYNTHETIC | The patched checkout was at the pinned D3-Gym SHA. Python resolved the regular CLI (0.171.0); the separate 0.93.0 installation lacked `--ephemeral`. The versioned patch has explicit CLI selection and a tested final-message transport. Authenticated experiments are `NOT_RUN` in this audit. [Workflow audit](D3_WORKFLOW_AUDIT.md) |
 | Zenodo recovery estimate (26 November) | TESTED_REAL, EXPLORATORY | Stratified draw of 20 from 14,614 archived failures. Nine offline baselines and two validated numerical recoveries yielded one task with reviewed code and data rights. The other 19 remain unresolved for task use. [Study report](../reports/track-b-recovery-estimate.md) |
 | Zenodo Python recovery (3 December) | TESTED_REAL and SYNTHETIC | Of 40 purposively selected Python notebooks without archived execution rows, 23 ran twice headless and 23 yielded checked calculations. There were 34 distinct IDs across those outcomes and two real-input task specifications with reviewed terms. [Recovery report](../reports/track-b-python-recovery.md) |
@@ -72,7 +72,7 @@ filter, Judge and evaluator generation using four ChatGPT CLI invocations.
 The generated evaluator passed seven of eight expanded controls. The
 curator-corrected tolerance passed all eight controls in Docker. Simo's
 open-model runs and blinded solving are `NOT_RUN`.
-[Handoff and evidence](../experiments/zenodo_d3_batch/README.md)
+Handoff and evidence
 
 ## Zenodo task factory — Batch 01
 
@@ -80,7 +80,7 @@ The factory ranked 879 catalog records and inspected 39 acquired notebooks
 in a 40-source review batch. Ten exported candidates from eight notebooks
 passed two isolated reference replays each. New model-based D3-Gym creation
 and blinded solving remain `NOT_RUN`.
-[Factory handoff and evidence](../experiments/zenodo_d3_factory/README.md)
+Factory handoff and evidence
 
 ## Zenodo task factory — Batch 02 (5 December 2026)
 
@@ -104,7 +104,7 @@ full offline demonstration (local SYNTHETIC stand-in CLI, no real provider)
 produced two model proposals that then passed two Docker executions each.
 No external model provider was invoked in this session; D3-Gym model
 creation and blinded solving remain `NOT_RUN`.
-[Batch-02 handoff](../experiments/zenodo_d3_factory/batch-02/README.md) ·
+Batch-02 handoff ·
 [Measured results](ZENODO_FACTORY_MEASUREMENTS.md)
 
 ## Zenodo task factory — Batch 03 (5 December 2026)
@@ -141,7 +141,7 @@ cases: two successful dependency-slice recoveries (22642, 22662) where the
 full notebook aborts on a missing dependency, and one inconclusive case
 (19519, pandas absent from the pinned image). D3-Gym model creation and
 blinded solving remain `NOT_RUN`.
-[Batch-03 handoff](../experiments/zenodo_d3_factory/batch-03/README.md) ·
+Batch-03 handoff ·
 [Measured results](ZENODO_FACTORY_MEASUREMENTS.md)
 
 ## Zenodo task factory — Batch 04, genuine unattended synthesis (5 December 2026)
@@ -164,14 +164,14 @@ the factory added only mechanical plumbing (pinned input, tab-delimiter
 projection, independent oracle). Total available curator candidates: 27
 (3 pilot + 10 batch-01 + 9 batch-02 + 3 batch-03 + 2 batch-04). D3-Gym model
 creation and blinded solving remain `NOT_RUN`.
-[Batch-04 handoff](../experiments/zenodo_d3_factory/batch-04/README.md) ·
+Batch-04 handoff ·
 [Measured results](ZENODO_FACTORY_MEASUREMENTS.md)
 
 ## Stages G, H, I closed on the 27 candidates (5 December 2026)
 
 The three downstream gates that were `NOT_RUN` are now closed for the existing
 corpus, with real evidence and no weakened criterion.
-[Full report](PRODUCTION_STAGE_GHI_20261205.md) ·
+Full report ·
 [Ledger](../reports/final-acceptance.json)
 
 - **Stage H, independent blinded solver** (Antonio's December 4 requirement):
@@ -239,7 +239,7 @@ Continuation from checkpoint `a1e5a10`. No existing component was rebuilt.
   runs against the independent exact-rational oracle (10 values checked,
   byte-identical reruns, rejected SYNTHETIC negative control). Its blinded
   re-solve (Stage H) and evaluator (Stage G) are NOT_RUN.
-  [Batch-05 repair](../experiments/zenodo_d3_factory/batch-05/README.md)
+  Batch-05 repair
 - **Counts (unchanged acceptance)**: FINAL_ACCEPTED stays **27 unique** tasks
   across 22 notebooks; the describe repair does not change the accepted count
   (the ambiguous task was never accepted; the corrected candidate is
@@ -258,7 +258,7 @@ Converted the genuinely new candidates from
 `experiments/runs/swissai_20261206T001256Z/` (Swiss AI
 `SwissAI-Research/Qwen/Qwen3.8-27B`, `UNATTENDED_MODEL`) into accepted tasks.
 No new Swiss AI inference was run; only the recorded proposals were reviewed.
-[Batch-06 handoff](../experiments/zenodo_d3_factory/batch-06/README.md)
+Batch-06 handoff
 
 - **Two newly accepted tasks** (`batch-06`): `task_zenodo_22642_model_192c0d5c94`
   and `task_zenodo_22642_model_af4ab3e6d9` — Pearson correlation of
@@ -414,7 +414,7 @@ microbial physiology). No model inference was run; recipes are
   +26 REFERENCE_VALIDATED, final_accepted unchanged at 43 (acceptance waits on
   Stage H). Package: `experiments/zenodo_d3_factory/batch-09`. Suite 415 passed,
   59 skipped; Ruff clean.
-  [Batch-09 handoff](../experiments/zenodo_d3_factory/batch-09/README.md) ·
+  Batch-09 handoff ·
   [Run summary](../experiments/runs/mass_production_03/production-summary.json)
 
 ## 14 new reference+evaluator-validated tasks (6 December 2026)
@@ -467,7 +467,7 @@ recipes; **zero model-inference calls**.
   distinct notebooks. Failure categories: 1 export-arity rejection (repaired to a
   single-column describe), 1 recipe-change guard (re-validated), 0 permanent.
 - **Package:** `experiments/zenodo_d3_factory/batch-12`
-  ([README](../experiments/zenodo_d3_factory/batch-12/README.md)). Domains:
+  (README). Domains:
   structural bioinformatics, de novo protein design, microbial physiology.
 - **Acceptance:** New FINAL_ACCEPTED this session: **0**. Blinded Stage H solving
   was intentionally not run in the curator session; no task is accepted without
@@ -515,10 +515,10 @@ No existing factory component was rebuilt.
   reservation ledger unchanged at 19. Suite **445 passed, 59 skipped**; Ruff
   clean; preflight OK.
 - **Package:** `experiments/zenodo_d3_factory/batch-14`
-  ([README](../experiments/zenodo_d3_factory/batch-14/README.md)). Operator
+  (README). Operator
   scripts (offline/SwissAI/validate/solve, all with dry-run, validated against
   the real CLIs) and the full handoff in
-  [the V2 run README](../experiments/runs/automated_mass_production_v2/README.md).
+  the V2 run README.
 
 
 ## Reusable automatic recipe generator (6 December 2026)
@@ -695,9 +695,9 @@ Operator-authorized **read-only** SSH diagnostics to `hmidi@jed`/`hmidi@kuma`
   supply is.** 1,000 tasks needs ~200–315 productive notebooks (have 27 cleared
   + 105 pending); 10,000 exceeds the 879-record catalog and needs materially
   broader authorized acquisition. Scale command is unchanged: `run --target N`.
-- **Deliverables:** [REMOTE_DIAGNOSTIC_20261207.md](REMOTE_DIAGNOSTIC_20261207.md),
-  [AUTHORIZATION_REQUEST_20261207.md](AUTHORIZATION_REQUEST_20261207.md),
-  [HANDOVER_20261207.md](HANDOVER_20261207.md). Acceptance unchanged at **114**;
+- **Deliverables:** REMOTE_DIAGNOSTIC_20261207.md,
+  AUTHORIZATION_REQUEST_20261207.md,
+  HANDOVER_20261207.md. Acceptance unchanged at **114**;
   nothing promoted, nothing committed, no secrets printed.
 
 ## SCITAS ModelBackend integration (7 December 2026)
@@ -727,7 +727,7 @@ invented. No new release or Slurm job was submitted. The documented
 `production-auto-01` supply pass is exhausted; a new release and campaign need
 their own exact source-scope and resource approvals. The later deployed
 `intake-03` record and completed job IDs are in
-[PRODUCTION_LAUNCH_20261207.md](PRODUCTION_LAUNCH_20261207.md); the earlier
+PRODUCTION_LAUNCH_20261207.md; the earlier
 read-only diagnostic above is historical and does not supersede that launch
 record.
 

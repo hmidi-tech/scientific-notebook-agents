@@ -8,7 +8,7 @@ represented as measurements reproduced by this group.
 |---|---|---|
 | [EPFL AI4Science](https://www.epfl.ch/labs/mlo/ml4science/) | Project introduction | Official program page; groups of three |
 | [CS-433](https://www.epfl.ch/labs/mlo/machine-learning-cs-433/) | Special Announcements/calendar | Project 2 due 17 December; 2026 edition |
-| [ML_course](https://github.com/epfml/ML_course/blob/main/README.md) | README blob ca79210a1255bf624b68a17a4c0e2eba66750796 | Official repository read remotely; local course clone untouched |
+| ML_course | README blob ca79210a1255bf624b68a17a4c0e2eba66750796 | Official repository read remotely; local course clone untouched |
 | [D3 paper](https://aclanthology.org/2026.emnlp-main.1501/) and [arXiv v1](https://arxiv.org/html/2604.27977v1) | Abstract, section 2.1 and beginning of 2.2 | AutoSDT precedes the available driver; synthetic-input filtering, execution/judging, planner/coder generation; published numbers are not our measurements |
 | [D3 code](https://github.com/OSU-NLP-Group/D3-Gym/tree/5c981359b0e1cde597e7f1142bb8ddc7ea0c3cdb/workflow) | Driver, four stages, router/Bedrock and utilities | Contracts, path inconsistencies and validation limits in D3_WORKFLOW_AUDIT.md |
 | [Samuel–Mietchen, GigaScience 2024](https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad113/7516267) | Abstract Results; Methods/Pipeline, environment setup and Rerun (2023) | 27,271 notebooks, 10,388 installations, 1,203 clean executions, 879 identical outputs; separates 2021/2023 runs and describes Conda environments |
@@ -62,8 +62,8 @@ Primary records for [D3-Gym](https://aclanthology.org/2026.emnlp-main.1501/),
 [EvalPlus](https://arxiv.org/abs/2305.01210),
 [SWE-agent](https://arxiv.org/abs/2405.15793), and
 [Samuel and Mietchen](https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad113/7516267)
-were checked during preparation of the [current report](../reports/scientific_report.md).
+were checked during preparation of the [report](../paper/main.pdf).
 They motivate evaluator adequacy, interface controls and explicit reproduction
 criteria; none independently validates this pilot's labels or data rights.
 The course PDF's deadline, page limit, ethics section and AI disclosure rules
-were verified separately in the [handoff](SESSION_HANDOFF_20261118.md).
+were verified separately in the handoff.

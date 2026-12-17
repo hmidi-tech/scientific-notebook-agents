@@ -27,22 +27,24 @@
 \maketitle
 
 \begin{abstract}
-Training and evaluating scientific coding agents requires tasks whose answers
-can be checked automatically, yet expert-written benchmarks contain only
-dozens of problems. We investigated how executed research notebooks can be
-turned into verifiable scientific tasks. We measured a public notebook
-reproducibility corpus, recovered further notebooks in pinned offline
-containers, and extended the D3-Gym task-creation workflow to run at scale on
-our own task generators. By inspecting the resulting 1{,}958 tasks we found
-that task counts hid low diversity: a few reference programs covered most
-tasks, and over a quarter of the generated evaluators were not executable code.
-We therefore built a task factory with a single reviewed evaluator and
-method-level generation, which produced a frozen collection of {\nAllTasks}
-tasks with about four times as many program structures at an equal budget. In
-a collaborative scale-up run by our supervisor on lab infrastructure, a
-pipeline building on these ideas produced {\svTasks} validated tasks, and
-reinforcement learning on them improved an open-weight model on the
-out-of-distribution SciCode benchmark.
+Scientific coding agents, and open models such as Apertus, need training and
+evaluation environments with rewards that can be checked automatically and
+inspected by others, yet expert-written benchmarks contain only dozens of
+problems. We investigated how executed research notebooks can be turned into
+verifiable scientific tasks. We measured a public notebook reproducibility
+corpus, recovered further notebooks in pinned offline containers, extended
+the D3-Gym creation workflow into a batch pipeline, and built a task factory
+with independent oracles, one reviewed evaluator and method-level generation.
+Auditing our own collections showed that task counts hide what matters: a
+large generated export reused a handful of programs and contained many
+evaluators that were not code, whereas method-level generation multiplied
+program diversity at equal size. These lessons fed a collaborative lab-scale
+release, Coding4Science RLVR, with {\svTasks} validated tasks from
+{\svRepos} repositories, built with open-weight blind verification and
+deterministic rewards. Reinforcement learning of Qwen3-8B on these
+environments, run by our supervisor, improved out-of-distribution SciCode
+accuracy over the base model; a matched alternative-dataset baseline is still
+pending.
 \end{abstract}
 
 \section{Introduction}\label{sec:goal}
@@ -74,8 +76,9 @@ license screening and budget control, and audited what it produced. (iii)~We
 built a task factory and method-level generation that separate reproducibility,
 evaluator validity and correctness evidence for every task, and we measured
 diversity at equal budgets. (iv)~We release code, a reproducible example task
-and audit scripts, and relate our work to a lab-scale open release that
-trained an open-weight model on similar environments. All three authors
+and audit scripts; our methods and lessons fed into a collaborative open
+lab-scale release that
+trained an open-weight model on these environments. All three authors
 designed, ran and reviewed this work; their contributions are listed in the
 appendix.
 
@@ -153,8 +156,8 @@ We also check statically that every generated evaluator parses as code before
 any expensive validation.
 
 \section{Results}\label{sec:results}
-\textbf{Notebooks: reproducible is not yet usable.} Of 27{,}271 notebooks in
-the corpus, 879 (3.2\%) were reproduced by the archived re-execution. Our
+\textbf{Notebooks: reproducible is not yet usable.} Only 879 of 27{,}271
+notebooks in the corpus were reproduced by the archived re-execution. Our
 recovery campaign ran 457 further notebooks to completion, twice. A completed
 run is not yet a task: in our stratified sample of failed notebooks, missing
 dependencies and unverifiable code or data rights, not compute, limited
@@ -216,8 +219,9 @@ named-method tasks (blue) keep adding program structures.}
 \end{figure}
 
 \textbf{Method-level generation improves structural diversity.}\label{sec:factory}
-The factory and task packs produced a frozen collection of {\nAllTasks} tasks
-from {\nAllNb} notebooks. At an equal budget of 1{,}000 tasks it contains
+The factory and task packs produced a development cohort of {\nAllTasks}
+tasks from {\nAllNb} notebooks, which we froze to test our validation and
+diversity methods. At an equal budget of 1{,}000 tasks it contains
 {\nSkelRatioThousand}$\times$ as many expected skeletons as the creation
 export (Fig.~\ref{fig:budget}). Within our collection the same contrast holds
 between template and named-method tasks, but it shrinks when both are
@@ -244,19 +248,28 @@ the first attempt. Acceptance required a solve, so this shows that a selected
 set is solvable, not how hard it is. We did not run a blinded open-weight
 solver evaluation from our own sessions, which had seen the references.
 
-\textbf{Collaborative scale-up.} Building on the team's work on task
-generation, independent verification and diversity, our supervisor ran a
-lab-scale pipeline on University of Basel infrastructure and released it as
-\emph{Coding4Science RLVR}~\cite{lopardo2026c4s}. It contains {\svTasks}
-validated tasks from {\svRepos} permissively licensed repositories, with
-cross-family blind verification by open-weight models, input-perturbation
-checks against shortcuts, and per-repository caps
-(Appendix~\ref{app:labscale}). In experiments conducted by our supervisor,
-multi-turn Dr.GRPO reinforcement learning of Qwen3-8B on {\svTrainTasks}
-balanced tasks improved SciCode Sub@1 from {\svSciBase}\% to {\svSciRL}\%
-(+{\svSciGain} points), while accuracy on held-out repositories decreased
-slightly. We did not reproduce this experiment; its overlap with our
-collection has not been established.
+\textbf{Collaborative scale-up: Coding4Science RLVR.} Building on the
+team's work on task generation, independent verification and diversity, our
+supervisor ran a lab-scale pipeline on University of Basel infrastructure and
+released it openly~\cite{lopardo2026c4s}. It contains {\svTasks} validated
+tasks from {\svRepos} permissively licensed repositories, with training and
+held-out splits that share no repository. Its checks follow the principles we
+investigated at small scale: a blind open-weight implementer from a different
+model family plays the role of our separate-agent oracles, shared
+deterministic evaluators with wrong-answer controls replace per-task generated
+ones, and structural deduplication with per-repository caps addresses the
+redundancy we measured; input perturbation and benchmark decontamination add
+checks we did not have (Appendix~\ref{app:labscale}). In experiments
+conducted by our supervisor, multi-turn Dr.GRPO reinforcement learning of
+Qwen3-8B on {\svTrainTasks} balanced tasks improved SciCode Sub@1 from
+{\svSciBase}\% to {\svSciRL}\% (+{\svSciGain} points, $p=0.0004$ by a
+problem-level bootstrap), with gains on the main-problem and best-of-three
+metrics as well, while accuracy on held-out repositories decreased slightly.
+A matched Dr.GRPO run on the jupyter-agent dataset was still training at
+submission without benchmark scores, so the benefit of this dataset over an
+alternative training corpus cannot yet be isolated. We did not reproduce these
+experiments, and the overlap between the release and our cohorts has not been
+established.
 
 \section{Discussion and conclusion}\label{sec:discussion}
 \textbf{Quantity, diversity and correctness.} Our main lesson is that these
@@ -266,36 +279,45 @@ many programs but needed review per method and relied on smaller datasets.
 Reproducibility and controls are cheap to establish, whereas independent
 oracles are not, so correctness was the slowest axis to improve. Counting
 programs and skeletons at an equal budget, and checking that every evaluator
-runs, exposed problems that task counts and stage receipts hid. The lab-scale
-pipeline adopts the same principles at larger scale, with blind
-reimplementation, shared deterministic evaluators and caps per source.
+runs, exposed problems that task counts and stage receipts hid. The
+lab-scale release applies the same principles at larger scale, and its
+SciCode gain suggests that validated, diverse environments transfer beyond
+their own distribution.
 
 \textbf{Open scientific models.} Verifiable environments built from open
 notebooks are useful beyond a single model. Every task carries its data, a
 reference that can be rerun offline and a deterministic reward, so others can
-inspect why a model was rewarded instead of trusting a proprietary judge. This
-matters for open models such as Apertus, which publish their data and
-training recipes~\cite{apertus2025}: their scientific reasoning and coding
-could be trained and audited on environments of the same kind. The Qwen3-8B
-result is preliminary evidence that the direction is promising, and the
-slight in-domain decrease may point to a generalization trade-off that needs
-further study. We did not train or evaluate Apertus.
+inspect why a model was rewarded instead of trusting a proprietary judge.
+Validation with open-weight models also removes the dependence on proprietary
+providers for building the data. This matters for fully open models such as
+Apertus, developed in the Swiss AI ecosystem with public data and training
+recipes~\cite{apertus2025}: scientific reasoning and coding are skills that
+such models could acquire through reinforcement learning with verifiable
+rewards, and open, provenance-tracked environments let others audit what was
+rewarded and rerun the evaluation. The Qwen3-8B result is preliminary evidence
+that this direction is promising; the slight in-domain decrease may indicate a
+generalization trade-off that needs further study. We did not train or
+evaluate Apertus.
 
 \textbf{Limitations.} Diversity labels and skeletons are proxies; reviewer,
 oracle and judge decisions come from language models, not domain experts;
 {\nEvNone} tasks in our collection lack a correctness record and {\nLicUnknown}
 have unresolved data licenses; solver evidence is limited to a selected set
 and a proprietary agent; and the downstream training result is
-supervisor-reported. Natural next steps are expert review of a stratified
-sample, an open-weight solver evaluation per method family, and training runs
-that isolate the effect of diversity.
+supervisor-reported and lacks a completed matched baseline. Natural next steps are expert review of a stratified
+sample, an open-weight solver evaluation per method family, and matched
+training runs against alternative datasets, such as the pending
+jupyter-agent baseline, that isolate the effect of data quality and
+diversity.
 
 \textbf{Conclusion.} We showed how executed notebooks can become verifiable
-scientific tasks and why their value depends on diversity and validated
-rewards, not volume. Our recovery pipeline, D3-Gym extension, factory with a
-reviewed evaluator and diversity audits are open and reproducible, and they
-fed into a collaborative open release whose environments improved an
-open-weight model out of distribution in our supervisor's experiments.
+scientific tasks and why their value depends on validated rewards and
+methodological diversity, not volume. Our recovery pipeline, D3-Gym
+extension, task factory and diversity audits are open and reproducible. The
+collaborative Coding4Science RLVR release carries these principles to
+{\svTasks} open environments, and its first training result shows that such
+environments can improve an open-weight model on an independent scientific
+benchmark, a step towards open, accountable scientific models such as Apertus.
 
 \clearpage
 \section*{Ethical risks}
