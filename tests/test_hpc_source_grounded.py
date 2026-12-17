@@ -63,12 +63,7 @@ def test_kuma_worker_refuses_external_credentials(monkeypatch, tmp_path):
 
 
 def test_kuma_dry_run_loads_no_model(monkeypatch, tmp_path):
-    for name in (
-        "SWISSAI_RESEARCH_API_KEY",
-        "SWISSAI_BASE_URL",
-        "OPENAI_API_KEY",
-        "ANTHROPIC_API_KEY",
-    ):
+    for name in kuma_inference_worker._FORBIDDEN_CREDENTIALS:
         monkeypatch.delenv(name, raising=False)
     run = tmp_path / "run"
     args = SimpleNamespace(

@@ -11,14 +11,8 @@ import signal
 import subprocess
 from collections import defaultdict
 from pathlib import Path
-from typing import Protocol
 
 from scripts import zenodo_factory_recipes as recipes
-
-
-class SynthesisBackend(Protocol):
-    def proposals(self, source, analysis, assets):
-        """Return recipe records for one pinned source."""
 
 
 def normalized_input(path, notebook):

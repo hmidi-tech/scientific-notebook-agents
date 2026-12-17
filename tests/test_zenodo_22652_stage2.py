@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -16,7 +17,11 @@ CONTAINER_ID = "c" * 64
 
 
 @pytest.fixture
-def candidate(tmp_path):
+def candidate(tmp_path, monkeypatch):
+    # The plan and the Docker calls below are synthetic. Keep the production
+    # host check in place and model the supported host explicitly in this suite.
+    monkeypatch.setattr(stage2, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(stage2.os, "uname", lambda: SimpleNamespace(machine="x86_64"))
     prepared = tmp_path / "prepared"
     prepare_candidate(prepared)
     return prepared / "matched_tasks" / TASK

@@ -4,10 +4,16 @@ import hashlib
 import json
 import stat
 import sys
+from pathlib import Path
 
 import pytest
 
 from scripts import zenodo_22652_codex_transport as cli
+
+requires_prlimit = pytest.mark.skipif(
+    not Path("/usr/bin/prlimit").is_file(),
+    reason="The production transport requires Linux prlimit",
+)
 
 
 @pytest.fixture
@@ -142,6 +148,7 @@ def test_verify_offline_rejects_executable_tools_and_accepts_stripped_context(
         cli.verify_offline(synthetic)
 
 
+@requires_prlimit
 def test_transport_records_exact_prompt_raw_completion_and_usage(synthetic, tmp_path):
     output = tmp_path / "SYNTHETIC-judge-output"
     prompt = "SYNTHETIC disclosure with π\n".encode()
@@ -162,6 +169,7 @@ def test_transport_records_exact_prompt_raw_completion_and_usage(synthetic, tmp_
     assert not (tmp_path / "SYNTHETIC-retry").exists()
 
 
+@requires_prlimit
 @pytest.mark.parametrize(
     ("failure", "category", "exit_code"),
     [
@@ -200,6 +208,7 @@ def test_transport_rejects_changed_config_and_nonempty_model_cwd(synthetic, tmp_
     assert not output.exists()
 
 
+@requires_prlimit
 def test_transport_creates_missing_parent_directory_with_private_mode(synthetic, tmp_path):
     calls_dir = tmp_path / "calls"
     output = calls_dir / "judge"

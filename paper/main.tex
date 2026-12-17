@@ -21,7 +21,6 @@
 
 \author{
   Mohamed Amine Hmidi, Omar Marouane Bensaid, Mohamed Yebari\\
-  \textit{\{mohamed.hmidi, omar.bensaid, mohamed.yebari\}@epfl.ch}\\
   \textit{CS-433 Machine Learning, ML4Science project with Antonio Lopardo (University of Basel)}
 }
 
@@ -113,8 +112,8 @@ inputs produces an accepted answer. Only (c) speaks to correctness, and only
 an agreement with stored outputs is ground truth from the authors. Tasks built from new analyses of published data are \emph{reference-validated extensions}, not reproductions.
 A curator-side \emph{ledger} records which evidence each task has.
 
-\textbf{Track B: funnel and recovery.} The Samuel--Mietchen database records
-an archived re-execution of every notebook. We recomputed the funnel with
+\textbf{Track B: funnel and recovery.} The Samuel--Mietchen database stores
+re-execution results where available. We recomputed the funnel with
 explicit SQL definitions (Table~\ref{tab:stages}). The supervisor's initial
 figures (1{,}287 without error, 947 identical, 426 permissive) match a looser
 criterion (no error reason recorded) that also counts 84 and 68 timeout-marked
@@ -145,8 +144,8 @@ extended it with \emph{task packs}: one agent writes a named scientific method
 that sees only the instruction writes an oracle, and a reviewer agent rejects
 weakly grounded or duplicated methods. A cleaned \emph{group-by} generator (one
 statistic per group of a table) supplied template tasks. All union tasks share one reviewed evaluator (exact match for keys, strings and order; numbers within relative
-$10^{-8}$ and absolute $10^{-9}$). Caps limit tasks per notebook (10) and per
-Zenodo record (30).
+$10^{-8}$ and absolute $10^{-9}$). For source diversity, we capped tasks at
+10 per notebook and 30 per Zenodo record.
 
 \section{Results}\label{sec:results}
 \begin{table}[t]

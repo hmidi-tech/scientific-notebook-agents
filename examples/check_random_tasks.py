@@ -26,6 +26,7 @@ nothing here is given to a solver.
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import io
 import json
@@ -33,6 +34,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -102,30 +104,8 @@ def extract(archive: zipfile.ZipFile, members: list[zipfile.ZipInfo], target: Pa
         archive.extract(info, target)
 
 
-def prepare(archive_path: Path, cache: Path) -> tuple[Path, Path, dict]:
-    """Verify the archive and extract the ledger, evaluators and task folders."""
-    if not archive_path.is_file():
-        raise CheckError(
-            f"Archive not found: {archive_path}\n"
-            "Ask the authors for SNA-handoff-1064-tasks-20261210.zip (see README)."
-        )
-    print(f"Verifying {archive_path.name} (SHA-256) ...", flush=True)
-    digest = sha256_file(archive_path)
-    if digest != ARCHIVE_SHA256:
-        raise CheckError(
-            f"Archive SHA-256 is {digest}, expected {ARCHIVE_SHA256}.\n"
-            "This is not the frozen handoff archive, or the download is incomplete."
-        )
-    target = cache / ARCHIVE_SHA256[:16]
-    marker = target / "VERIFIED.json"
-    handoff, curator = target / TOP, target / TOP / "curator"
-    if marker.is_file():
-        info = json.loads(marker.read_text())
-        print(f"Using the verified extraction in {target}", flush=True)
-        return handoff, curator, info
-    if target.exists():
-        shutil.rmtree(target)
-    target.mkdir(parents=True)
+def unpack_verified_archive(archive_path: Path, target: Path) -> dict:
+    curator = target / TOP / "curator"
     with zipfile.ZipFile(archive_path) as outer:
         safe_members(outer, archive_path.name)
         checked = verify_sums(outer)
@@ -153,8 +133,45 @@ def prepare(archive_path: Path, cache: Path) -> tuple[Path, Path, dict]:
         "union_zip_sha256": UNION_SHA256,
         "extracted_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
-    marker.write_text(json.dumps(info, indent=2) + "\n")
-    print(f"Extracted the needed files to {target}", flush=True)
+    (target / "VERIFIED.json").write_text(json.dumps(info, indent=2) + "\n")
+    return info
+
+
+def prepare(archive_path: Path, cache: Path) -> tuple[Path, Path, dict]:
+    """Verify the archive and publish a complete cache entry in one rename."""
+    if not archive_path.is_file():
+        raise CheckError(
+            f"Archive not found: {archive_path}\n"
+            "Ask the authors for SNA-handoff-1064-tasks-20261210.zip (see README)."
+        )
+    print(f"Verifying {archive_path.name} (SHA-256) ...", flush=True)
+    digest = sha256_file(archive_path)
+    if digest != ARCHIVE_SHA256:
+        raise CheckError(
+            f"Archive SHA-256 is {digest}, expected {ARCHIVE_SHA256}.\n"
+            "This is not the frozen handoff archive, or the download is incomplete."
+        )
+    target = cache / ARCHIVE_SHA256[:16]
+    marker = target / "VERIFIED.json"
+    handoff, curator = target / TOP, target / TOP / "curator"
+    if marker.is_file():
+        info = json.loads(marker.read_text())
+        print(f"Using the verified extraction in {target}", flush=True)
+        return handoff, curator, info
+    cache.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".handoff-", dir=cache) as directory:
+        staging = Path(directory)
+        info = unpack_verified_archive(archive_path, staging)
+        try:
+            staging.rename(target)
+        except OSError as error:
+            if error.errno not in (errno.EEXIST, errno.ENOTEMPTY) or not marker.is_file():
+                raise CheckError(
+                    f"Could not publish the verified cache at {target}: {error}. "
+                    "Use a different directory with --cache."
+                ) from error
+            info = json.loads(marker.read_text())
+    print(f"Verified files available in {target}", flush=True)
     return handoff, curator, info
 
 
@@ -177,12 +194,15 @@ def check_docker(image: str) -> None:
 def task_line(row: dict) -> tuple[str, bool]:
     controls = row["controls"]
     bad = sorted(c for c, v in controls.items() if v is not EXPECTED[c])
+    expected_count = len(controls) - len(bad)
+    if "positive" not in controls:
+        bad.append("missing positive control")
     statuses = "/".join(r["status"] for r in row["runs"])
     ok = row["repeatable"] and row["matches_archived_gold"] and not bad
     text = (
         f"{'PASS' if ok else 'FAIL'}  {row['diversity_family']:<31} {row['task_id']}\n"
         f"      runs {statuses}, identical {row['repeatable']}, matches archive "
-        f"{row['matches_archived_gold']}, controls {len(controls) - len(bad)}/{len(controls)}"
+        f"{row['matches_archived_gold']}, controls {expected_count}/{len(controls)}"
         + (f" (unexpected: {', '.join(bad)})" if bad else "")
     )
     return text, ok
@@ -264,8 +284,9 @@ def main(argv: list[str] | None = None) -> int:
         "audit": result,
     }
     stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-    out = args.output / f"{stamp}-seed{args.seed}-n{args.per_family}"
-    out.mkdir(parents=True, exist_ok=True)
+    args.output.mkdir(parents=True, exist_ok=True)
+    prefix = f"{stamp}-seed{args.seed}-n{args.per_family}-"
+    out = Path(tempfile.mkdtemp(prefix=prefix, dir=args.output))
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
     print(f"\n{passed}/{len(outcomes)} tasks passed in {seconds:.0f} s.")

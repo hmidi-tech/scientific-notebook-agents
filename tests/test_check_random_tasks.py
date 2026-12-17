@@ -8,7 +8,9 @@ from __future__ import annotations
 import stat
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 
@@ -49,6 +51,54 @@ def test_wrong_archive_hash_is_rejected(tmp_path):
         crt.prepare(archive, tmp_path / "cache")
 
 
+def test_interrupted_cache_preparation_can_be_retried(tmp_path, monkeypatch):
+    archive = tmp_path / "handoff.zip"
+    archive.write_bytes(b"SYNTHETIC")
+    digest = crt.sha256_file(archive)
+    monkeypatch.setattr(crt, "ARCHIVE_SHA256", digest)
+    cache = tmp_path / "cache"
+    calls = []
+
+    def unpack(_archive, staging):
+        calls.append(staging)
+        (staging / crt.TOP / "curator").mkdir(parents=True)
+        if len(calls) == 1:
+            raise crt.CheckError("SYNTHETIC interruption")
+        (staging / "VERIFIED.json").write_text('{"verified": true}')
+        return {"verified": True}
+
+    monkeypatch.setattr(crt, "unpack_verified_archive", unpack)
+    with pytest.raises(crt.CheckError, match="interruption"):
+        crt.prepare(archive, cache)
+    assert not (cache / digest[:16]).exists()
+    handoff, curator, verification = crt.prepare(archive, cache)
+    assert curator == handoff / "curator" and curator.is_dir()
+    assert verification == {"verified": True}
+    assert crt.prepare(archive, cache) == (handoff, curator, verification)
+    assert len(calls) == 2
+
+
+def test_concurrent_cache_preparation_keeps_one_verified_entry(tmp_path, monkeypatch):
+    archive = tmp_path / "handoff.zip"
+    archive.write_bytes(b"SYNTHETIC")
+    monkeypatch.setattr(crt, "ARCHIVE_SHA256", crt.sha256_file(archive))
+    cache = tmp_path / "cache"
+    ready = Barrier(2)
+
+    def unpack(_archive, staging):
+        (staging / crt.TOP / "curator").mkdir(parents=True)
+        (staging / "VERIFIED.json").write_text('{"verified": true}')
+        ready.wait(timeout=5)
+        return {"verified": True}
+
+    monkeypatch.setattr(crt, "unpack_verified_archive", unpack)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        first = executor.submit(crt.prepare, archive, cache)
+        second = executor.submit(crt.prepare, archive, cache)
+        assert first.result() == second.result()
+    assert [entry.name for entry in cache.iterdir()] == [crt.ARCHIVE_SHA256[:16]]
+
+
 def test_sampling_is_deterministic_and_seed_dependent():
     ledger = [{"task_id": f"t{f}{i:03d}", "diversity_family": f} for f in "ABC" for i in range(50)]
     first = [r["task_id"] for r in audit.sample(ledger, 3, 42)]
@@ -73,6 +123,13 @@ def test_task_line_flags_unexpected_control():
     assert crt.task_line(_row(True))[1] is True
     text, ok = crt.task_line(_row(False))
     assert ok is False and "wrong_value" in text
+
+
+def test_task_line_requires_positive_control():
+    row = _row(True)
+    del row["controls"]["positive"]
+    text, ok = crt.task_line(row)
+    assert not ok and "missing positive control" in text
 
 
 def test_failed_task_gives_nonzero_exit(tmp_path, monkeypatch):
